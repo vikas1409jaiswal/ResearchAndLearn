@@ -7,7 +7,7 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `robotics-lab/` | Robotics (IIT Kharagpur, Prof. D. K. Pratihar) — 3D + 2D | frames, DH, FK/IK, Jacobian, dynamics, quaternions, statics, redundancy, path planning, camera model, mobile robots, joint servo control, inverse dynamics, challenges |
 | `fluid-mechanics/` | Fluid Mechanics (IIT Kharagpur) | viscosity, hydrostatics, buoyancy, potential flow, Bernoulli, jets, pipe flow, boundary layer, sphere drag, airfoil lift, compressible nozzle, hydraulic jump |
 | `basic-electrical-circuits/` | Basic Electrical Circuits (IIT Madras) | Ohm/KVL/KCL, nodal, Thevenin, RC/RL, RLC, phasors, op-amps |
-| `digital-electronics/` | Digital Circuits and Systems (IIT Madras) | number codes, gates, K-map solver, adders, flip-flops, FSM |
+| `digital-electronics/` | Digital Circuits and Systems (IIT Madras) | number codes, Hamming codes, gates, Boolean equivalence, CMOS logic families, K-map solver, hazards, mux/decoder, adders, carry look-ahead, flip-flops, setup/hold timing, LFSR/shift registers, FSM, ROM/memory expansion, DAC/ADC |
 | `control-systems/` | Control Engineering (IIT Madras) | second-order response, PID, Routh, root locus, Bode/Nyquist, state space, pole–zero explorer, lead/lag design, steady-state error, sensitivity S/T, digital control |
 | `thermodynamics/` | Basic Thermodynamics (IIT KGP / IISc) | ideal-gas processes, Otto/Diesel/Brayton/Carnot, Rankine, second law & lost work, refrigeration cycle, van der Waals, combustion, reheat/regeneration |
 | `strength-of-materials/` | Strength of Materials (IIT KGP / IIT Madras) | Mohr circle, beam SFD/BMD/deflection, Euler buckling |

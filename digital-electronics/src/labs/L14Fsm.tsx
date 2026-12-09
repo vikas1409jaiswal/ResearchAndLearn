@@ -35,7 +35,7 @@ export default function L06Fsm() {
         <Btn onClick={() => step(0)}>Input 0</Btn><Btn onClick={() => step(1)}>Input 1</Btn>
         <Btn onClick={() => { setS(0); setLog([]) }}>Reset</Btn>
         <Note>S0 = nothing matched, S1 = seen "1", S2 = seen "10". The output goes high in the clock cycle in which the final 1 arrives. Because it's overlapping, the last 1 of "101" also counts as the first 1 of the next match: feed 1 0 1 0 1 and get two detections.</Note>
-        <Note>Implementation: 3 states need 2 flip-flops; next-state and output logic are found with K-maps (lesson 03).</Note>
+        <Note>Implementation: 3 states need 2 flip-flops; next-state and output logic are found with K-maps (lesson 06).</Note>
       </>} />
   )
 }
