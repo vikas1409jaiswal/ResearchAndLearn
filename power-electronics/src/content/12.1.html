@@ -1,0 +1,14 @@
+
+<h2>1. Operation</h2>
+<p>A boost converter after the bridge is controlled so that $i_{in}\propto v_{in}$. With a fixed $V_o>\hat V_{in}$:</p>
+$$ D(\theta)=1-\frac{|v_{in}|}{V_o},\qquad \hat I=\frac{2P}{\hat V},\qquad \Delta I(\theta)=\frac{|v_{in}|D(\theta)}{Lf_s},\quad \Delta I_{max}=\frac{V_o}{4Lf_s}\ \text{at }|v_{in}|=\tfrac{V_o}2. $$
+<p>Required inductance for ripple $r\hat I$: $L=\dfrac{V_o}{4f_sr\hat I}$. The outer voltage loop sets the current amplitude; the inner loop (average-current or peak-current mode) shapes the current. PF $>0.99$ and THD $<5\%$ are typical.</p>
+<h3>Try this</h3>
+<ol><li>Defaults (230 V, 400 V, 1 kW, 500 µH, 65 kHz): $\hat I=6.2$ A, $\Delta I_{max}=3.1$ A (50 %).</li>
+<li>Raise $L$ to 1500 µH: the ripple falls to a third.</li>
+<li>Lower the line voltage to 115 V: the same power needs twice the current.</li></ol>
+<details><summary>Check yourself · why must $V_o$ exceed the peak input?</summary>A boost converter can only step up: $D=1-v_{in}/V_o\ge0$ requires $V_o\ge\hat V_{in}$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Ripple</summary><p>During $T_{on}=DT$: $v_{in}=L\,\Delta I/T_{on}$, so $\Delta I=v_{in}DT/L=v_{in}D/(Lf_s)$. With $D=1-v/V_o$, $\Delta I=v(1-v/V_o)/(Lf_s)$, maximum at $v=V_o/2$: $V_o/(4Lf_s)$.</p></details>

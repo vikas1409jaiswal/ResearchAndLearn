@@ -1,0 +1,14 @@
+
+<h2>1. Operation</h2>
+<p>With a large $C$ the output stays near the peak $V_m$. Diodes conduct only when $|v_s|$ exceeds the capacitor voltage, in a short interval before each peak; between those intervals $C$ discharges into $R$ with time constant $RC$:</p>
+$$ \Delta V_{pp}\approx\frac{I_o}{2fC}\ (\text{full-wave}),\qquad V_o\approx V_m-\frac{\Delta V}2. $$
+<p>The source current is a train of narrow pulses with peak many times $I_o$: power factor $\approx0.5$–$0.7$, high THD. Harmonic standards (IEC 61000-3-2) force the use of line inductors or active PFC above 75 W.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($V_m=325$, $C=1000\ \mu$F, $R=100$ Ω): $I_o\approx3$ A, ripple about 30 V, a peak source current several times larger.</li>
+<li>Double $C$: ripple halves, current pulse peak rises.</li>
+<li>Lower $R$ (heavier load): the ripple rises in proportion to the load current.</li></ol>
+<details><summary>Check yourself · why only 2 pulses per cycle for a single-phase bridge?</summary>Each half cycle recharges the capacitor once near the peak of $|v_s|$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Ripple estimate</summary><p>Between pulses the capacitor supplies $I_o$ for almost the whole half cycle $T/2=1/2f$. $\Delta V=I_o\,\Delta t/C\approx I_o/(2fC)$.</p></details>

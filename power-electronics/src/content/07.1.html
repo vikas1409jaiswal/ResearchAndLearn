@@ -1,0 +1,14 @@
+
+<h2>1. Boundary and gain</h2>
+<p>Define $K=\dfrac{2L}{RT_s}$ and $K_{crit}(D)=1-D$ for the buck converter.</p>
+$$ K\ge K_{crit}:\ \frac{V_o}{V_d}=D;\qquad K<K_{crit}:\ \frac{V_o}{V_d}=\frac{2}{1+\sqrt{1+4K/D^2}}. $$
+<p>In DCM the gain exceeds $D$ and depends on the load. The inductor current ripple in CCM is $\Delta I_L=\dfrac{(V_d-V_o)DT_s}{L}$; the boundary is at $I_o=\Delta I_L/2$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($D=0.4$, $L=50$ µH, $R=20$ Ω, 50 kHz): $K=0.25<0.6$ — DCM, gain $0.54$.</li>
+<li>Increase $L$ to 200 µH: $K=1.0>0.6$ — the gain returns to $D$.</li>
+<li>Reduce the load ($R$ larger): $K$ falls and the gain rises above $D$.</li></ol>
+<details><summary>Check yourself · why is the load-dependence a problem?</summary>The converter becomes a load-dependent source; the control loop must change $D$ to hold $V_o$, and the loop gain changes with load.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · DCM gain</summary><p>Volt-second balance: $(V_d-V_o)DT=V_o\Delta_1T$, where $\Delta_1$ is the fraction of the period for which the diode conducts. The average inductor current equals $I_o=\dfrac{V_o}R=\dfrac{(V_d-V_o)D\,(D+\Delta_1)T}{2L}$. Substituting $\Delta_1=D(V_d-V_o)/V_o$ and simplifying gives $\dfrac{V_o}{V_d}=\dfrac{2}{1+\sqrt{1+4K/D^2}}$.</p></details>

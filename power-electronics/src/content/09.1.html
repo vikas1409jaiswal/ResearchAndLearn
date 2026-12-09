@@ -1,0 +1,13 @@
+
+<h2>1. Loss components</h2>
+$$ P_{cond}=I_{rms}^2R_{ds(on)}=I^2D\,R_{ds(on)},\quad P_{sw}\approx\tfrac12V_dI\,(t_r+t_f)f_s,\quad T_j=T_a+P_{loss}(\theta_{jc}+\theta_{cs}+\theta_{sa}). $$
+<p>Add gate-drive loss $Q_gV_{gs}f_s$ and diode recovery loss ($Q_{rr}V_df_s$). Soft-switching (ZVS/ZCS) reduces switching loss to near zero. SOA (safe operating area) and $dv/dt$ limits constrain the switching trajectory.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $P_{cond}=5$ W, $P_{sw}=10$ W at 100 kHz, $T_j=70^\circ$C.</li>
+<li>Raise $f_s$ to 300 kHz: $P_{sw}=30$ W — the switching loss dominates and $T_j$ climbs.</li>
+<li>Reduce $R_{ds}$ with a larger die: conduction loss falls but the switching energy usually rises.</li></ol>
+<details><summary>Check yourself · why does turn-on of a hard-switched leg include the diode?</summary>The reverse-recovery current of the freewheeling diode adds to the transistor current and increases the overlap loss.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Overlap loss</summary><p>During turn-on voltage falls from $V_d$ to 0 while the current rises from 0 to $I$, linearly over $t_r$: $E_{on}=\int vi\,dt=V_dI\,t_r/6$ for a linear crossing; with the usual simplified triangular approximation the textbook uses $E\approx\tfrac12V_dIt_{sw}$ for the conservative case where the current rises before the voltage falls.</p></details>

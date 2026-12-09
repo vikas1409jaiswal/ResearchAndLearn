@@ -1,0 +1,13 @@
+
+<h2>1. Steady state</h2>
+$$ V_a=DV_d,\qquad V_a=K_e\omega+R_aI_a,\qquad T=K_tI_a\ (K_e=K_t\text{ in SI}). $$
+<p>Speed $\omega=\dfrac{DV_d}{K_e}-\dfrac{R_aT}{K_e^2}$: parallel lines whose no-load speed is set by $D$. Armature current ripple is limited by the inductance of the armature and any added choke. A four-quadrant chopper (H-bridge) provides reversal and regenerative braking.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $V_a=192$ V, $I_a=20$ A, $\omega=182$ rad/s ($1738$ rpm).</li>
+<li>Increase the load torque to 100 N·m: the speed falls to about 142 rad/s.</li>
+<li>Reduce $D$: the whole line moves down; the droop slope is unchanged.</li></ol>
+<details><summary>Check yourself · why is the efficiency high at high speed and poor at low speed?</summary>At low $D$ the voltage is low but the armature loss $I_a^2R_a$ is fixed by the load torque.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Speed–torque relation</summary><p>$I_a=T/K_t$. Substitute in $V_a=K_e\omega+R_aI_a$: $\omega=(V_a-R_aT/K_t)/K_e$.</p></details>

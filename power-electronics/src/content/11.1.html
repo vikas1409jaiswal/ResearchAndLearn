@@ -1,0 +1,14 @@
+
+<h2>1. Linear modulation</h2>
+<p>Sine–triangle PWM with amplitude modulation index $m_a=\hat V_{ref}/\hat V_{carrier}$. For $m_a\le1$ the phase-leg fundamental peak is $m_aV_d/2$, and</p>
+$$ V_{LL1,rms}=\frac{\sqrt3}{2\sqrt2}m_aV_d=0.612\,m_aV_d. $$
+<p>For $m_a>1$ (overmodulation) the fundamental increases more slowly and saturates at the six-step (square-wave) value $V_{LL1,rms}=0.78V_d$. <b>Third-harmonic injection</b> adds $\tfrac16m_a\sin3\omega t$ to every reference: the peak of the reference falls to $0.866m_a$ so linear operation extends to $m_a=1.155$ ($V_{LL1}=0.707V_d$, +15 %). The triplen term is common-mode and does not reach the line-to-line voltage.</p>
+<h3>Try this</h3>
+<ol><li>$m_a=1$ without injection: $V_{LL1}=0.612V_d$.</li>
+<li>Turn the injection on and set $m_a=1.15$: you obtain the 15 % increase.</li>
+<li>Raise $m_a$ to 1.4: both curves approach the square-wave limit.</li></ol>
+<details><summary>Check yourself · why does the DC-bus utilisation matter?</summary>It sets the maximum motor voltage for a given supply; more utilisation allows a lower dc-bus voltage or higher speed before field weakening.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Linear-range fundamental</summary><p>In a leg compared with a triangle of peak 1, the average output over a carrier period is $\tfrac12V_d\cdot r(t)$ where $r$ is the reference ($|r|\le1$). So the fundamental of the leg voltage is $\tfrac12V_dm_a\sin\omega t$ and the line-to-line voltage (difference of two legs 120° apart) has peak $\sqrt3\cdot\tfrac12V_dm_a$, rms $\tfrac{\sqrt3}{2\sqrt2}m_aV_d$.</p></details>

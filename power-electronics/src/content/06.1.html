@@ -1,0 +1,13 @@
+
+<h2>1. Average output</h2>
+$$ V_{d0}=\frac{3\sqrt2}\pi V_{LL}=1.35V_{LL},\quad V_d=V_{d0}\cos\alpha-R_cI_d,\quad R_c=\frac{3\omega L_s}\pi. $$
+<p>Overlap angle $u$: $\cos\alpha-\cos(\alpha+u)=\dfrac{2\omega L_sI_d}{\sqrt2V_{LL}}$. For $\alpha>90^\circ$ and a negative $V_d$ the bridge acts as a line-commutated inverter (e.g. HVDC); $\alpha+u$ must stay below $180^\circ$ minus the turn-off angle.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($400$ V, $\alpha=30^\circ$, $0.5$ mH, $50$ A): $V_{d0}=540$ V, $V_d=460$ V, $u\approx3^\circ$.</li>
+<li>Increase $L_s$ to 3 mH: $R_c$ rises 6× and the overlap angle grows to about 16°.</li>
+<li>Move $\alpha$ beyond 90°: the output voltage reverses (inverter mode).</li></ol>
+<details><summary>Check yourself · does $R_c$ dissipate power?</summary>No: the voltage drop arises from the overlap (energy is stored in $L_s$ and returned), not from resistance.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Voltage drop from overlap</summary><p>During overlap two phases short through $2L_s$; the output equals the mean of the two phase voltages, which is lower than the larger one by $L_s\,di/dt$ terms. Over the pulse the average lost is $\dfrac{3}{2\pi}\cdot\omega L_sI_d\cdot2=\dfrac{3\omega L_s}{\pi}I_d$ (the volt-seconds required to change $I_d$ from 0 to $I_d$ in both phases per pulse, six pulses per cycle).</p></details>

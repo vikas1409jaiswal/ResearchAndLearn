@@ -1,0 +1,13 @@
+
+<h2>1. First-harmonic approximation</h2>
+$$ f_0=\frac1{2\pi\sqrt{LC}},\quad Z_0=\sqrt{\frac LC},\quad Q=\frac{Z_0}R,\quad \Big|\frac{V_o}{V_{in}}\Big|=\frac1{\sqrt{1+Q^2\big(\frac{f_s}{f_0}-\frac{f_0}{f_s}\big)^2}}. $$
+<p>Above resonance the input current lags the bridge voltage, so the switches turn on with ZVS (anti-parallel diodes conduct first); below resonance the current leads and the converter has ZCS turn-off but hard turn-on. The output voltage is controlled by changing $f_s$ above $f_0$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $f_0=71.2$ kHz, $Z_0=22.4\ \Omega$, $Q=2.24$; at 90 kHz the gain is about $0.69$.</li>
+<li>Increase $f_s$: gain falls; set $f_s=f_0$: gain 1.</li>
+<li>Reduce the load resistance (higher $Q$): the curve becomes more selective.</li></ol>
+<details><summary>Check yourself · why is the series-resonant converter poorly regulated at light load?</summary>At low $Q$ (light load) the curve is flat: a very high frequency is required to bring the output down.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Gain of the series RLC</summary><p>$\dfrac{V_o}{V_{in}}=\dfrac{R}{R+j(\omega L-1/\omega C)}$. Write $\omega L-\dfrac1{\omega C}=Z_0\Big(\dfrac\omega{\omega_0}-\dfrac{\omega_0}\omega\Big)$; dividing by $R$ gives the expression with $Q=Z_0/R$.</p></details>

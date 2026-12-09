@@ -1,0 +1,17 @@
+
+<h2>1. Gains and stresses</h2>
+<table><tr><th></th><th>flyback (CCM)</th><th>forward</th></tr>
+<tr><td>gain</td><td>$\dfrac{N_2}{N_1}\dfrac{D}{1-D}$</td><td>$\dfrac{N_2}{N_1}D$</td></tr>
+<tr><td>switch voltage</td><td>$V_d+\dfrac{N_1}{N_2}V_o=\dfrac{V_d}{1-D}$</td><td>$2V_d$ (with $N_3=N_1$)</td></tr>
+<tr><td>duty limit</td><td>$<1$</td><td>$D\le0.5$ (core reset)</td></tr>
+<tr><td>typical power</td><td>up to ~150 W</td><td>up to a few hundred W</td></tr></table>
+<p>The flyback transformer is a coupled inductor: it stores energy during $T_{on}$ and delivers it to the load during $T_{off}$, hence needs an air gap. The forward transformer only passes energy: the output inductor stores it; an extra demagnetisation winding resets the core.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($48$ V, $n=0.5$, $D=0.4$): flyback gain $0.333$, $V_o=16$ V; switch stress $80$ V.</li>
+<li>Increase $D$ to 0.7 in the flyback: gain $1.17$ but the stress rises to $160$ V.</li>
+<li>Forward at $D=0.5$: gain $=n/2$, stress $2V_d$.</li></ol>
+<details><summary>Check yourself · why is a flyback core air-gapped?</summary>It stores the energy as a magnetic field in the gap; a gapless core would saturate.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Flyback gain</summary><p>On: primary current ramps, energy $\tfrac12L_mI^2$ stored; the diode is blocked. Off: the energy is released to the secondary: the secondary voltage is $V_o$, reflected to the primary as $V_oN_1/N_2$ across $L_m$. Volt-second balance on $L_m$: $V_dDT=(V_oN_1/N_2)(1-D)T\Rightarrow V_o=\dfrac{N_2}{N_1}\dfrac{D}{1-D}V_d$.</p></details>
