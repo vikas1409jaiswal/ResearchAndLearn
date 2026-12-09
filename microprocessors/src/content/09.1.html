@@ -1,0 +1,15 @@
+
+<h2>1. I/O mode control word</h2>
+<p>With $D_7=1$:</p>
+<table><tr><th>$D_6D_5$</th><th>$D_4$</th><th>$D_3$</th><th>$D_2$</th><th>$D_1$</th><th>$D_0$</th></tr>
+<tr><td>group A mode</td><td>port A (1 = in)</td><td>PC upper (1 = in)</td><td>group B mode (0/1)</td><td>port B (1 = in)</td><td>PC lower (1 = in)</td></tr></table>
+<p>Mode 0: simple I/O; mode 1: strobed I/O with handshake lines on port C; mode 2: bidirectional bus on port A. With $D_7=0$ the word is a bit set/reset command for one port C bit.</p>
+<h3>Try this</h3>
+<ol><li>Defaults (A out, B in, C upper in, C lower out, modes 0): control word 8AH.</li>
+<li>Switch everything to input: 9BH.</li>
+<li>All outputs: 80H.</li></ol>
+<details><summary>Check yourself · what word sets PC3 only (BSR)?</summary>Bits D3–D1 = 011 and D0 = 1: 00000111 = 07H.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the worked derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Building a control word</summary><p>Add the weights: $80+32m_A+16p_A+8c_U+4m_B+2p_B+c_L$ with $p$ and $c$ equal to 1 for input. For the defaults: $80+0+0+8+0+2+0=8A_H$.</p></details>

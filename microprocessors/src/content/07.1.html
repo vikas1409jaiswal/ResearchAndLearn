@@ -1,0 +1,12 @@
+
+<h2>1. Stack operations</h2>
+<p>PUSH rp: $[SP-1]\leftarrow rp_H$, $[SP-2]\leftarrow rp_L$, $SP\leftarrow SP-2$. POP rp reverses it. CALL addr pushes the address of the next instruction then loads PC; RET pops PC. SP is set by LXI SP and should point to the top of a RAM area, e.g. 8000H (the first byte used is 7FFFH).</p>
+<h3>Try this</h3>
+<ol><li>Defaults: SP starts at 8000H; 2 CALLs and 2 PUSHes use 8 bytes, SP = 7FF8H.</li>
+<li>Set 6 + 6: the stack uses 24 bytes, SP = 7FE8H.</li>
+<li>Note the order: addresses decrease with depth, and the last item pushed is at the lowest address.</li></ol>
+<details><summary>Check yourself · does PUSH PSW store the flags?</summary>Yes: PUSH PSW saves the accumulator and the flag byte; POP PSW restores them.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the worked derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Stack balance</summary><p>Every PUSH or CALL decreases SP by 2, every POP or RET increases it by 2. A subroutine that pushes $k$ register pairs must pop $k$ before RET, otherwise RET pops one of the saved registers as the return address and the program runs away.</p></details>

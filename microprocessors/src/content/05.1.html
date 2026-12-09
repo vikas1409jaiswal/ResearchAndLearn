@@ -1,0 +1,13 @@
+
+<h2>1. The flag register</h2>
+<p>The 8085 has five flag bits: <b>S</b> (sign, copy of bit 7), <b>Z</b> (zero result), <b>AC</b> (carry out of bit 3), <b>P</b> (parity, 1 for an even number of ones) and <b>CY</b> (carry or borrow). They are used by conditional jumps (JZ, JNZ, JC, JNC, JP, JM, JPE, JPO) and by DAA.</p>
+<p>Subtraction is done by two’s complement: $A-B=A+\overline B+1$, so CY (the borrow) $=1$ when $A<B$.</p>
+<h3>Try this</h3>
+<ol><li>$200+100$ (C8H + 64H): result 2CH, CY = 1, S = 0, Z = 0.</li>
+<li>$100-100$: result 00H, Z = 1, P = 1 (zero has even parity).</li>
+<li>$5-10$: result FBH, S = 1, CY = 1 (borrow).</li></ol>
+<details><summary>Check yourself · which flag tells you a 16-bit addition (DAD) overflowed 16 bits?</summary>CY: DAD affects only the carry flag.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the worked derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Why subtraction sets CY as a borrow</summary><p>$A-B$ is computed as $A+(256-B)=A+\overline B+1$ in 8 bits. A carry out occurs when $A\ge B$ (no borrow). The 8085 complements that carry so that CY $=1$ means a borrow occurred, i.e. $A<B$.</p></details>

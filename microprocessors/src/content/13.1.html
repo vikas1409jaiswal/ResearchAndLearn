@@ -1,0 +1,14 @@
+
+<h2>1. Decimal adjust</h2>
+<p>Packed BCD stores two decimal digits per byte (47 → 47H). After ADD, DAA performs:</p>
+$$ \text{if } A_{3..0}>9\ \text{or}\ AC=1:\ A\leftarrow A+06H;\qquad \text{if } A_{7..4}>9\ \text{or}\ CY=1:\ A\leftarrow A+60H. $$
+<p>The decimal carry appears in CY. Subtraction of BCD uses the 10’s complement (99H − subtrahend + 1) followed by ADD and DAA.</p>
+<h3>Try this</h3>
+<ol><li>$47+38$: ADD gives 7FH, DAA adds 06H, result 85H.</li>
+<li>$99+99$: ADD gives 32H with CY and AC set, DAA adds 66H giving 98H with CY: 198.</li>
+<li>$15+15$: 2AH becomes 30H.</li></ol>
+<details><summary>Check yourself · why do we add 6?</summary>Each decimal digit uses 4 bits (16 codes) but only 10 are valid; adding 6 skips the 6 unused codes A–F and creates the correct carry to the next digit.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the worked derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Why +6 works</summary><p>If the sum of two digits is $s=10+k$ ($0\le k\le 8$), the binary nibble holds $s$ with no carry when $s\le15$. Adding 6 gives $16+k$: the nibble shows $k$ and a carry goes to the next digit, exactly the decimal result.</p></details>

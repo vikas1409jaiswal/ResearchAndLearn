@@ -1,0 +1,13 @@
+
+<h2>1. Timing</h2>
+<p>An instruction is made of 1–5 machine cycles (opcode fetch 4 or 6 T, memory read/write 3 T, I/O 3 T), each of several T-states of one clock period. With the 8085 at 3 MHz internal clock (6 MHz crystal) one T-state is $0.333\ \mu$s. Typical T-state counts: MOV r,r 4; MVI r 7; DCR 4; JNZ 10/7; LDA 13; CALL 18; RET 10.</p>
+$$ T_{loop}=14N+4,\qquad T_{nested}=M(14N+18)+4,\qquad t=\frac{T}{f}. $$
+<h3>Try this</h3>
+<ol><li>Defaults ($f=3$ MHz, $N=100$, $M=1$): $T=1422$ T-states $=474\ \mu$s.</li>
+<li>Make $M=10$: about $4.7$ ms.</li>
+<li>$N=255$, $M=1$: $1.19$ ms, the longest single-loop delay.</li></ol>
+<details><summary>Check yourself · what delay does a 1 ms loop need at 3 MHz?</summary>3000 T-states, so $14N+4=3000\Rightarrow N\approx214$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the worked derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Inner loop time</summary><p>MVI C,N takes 7. Each pass is DCR C (4) + JNZ. The jump is taken $N-1$ times (10 each) and falls through once (7): $7+14(N-1)+4+7=14N+4$.</p></details>

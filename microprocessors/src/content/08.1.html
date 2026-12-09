@@ -1,0 +1,18 @@
+
+<h2>1. Hardware interrupts</h2>
+<table><tr><th>Input</th><th>Vector</th><th>Notes</th></tr>
+<tr><td>TRAP</td><td>0024H</td><td>highest priority, non-maskable, level and edge sensitive</td></tr>
+<tr><td>RST 7.5</td><td>003CH</td><td>rising edge, latched, maskable</td></tr>
+<tr><td>RST 6.5</td><td>0034H</td><td>level, maskable</td></tr>
+<tr><td>RST 5.5</td><td>002CH</td><td>level, maskable</td></tr>
+<tr><td>INTR</td><td>$8n$</td><td>lowest priority, uses INTA and an external RST $n$</td></tr></table>
+<p>EI enables, DI disables (not TRAP). SIM sets the RST x.5 masks and resets the 7.5 latch; RIM reads the pending-interrupt status and serial input. Response: finish the instruction, acknowledge, 12-T restart, push PC.</p>
+<h3>Try this</h3>
+<ol><li>Select INTR with $n=3$: vector 0018H.</li>
+<li>Select RST 7.5: vector 003CH, priority 2.</li>
+<li>At 3 MHz the worst-case latency is $(18+12)/3=10\ \mu$s.</li></ol>
+<details><summary>Check yourself · why are the software RST vectors spaced 8 bytes apart?</summary>Each RST n occupies 8 bytes (n × 8), enough for a short routine or a JMP to a longer one.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the worked derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Vector from RST n</summary><p>The opcode of RST $n$ is $11nnn111$ (C7H + 8n). The restart sequence loads PC with $00000000\,00nnn000_2=8n$.</p></details>

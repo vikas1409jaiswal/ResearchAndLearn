@@ -1,0 +1,13 @@
+
+<h2>1. Transfer methods</h2>
+<p>Polled loop: $T\approx37$ states per byte. Interrupt: adds the restart, register save and return overhead per byte. DMA (8237): the controller requests the bus with HOLD, the CPU answers with HLDA, and the controller supplies the address and the read/write strobes; the bus is released afterwards. Modes: single, block (burst) and demand; cycle stealing interleaves transfers with CPU cycles.</p>
+$$ t=\frac{N\,T_{byte}}{f},\qquad \text{rate}=\frac{f}{T_{byte}}\ \text{bytes/s}. $$
+<h3>Try this</h3>
+<ol><li>Defaults ($f=3$ MHz, 512 bytes): polled 6.3 ms, interrupt 18.8 ms, DMA 0.68 ms.</li>
+<li>Raise the DMA clocks per byte to 8: it is still much faster than a CPU loop.</li>
+<li>The DMA advantage is independent of $N$ (the three lines are straight).</li></ol>
+<details><summary>Check yourself · what does HLDA signal?</summary>The CPU has released the address, data and control buses to the DMA controller.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the worked derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Polled loop rate</summary><p>The loop IN (10) + MOV M,A (7) + INX H (6) + DCR C (4) + JNZ (10) is 37 T-states per byte. At 3 MHz that is $12.3\ \mu$s, or about 81 kB/s.</p></details>

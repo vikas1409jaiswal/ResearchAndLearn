@@ -1,0 +1,13 @@
+
+<h2>1. Converter relations</h2>
+$$ \text{LSB}=\frac{V_{ref}}{2^n},\qquad \text{code}=\Big\lfloor\frac{V_{in}}{\text{LSB}}\Big\rfloor,\qquad V_{out}=\text{code}\times\text{LSB}. $$
+<p>The SAR converter performs a binary search with an internal DAC: $n$ bits take $n$ clock cycles. Interface: send START, wait for EOC (poll or interrupt), then enable the output and read the data port with IN. The DAC (DAC0808, ladder or R-2R) is written with OUT and its current output is turned into a voltage by an op-amp.</p>
+<h3>Try this</h3>
+<ol><li>Defaults (8 bits, 5 V, 63 %): LSB = 19.5 mV, code $\lfloor3.15/0.01953\rfloor=161=A1_H$.</li>
+<li>Increase to 12 bits: LSB = 1.22 mV.</li>
+<li>Watch the staircase of trial voltages converge on the input.</li></ol>
+<details><summary>Check yourself · bits needed for a resolution of 5 mV from 0–5 V?</summary>$5/2^n\le0.005\Rightarrow n\ge10$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the worked derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Why SAR needs n clocks</summary><p>Each comparison halves the uncertainty interval: after $k$ tests the interval is $V_{ref}/2^k$. After $n$ tests it equals one LSB, so $n$ clock cycles suffice.</p></details>

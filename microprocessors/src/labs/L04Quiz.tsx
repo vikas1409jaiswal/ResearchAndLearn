@@ -12,6 +12,21 @@ const BANK: Q[] = [
   { topic: 'timer', q: 'To make a 16-bit timer overflow after N counts, load it with…', o: ['$65536-N$', '$N$', '$N-1$', '$2N$'], a: 0, why: 'It counts up from the reload value to the overflow at 65536.' },
   { topic: 'timer', q: 'Toggling a pin on each overflow gives an output frequency of…', o: ['$1/(2T_{overflow})$', '$1/T_{overflow}$', '$2/T_{overflow}$', '$T_{overflow}$'], a: 0, why: 'A full square-wave period spans two toggles.' },
   { topic: 'timer', q: 'The advantage of auto-reload mode is…', o: ['no software is needed to restart the count', 'a longer count range', 'lower power', 'faster clock'], a: 0, why: 'The hardware reloads TL from TH at overflow.' },
+  { topic: 'alu', q: 'The carry flag after $5-10$ on the 8085 is…', o: ['1 (borrow)', '0', 'undefined', 'unchanged'], a: 0, why: 'CY = 1 when $A<B$ in a subtraction.' },
+  { topic: 'alu', q: 'Which flag is used by DAA to adjust the low nibble?', o: ['AC', 'CY', 'S', 'P'], a: 0, why: 'AC = carry out of bit 3.' },
+  { topic: 'alu', q: 'MVI C,N; L: DCR C; JNZ L takes how many T-states?', o: ['$14N+4$', '$14N$', '$11N$', '$7N$'], a: 0, why: '7 + 14(N−1) + 11.' },
+  { topic: 'alu', q: 'T-states per second for a 3 MHz clock equals…', o: ['$3\\times10^6$', '$6\\times10^6$', '$1.5\\times10^6$', '$3\\times10^3$'], a: 0, why: 'One T-state per clock period.' },
+  { topic: 'sys', q: 'PUSH decrements SP by…', o: ['2', '1', '4', '0'], a: 0, why: 'Two bytes are stored.' },
+  { topic: 'sys', q: 'RST 3 jumps to…', o: ['0018H', '0003H', '0030H', '0008H'], a: 0, why: 'Vector = 8 × 3.' },
+  { topic: 'sys', q: 'Which interrupt cannot be masked?', o: ['TRAP', 'RST 7.5', 'INTR', 'RST 5.5'], a: 0, why: 'DI does not affect TRAP.' },
+  { topic: 'sys', q: 'Highest-priority 8085 interrupt is…', o: ['TRAP', 'INTR', 'RST 5.5', 'RST 6.5'], a: 0, why: 'Then 7.5, 6.5, 5.5, INTR.' },
+  { topic: 'io', q: 'An 8255 control word with $D_7=1$ selects…', o: ['I/O mode', 'bit set/reset', 'a port address', 'a handshake'], a: 0, why: '$D_7=0$ is BSR.' },
+  { topic: 'io', q: 'The 8255 control word for all ports as mode-0 outputs is…', o: ['80H', '9BH', '00H', 'FFH'], a: 0, why: 'D7 = 1, all other bits 0.' },
+  { topic: 'io', q: 'An $n$-bit SAR ADC needs how many clock cycles?', o: ['$n$', '$2^n$', '$1$', '$n^2$'], a: 0, why: 'One bit per clock.' },
+  { topic: 'io', q: 'LSB of a 10-bit converter with $V_{ref}=5$ V is about…', o: ['4.9 mV', '19.5 mV', '49 mV', '1 mV'], a: 0, why: '$5/1024$.' },
+  { topic: 'xfer', q: 'In an asynchronous frame the line idles at…', o: ['1', '0', 'high impedance', 'the last bit'], a: 0, why: 'The start bit is 0.' },
+  { topic: 'xfer', q: 'The first data bit transmitted is the…', o: ['LSB', 'MSB', 'parity bit', 'stop bit'], a: 0, why: 'LSB first.' },
+  { topic: 'xfer', q: 'After adding 47H and 38H (BCD), DAA produces…', o: ['85H', '7FH', '8FH', '91H'], a: 0, why: '7FH + 06H.' },
 ]
-const TOPICS = [['cpu', 'CPU basics', '01'], ['mem', 'Memory interfacing', '02'], ['timer', 'Timers', '03']].map(([id, name, lesson]) => ({ id, name, lesson }))
+const TOPICS = [['cpu', 'CPU basics', '01'], ['mem', 'Memory interfacing', '02'], ['timer', 'Timers', '03'], ['alu', 'ALU & timing', '05'], ['sys', 'Stack & interrupts', '07'], ['io', 'Peripherals', '09'], ['xfer', 'Serial, DMA, BCD', '11']].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() { return <><Quiz course="microprocessors" bank={BANK} n={8} /><h3>Your mastery</h3><ProgressPanel course="microprocessors" topics={TOPICS} /></> }

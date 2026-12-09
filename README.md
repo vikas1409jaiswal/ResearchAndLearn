@@ -24,7 +24,7 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `power-electronics/` | Power Electronics | controlled rectifier, buck/boost/buck-boost simulation, PWM inverter harmonics, diode bridge with capacitor filter, 3-phase thyristor rectifier with overlap, DCM, flyback/forward, switch loss & thermal, series-resonant converter, 3-phase PWM modulation, boost PFC, dc motor drive |
 | `electromagnetics/` | Electromagnetic Field Theory | point-charge fields, transmission-line reflection/VSWR, skin effect, Gauss’s law, layered dielectrics, Laplace relaxation, Helmholtz coils, magnetic circuits, Faraday’s law, lossy plane waves, Fresnel/Brewster, waveguide cutoff, dipole antennas & Friis |
 | `communication-systems/` | Analog & Digital Communication | AM, FM Bessel spectrum, constellations & BER, sampling/aliasing, PCM, coherent detection, noise performance & FM threshold, raised-cosine pulses, Shannon capacity, entropy/BSC, Hamming codes, DSSS |
-| `microprocessors/` | Microprocessors & Microcontrollers | single-step 8-bit CPU, address decoding, timers |
+| `microprocessors/` | Microprocessors & Microcontrollers | single-step 8-bit CPU, address decoding, timers, 8085 flags, T-state delay loops, stack, interrupts, 8255 control word, A/D conversion, serial frames, DMA, BCD/DAA |
 | `shared/` | shared kit: lab shell (3D + 2D), sliders with hover definitions, quiz/progress, drawing helpers | — |
 
 All planned courses are built; next: more labs per course (most have 3-4) and new topics (e.g. machine-design bolts/bearings/gears, power-systems load flow & faults, DSP).

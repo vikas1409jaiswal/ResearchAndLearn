@@ -1,0 +1,12 @@
+
+<h2>1. Frame format</h2>
+<p>Idle = 1; start bit = 0; $d$ data bits LSB first; optional parity bit; 1–2 stop bits = 1. The bit time is $1/\text{baud}$. Characters per second $=\text{baud}/(1+d+p+s)$. The 8251A USART (or SOD/SID with software timing) generates and checks the frame; RS-232 uses ±3 to ±15 V levels (mark = −V), so a driver/receiver (MAX232) is needed.</p>
+<h3>Try this</h3>
+<ol><li>Defaults (9600 baud, 8 data, even parity, 1 stop, 41H): 11 bits per character, 873 chars/s.</li>
+<li>Remove parity: 10 bits, 960 chars/s.</li>
+<li>At 115200 baud the bit time is $8.7\ \mu$s.</li></ol>
+<details><summary>Check yourself · even parity bit for data 41H (0100 0001)?</summary>Two ones: already even, so the parity bit is 0.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the worked derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Receiver sampling margin</summary><p>The receiver aligns to the falling edge of the start bit and samples every $T_b$ afterwards. With $L=1+d+p+s$ bits, a clock error $\varepsilon$ shifts the last sample by $L\varepsilon T_b$. Staying within half a bit gives $\varepsilon<1/(2L)\approx5\%$ for $L=10$.</p></details>
