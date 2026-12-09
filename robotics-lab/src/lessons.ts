@@ -27,7 +27,10 @@ export const GROUPS: Group[] = [
     { id: '24', title: 'Statics & force ellipse', sub: 'τ = Jᵀ F · 2D' },
     { id: '25', title: 'Redundancy & null space', sub: 'pseudo-inverse, obstacle avoidance · 2D' },
     { id: '26', title: 'Path planning', sub: 'potential field vs A* · 2D' },
-    { id: '27', title: 'Camera & vision', sub: 'pinhole projection · 3D' } ] },
+    { id: '27', title: 'Camera & vision', sub: 'pinhole projection · 3D' },
+    { id: '28', title: 'Mobile robots', sub: 'differential drive, go-to-goal · 2D' },
+    { id: '29', title: 'Joint servo control', sub: 'PID, gravity, saturation · 2D' },
+    { id: '30', title: 'Inverse dynamics', sub: 'torque along a trajectory · 3D' } ] },
   { name: 'D · Experiment', pages: [{ id: '16', title: 'DH playground', sub: 'build any arm' }] },
   { name: 'E · Challenges (test yourself)', pages: [
     { id: '17', title: 'Pose Match', sub: 'frames & roll-pitch-yaw' },

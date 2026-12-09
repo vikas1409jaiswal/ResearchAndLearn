@@ -1,0 +1,14 @@
+<h3>Try this</h3>
+<ol>
+<li>Default move, joint 1: the gravity curve dominates and changes smoothly with pose; the inertial curve is zero at both ends (acceleration shape) with a sign flip mid-move.</li>
+<li>Reduce $t_f$ from 1.5 s to 0.5 s: the inertial and Coriolis curves grow roughly nine-fold; gravity does not change. Fast moves are inertia-limited, slow moves gravity-limited.</li>
+<li>Switch gravity off ("space"): the torque is purely inertial/Coriolis and symmetric in time.</li>
+<li>Plot joint 2: its torque contains a Coriolis term driven by joint 1's speed — a small cross-coupling that independent-joint PID ignores.</li>
+<li>Raise $m_2$ (payload): both joints' peak torques rise; joint 1 pays for it through the long lever arm.</li>
+</ol>
+<details><summary>Check yourself · static pose, arm horizontal, $m_1=3,m_2=2$: shoulder gravity torque?</summary>$G_1=(m_1L_1/2+m_2L_1)g+m_2L_2g/2=(1.8+2.4)\cdot9.81+9.81=51.0$ N·m (with $L_1=1.2,L_2=1.0$).</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Why inertial and Coriolis terms scale as $1/t_f^2$</summary><p>Write $q(t)=q_0+\Delta q\,s(t/t_f)$. Then $\dot q=\Delta q\,s'/t_f$ and $\ddot q=\Delta q\,s''/t_f^2$. $M\ddot q\propto t_f^{-2}$ and $C$ is quadratic in $\dot q$, also $\propto t_f^{-2}$. $G(q)$ depends only on $q$, which follows the same path regardless of $t_f$.</p></details>
+<details class="deriv"><summary>Derivation · Where $C$ comes from (Lagrange)</summary><p>$L=K-P$ with $K=\tfrac12\dot q^TM(q)\dot q$. The term $\tfrac{d}{dt}\partial L/\partial\dot q$ gives $M\ddot q+\dot M\dot q$ and $-\partial L/\partial q$ adds $-\tfrac12\dot q^T\partial M/\partial q\,\dot q$. Their velocity-quadratic remainder is $C(q,\dot q)$; for the 2R arm all of it is proportional to $h=m_2L_1l_{c2}\sin q_2$, which is why it vanishes when the arm is straight.</p></details>

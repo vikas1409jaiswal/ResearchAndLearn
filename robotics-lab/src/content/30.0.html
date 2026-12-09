@@ -1,0 +1,14 @@
+<span class="tag">Textbook extra</span><span class="tag">Craig Ch. 6 · Spong Ch. 6 · Pratihar (dynamics, Lectures 24–29)</span>
+<h1 class="title">Inverse dynamics: torque along a trajectory</h1>
+<p class="lede">Lesson 15 integrated the equations forward (torques → motion). <b>Inverse dynamics</b> goes the other way: given a planned motion $q(t),\dot q,\ddot q$, compute the joint torques that produce it — the number you need to size motors and gearboxes.</p>
+
+<h2>1. The equation split into its parts</h2>
+$$ \tau=\underbrace{M(q)\ddot q}_{\text{inertial}}+\underbrace{C(q,\dot q)}_{\text{Coriolis / centripetal}}+\underbrace{G(q)}_{\text{gravity}} $$
+<ul>
+<li><b>Gravity</b> depends only on pose — present even when standing still.</li>
+<li><b>Inertial</b> scales with acceleration ($\propto1/t_f^2$) and with the <i>configuration-dependent</i> inertia $M(q)$.</li>
+<li><b>Coriolis/centripetal</b> scales with velocity squared, also $\propto1/t_f^2$, and couples the joints.</li>
+</ul>
+<h2>2. Using it</h2>
+<p>For a quintic move (zero start/end velocity and acceleration), compute $\tau(t)$ over the motion, then pick a motor whose <b>peak torque</b> and <b>RMS torque</b> cover it. The same formula as <i>computed-torque control</i> gives a nonlinear controller: $\tau=M(q)\big(\ddot q_d+K_v\dot e+K_pe\big)+C+G$, which cancels the dynamics and leaves a linear error equation $\ddot e+K_v\dot e+K_pe=0$.</p>
+<div class="callout own"><b class="h">Not from your notes</b>Uses the same 2R model as lesson 15 (centre-of-mass at link middle, uniform rods).</div>

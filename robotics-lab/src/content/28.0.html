@@ -1,0 +1,15 @@
+<span class="tag">Textbook extra</span><span class="tag">Siciliano Ch. 11 · Siegwart (Autonomous Mobile Robots) Ch. 3</span>
+<h1 class="title">Mobile robots: differential drive</h1>
+<p class="lede">An arm is bolted down; a mobile robot carries its frame with it. Its pose $(x,y,\theta)$ is a planar frame (lesson 04) that changes with the wheel speeds.</p>
+
+<h2>1. Kinematic model</h2>
+<p>Two driven wheels a distance $b$ apart with ground speeds $v_L,v_R$:</p>
+$$ v=\frac{v_R+v_L}{2},\qquad \omega=\frac{v_R-v_L}{b},\qquad \dot x=v\cos\theta,\ \ \dot y=v\sin\theta,\ \ \dot\theta=\omega. $$
+<p>With $v_L\ne v_R$ the robot moves on a circle about the <b>instantaneous centre of curvature</b> (ICC) at radius $R=v/\omega=\tfrac b2\,\tfrac{v_R+v_L}{v_R-v_L}$. Equal speeds: $R\to\infty$ (straight). Opposite speeds: $R=0$ (spin in place).</p>
+<p><b>Non-holonomic:</b> it cannot slide sideways ($-\dot x\sin\theta+\dot y\cos\theta=0$), so reaching an arbitrary pose needs a manoeuvre, unlike an arm's joint-space moves.</p>
+
+<h2>2. Go-to-goal controller</h2>
+<p>In polar form relative to the goal, with $\rho$ the distance, $\alpha$ the bearing error and $\beta=-\theta-\alpha$:</p>
+$$ v=k_\rho\rho,\qquad \omega=k_\alpha\alpha+k_\beta\beta,\qquad k_\rho>0,\ \ k_\beta<0,\ \ k_\alpha-k_\rho>0 $$
+<p>These conditions make the closed loop exponentially stable.</p>
+<div class="callout own"><b class="h">Not from your notes</b>Pratihar's course also treats wheeled robots; this follows Siegwart's standard derivation.</div>

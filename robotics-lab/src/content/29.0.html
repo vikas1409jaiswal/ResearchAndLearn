@@ -1,0 +1,14 @@
+<span class="tag">Textbook extra</span><span class="tag">Craig Ch. 9 · Spong Ch. 8 · Siciliano Ch. 8</span>
+<h1 class="title">Joint servo control</h1>
+<p class="lede">Dynamics (lesson 15) says what torque a motion needs. Control decides what torque to <i>apply</i> so the joint follows a command despite gravity, friction and disturbances.</p>
+
+<h2>1. Independent-joint PID</h2>
+<p>Treat each joint as its own single-axis loop: $J\ddot\theta+b\dot\theta+mgl\sin\theta=u$ with</p>
+$$ u=K_p\,e+K_i\!\int e\,dt+K_d\,\dot e,\qquad e=\theta_d-\theta. $$
+<table><tr><th>term</th><th>does</th><th>too much</th></tr>
+<tr><td>$K_p$</td><td>speed, stiffness</td><td>overshoot, oscillation</td></tr>
+<tr><td>$K_i$</td><td>removes steady-state error (gravity, friction)</td><td>overshoot, windup</td></tr>
+<tr><td>$K_d$</td><td>damping</td><td>noise amplification, slow response</td></tr></table>
+<h2>2. Gravity and saturation</h2>
+<p>With P (or PD) control alone, a constant gravity torque $G$ leaves $e_{ss}=G/K_p$. Cures: integral action, a larger $K_p$, or <b>gravity feed-forward</b> $u_{ff}=G(\theta_d)$. Real motors saturate; an integrator that keeps accumulating while saturated causes <b>windup</b>, so controllers clamp it (anti-windup).</p>
+<div class="callout own"><b class="h">Not from your notes</b>Written from the standard robot-control chapters; compare with the PD+gravity experiment in lesson 15.</div>

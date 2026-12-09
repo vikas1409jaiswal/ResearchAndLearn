@@ -4,7 +4,7 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 
 | Folder | Course (NPTEL reference) | Playgrounds |
 |---|---|---|
-| `robotics-lab/` | Robotics (IIT Kharagpur, Prof. D. K. Pratihar) — 3D + 2D | frames, DH, FK/IK, Jacobian, dynamics, quaternions, statics, redundancy, path planning, camera model, challenges |
+| `robotics-lab/` | Robotics (IIT Kharagpur, Prof. D. K. Pratihar) — 3D + 2D | frames, DH, FK/IK, Jacobian, dynamics, quaternions, statics, redundancy, path planning, camera model, mobile robots, joint servo control, inverse dynamics, challenges |
 | `fluid-mechanics/` | Fluid Mechanics (IIT Kharagpur) | viscosity, hydrostatics, buoyancy, potential flow, Bernoulli, jets, pipe flow |
 | `basic-electrical-circuits/` | Basic Electrical Circuits (IIT Madras) | Ohm/KVL/KCL, nodal, Thevenin, RC/RL, RLC, phasors, op-amps |
 | `digital-electronics/` | Digital Circuits and Systems (IIT Madras) | number codes, gates, K-map solver, adders, flip-flops, FSM |

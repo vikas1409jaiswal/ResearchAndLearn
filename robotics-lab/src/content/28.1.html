@@ -1,0 +1,13 @@
+<h3>Try this</h3>
+<ol>
+<li><b>Wheel speeds:</b> $v_L=v_R$ → straight. $v_L=0.6,v_R=1.0$ → left-curving circle; the orange ICC sits on the slower side. $v_L=-v_R$ → spins in place.</li>
+<li>Check $R=\tfrac b2\frac{v_R+v_L}{v_R-v_L}$ with $b=0.5$ against the readout.</li>
+<li><b>Go to goal:</b> move the goal; the robot swings around and arrives smoothly, lining up with heading $0$.</li>
+<li>Set $k_\beta\gt0$ or $k_\alpha\lt k_\rho$: the stability condition fails and the path spirals or oscillates.</li>
+</ol>
+<details><summary>Check yourself · wheels at 1.0 and 0.5 m/s, $b=0.5$: radius?</summary>$R=0.25\cdot\frac{1.5}{0.5}=0.75$ m, turning toward the slower wheel.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · $v$ and $\omega$ from the wheel speeds</summary><p>Rotating at $\omega$ about the ICC at distance $R$ from the centre, the wheels (at $R\pm b/2$) have speeds $v_{R,L}=\omega(R\pm b/2)$. Add: $v_R+v_L=2\omega R=2v$. Subtract: $v_R-v_L=\omega b$.</p></details>
+<details class="deriv"><summary>Derivation · Why $k_\alpha>k_\rho$, $k_\beta<0$</summary><p>In polar coordinates $\dot\rho=-v\cos\alpha$, $\dot\alpha=v\sin\alpha/\rho-\omega$, $\dot\beta=-v\sin\alpha/\rho$. Linearising near $\alpha=\beta=0$ gives a system matrix with eigenvalues $-k_\rho$ and roots of $\lambda^2+(k_\alpha-k_\rho)\lambda-k_\rho k_\beta=0$. All have negative real part iff $k_\rho>0$, $k_\alpha>k_\rho$, $k_\beta<0$ (Routh).</p></details>

@@ -1,0 +1,14 @@
+<h3>Try this</h3>
+<ol>
+<li>Set $K_i=0$, $K_d=8$, gravity $6$ N·m: the response stops short of the step. Compare the error with $mgl\sin\theta/K_p$.</li>
+<li>Raise $K_i$: the offset vanishes (slowly), with some overshoot.</li>
+<li>Raise $K_p$ to 200 with $K_d$ small: fast but oscillatory. Raise $K_d$ to damp it.</li>
+<li>Drop the torque limit to 10 N·m: the response becomes slew-limited (the torque plot flat-tops).</li>
+<li>Add a disturbance and compare recovery for low and high $K_p$. Switch on gravity feed-forward and see $K_i$ no longer has to do the heavy lifting.</li>
+</ol>
+<details><summary>Check yourself · why can high $K_d$ hurt?</summary>$\dot e$ is the derivative of the measured signal; real sensors have noise, and differentiation amplifies high frequencies. Large $K_d$ also slows the approach because it fights the motion.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Linear second-order loop and damping</summary><p>Linearise ($\sin\theta\approx\theta$, ignore gravity) with PD: $J\ddot\theta+(b+K_d)\dot\theta+K_p\theta=K_p\theta_d$. So $\omega_n=\sqrt{K_p/J}$, $\zeta=\dfrac{b+K_d}{2\sqrt{K_pJ}}$. Choose $K_d$ for $\zeta\approx1$ (critical damping) to get the fastest non-oscillatory response — exactly the second-order analysis from your control course.</p></details>
+<details class="deriv"><summary>Derivation · Steady-state error with gravity</summary><p>At rest $\dot\theta=\ddot\theta=0$: $K_p(\theta_d-\theta)=mgl\sin\theta$ so $e_{ss}=mgl\sin\theta/K_p$. With integral action, $I$ grows until $K_iI=mgl\sin\theta$, forcing $e=0$.</p></details>
