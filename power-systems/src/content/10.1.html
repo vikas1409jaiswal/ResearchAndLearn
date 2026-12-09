@@ -1,0 +1,14 @@
+
+<h2>1. Optimality</h2>
+<p>Minimise $\sum_iC_i(P_i)$ subject to $\sum P_i=P_D$ with $C_i=a_i+b_iP_i+c_iP_i^2$. The Lagrangian condition is</p>
+$$ \frac{dC_i}{dP_i}=b_i+2c_iP_i=\lambda\quad\text{for all units not at a limit.} $$
+<p>Units at a limit are fixed there. With losses, $\lambda(1-\partial P_L/\partial P_i)=dC_i/dP_i$ (penalty factors).</p>
+<h3>Try this</h3>
+<ol><li>Defaults: all three units run at the same incremental cost $\lambda$; read the dispatch and the saving versus an equal split in the readout.</li>
+<li>Raise demand to 850: all units rise towards their upper limits and $\lambda$ climbs.</li>
+<li>Make $b_3$ much higher than $b_1$: unit 3 drops to its lower limit of 50 MW.</li></ol>
+<details><summary>Check yourself · why do fixed costs $a_i$ not appear in the dispatch?</summary>They are constants that vanish on differentiation; they matter for unit commitment (which units to switch on).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Lagrange</summary><p>$\mathcal L=\sum C_i+\lambda(P_D-\sum P_i)$. $\partial\mathcal L/\partial P_i=dC_i/dP_i-\lambda=0$. The constraint $\sum P_i=P_D$ then fixes $\lambda$. For quadratic costs without limits $\lambda=\dfrac{P_D+\sum b_i/2c_i}{\sum1/2c_i}$.</p></details>

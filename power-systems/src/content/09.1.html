@@ -1,0 +1,14 @@
+
+<h2>1. Two-bus system</h2>
+<p>A source $V_1=1\angle0$ feeds a constant-power load $S=P+jQ$ through $Z=R+jX$. From $V_1=V_2+ZS^*/V_2^*$:</p>
+$$ V_2^4+\big[2(RP+XQ)-V_1^2\big]V_2^2+|Z|^2(P^2+Q^2)=0. $$
+<p>A solution exists only if the discriminant is $\ge0$; two roots merge at the nose, the maximum loadability. For a lossless line at unity power factor $P_{max}=V_1^2/2X$ and $V_2=V_1/\sqrt2$ at the nose. The full power-flow problem for many buses is solved by Gauss–Seidel or Newton–Raphson iteration of $S_k=V_k\sum_nY_{kn}^*V_n^*$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $V_2\approx0.905$ pu at $1$ pu load.</li>
+<li>Raise $P$ until the marker disappears: that is the nose, collapse.</li>
+<li>Set $\tan\varphi$ negative (capacitive load support): the nose moves right.</li></ol>
+<details><summary>Check yourself · why does a heavily loaded line show low voltage and high current?</summary>At constant power $I=S/V$ rises as $V$ falls, increasing the $I^2R$ and $I^2X$ losses and the drop — a positive feedback that ends in collapse.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Deriving the quartic</summary><p>With $V_1$ real, $V_1V_2^*=|V_2|^2+ZS^*$. Let $c=ZS^*=(RP+XQ)+j(XP-RQ)$ and $x=|V_2|^2$. Take magnitudes squared: $V_1^2x=|x+c|^2=x^2+2\,\text{Re}(c)x+|c|^2$, and $|c|^2=|Z|^2|S|^2$.</p></details>

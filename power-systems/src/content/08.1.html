@@ -1,0 +1,17 @@
+
+<h2>1. Fault currents (prefault voltage $V_f=1$ pu, fault impedance $Z_f$)</h2>
+<table><tr><th>fault</th><th>connection</th><th>current</th></tr>
+<tr><td>three-phase</td><td>positive only</td><td>$I_a=\dfrac{V_f}{Z_1+Z_f}$</td></tr>
+<tr><td>single line–ground</td><td>1, 2, 0 in series</td><td>$I_a=\dfrac{3V_f}{Z_0+Z_1+Z_2+3Z_f}$</td></tr>
+<tr><td>line–line</td><td>1 and 2 in parallel</td><td>$|I_b|=\dfrac{\sqrt3V_f}{Z_1+Z_2+Z_f}$</td></tr>
+<tr><td>double line–ground</td><td>2 ∥ 0, then series with 1</td><td>$I_{a1}=\dfrac{V_f}{Z_1+Z_2\parallel(Z_0+3Z_f)}$</td></tr></table>
+<p>Sequence currents add: $I_a=I_{a0}+I_{a1}+I_{a2}$; ground current $I_n=3I_{a0}$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($X_1=X_2=0.2$, $X_0=0.6$): $I_{3\phi}=5$ pu, $I_{SLG}=3.0$, $I_{LL}=4.33$, $I_{n,DLG}=2.14$.</li>
+<li>Lower $X_0$ to $0.1$: the SLG current $=3/0.5=6$ pu exceeds the three-phase current.</li>
+<li>Add fault impedance: all currents fall.</li></ol>
+<details><summary>Check yourself · why is the line–line fault current $\frac{\sqrt3}2$ of the three-phase one when $Z_1=Z_2$?</summary>$I_{LL}=\sqrt3/2Z_1$ and $I_{3\phi}=1/Z_1$: ratio $0.866$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Single line-to-ground</summary><p>Boundary conditions: $I_b=I_c=0$, $V_a=Z_fI_a$. These give $I_{a0}=I_{a1}=I_{a2}=I_a/3$ and $V_a=V_0+V_1+V_2=Z_fI_a$: the three sequence networks are in series with $3Z_f$. $I_{a1}=V_f/(Z_0+Z_1+Z_2+3Z_f)$ and $I_a=3I_{a1}$.</p></details>

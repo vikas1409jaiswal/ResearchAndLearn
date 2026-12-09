@@ -1,0 +1,13 @@
+
+<h2>1. Natural loading</h2>
+$$ Z_c=\sqrt{L/C},\qquad SIL=\frac{V_{LL}^2}{Z_c},\qquad P_{max}=\frac{V^2}{X_\ell}\ \text{at }\delta=90^\circ,\ X_\ell=Z_c\sin\beta\ell. $$
+<p>With a series capacitor of reactance $kX_\ell$, $P_{max}=V^2/[X_\ell(1-k)]$. The load angle at power $P$: $\delta=\sin^{-1}(P/P_{max})$; keep $\delta\le30^\circ$–$40^\circ$ for margin. Shunt reactors absorb the Ferranti rise on lightly loaded lines.</p>
+<h3>Try this</h3>
+<ol><li>Defaults (400 kV, 300 km): $Z_c=295\ \Omega$, $SIL=542$ MW, $P_{max}\approx1.7$ GW $=3.2$ SIL.</li>
+<li>Extend the line to 800 km: $P_{max}$ falls well below 2 SIL.</li>
+<li>Add $k=0.5$ compensation: $P_{max}$ doubles.</li></ol>
+<details><summary>Check yourself · why is SIL independent of line length?</summary>$Z_c=\sqrt{L/C}$ depends only on the per-unit-length parameters.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Surge impedance loading</summary><p>If the line is terminated in $Z_c$ the receiving-end voltage and current stay in phase and the voltage profile is flat. The reactive power consumed by the series inductance $I^2\omega L$ equals the one supplied by the shunt capacitance $V^2\omega C$: this requires $V/I=\sqrt{L/C}$ per phase.</p></details>

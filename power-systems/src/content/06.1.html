@@ -1,0 +1,14 @@
+
+<h2>1. Definitions</h2>
+$$ \text{quantity}_{pu}=\frac{\text{actual}}{\text{base}},\qquad I_b=\frac{S_b}{\sqrt3V_b},\quad Z_b=\frac{V_b^2}{S_b}. $$
+<p>Choose $S_b$ once for the system and $V_b$ in each voltage section so that the ratios agree with the transformer ratings. Convert to a new base by</p>
+$$ Z_{pu,new}=Z_{pu,old}\ \frac{S_{new}}{S_{old}}\ \Big(\frac{V_{old}}{V_{new}}\Big)^2. $$
+<h3>Try this</h3>
+<ol><li>Defaults ($0.2$ pu on $100$ MVA, 13.8 kV): $Z_b=1.904\ \Omega$, $Z=0.381\ \Omega$; on $50$ MVA, $13.2$ kV it is $0.109$ pu.</li>
+<li>Keep the voltage base the same and halve the MVA base: $Z_{pu}$ halves.</li>
+<li>Per-unit voltage near 1.0 is normal; if you see 0.5 or 2.0 something is wrong.</li></ol>
+<details><summary>Check yourself · why is the per-unit impedance of a transformer the same on both sides?</summary>With bases related by the turns ratio, $Z_{b,2}=Z_{b,1}/a^2$ matches $Z_2=Z_1/a^2$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Change of base</summary><p>$Z_{\Omega}=Z_{pu,old}\,V_{old}^2/S_{old}$. Divide by the new base impedance $V_{new}^2/S_{new}$: $Z_{pu,new}=Z_{pu,old}(V_{old}/V_{new})^2(S_{new}/S_{old})$.</p></details>

@@ -1,0 +1,13 @@
+
+<h2>1. Model</h2>
+$$ 2H\frac{d\Delta f}{dt}=\Delta P_m-\Delta P_L-D\Delta f,\qquad T_g\frac{d\Delta P_g}{dt}=-\frac{\Delta f}R-\Delta P_g,\qquad T_t\frac{d\Delta P_m}{dt}=\Delta P_g-\Delta P_m. $$
+<p>In steady state $\Delta P_m=-\Delta f/R=\Delta P_L+D\Delta f$, so $\Delta f_{ss}=-\Delta P_L/(D+1/R)$. $1/R+D$ is the area frequency-response characteristic. Secondary control with an integrator on the area control error $ACE=\Delta P_{tie}+B\Delta f$ brings $\Delta f$ back to zero.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($\Delta P_L=0.05$, $R=0.05$, $D=1$): $\Delta f_{ss}=-0.0024$ pu $=-0.119$ Hz.</li>
+<li>Halve $H$: the initial rate of fall doubles (less inertia).</li>
+<li>Raise the droop to $0.1$: the steady-state offset doubles.</li></ol>
+<details><summary>Check yourself · meaning of 5 % regulation?</summary>A 5 % frequency change from no load to full load takes the unit from 0 to 100 % output.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Steady-state offset</summary><p>Set all derivatives to zero: $\Delta P_g=\Delta P_m=-\Delta f/R$ and $\Delta P_m-\Delta P_L-D\Delta f=0$. So $-\Delta f(1/R+D)=\Delta P_L$.</p></details>

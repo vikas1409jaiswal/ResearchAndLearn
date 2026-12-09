@@ -1,0 +1,14 @@
+
+<h2>1. Transformation</h2>
+<p>With $a=1\angle120^\circ$:</p>
+$$ \begin{bmatrix}V_0\\V_1\\V_2\end{bmatrix}=\frac13\begin{bmatrix}1&1&1\\1&a&a^2\\1&a^2&a\end{bmatrix}\begin{bmatrix}V_a\\V_b\\V_c\end{bmatrix},\qquad V_a=V_0+V_1+V_2. $$
+<p>Zero sequence: three equal in-phase phasors. Positive: normal $abc$ sequence. Negative: reversed $acb$. In a balanced system only $V_1$ exists. Unbalance factor $=|V_2|/|V_1|$. Complex power $S=V_aI_a^*+V_bI_b^*+V_cI_c^*=3(V_0I_0^*+V_1I_1^*+V_2I_2^*)$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: only $V_1=1$ (balanced).</li>
+<li>Drop phase $b$ to $0.5$ pu: both $V_2$ and $V_0$ become non-zero.</li>
+<li>Set $V_b=V_c=1$ but $\angle V_c=240^\circ$, $\angle V_b=120^\circ$ (reversed order): the set becomes pure negative sequence.</li></ol>
+<details><summary>Check yourself · when is $V_0$ zero?</summary>When $V_a+V_b+V_c=0$, e.g. line voltages or a three-wire system with no ground connection.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · The inverse relation</summary><p>$V_b=V_0+a^2V_1+aV_2$ and $V_c=V_0+aV_1+a^2V_2$. Add the three phase equations: $V_a+V_b+V_c=3V_0+(1+a^2+a)(V_1+V_2)=3V_0$ because $1+a+a^2=0$. Similarly $V_a+aV_b+a^2V_c=3V_1$.</p></details>
