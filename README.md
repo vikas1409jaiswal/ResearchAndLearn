@@ -13,7 +13,7 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `strength-of-materials/` | Strength of Materials (IIT KGP / IIT Madras) | Mohr circle, beam SFD/BMD/deflection, Euler buckling, tensile test, indeterminate bars, torsion, bending stress & sections, beam shear, combined loading, energy methods & impact, stress concentration |
 | `electrical-machines/` | Electrical Machines | transformer, DC motor, induction motor, synchronous motor, magnetic circuits, autotransformer, rotating field, synchronous generator, induction power flow, DC generator build-up, single-phase induction, stepper |
 | `analog-electronics/` | Analog Electronic Circuits | rectifier + filter, BJT bias/gain, frequency response, MOSFET, op-amp amplifiers, Zener regulator, Sallen–Key filter, differential pair, feedback, output stages, Wien oscillator, loading & cascades |
-| `signals-and-systems/` | Signals and Systems | Fourier synthesis, convolution, sampling/aliasing |
+| `signals-and-systems/` | Signals and Systems | Fourier synthesis, convolution, sampling/aliasing, DFT, time transformations, difference equations, Fourier-transform pairs, frequency response, ideal filters & windows, AM, Laplace s-plane, z-plane |
 | `engineering-mechanics/` | Engineering Mechanics (IIT Madras) | Lami equilibrium, friction/repose, projectile, beam SFD/BMD |
 | `heat-transfer/` | Heat and Mass Transfer (IIT KGP) | composite wall, fins, transient/Biot, heat exchanger ε–NTU |
 | `theory-of-machines/` | Kinematics of Machines & Vibrations | slider-crank, four-bar/Grashof, epicyclic gears, SDOF vibration |

@@ -13,7 +13,7 @@ One course per folder in this repo, each paired with one well-regarded English t
 | 7 | Strength of Materials (`strength-of-materials/`) | IIT KGP / IIT Madras | ✅ *Mechanics of Materials* — Ferdinand P. Beer & E. Russell Johnston Jr. |
 | 8 | Electrical Machines (`electrical-machines/`) | NPTEL | ✅ *Electric Machinery Fundamentals* — Stephen J. Chapman |
 | 9 | Analog Electronic Circuits (`analog-electronics/`) | NPTEL | ✅ *Microelectronic Circuits* — Adel S. Sedra & Kenneth C. Smith |
-| 10 | Signals and Systems (`signals-and-systems/`) | NPTEL | *Signals and Systems* — Alan V. Oppenheim & Alan S. Willsky |
+| 10 | Signals and Systems (`signals-and-systems/`) | NPTEL | ✅ *Signals and Systems* — Alan V. Oppenheim & Alan S. Willsky |
 | 11 | Engineering Mechanics (`engineering-mechanics/`) | IIT Madras | *Engineering Mechanics: Statics and Dynamics* — J. L. Meriam & L. G. Kraige |
 | 12 | Heat and Mass Transfer (`heat-transfer/`) | IIT KGP | *Fundamentals of Heat and Mass Transfer* — Incropera & DeWitt |
 | 13 | Kinematics of Machines & Vibrations (`theory-of-machines/`) | NPTEL | *Theory of Machines and Mechanisms* — Shigley & Uicker |

@@ -1,0 +1,20 @@
+
+<h2>1. The three operations</h2>
+<table><tr><th>operation</th><th>$y(t)$</th><th>effect</th></tr>
+<tr><td>shift</td><td>$x(t-t_0)$</td><td>delay by $t_0$ (advance if $t_0<0$)</td></tr>
+<tr><td>scale</td><td>$x(at)$</td><td>compress if $|a|>1$, stretch if $|a|<1$</td></tr>
+<tr><td>reversal</td><td>$x(-t)$</td><td>mirror about $t=0$</td></tr></table>
+<p>Combined: $y(t)=x(at-t_0)$. The cleanest way to evaluate it: write $x\big(a(t-t_0/a)\big)$ — delay by $t_0/a$ and compress by $a$ — or substitute breakpoints: $x$ changes at $t_k$ means $y$ changes at $t=(t_k+t_0)/a$.</p>
+<h2>2. Even and odd parts</h2>
+$$ x_e(t)=\tfrac12\big[x(t)+x(-t)\big],\qquad x_o(t)=\tfrac12\big[x(t)-x(-t)\big],\qquad x=x_e+x_o. $$
+<p>Even: $x(-t)=x(t)$; odd: $x(-t)=-x(t)$ (so $x(0)=0$). The decomposition is unique.</p>
+<h3>Try this</h3>
+<ol><li>Set $a=1$, $t_0=2$: the signal moves 2 units to the right.</li>
+<li>Set $a=2$: it is compressed to half the length; set $a=-1$: it is mirrored.</li>
+<li>Look at the odd part: it is zero at $t=0$ and antisymmetric; the even part is symmetric.</li></ol>
+<details><summary>Check yourself · what does $x(2t-4)$ do?</summary>Compress by 2 and delay by $4/2=2$: the signal that started at $t=-1$ now starts at $(-1+4)/2=1.5$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Uniqueness of the even–odd split</summary><p>If $x=x_e+x_o$ then $x(-t)=x_e(t)-x_o(t)$. Add and subtract the two equations: $x_e=\tfrac12[x(t)+x(-t)]$, $x_o=\tfrac12[x(t)-x(-t)]$.</p></details>
+<details class="deriv"><summary>Derivation · Order of operations</summary><p>$x(at-t_0)$ evaluated at $t$: let $u=at-t_0$. If you first shift ($x(t-t_0)$) and then scale ($t\to at$) you get $x(at-t_0)$; if you first scale ($x(at)$) and then shift by $t_0$ you get $x(a(t-t_0))=x(at-at_0)$, a different signal. The order matters.</p></details>

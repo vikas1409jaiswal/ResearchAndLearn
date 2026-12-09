@@ -1,0 +1,22 @@
+
+<h2>1. Definitions</h2>
+$$ X(f)=\int_{-\infty}^{\infty}x(t)e^{-j2\pi ft}dt,\qquad x(t)=\int X(f)e^{j2\pi ft}df. $$
+<h2>2. Common pairs</h2>
+<table><tr><th>$x(t)$</th><th>$X(f)$</th></tr>
+<tr><td>rect of width $T$</td><td>$T\,\mathrm{sinc}(fT)$</td></tr>
+<tr><td>triangle, half-width $T$</td><td>$T\,\mathrm{sinc}^2(fT)$</td></tr>
+<tr><td>$e^{-\pi(t/T)^2}$</td><td>$T\,e^{-\pi(fT)^2}$</td></tr>
+<tr><td>$e^{-|t|/T}$</td><td>$\dfrac{2T}{1+(2\pi fT)^2}$</td></tr>
+<tr><td>$\delta(t)$</td><td>$1$</td></tr></table>
+<h2>3. Properties</h2>
+<p>Linearity; shift $x(t-t_0)\leftrightarrow e^{-j2\pi ft_0}X$ (phase only); scaling $x(at)\leftrightarrow\frac1{|a|}X(f/a)$; convolution $\leftrightarrow$ product; product $\leftrightarrow$ convolution; duality; Parseval $\int|x|^2dt=\int|X|^2df$.</p>
+<h3>Try this</h3>
+<ol><li>Halve $T$ for the rectangle: the main lobe doubles in width.</li>
+<li>Compare rectangle and triangle sidelobes: the triangle's fall much faster.</li>
+<li>Check $X(0)$ in the readout: it equals the area of $x(t)$.</li></ol>
+<details><summary>Check yourself · why is the Gaussian its own transform?</summary>$e^{-\pi t^2}$ is an eigenfunction of the Fourier operator; the integral of a Gaussian times a complex exponential completes the square and returns a Gaussian.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Rectangular pulse</summary><p>$X(f)=\int_{-T/2}^{T/2}e^{-j2\pi ft}dt=\dfrac{e^{-j\pi fT}-e^{j\pi fT}}{-j2\pi f}=\dfrac{\sin\pi fT}{\pi f}=T\,\mathrm{sinc}(fT)$.</p></details>
+<details class="deriv"><summary>Derivation · Scaling property</summary><p>$\int x(at)e^{-j2\pi ft}dt$, set $u=at$: $=\dfrac1{|a|}\int x(u)e^{-j2\pi(f/a)u}du=\dfrac1{|a|}X(f/a)$.</p></details>

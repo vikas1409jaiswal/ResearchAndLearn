@@ -1,0 +1,16 @@
+
+<h2>1. Definition and ROC</h2>
+$$ X(s)=\int_{-\infty}^{\infty}x(t)e^{-st}dt,\qquad s=\sigma+j\omega. $$
+<p>The region of convergence (ROC) is part of the answer: $e^{-at}u(t)\leftrightarrow\dfrac1{s+a}$ with $\Re s>-a$, but $-e^{-at}u(-t)$ has the same $X(s)$ with $\Re s<-a$. For a causal signal the ROC is a right half-plane right of the right-most pole. The Fourier transform is $X(s)$ on the $j\omega$ axis, which exists only if the ROC contains it.</p>
+<h2>2. Poles and zeros</h2>
+<p>$H(s)=K\dfrac{\prod(s-z_i)}{\prod(s-p_k)}$. A pole at $p=\sigma+j\omega_d$ gives a term $e^{\sigma t}\cos(\omega_dt+\phi)$: decaying if $\sigma<0$. A causal LTI system is stable iff all poles are in the left half-plane. Geometric evaluation: $|H(j\omega)|=K\dfrac{\prod|j\omega-z_i|}{\prod|j\omega-p_k|}$.</p>
+<h3>Try this</h3>
+<ol><li>Move $\sigma$ from −4 toward 0: the response decays more slowly and the frequency response gets a sharper peak at $\omega_d$.</li>
+<li>Push $\sigma$ positive: unstable.</li>
+<li>Put the zero near the jω axis at $\omega=0$: the low-frequency gain falls.</li></ol>
+<details><summary>Check yourself · does the Laplace transform of $e^{at}u(t)$ with $a>0$ exist?</summary>Yes, for $\Re s>a$ — but the ROC does not include the $j\omega$ axis, so the Fourier transform does not exist: the system is unstable.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Transform of a causal exponential</summary><p>$\int_0^\infty e^{-at}e^{-st}dt=\dfrac{1}{s+a}$, converging when $\Re(s+a)>0$.</p></details>
+<details class="deriv"><summary>Derivation · Impulse response from a complex pole pair</summary><p>$H(s)=\dfrac{s-z}{(s-p)(s-\bar p)}=\dfrac{c}{s-p}+\dfrac{\bar c}{s-\bar p}$ with $c=\dfrac{p-z}{p-\bar p}$. Hence $h(t)=2\Re\{ce^{pt}\}u(t)=2|c|e^{\sigma t}\cos(\omega_dt+\angle c)$.</p></details>

@@ -1,0 +1,15 @@
+
+<h2>1. Ideal low-pass filter</h2>
+<p>$H(e^{j\omega})=1$ for $|\omega|<\omega_c$, $0$ otherwise. Its impulse response $h[n]=\dfrac{\sin\omega_cn}{\pi n}$ is infinite and non-causal. To make an FIR filter, truncate to $N$ taps and delay by $(N-1)/2$.</p>
+<h2>2. Windowing</h2>
+<p>Truncation multiplies $h[n]$ by a window $w[n]$, so $H=H_{ideal}\circledast W$. A rectangular window has a narrow main lobe ($\approx4\pi/N$) but high sidelobes; the pass- and stop-band ripples (about 9 % of the step) do not shrink as $N$ grows — the <b>Gibbs phenomenon</b>. A Hann window has main lobe $8\pi/N$ and sidelobes $-31$ dB (stop-band attenuation about $-44$ dB): smoother but with a wider transition.</p>
+<h3>Try this</h3>
+<ol><li>Rectangular, $N=11\to101$: the transition narrows but the ripple height stays.</li>
+<li>Switch to Hann: the ripples disappear and the transition widens.</li>
+<li>Move the cutoff to 0.45 (near Nyquist) and look at the stop-band.</li></ol>
+<details><summary>Check yourself · why does a symmetric $h[n]$ give linear phase?</summary>$h[n]=h[N-1-n]$ makes $H(e^{j\omega})=e^{-j\omega(N-1)/2}\times$(a real function), so the phase is linear in $\omega$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Ideal impulse response</summary><p>$h[n]=\dfrac1{2\pi}\int_{-\omega_c}^{\omega_c}e^{j\omega n}d\omega=\dfrac{\sin\omega_cn}{\pi n}$, with $h[0]=\omega_c/\pi$.</p></details>
+<details class="deriv"><summary>Derivation · Why the Gibbs ripple remains</summary><p>The transform of the rectangular window is a Dirichlet kernel whose first sidelobe is about $-13$ dB (22 % of the main lobe). Convolving with a step edge gives an overshoot of about 9 %, which does not vanish as the main lobe narrows because the sidelobe heights scale with the main lobe.</p></details>

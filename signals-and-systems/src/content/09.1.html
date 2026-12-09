@@ -1,0 +1,16 @@
+
+<h2>1. AM signal</h2>
+$$ s(t)=\big[1+\mu m(t)\big]\cos\omega_ct,\qquad |m(t)|\le1. $$
+<p>Spectrum: carrier at $\pm f_c$ and copies of $M(f)$ centred at $\pm f_c$: $S(f)=\tfrac12[\delta(f-f_c)+\delta(f+f_c)]+\tfrac\mu2[M(f-f_c)+M(f+f_c)]$. Bandwidth $=2f_m$.</p>
+<h2>2. Demodulation and efficiency</h2>
+<p>An envelope detector recovers $1+\mu m(t)$ if it never goes negative: $\mu\le1$. Over-modulation ($\mu>1$) makes the envelope cross zero (phase reversals) and the detector output is distorted. For a single tone, sideband power fraction $\eta=\dfrac{\mu^2}{2+\mu^2}$ (33 % at $\mu=1$). DSB-SC (no carrier) is more efficient but needs synchronous detection: multiply by $\cos\omega_ct$ and low-pass filter.</p>
+<h3>Try this</h3>
+<ol><li>Raise $\mu$ from 0.2 to 1: the envelope rises and falls to zero.</li>
+<li>Set $\mu=1.4$: the detector output flips shape.</li>
+<li>Change $f_m$: the sidebands move apart.</li></ol>
+<details><summary>Check yourself · why is the carrier wasteful?</summary>It carries no information but takes 1/(1+μ²/2) of the power — at μ = 1, two thirds.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Frequency-shift property</summary><p>$m(t)\cos\omega_ct=\tfrac12m(t)e^{j\omega_ct}+\tfrac12m(t)e^{-j\omega_ct}\leftrightarrow\tfrac12M(f-f_c)+\tfrac12M(f+f_c)$.</p></details>
+<details class="deriv"><summary>Derivation · Power efficiency</summary><p>Single-tone $m=\cos\omega_mt$: carrier power $\tfrac12$, each sideband $\tfrac{\mu^2}8$, total sideband power $\tfrac{\mu^2}4$. $\eta=\dfrac{\mu^2/4}{1/2+\mu^2/4}=\dfrac{\mu^2}{2+\mu^2}$.</p></details>

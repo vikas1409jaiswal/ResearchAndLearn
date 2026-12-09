@@ -1,0 +1,17 @@
+
+<h2>1. First-order recursion</h2>
+<p>$y[n]=a\,y[n-1]+x[n]+b\,x[n-1]$ with the system initially at rest (this makes it causal LTI). Its impulse response is</p>
+$$ h[n]=a^nu[n]+b\,a^{n-1}u[n-1]. $$
+<p>$\sum|h[n]|<\infty$ (stability) iff $|a|<1$. Frequency response: $H(e^{j\omega})=\dfrac{1+be^{-j\omega}}{1-ae^{-j\omega}}$; DC gain $H(e^{j0})=\dfrac{1+b}{1-a}$. Step response $s[n]=\sum_{k\le n}h[k]\to H(1)$.</p>
+<h2>2. Pole and time constant</h2>
+<p>$H(z)=\dfrac{1+bz^{-1}}{1-az^{-1}}$ has a pole at $z=a$. The envelope decays like $|a|^n=e^{-n/\tau}$ with $\tau=-1/\ln|a|$ samples. $a=1$: accumulator (marginal); $a<0$: alternating sign.</p>
+<h3>Try this</h3>
+<ol><li>$a=0.8$, step input: $y[n]\to5$, with $\tau\approx4.5$ samples.</li>
+<li>Push $a$ above 1: the output grows without bound.</li>
+<li>Choose a sinusoid input: the output is a scaled and shifted sinusoid (after the transient).</li></ol>
+<details><summary>Check yourself · how can a recursion with finitely many terms have an infinite impulse response?</summary>The feedback carries the past output forward at every step, so one input sample keeps influencing future outputs forever (decaying geometrically).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Impulse response by recursion</summary><p>Let $x[n]=\delta[n]$. $h[0]=1$; $h[1]=a\cdot1+b$; $h[n]=ah[n-1]$ for $n\ge2$. So $h[n]=a^{n-1}(a+b)=a^n+ba^{n-1}$ for $n\ge1$.</p></details>
+<details class="deriv"><summary>Derivation · Step response</summary><p>For $b=0$: $s[n]=\sum_{k=0}^na^k=\dfrac{1-a^{n+1}}{1-a}\to\dfrac1{1-a}$ if $|a|<1$.</p></details>

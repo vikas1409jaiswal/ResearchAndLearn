@@ -1,0 +1,16 @@
+
+<h2>1. Definition and ROC</h2>
+$$ X(z)=\sum_{n=-\infty}^{\infty}x[n]z^{-n}. $$
+<p>The ROC is a ring in the $z$-plane. For a causal sequence it is $|z|>$ the largest pole radius. The DTFT is $X(z)$ on the unit circle $z=e^{j\omega}$, if the circle is in the ROC.</p>
+<h2>2. Stability and frequency response</h2>
+<p>A causal LTI system is stable iff all poles lie <b>inside</b> the unit circle. A pole $re^{j\theta}$ gives $r^n\cos(\theta n+\phi)$ in $h[n]$ and a resonance of $|H(e^{j\omega})|$ near $\omega=\theta$; a zero on the circle at $\omega_1$ gives an exact null. Geometric view: $|H(e^{j\omega})|=\dfrac{\prod|e^{j\omega}-z_i|}{\prod|e^{j\omega}-p_k|}$.</p>
+<h3>Try this</h3>
+<ol><li>$r=0.9$, $\theta=60^\circ$: a resonance near 1.05 rad and a slowly decaying ringing.</li>
+<li>Increase $r$ to 1.05: $h[n]$ grows — unstable.</li>
+<li>Move the zero to $+1$: the response vanishes at $\omega=0$ (a high-pass tendency).</li></ol>
+<details><summary>Check yourself · what is the discrete-time analogue of the left half-plane?</summary>The interior of the unit circle: $s=\sigma+j\omega$ with $\sigma<0$ maps to $|z|=e^{\sigma T}<1$ under $z=e^{sT}$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Geometric series</summary><p>$a^nu[n]\leftrightarrow\sum_{n\ge0}(az^{-1})^n=\dfrac1{1-az^{-1}}$, $|z|>|a|$.</p></details>
+<details class="deriv"><summary>Derivation · Impulse response of a pole pair</summary><p>$\dfrac1{1-2r\cos\theta z^{-1}+r^2z^{-2}}\leftrightarrow\dfrac{r^n\sin((n+1)\theta)}{\sin\theta}u[n]$ — a decaying sinusoid at frequency $\theta$ with envelope $r^n$.</p></details>

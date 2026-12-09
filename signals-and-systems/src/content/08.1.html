@@ -1,0 +1,16 @@
+
+<h2>1. Frequency response</h2>
+<p>For input $e^{j\omega t}$ the output is $H(j\omega)e^{j\omega t}$, where $H(j\omega)=\int h(t)e^{-j\omega t}dt$. Write $H=|H|e^{j\angle H}$: gain $|H|$ and phase shift $\angle H$. Bode plot: $20\log_{10}|H|$ against $\log\omega$.</p>
+<h2>2. Group delay</h2>
+$$ \tau_g(\omega)=-\frac{d\angle H(j\omega)}{d\omega}. $$
+<p>Linear phase $\angle H=-\omega t_0$ means a pure delay $t_0$ (no distortion). Non-constant $\tau_g$ distorts waveforms even if $|H|$ is flat (all-pass). Examples: first-order LP $H=\dfrac{\omega_0}{j\omega+\omega_0}$; second-order $H=\dfrac{\omega_0^2}{\omega_0^2-\omega^2+j2\zeta\omega_0\omega}$ with peak $\approx\dfrac1{2\zeta\sqrt{1-\zeta^2}}$ for $\zeta<0.707$.</p>
+<h3>Try this</h3>
+<ol><li>First-order LP: $-3$ dB and $-45^\circ$ at $\omega_0$; $-20$ dB/decade after.</li>
+<li>Second-order with $\zeta=0.1$: a tall resonant peak and a sharp phase drop with a large delay.</li>
+<li>All-pass: the gain is flat at 0 dB but the delay varies.</li></ol>
+<details><summary>Check yourself · why are phase and delay related by a derivative?</summary>A narrow group of frequencies near $\omega$ has envelope shifted by $-d\angle H/d\omega$ (the slope of the phase), whereas each carrier is shifted by $-\angle H/\omega$ (phase delay).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Eigenfunction property</summary><p>$y(t)=\int h(\tau)e^{j\omega(t-\tau)}d\tau=e^{j\omega t}\int h(\tau)e^{-j\omega\tau}d\tau=H(j\omega)e^{j\omega t}$.</p></details>
+<details class="deriv"><summary>Derivation · Group delay of a narrow-band signal</summary><p>Take $x=a(t)e^{j\omega_ct}$ with narrow spectrum around $\omega_c$. Expand $\angle H(\omega)\approx\angle H(\omega_c)+(\omega-\omega_c)\angle H'(\omega_c)$. The envelope is then delayed by $-\angle H'(\omega_c)=\tau_g$.</p></details>
