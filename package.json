@@ -1,0 +1,15 @@
+{
+  "name": "researchandlearn",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "robotics-lab",
+    "fluid-mechanics",
+    "basic-electrical-circuits",
+    "digital-electronics"
+  ],
+  "scripts": {
+    "build:all": "node tools/build-all.cjs",
+    "new": "node tools/new-course.cjs"
+  }
+}
