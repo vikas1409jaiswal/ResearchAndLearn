@@ -1,0 +1,14 @@
+
+<h2>1. Method</h2>
+<p>Treat the welds as a line of unit throat. Fillet weld of leg $h$: throat $t=0.707h$. For two parallel welds of length $d$ spaced $b$:</p>
+$$ A=1.414\,hd,\qquad J_u=\frac{d(3b^2+d^2)}6,\qquad J=0.707\,hJ_u. $$
+<p>Primary shear $\tau'=F/A$ (uniform). Secondary shear $\tau''=Mr/J$ with $M=Fe$, perpendicular to the radius $r$ from the weld-group centroid. At each corner add the two vectors; $\tau_{max}$ at the worst corner is compared with the allowable shear of the weld metal (for E70 electrodes $S_{sy}\approx0.577\cdot393\approx227$ MPa; use the design allowable).</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $\tau'=11.8$ MPa, $\tau_{max}\approx54.6$ MPa at the corner. With $\tau_{all}=120$ the factor is $2.2$.</li>
+<li>Increase the eccentricity to 250 mm: the secondary shear dominates; stress is nearly proportional to $e$.</li>
+<li>Widen the weld spacing $b$: $J_u$ grows and the secondary shear decreases.</li></ol>
+<details><summary>Check yourself · why scale $h$ to hit the target stress?</summary>Both $A$ and $J$ are proportional to $h$, so $\tau\propto1/h$ and $h_{req}=h\,\tau_{max}/\tau_{all}$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · The $J_u$ expression</summary><p>For the line elements: $J_u=\int r^2\,ds=\int(x^2+y^2)ds$. For two vertical lines of length $d$ at $x=\pm b/2$: $\int x^2ds=2d\,(b/2)^2=db^2/2$ and $\int y^2ds=2\cdot d^3/12=d^3/6$. Sum: $\dfrac{db^2}2+\dfrac{d^3}6=\dfrac{d(3b^2+d^2)}6$.</p></details>

@@ -1,0 +1,14 @@
+
+<h2>1. Petroff</h2>
+<p>A shaft of radius $r$ in a bearing of radial clearance $c$ and viscosity $\mu$, speed $N$ (rev/s), pressure $P=W/(DL)$:</p>
+$$ f=2\pi^2\frac{\mu N}{P}\frac rc,\qquad T=fWr. $$
+<p>The group $\mu N/P$ together with $r/c$ makes the Sommerfeld number $S=(r/c)^2\mu N/P$ used with the Raimondi–Boyd charts to find eccentricity, minimum film thickness and the friction variable. Choose $c\approx0.001D$ and keep the minimum film above about $0.0005$ mm roughness-related limit.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($\mu=20$ mPa·s, $N=30$ rev/s, $P=1$ MPa, $r/c=1000$): $\mu N/P=6\times10^{-7}$, $f=0.012$.</li>
+<li>Double the viscosity: $f$ doubles (and so does the power loss).</li>
+<li>Reduce the load until $\mu N/P$ is tiny: Petroff would predict near zero friction, but real films break down and boundary friction takes over.</li></ol>
+<details><summary>Check yourself · why does friction rise with speed in a journal bearing?</summary>Because the film is thicker and shearing it needs a bigger torque; at low speed the surfaces touch and friction is higher for a different reason (the Stribeck minimum).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Shear in the film</summary><p>Surface speed $U=2\pi rN$ across a gap $c$: $\tau=\mu U/c$. Friction force on area $2\pi rL$: $F_f=\tau\,2\pi rL=\dfrac{4\pi^2\mu r^2LN}{c}$. Torque $T=F_fr$. With $W=2rLP$ and $T=fWr$: $f=\dfrac{4\pi^2\mu r^2LNr}{c\cdot2rLP\cdot r}=2\pi^2\dfrac{\mu N}{P}\dfrac rc$.</p></details>

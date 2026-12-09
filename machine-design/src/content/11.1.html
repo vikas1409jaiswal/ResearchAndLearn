@@ -1,0 +1,14 @@
+
+<h2>1. Axial clutch</h2>
+<p>Axial force $F$, friction $\mu$, radii $r_i$ and $r_o$:</p>
+$$ T_{wear}=\tfrac12\mu F(r_o+r_i),\qquad T_{press}=\tfrac23\mu F\frac{r_o^3-r_i^3}{r_o^2-r_i^2}. $$
+<p>Uniform wear (valid after running in): $p\,r=\text{const}=p_{max}r_i$, so $F=2\pi p_{max}r_i(r_o-r_i)$. For the same $F$ the uniform-pressure torque is slightly larger; design with uniform wear. Torque for $N$ friction surfaces is $N$ times larger.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $T_{wear}=48$ N·m, $T_{press}=49$ N·m, $p_{max}=2000/(2\pi\cdot60\cdot40)=0.13$ MPa.</li>
+<li>Take $r_i/r_o\to1$: both torques approach $\mu Fr_o$ (a thin ring).</li>
+<li>With a fixed maximum pressure, $T$ is greatest near $r_i/r_o\approx0.58$.</li></ol>
+<details><summary>Check yourself · why does the pressure peak at the inside?</summary>Sliding speed (and so wear rate) rises with radius; for equal wear the pressure must fall as $1/r$, so it is highest at the inner radius.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Uniform wear torque</summary><p>With $p=p_{max}r_i/r$: $F=\int_{r_i}^{r_o}p\,2\pi r\,dr=2\pi p_{max}r_i(r_o-r_i)$ and $T=\int\mu p\,2\pi r^2dr=\pi\mu p_{max}r_i(r_o^2-r_i^2)$. Divide: $T=\tfrac12\mu F(r_o+r_i)$.</p></details>

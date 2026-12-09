@@ -1,0 +1,13 @@
+
+<h2>1. Lewis bending stress</h2>
+$$ W_t=\frac{P}{v},\ v=\frac{\pi dn}{60},\qquad \sigma=\frac{K_vW_t}{F\,m\,Y}\quad(\text{SI, } F, m\ \text{in mm}),\qquad K_v=\frac{6.1+v}{6.1}\ (\text{cut teeth}). $$
+<p>$Y$ is the Lewis form factor: 0.245 (12 teeth), 0.289 (15), 0.322 (20), 0.358 (30), 0.408 (50), 0.446 (100) for $20^\circ$ full-depth. Check $\sigma\le S_{allowable}/n$. The modern AGMA method adds $K_o,K_s,K_m$ and a geometry factor $J$, and a separate surface-fatigue check.</p>
+<h3>Try this</h3>
+<ol><li>Defaults (5 kW, 1000 rpm, $m=3$, $N=24$, $F=30$): $d=72$ mm, $v=3.77$ m/s, $W_t=1326$ N, $K_v=1.62$, $\sigma\approx71$ MPa.</li>
+<li>Double the module at the same $N$: the diameter and speed double, $W_t$ halves and $m$ doubles, so the stress falls to roughly a quarter (less the larger $K_v$).</li>
+<li>Use fewer teeth: $Y$ drops and the stress rises quickly below 20 teeth.</li></ol>
+<details><summary>Check yourself · why is a wider face good, and how wide is too wide?</summary>$\sigma\propto1/F$. But load becomes uneven across the face; practical limit $F\approx(8\text{ to }16)m$ (3 to 5 circular pitches).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Lewis beam argument</summary><p>The tooth is a cantilever of root thickness $t$ and height $l$ with a tip load $W_t$: $\sigma=\dfrac{6W_tl}{Ft^2}$. Write $\dfrac{6l}{t^2}=\dfrac1{mY}$ with $Y=\dfrac{t^2}{6lm}$: dimensionless, depends on tooth shape only. Then $\sigma=W_t/(FmY)$.</p></details>

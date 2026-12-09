@@ -1,0 +1,14 @@
+
+<h2>1. Factors</h2>
+$$ \sigma_{max}=K_t\sigma_{nom},\qquad K_f=1+q(K_t-1),\qquad q=\frac1{1+\sqrt a/\sqrt r}. $$
+<p>$K_t$ depends only on geometry (charts or fits). For a flat plate with a central hole in tension (net section stress), $K_t=3.00-3.14\frac dw+3.667\big(\frac dw\big)^2-1.527\big(\frac dw\big)^3$. The Neuber constant for steel: $\sqrt a=0.246-3.08\times10^{-3}S_{ut}+1.51\times10^{-5}S_{ut}^2-2.67\times10^{-8}S_{ut}^3$ ($\sqrt{\text{in}}$ with $S_{ut}$ in kpsi, $r$ in inches).</p>
+<p>In fatigue, apply $K_f$ to the alternating stress; for static loading of ductile materials, ignore the concentration (local yielding relieves it).</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($d/w=0.3$, $w=50$ mm, $S_{ut}=690$ MPa): $K_t=2.35$, $q=0.90$, $K_f=2.21$.</li>
+<li>Shrink the hole to $d/w=0.05$: $K_t\to2.85$ but $q$ falls sharply, so $K_f$ is only about $2.2$-2.3 or lower for a small hole in a thin plate.</li>
+<li>Raise $S_{ut}$ to 1200 MPa: $\sqrt a$ drops, $q$ rises, $K_f\to K_t$.</li></ol>
+<details><summary>Check yourself · why is $K_f\le K_t$?</summary>$q\le1$: fatigue notch sensitivity reduces the effect of very sharp, small features because stress averaging over a grain-scale distance blunts the peak.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Elliptical hole: origin of $K_t=3$</summary><p>Inglis: for an elliptical hole with semi-axes $a$ (across the load) and $b$, $K_t=1+2a/b$. A circle $a=b$ gives $3$; a thin crack across the load ($b\to0$) gives $K_t\to\infty$, the stress singularity of fracture mechanics.</p></details>

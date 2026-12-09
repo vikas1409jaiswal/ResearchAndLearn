@@ -17,7 +17,7 @@ One course per folder in this repo, each paired with one well-regarded English t
 | 11 | Engineering Mechanics (`engineering-mechanics/`) | IIT Madras | ✅ *Engineering Mechanics: Statics and Dynamics* — J. L. Meriam & L. G. Kraige |
 | 12 | Heat and Mass Transfer (`heat-transfer/`) | IIT KGP | ✅ *Fundamentals of Heat and Mass Transfer* — Incropera & DeWitt |
 | 13 | Kinematics of Machines & Vibrations (`theory-of-machines/`) | NPTEL | ✅ *Theory of Machines and Mechanisms* — Shigley & Uicker |
-| 14 | Design of Machine Elements (`machine-design/`) | IIT KGP | *Shigley's Mechanical Engineering Design* — Richard G. Budynas & J. Keith Nisbett |
+| 14 | Design of Machine Elements (`machine-design/`) | IIT KGP | ✅ *Shigley's Mechanical Engineering Design* — Richard G. Budynas & J. Keith Nisbett |
 | 15 | Manufacturing Processes (`manufacturing-processes/`) | NPTEL | *Fundamentals of Modern Manufacturing* — Mikell P. Groover |
 | 16 | IC Engines, Refrigeration & AC (`ic-engines-refrigeration/`) | NPTEL | *Internal Combustion Engine Fundamentals* — John B. Heywood |
 | 17 | Power System Analysis (`power-systems/`) | NPTEL | *Power System Analysis and Design* — J. Duncan Glover, Mulukutla Sarma & Thomas Overbye |

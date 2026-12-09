@@ -1,0 +1,14 @@
+
+<h2>1. Critical stress</h2>
+$$ \sigma_{cr}=\frac{C\pi^2E}{(l/k)^2}\ \ (\text{Euler}),\qquad \sigma_{cr}=S_y-\frac{S_y^2}{4C\pi^2E}\Big(\frac lk\Big)^2\ \ (\text{Johnson}),\qquad \Big(\frac lk\Big)_1=\sqrt{\frac{2\pi^2CE}{S_y}}. $$
+<p>$k=\sqrt{I/A}$. Johnson applies for $l/k<(l/k)_1$, Euler above. $C=1$ pinned-pinned, $2$ fixed-pinned, $4$ fixed-fixed, $\tfrac14$ fixed-free. Design load $P=\sigma_{cr}A/n$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($S_y=350$, $E=207$ GPa, $C=1$): $(l/k)_1=108$; at $l/k=100$ Johnson gives $200$ MPa.</li>
+<li>At $l/k=200$: Euler gives $51$ MPa — far below yield.</li>
+<li>Switch to $C=4$ (fixed ends): the transition slenderness doubles to 216; the column is much stronger.</li></ol>
+<details><summary>Check yourself · a steel and an aluminium column of equal geometry, which is more buckle-resistant in the elastic range?</summary>The steel one: Euler stress depends on $E$ only (steel $\approx3\times$ aluminium), not strength.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Euler load</summary><p>$EIy''=-Py$ for a pinned column; the smallest non-trivial solution $y=\sin(\pi x/l)$ requires $P=\pi^2EI/l^2$. Divide by $A$ and use $I=Ak^2$: $\sigma_{cr}=\pi^2E/(l/k)^2$.</p></details>
+<details class="deriv"><summary>Derivation · Johnson parabola</summary><p>A parabola $\sigma=S_y-A(l/k)^2$ is tangent to Euler at $\sigma=S_y/2$: matching slopes at $(l/k)_1$ gives $A=\dfrac{S_y^2}{4\pi^2CE}$.</p></details>

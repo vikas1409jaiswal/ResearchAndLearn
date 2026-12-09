@@ -17,7 +17,7 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `engineering-mechanics/` | Engineering Mechanics (IIT Madras) | Lami equilibrium, friction/repose, projectile, beam SFD/BMD, resultants, centroids, belt friction, virtual work, impact, slider–crank, rolling, vibration |
 | `heat-transfer/` | Heat and Mass Transfer (IIT KGP) | composite wall, fins, transient/Biot, heat exchanger ε–NTU, radial conduction & critical radius, internal generation, boundary layers, pipe flow, natural convection, view factors, semi-infinite transient/diffusion, boiling curve |
 | `theory-of-machines/` | Kinematics of Machines & Vibrations | slider-crank, four-bar/Grashof, epicyclic gears, SDOF vibration, involute gears & contact ratio, four-bar velocity ratio, cam motion programs, flywheel, balancing, governors, gyroscopic couple, vibration isolation |
-| `machine-design/` | Design of Machine Elements (IIT KGP) | fatigue/Goodman, helical springs, shaft design |
+| `machine-design/` | Design of Machine Elements (IIT KGP) | fatigue/Goodman, helical springs, shaft design, failure theories, stress concentration, rolling bearings, Lewis gear stress, eccentric welds, clutches, flat belts, Petroff journal bearing, column buckling |
 | `manufacturing-processes/` | Manufacturing Processes | Merchant cutting, Taylor tool life/economics, casting solidification |
 | `ic-engines-refrigeration/` | IC Engines, Refrigeration & AC | engine performance/Willans, air refrigeration, psychrometrics |
 | `power-systems/` | Power System Analysis | transmission line ABCD/Ferranti, swing equation & equal area, power-factor correction |

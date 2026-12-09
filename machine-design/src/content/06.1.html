@@ -1,0 +1,14 @@
+
+<h2>1. Two ductile-yield criteria</h2>
+<p><b>Distortion energy (von Mises).</b> Yield when the equivalent stress reaches $S_y$:</p>
+$$ \sigma'=\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}\ (\text{plane}),\qquad \sigma'=\sqrt{\sigma_x^2-\sigma_x\sigma_y+\sigma_y^2+3\tau_{xy}^2},\qquad n=S_y/\sigma'. $$
+<p><b>Maximum shear (Tresca).</b> Yield when $\tau_{max}=S_y/2$; for plane stress $n=S_y/\max(|\sigma_1|,|\sigma_2|,|\sigma_1-\sigma_2|)$. The hexagon lies inside the ellipse; Tresca is more conservative by up to 15 %. In pure shear, von Mises gives $S_{sy}=0.577S_y$ and Tresca $0.5S_y$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($200$, $80$ MPa, $S_y=350$): $\sigma'=\sqrt{40000-16000+6400}=174.4$ MPa, $n=2.01$; Tresca $n=350/200=1.75$.</li>
+<li>Make $\sigma_2=\sigma_1$ (equibiaxial): von Mises gives $\sigma'=\sigma_1$ (no more than uniaxial) and Tresca too.</li>
+<li>Make $\sigma_2=-\sigma_1$ (pure shear): the two theories differ the most (ratio $2/\sqrt3=1.155$).</li></ol>
+<details><summary>Check yourself · for brittle materials?</summary>Use the maximum normal stress or Coulomb–Mohr theories against $S_{ut}$ and $S_{uc}$; the distortion-energy envelope is for ductile yielding.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Distortion energy</summary><p>The total strain energy splits into a volume-change part (hydrostatic) and a distortion part. In principal stresses the distortion energy per unit volume is $u_d=\dfrac{1+\nu}{3E}\tfrac12[(\sigma_1-\sigma_2)^2+(\sigma_2-\sigma_3)^2+(\sigma_3-\sigma_1)^2]$. In a tension test at yield $u_d=\dfrac{1+\nu}{3E}S_y^2$. Equating gives $\sigma'$ above.</p></details>

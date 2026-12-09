@@ -1,0 +1,13 @@
+
+<h2>1. Belt equations</h2>
+$$ \frac{F_1-F_c}{F_2-F_c}=e^{f\phi},\quad F_c=m'v^2,\quad H=(F_1-F_2)v=(F_1-F_c)\Big(1-\frac1{e^{f\phi}}\Big)v. $$
+<p>Maximise over $v$: $\dfrac{dH}{dv}=0\Rightarrow F_c=\dfrac{F_1}3$, i.e. $v_{opt}=\sqrt{F_1/(3m')}$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $e^{f\phi}=3.51$, $v_{opt}=29.8$ m/s and $H_{max}\approx11.4$ kW.</li>
+<li>Move the speed slider far beyond the optimum: $F_c\to F_1$ and the capacity falls to zero (the belt flies off the pulley).</li>
+<li>Increase the wrap $\phi$ or $f$: capacity increases but saturates ($1-e^{-f\phi}\le1$).</li></ol>
+<details><summary>Check yourself · why is the smaller pulley the slip-critical one?</summary>Its wrap angle $\phi$ is smaller, so $e^{f\phi}$ (the available tension ratio) is smaller.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Optimum belt speed</summary><p>$H=K(F_1v-m'v^3)$ with $K=1-e^{-f\phi}$. $dH/dv=K(F_1-3m'v^2)=0\Rightarrow v=\sqrt{F_1/3m'}$, at which $F_c=m'v^2=F_1/3$.</p></details>
