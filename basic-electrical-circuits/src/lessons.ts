@@ -10,7 +10,7 @@ export const groups: Group[] = [
     { id: '04', title: '04 · RC & RL transients', sub: 'time constant playground' },
     { id: '05', title: '05 · Second-order RLC', sub: 'damping & poles' },
     { id: '06', title: '06 · AC, phasors & resonance', sub: 'impedance explorer' },
-    { id: '07', title: '07 · Op-amp circuits', sub: 'gain & saturation' } ] },
+    { id: '07', title: '07 · Op-amp circuits', sub: 'gain & saturation' }, { id: '09', title: '09 · Three-phase systems', sub: 'star, delta, power' } ] },
   { name: 'C · Test yourself', pages: [{ id: '08', title: 'Concept quiz', sub: '19 questions · progress' }] },
 ]
 export const cfg = {
@@ -27,6 +27,7 @@ export const cfg = {
     '06': lazy(() => import('./labs/L06Ac')),
     '07': lazy(() => import('./labs/L07OpAmp')),
     '08': lazy(() => import('./labs/L08Quiz')),
+    '09': lazy(() => import('./labs/L09ThreePhase')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>,
 }
