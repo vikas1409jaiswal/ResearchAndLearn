@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12 · Inverse kinematics — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body data-id="12" data-root="../">
+<main>
+<span class="tag">Lectures 17–20</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Inverse kinematics</h1>
+<p class="lede">Forward kinematics asks "where is the hand?". Inverse kinematics (IK) asks the question you actually care about: <b>"which joint angles put the hand there?"</b></p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Written by me in your notation; check against the lectures. IK is where robotics gets hard: there may be <b>0, 1, several or infinitely many</b> solutions.</div>
+
+<h2>1. The problem</h2>
+$$ \text{FK: } q\mapsto {}^{0}_{n}T(q)\qquad\text{IK: given } {}^{0}_{n}T_{desired},\ \text{find } q \text{ with } {}^{0}_{n}T(q)={}^{0}_{n}T_{desired}. $$
+<ul>
+<li><b>Existence</b> — the target must lie inside the workspace.</li>
+<li><b>Multiplicity</b> — e.g. an elbow-up and an elbow-down solution reach the same point.</li>
+<li><b>Methods</b> — <i>closed-form</i> (geometric or algebraic, fast, needs special geometry) or <i>numerical</i> (iterate with the Jacobian, general; lesson 13).</li>
+</ul>
+
+<h2>2. Planar 2R — the model example</h2>
+<p>Target $(x,y)$. The law of cosines on the triangle (base, elbow, tip) gives the elbow angle; the shoulder angle is the direction to the target minus an offset:</p>
+$$ c_2=\frac{x^2+y^2-L_1^2-L_2^2}{2L_1L_2},\qquad \theta_2=\pm\arccos c_2 $$
+$$ \theta_1=\mathrm{atan2}(y,x)-\mathrm{atan2}\big(L_2 s_2,\ L_1+L_2c_2\big) $$
+<ul>
+<li>$|c_2|>1$ ⇒ target out of reach (outside $|L_1-L_2|\le r\le L_1+L_2$).</li>
+<li>$+$ sign: one elbow configuration, $-$ sign: the mirror one.</li>
+<li>Use <code>atan2</code>, not <code>atan</code>: it knows the quadrant.</li>
+</ul>
+<details><summary>Derivation from the FK equations</summary>
+From $x=L_1c_1+L_2c_{12},\ y=L_1s_1+L_2s_{12}$: square and add: $x^2+y^2=L_1^2+L_2^2+2L_1L_2c_2$, which is $c_2$ above. Write $x=(L_1+L_2c_2)c_1-(L_2s_2)s_1$, $y=(L_2s_2)c_1+(L_1+L_2c_2)s_1$ — this is a rotation of the vector $(L_1+L_2c_2,\ L_2s_2)$ by $\theta_1$, so $\mathrm{atan2}(y,x)=\theta_1+\mathrm{atan2}(L_2s_2,L_1+L_2c_2)$.</details>
+
+<h2>3. Articulated 3R (position only)</h2>
+<p>Use the FK result $x=c_1r,\ y=s_1r,\ z=d_1+s$ with $r=a_2c_2+a_3c_{23}$, $s=a_2s_2+a_3s_{23}$ — a planar 2R problem in the $(r,\,z-d_1)$ plane:</p>
+$$ \theta_1=\mathrm{atan2}(y,x)\ \ (\text{or }+180^\circ\text{ with }r\to-r),\qquad c_3=\frac{r^2+(z-d_1)^2-a_2^2-a_3^2}{2a_2a_3} $$
+$$ \theta_3=\pm\arccos c_3,\qquad \theta_2=\mathrm{atan2}(z-d_1,\ r)-\mathrm{atan2}(a_3s_3,\ a_2+a_3c_3) $$
+<p>Four solutions: <b>front/back</b> (shoulder) × <b>up/down</b> (elbow).</p>
+
+<h2>4. 6R with spherical wrist: decoupling</h2>
+<ol>
+<li>Wrist centre: $\ p_{wc}=p_{tool}-d_6\,\vec a$ (back up along the approach vector).</li>
+<li>Solve $\theta_1,\theta_2,\theta_3$ from $p_{wc}$ as above (3R problem).</li>
+<li>Compute ${}^{0}_{3}R$, then ${}^{3}_{6}R={}^{0}_{3}R^{T}\,{}^{0}_{6}R_{desired}$ and read $\theta_4,\theta_5,\theta_6$ from it (an Euler-angle extraction, lesson 08). Up to 8 solutions in total.</li>
+</ol>
+
+<div class="lab" id="lab1"></div>
+
+<h3>Try this</h3>
+<ol>
+<li>2R: drag the target to the boundary of the ring — the two elbow solutions merge into one (stretched arm). Past it the target turns red: <i>no solution</i>.</li>
+<li>Switch the elbow sign: the grey ghost swaps places with the solid arm. Same tip, different joints.</li>
+<li>3R: pick all four combinations; the readout shows the FK check error (should be $\approx 0$).</li>
+<li>Move the 3R target to $x=y=0$ (on the base axis): $\theta_1$ becomes arbitrary — a <b>singularity</b> in IK (infinitely many solutions).</li>
+</ol>
+<details><summary>Check yourself · $L_1=L_2=1$, target $(1,1)$. Find $\theta_1,\theta_2$ (+ sign).</summary>$c_2=(2-2)/2=0\Rightarrow\theta_2=90^\circ$. $\theta_1=\mathrm{atan2}(1,1)-\mathrm{atan2}(1,1)=0^\circ$. Check FK: $x=1+\cos90^\circ=1$, $y=0+1=1$ ✔.</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/presets.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M,R2D} = Rob;
+const L = Rob.lab('lab1', {title:'Inverse kinematics: move the target', sub:'solid = chosen solution · grey = the other one', view:{dist:7.5, az:-60, el:26, target:[0.5,0,1]}});
+const v = L.view;
+const P2 = Rob.PRESETS.planar2R.rows, P3 = Rob.PRESETS.articulated.rows;
+const base = [Rob.PRESETS.planar2R, Rob.PRESETS.articulated];
+let mode='2r', arm, ghost, target=Rob.sphere(0.1,0xff5560); v.add(target);
+const ring = Rob.line([[0,0,0],[0,0,0]],0x4a5a7a,{dashed:true}); v.add(ring); const ring2 = Rob.line([[0,0,0],[0,0,0]],0x4a5a7a,{dashed:true}); v.add(ring2);
+const cl=(x)=>Math.max(-1,Math.min(1,x));
+function solve2(x,y,l1,l2,sg){ const raw=(x*x+y*y-l1*l1-l2*l2)/(2*l1*l2), c2=cl(raw), s2=sg*Math.sqrt(1-c2*c2);
+  return {ok:Math.abs(raw)<=1, q:[Math.atan2(y,x)-Math.atan2(l2*s2,l1+l2*c2), Math.atan2(s2,c2)]}; }
+function build(m){ mode=m; L.clear(); if(arm){v.scene.remove(arm.root); v.scene.remove(ghost.root);}
+  L.button('Planar 2R',()=>build('2r'),m==='2r'?'on':''); L.button('Articulated 3R',()=>build('3r'),m==='3r'?'on':'');
+  const rows = m==='2r'?P2:P3;
+  arm = new Rob.Arm(v, rows.map(r=>({...r})), {frameLen:0.25, linkR:0.06});
+  ghost = new Rob.Arm(v, rows.map(r=>({...r})), {frames:false, linkR:0.04, color:0x777777});
+  L.slider('x','x_{target}',-3,3,m==='2r'?1.5:1.4,{step:0.05,unit:''});
+  L.slider('y','y_{target}',-3,3,m==='2r'?1.2:0.8,{step:0.05,unit:''});
+  if(m==='3r') L.slider('z','z_{target}',-0.5,3.5,1.6,{step:0.05,unit:''});
+  L.button('Elbow +',b=>{L.v.el=1; sync();},'on'); L.button('Elbow −',b=>{L.v.el=-1; sync();});
+  if(m==='3r'){ L.button('Front',()=>{L.v.fr=1;sync();},'on'); L.button('Back',()=>{L.v.fr=-1;sync();}); }
+  L.v.el=1; L.v.fr=1; function sync(){ [...L.ctl.querySelectorAll('button')].forEach(b=>{ const t=b.textContent;
+    if(t==='Elbow +')b.className=L.v.el===1?'on':''; if(t==='Elbow −')b.className=L.v.el===-1?'on':''; if(t==='Front')b.className=L.v.fr===1?'on':''; if(t==='Back')b.className=L.v.fr===-1?'on':''; }); L.fire(); }
+  L.note(m==='2r'?'Link lengths L₁ = 1.6, L₂ = 1.2 (arm moves in the x–y plane).':'d₁ = 0.7, a₂ = 1.3, a₃ = 1.1.');
+  L.fire();
+}
+L.on(s=>{
+  if(!arm) return; const el=s.el||1, fr=s.fr||1; let tx=s.x, ty=s.y, tz=0, q, qg, ok;
+  if(mode==='2r'){
+    const a=solve2(tx,ty,P2[0].a,P2[1].a,el), b=solve2(tx,ty,P2[0].a,P2[1].a,-el); q=a.q; qg=b.q; ok=a.ok;
+    Rob.setLine(ring,Rob.arcPoints(P2[0].a+P2[1].a,0,Math.PI*2,90)); Rob.setLine(ring2,Rob.arcPoints(Math.abs(P2[0].a-P2[1].a),0,Math.PI*2,90));
+  } else {
+    tz=s.z; const [d1,a2,a3]=[P3[0].d,P3[1].a,P3[2].a]; const rr=Math.hypot(tx,ty), th1=Math.atan2(ty,tx)+(fr===1?0:Math.PI), r=fr*rr;
+    const mk=sg=>{ const o=solve2(r,tz-d1,a2,a3,sg); return {ok:o.ok,q:[th1,o.q[0],o.q[1]]}; };
+    const a=mk(el), b=mk(-el); q=a.q; qg=b.q; ok=a.ok; Rob.setLine(ring,[[0,0,0],[0,0,0]]); Rob.setLine(ring2,[[0,0,0],[0,0,0]]);
+  }
+  target.position.set(tx,ty,tz); target.material.color.set(ok?0xff5560:0xff9f43);
+  arm.set(q); ghost.set(qg); const p=arm.tipPos(), err=Math.hypot(p[0]-tx,p[1]-ty,p[2]-tz);
+  const names = mode==='2r'?['\\theta_1','\\theta_2']:['\\theta_1','\\theta_2','\\theta_3'];
+  const sol=q.map((v,i)=>`${names[i]}=${Rob.num(v*R2D,1)}^\\circ`).join(',\\ ');
+  L.show(`${sol}\\qquad \\text{FK check: tip}=(${p.map(x=>Rob.num(x,2)).join(',\\ ')}),\\ \\ \\text{error}=${err.toFixed(3)}`+(ok?'':'\\quad\\color{#e5484d}{\\text{target out of reach — arm stretched toward it}}'));
+});
+build('2r');
+</script>
+</body></html>

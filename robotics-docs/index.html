@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Robotics Lab Notes — kinematics, dynamics & 3D experiments</title>
+<link rel="stylesheet" href="css/style.css"></head>
+<body data-id="home" data-root="">
+<main>
+<span class="tag">NPTEL · IIT Kharagpur</span><span class="tag">Robotics</span>
+<h1 class="title">Robotics Lab Notes</h1>
+<p class="lede">An interactive companion to the NPTEL Robotics lectures (Prof. D. K. Pratihar, IIT Kharagpur). Every formula uses <b>your</b> notation; every lesson has a 3D lab where you can move the robot and watch the matrices change.</p>
+
+<div class="lab wide" id="hero"></div>
+
+<h2>How this site is organised</h2>
+<div class="grid2">
+<a class="card" href="lessons/04-frames.html"><b>B · Kinematics — from your notes</b><span>Lectures 11–16: frames, homogeneous transforms, rotations, RPY/Euler, DH, forward kinematics. Written with your symbols (${}^{U}_{B}R$, $Rot(\hat z,\theta)$, …).</span></a>
+<a class="card" href="lessons/01-intro.html"><b>A · Foundations (Lectures 1–10)</b><span>Robot anatomy, joints, DOF, workspace, actuators, sensors. <i>Written by me</i> — you hadn't shared notes for these.</span></a>
+<a class="card" href="lessons/12-inverse-kinematics.html"><b>C · Beyond your notes</b><span>Spatial FK, inverse kinematics, Jacobian & singularity, trajectory planning, dynamics (Lectures 17–29).</span></a>
+<a class="card" href="lessons/16-playground.html"><b>D · DH playground</b><span>Type any DH table, build any arm, read off the matrix. Your own experiments.</span></a>
+</div>
+
+<h2>Roadmap</h2>
+<table>
+<tr><th>#</th><th>lesson</th><th>3D lab</th><th>source</th></tr>
+<tr><td>01</td><td><a href="lessons/01-intro.html">What is a robot?</a></td><td>labelled arm anatomy</td><td>me</td></tr>
+<tr><td>02</td><td><a href="lessons/02-joints-workspace.html">Joints, DOF & workspace</a></td><td>workspace point-cloud of 5 arm types</td><td>me</td></tr>
+<tr><td>03</td><td><a href="lessons/03-actuators-sensors.html">Actuators, sensors, grippers</a></td><td>encoder calculator</td><td>me</td></tr>
+<tr><td>04</td><td><a href="lessons/04-frames.html">Frames: position & orientation</a></td><td>frame $B$ in $U$, $\vec n,\vec s,\vec a$</td><td><b>your notes</b> L11</td></tr>
+<tr><td>05</td><td><a href="lessons/05-transformations.html">Homogeneous transformation</a></td><td>$Trans\cdot Rot$ vs $Rot\cdot Trans$</td><td><b>your notes</b> L12</td></tr>
+<tr><td>06</td><td><a href="lessons/06-rotations.html">Rotation matrices & composition</a></td><td>order matters: fixed vs local axes</td><td><b>your notes</b> L13</td></tr>
+<tr><td>07</td><td><a href="lessons/07-cylindrical-spherical.html">Cylindrical & spherical</a></td><td>operator-built positions</td><td><b>your notes</b> L13–14</td></tr>
+<tr><td>08</td><td><a href="lessons/08-rpy-euler.html">Roll-pitch-yaw & Euler</a></td><td>ship with step-by-step rotations, gimbal lock</td><td><b>your notes</b> L14</td></tr>
+<tr><td>09</td><td><a href="lessons/09-dh.html">Denavit–Hartenberg</a></td><td>one DH link with $\theta,d,a,\alpha$</td><td><b>your notes</b> L15</td></tr>
+<tr><td>10</td><td><a href="lessons/10-forward-kinematics.html">DH table & forward kinematics</a></td><td>planar 2R with live matrix</td><td><b>your notes</b> L16</td></tr>
+<tr><td>11</td><td><a href="lessons/11-fk-spatial.html">FK of spatial arms</a></td><td>6 preset arms + DH tables</td><td>me</td></tr>
+<tr><td>12</td><td><a href="lessons/12-inverse-kinematics.html">Inverse kinematics</a></td><td>2R & 3R, all solutions</td><td>me</td></tr>
+<tr><td>13</td><td><a href="lessons/13-jacobian.html">Jacobian & singularity</a></td><td>velocity arrow + manipulability ellipsoid</td><td>me</td></tr>
+<tr><td>14</td><td><a href="lessons/14-trajectory.html">Trajectory planning</a></td><td>joint vs Cartesian, cubic/quintic</td><td>me</td></tr>
+<tr><td>15</td><td><a href="lessons/15-dynamics.html">Robot dynamics</a></td><td>real-time 2R simulator, PD control</td><td>me</td></tr>
+<tr><td>16</td><td><a href="lessons/16-playground.html">DH playground</a></td><td>build your own arm</td><td>sandbox</td></tr>
+</table>
+
+<h2>Using the 3D labs</h2>
+<ul>
+<li><b>Drag</b> to orbit, <b>scroll</b> to zoom, <b>shift-drag / right-drag</b> to pan. Right-handed axes, $z$ up: <span style="color:#e5484d"><b>x red</b></span>, <span style="color:#30a46c"><b>y green</b></span>, <span style="color:#3e63dd"><b>z blue</b></span>.</li>
+<li>The <b>readout under each lab</b> shows the live matrices — compare them with the formulas in the text.</li>
+<li>Every lesson has "Try this" experiments and "Check yourself" questions (click to reveal the answer).</li>
+<li>Works offline: just open <code>index.html</code>. All libraries (three.js, KaTeX) are bundled in <code>vendor/</code>.</li>
+</ul>
+
+<div class="callout"><b class="h">Honest caveat on lecture numbering</b>
+Lectures 11–16 follow <i>your</i> notes exactly. For the others I followed the standard course outline (kinematics continues through Lectures 17–20, trajectory planning 21–22, singularity 23, dynamics 24–29); NPTEL's numbering differs between uploads, so check each page's lecture tag against the video you are watching.</div>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://nptel.ac.in/courses/112105249">NPTEL course page — Robotics (IIT Kharagpur)</a> · <a href="https://classcentral.com/course/youtube-robotics-by-prof-d-k-pratihar-47367">YouTube lecture list (Class Central)</a>.</li>
+<li>Textbooks listed for the course: D. K. Pratihar, <i>Fundamentals of Robotics</i> (Narosa, 2017); J. J. Craig, <i>Introduction to Robotics</i>; Fu, Gonzalez & Lee, <i>Robotics</i>.</li>
+</ul>
+</main>
+
+<script src="vendor/three.min.js"></script><script src="vendor/katex.min.js"></script><script src="vendor/auto-render.min.js"></script>
+<script src="js/rob.js"></script><script src="js/presets.js"></script><script src="js/nav.js"></script>
+<script>
+const {M} = Rob;
+const L = Rob.lab('hero', {title:'Move this arm — then follow the lessons to learn how it works', sub:'drag to orbit', out:false, view:{dist:5.5, az:-45, el:22, target:[0,0,1.3]}});
+const v=L.view, P=Rob.PRESETS.arm6, arm=new Rob.Arm(v,P.rows,{frameLen:0.28,linkR:0.06});
+const trail=[]; const tl=Rob.line([[0,0,0],[0,0,0]],0xffd166); v.add(tl); let auto=true;
+P.rows.forEach((r,i)=>L.slider('q'+i,`\\theta_${i+1}`,-180,180,P.q0[i],{cb:()=>{auto=false;}}));
+L.button('Auto-animate',b=>{auto=!auto; b.className=auto?'on':'';},'on');
+v.tick(t=>{ if(!auto) return; const q=P.q0.map((q0,i)=>q0*D(i)+60*Math.sin(t*0.5+i*1.1)*(i<3?1:0.6)); arm.set(q.map(x=>x*Math.PI/180));
+  trail.push(arm.tipPos()); if(trail.length>240) trail.shift(); if(trail.length>1) Rob.setLine(tl,trail); });
+function D(i){return 0.3;}
+L.on(s=>{ if(auto||s.q5===undefined) return; arm.set(P.rows.map((_,i)=>s['q'+i]*Math.PI/180)); });
+</script>
+</body></html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>06 · Rotation matrices & composition — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body data-id="06" data-root="../">
+<main>
+<span class="tag">Lecture 13</span><span class="tag">From your notes</span>
+<h1 class="title">Rotation matrices: properties & composite rotation</h1>
+<p class="lede">Why order matters, why the inverse is just a transpose, and how to read a product of rotations.</p>
+
+<div class="callout"><b class="h">Your notes · Lecture 13</b>
+properties of rotation matrix · does the rotation matrix follow the commutative law? <b>No</b> · inverse of a rotation matrix = transpose of it: $ROT^{-1}(\hat x,\theta)=ROT^{T}(\hat x,\theta)$ · composite rotation matrix: $ROT_{com}=ROT(\hat x,\gamma)\cdot ROT(\hat y,\beta)\cdot ROT(\hat z,\alpha)$ — <i>reverse order</i>.</div>
+
+<h2>1. Properties</h2>
+<ul>
+<li><b>Orthonormal columns/rows:</b> each column has length 1 and the columns are mutually perpendicular: $R^TR=I$.</li>
+<li><b>Determinant $+1$</b> (proper rotation, no reflection).</li>
+<li><b>Inverse = transpose:</b> $R^{-1}=R^{T}$. For example
+$$ ROT^{-1}(\hat x,\theta)=ROT^{T}(\hat x,\theta)=ROT(\hat x,-\theta). $$</li>
+<li><b>Not commutative:</b> in general $R_1R_2\neq R_2R_1$ (see the lab).</li>
+<li>Only 3 of the 9 entries are independent (orthonormality gives 6 constraints).</li>
+</ul>
+<details><summary>Why is $R^{-1}=R^T$?</summary>
+Columns of $R$ are $\hat x_B,\hat y_B,\hat z_B$ expressed in $U$. $(R^TR)_{ij}=\hat e_i\cdot\hat e_j=\delta_{ij}$ because they are orthonormal. So $R^TR=I$, which is the definition of the inverse. Geometrically, $R^T={}^{B}_{U}R$ — the frame $U$ seen from $B$ — and undoing a rotation is the same as rotating the other way.</details>
+
+<h2>2. Composite rotation</h2>
+<p>Suppose a body is rotated first by $\alpha$ about $\hat z$, then by $\beta$ about $\hat y$, then by $\gamma$ about $\hat x$ — <b>all axes being the fixed universal axes</b>. Each new rotation is applied <em>to the left</em> of everything done so far:</p>
+$$ ROT_{com}=ROT(\hat x,\gamma)\;ROT(\hat y,\beta)\;ROT(\hat z,\alpha)\qquad\longleftarrow\text{ read right-to-left = order of motion} $$
+<div class="callout own"><b class="h">Two rules to memorise</b>
+<b>Fixed (universal) axes</b> → <i>pre-multiply</i> each new rotation (matrices appear in reverse order of motion).<br>
+<b>Moving (local) axes</b> → <i>post-multiply</i> each new rotation (matrices appear in the same order as the motion).<br>
+Same three angles, opposite multiplication order: $R_yR_x$ (fixed) vs $R_xR_y$ (local). Lecture 14 uses this for Euler angles.</div>
+
+<div class="lab" id="lab1"></div>
+
+<h3>Try this</h3>
+<ol>
+<li>Set $a=90^\circ,\ b=90^\circ$. The two cubes end in <b>different</b> orientations — non-commutativity, made visible. Note which face points where.</li>
+<li>Set $a=0$ (or $b=0$): the cubes agree — a single rotation has no ordering problem.</li>
+<li>Rotations about the <i>same</i> axis do commute: ${R}_z(a)R_z(b)=R_z(a+b)$. Verify with the $2\times2$ block: it is the angle-addition formulas for sine and cosine.</li>
+</ol>
+
+<h3>Worked example</h3>
+<p>Rotate a point $P=(0,1,0)^T$ by $90^\circ$ about $\hat x$ and then $90^\circ$ about $\hat z$ (fixed axes). First: $R_x(90^\circ)P=(0,0,1)^T$. Then $R_z(90^\circ)(0,0,1)^T=(0,0,1)^T$. So the result is $(0,0,1)$. In the reverse order: $R_z(90^\circ)P=(-1,0,0)^T$; then $R_x(90^\circ)(-1,0,0)^T=(-1,0,0)^T$ — a different point.</p>
+
+<details><summary>Check yourself · what is $R_z(90^\circ)R_x(90^\circ)$ exactly?</summary>
+$R_x(90^\circ)=\begin{bmatrix}1&0&0\\0&0&-1\\0&1&0\end{bmatrix}$, $R_z(90^\circ)=\begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}$. Product $=\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$. Columns are the new axes: $\hat x_B=(0,1,0)$, $\hat y_B=(0,0,1)$, $\hat z_B=(1,0,0)$.</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M} = Rob;
+const L = Rob.lab('lab1', {title:'Rotation order matters', sub:'left: fixed axes · right: local axes', view:{dist:9, az:-65, el:22, target:[0,0,0.3]}});
+const v = L.view;
+const mk = (x, col) => { const g = new THREE.Group(); g.position.set(x,0,0); v.add(g);
+  const a = Rob.axes(1.1,''), body = new THREE.Group(), cube = Rob.box(0.9,0.6,0.3,col,{opacity:0.8});
+  const ref = Rob.axes(1.1,'',{labels:false}); g.add(ref); body.add(Rob.axes(1.1,'',{labels:false}), cube);
+  g.add(body); const gh = Rob.box(0.9,0.6,0.3,0x888888,{opacity:0.15}); g.add(gh); return body; };
+const left = mk(-1.8,0xf0b429), right = mk(1.8,0x6fb1ff);
+L.slider('a','a\\ (\\text{first, about } \\hat x)',-180,180,90);
+L.slider('b','b\\ (\\text{second, about } \\hat y)',-180,180,90);
+L.note('Both cubes do: <b>first rotate by a about x, then by b about y</b>. Left uses the fixed y axis; right uses the cube’s own (already rotated) y axis.');
+L.on(s=>{
+  const Rx=M.rot('x',L.rad('a')), Ry=M.rot('y',L.rad('b'));
+  const Rf=M.mul(Ry,Rx), Rl=M.mul(Rx,Ry);
+  Rob.setM(left,Rf); Rob.setM(right,Rl);
+  L.show(`\\underbrace{R_y(b)R_x(a)}_{\\text{fixed axes}}=${Rob.R3tex(Rf)}\\quad\\ne\\quad\\underbrace{R_x(a)R_y(b)}_{\\text{local axes}}=${Rob.R3tex(Rl)}`);
+});
+</script>
+</body></html>

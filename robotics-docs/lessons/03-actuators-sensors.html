@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>03 · Actuators, sensors, grippers — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>.calc{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 18px;margin:20px 0}
+.calc .r{display:grid;grid-template-columns:200px 1fr 90px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
+.calc input[type=range]{width:100%}.calc canvas{width:100%;height:150px;display:block;background:var(--canvas);border-radius:8px;margin-top:8px}</style></head>
+<body data-id="03" data-root="../">
+<main>
+<span class="tag">Lectures 8–10</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Actuators, sensors & end-effectors</h1>
+<p class="lede">What makes a joint move, how the controller knows where it is, and what the robot holds.</p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Foundation block written from the usual syllabus. Verify against Lectures 8–10.</div>
+
+<h2>1. Actuators</h2>
+<table><tr><th></th><th>Electric (DC servo / stepper / BLDC)</th><th>Hydraulic</th><th>Pneumatic</th></tr>
+<tr><td>Power density</td><td>medium</td><td>very high</td><td>low–medium</td></tr>
+<tr><td>Precision / control</td><td>excellent</td><td>good (servo valves)</td><td>poor (compressible air)</td></tr>
+<tr><td>Cleanliness / noise</td><td>clean, quiet</td><td>leaks, noisy pump</td><td>clean, noisy exhaust</td></tr>
+<tr><td>Typical use</td><td>most robot arms</td><td>heavy loads, excavators</td><td>grippers, simple pick-and-place</td></tr></table>
+<p><b>Transmission.</b> Motors are fast and weak; joints need slow and strong. A gear ratio $N$ trades speed for torque:</p>
+$$ \tau_{joint}=N\,\tau_{motor}\,\eta,\qquad \omega_{joint}=\omega_{motor}/N,\qquad J_{reflected}=J_{load}/N^2 $$
+<p>Gears add backlash and friction; harmonic drives and cycloidal drives give high ratio with little backlash. Direct-drive removes gears but needs big motors.</p>
+
+<h2>2. Sensors</h2>
+<table><tr><th>type</th><th>measures</th><th>examples</th></tr>
+<tr><td>Proprioceptive (internal)</td><td>joint position, speed, current</td><td>incremental/absolute encoder, resolver, potentiometer, tachometer</td></tr>
+<tr><td>Exteroceptive (external)</td><td>the world</td><td>camera, LiDAR, ultrasonic, proximity, force–torque, tactile</td></tr>
+<tr><td>Inertial</td><td>acceleration, rotation rate</td><td>IMU (accelerometer + gyro)</td></tr></table>
+<p><b>Sensor properties:</b> resolution, accuracy, repeatability, range, linearity, response time.</p>
+
+<h3>Encoder calculator — experiment</h3>
+<div class="calc" id="enc">
+ <div class="r"><span>Encoder lines per revolution (PPR)</span><input id="ppr" type="range" min="100" max="5000" step="100" value="1000"><output id="pprO"></output></div>
+ <div class="r"><span>Gear ratio $N$ (motor : joint)</span><input id="gr" type="range" min="1" max="160" step="1" value="50"><output id="grO"></output></div>
+ <div class="r"><span>Joint angle $\theta$ (to see A/B signals)</span><input id="ang" type="range" min="0" max="360" step="1" value="40"><output id="angO"></output></div>
+ <div id="res" class="eq"></div>
+ <canvas id="q"></canvas>
+</div>
+<p>An <b>incremental</b> encoder outputs two square waves A and B shifted by a quarter period. Counting every edge ("×4 quadrature") gives $4\cdot$PPR counts per motor revolution; which signal leads tells the direction. An <b>absolute</b> encoder outputs a unique code per angle — no homing needed after power-up.</p>
+
+<h2>3. End-effectors (grippers)</h2>
+<ul>
+<li><b>Mechanical grippers</b> — two- or three-finger parallel/angular; finger direction = sliding vector $\vec s$ (lesson 04).</li>
+<li><b>Vacuum / suction</b> — flat smooth parts, sheet metal, boxes.</li>
+<li><b>Magnetic</b> — ferrous parts.</li>
+<li><b>Tools</b> — welding torch, spray gun, screwdriver, drill; adaptive/soft grippers for food and irregular objects.</li>
+</ul>
+<p>The gripper defines the <b>tool frame</b> $\{n\}$ (or TCP, tool centre point): $\hat z$ along the approach direction. It is appended to the arm as one more constant transform ${}^{n}_{tool}T$.</p>
+
+<h3>Check yourself</h3>
+<details><summary>Q1. 1000-PPR encoder on the motor, 50:1 gearbox, ×4 decoding: joint resolution?</summary>Counts per joint revolution $=1000\cdot4\cdot50=200{,}000$ → $360^\circ/200000=0.0018^\circ$ per count.</details>
+<details><summary>Q2. Why does gearing help when the load inertia is large?</summary>Reflected load inertia is $J_{load}/N^2$ — with $N=50$ the motor "sees" 2500× less inertia, making control much easier.</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/nav.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+function upd(){
+  const ppr=+$('ppr').value, N=+$('gr').value, th=+$('ang').value;
+  $('pprO').textContent=ppr; $('grO').textContent=N; $('angO').textContent=th+'°';
+  const counts=ppr*4*N, res=360/counts;
+  Rob.tex($('res'),`\\text{counts per joint rev}=4\\cdot${ppr}\\cdot${N}=${counts.toLocaleString()}\\quad\\Rightarrow\\quad \\text{resolution}=${res.toPrecision(3)}^\\circ\\ (${(res*3600).toPrecision(3)}\\text{ arc-sec})`,false);
+  // quadrature: A,B as function of motor angle over 6 periods around the joint angle
+  const cv=$('q'), dpr=Math.min(devicePixelRatio,2), W=cv.clientWidth, H=cv.clientHeight; cv.width=W*dpr; cv.height=H*dpr; const g=cv.getContext('2d'); g.scale(dpr,dpr);
+  const period=360/N/ppr, a0=th-3*period; const sq=(x,ph)=>((((x/period)-ph)%1+1)%1)<0.5?1:0;
+  g.font='12px system-ui'; ['A','B'].forEach((n,k)=>{ g.strokeStyle=k?'#ffb347':'#5b8cff'; g.fillStyle=g.strokeStyle; g.lineWidth=2; g.beginPath();
+    for(let i=0;i<=600;i++){ const x=a0+6*period*i/600, y=(k?95:35)-sq(x,k?0.25:0)*22; i?g.lineTo(i*W/600,y):g.moveTo(0,y); } g.stroke(); g.fillText(n,6,k?112:52); });
+  g.strokeStyle='#ffffff88'; g.beginPath(); g.moveTo(W/2,5); g.lineTo(W/2,H-5); g.stroke(); g.fillStyle='#9db0d4'; g.fillText('one count = 1/4 signal period at the joint',W-250,H-8);
+}
+['ppr','gr','ang'].forEach(i=>$(i).addEventListener('input',upd)); upd();
+</script>
+</body></html>

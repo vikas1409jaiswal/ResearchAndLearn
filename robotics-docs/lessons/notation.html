@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Notation cheat-sheet — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>.gen{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:12px 18px;margin:16px 0}.gen select,.gen input{font:inherit}</style></head>
+<body data-id="notation" data-root="../">
+<main>
+<span class="tag">Reference</span>
+<h1 class="title">Notation cheat-sheet</h1>
+<p class="lede">Every symbol as you wrote it in your notes, plus the formulas you will reuse most.</p>
+
+<h2>1. Symbols (your convention)</h2>
+<table>
+<tr><th>symbol</th><th>meaning</th></tr>
+<tr><td>${}^{U}\bar Q$</td><td>position vector of point $Q$ expressed in frame $U$ (universal/fixed) — $3\times1$</td></tr>
+<tr><td>${}^{U}_{B}R$</td><td>orientation of frame $B$ expressed in $U$ — $3\times3$; columns $\hat x_B,\hat y_B,\hat z_B$ in $U$</td></tr>
+<tr><td>${}^{U}\bar Q_{Borg}$</td><td>origin of $B$ expressed in $U$ (translation of the frame)</td></tr>
+<tr><td>${}^{U}_{B}T$</td><td>homogeneous transform, $4\times4$: $B\to U$</td></tr>
+<tr><td>$\vec n,\ \vec s,\ \vec a$</td><td>normal, sliding, approach vectors of the hand ($=\hat x,\hat y,\hat z$ of the tool frame)</td></tr>
+<tr><td>$Rot(\hat z,\theta)$, $Trans(\hat x,q_x)$</td><td>rotation / translation operators about / along a named axis</td></tr>
+<tr><td>$c_\theta,\ s_\theta,\ c_{12}$</td><td>$\cos\theta$, $\sin\theta$, $\cos(\theta_1+\theta_2)$</td></tr>
+<tr><td>$\alpha,\ \beta,\ \psi$</td><td>roll about $\hat x$, pitch about $\hat y$, yaw about $\hat z$</td></tr>
+<tr><td>$(r,\theta,z)$</td><td>cylindrical coordinates</td></tr>
+<tr><td>$(r,\alpha,\beta)$</td><td>spherical: $\alpha$ polar (from $z$), $\beta$ azimuth</td></tr>
+<tr><td>$a_i,\ \alpha_i,\ d_i,\ \theta_i$</td><td>DH: link length, twist, offset, joint angle</td></tr>
+<tr><td>${}^{i-1}_{i}T$</td><td>DH link transform from frame $i$ to $i{-}1$</td></tr>
+</table>
+<div class="callout own"><b class="h">Axis colours in every 3D lab</b><span style="color:#e5484d"><b>red = x</b></span> · <span style="color:#30a46c"><b>green = y</b></span> · <span style="color:#3e63dd"><b>blue = z</b></span> (right-handed, $z$ up). Handwriting note: I read the yaw symbol in your notes as $\psi$.</div>
+
+<h2>2. Elementary operators</h2>
+$$ Rot(\hat x,\theta)=\begin{bmatrix}1&0&0\\0&c&-s\\0&s&c\end{bmatrix},\ \ Rot(\hat y,\theta)=\begin{bmatrix}c&0&s\\0&1&0\\-s&0&c\end{bmatrix},\ \ Rot(\hat z,\theta)=\begin{bmatrix}c&-s&0\\s&c&0\\0&0&1\end{bmatrix} $$
+$$ {}^{U}\bar Q={}^{U}_{B}R\,{}^{B}\bar Q+{}^{U}\bar Q_{Borg},\qquad {}^{U}_{B}T=\left[\begin{array}{c|c}{}^{U}_{B}R&{}^{U}\bar Q_{Borg}\\\hline 0\ 0\ 0&1\end{array}\right],\qquad T^{-1}=\left[\begin{array}{c|c}R^T&-R^Tp\\\hline 0\ 0\ 0&1\end{array}\right] $$
+<div class="gen">
+<b>Matrix generator</b> — axis
+<select id="ax"><option>x</option><option>y</option><option selected>z</option></select>
+angle <input id="an" type="range" min="-180" max="180" value="30"> <output id="anO"></output>
+<div id="mo" class="eq"></div></div>
+
+<h2>3. Composition rules</h2>
+<ul>
+<li><b>Fixed axes</b> → pre-multiply, reverse order: $ROT_{com}=R_x(\gamma)R_y(\beta)R_z(\alpha)$ for z, then y, then x.</li>
+<li><b>Local axes</b> → post-multiply, same order.</li>
+<li>Rotations do <b>not</b> commute; translations do.</li>
+<li>$R^{-1}=R^{T}$, $\det R=1$.</li>
+</ul>
+
+<h2>4. Coordinate systems & angles</h2>
+$$ T_{cyl}=Trans(\hat z,z)\,Rot(\hat z,\theta)\,Trans(\hat x,r),\qquad T_{sph}=Rot(\hat z,\beta)\,Rot(\hat y,\alpha)\,Trans(\hat z,r) $$
+$$ R_{RPY}=Rot(\hat z,\psi)\,Rot(\hat y,\beta)\,Rot(\hat x,\alpha)\qquad\text{(fixed axes)} $$
+$$ R_{Euler}=Rot(\hat z,\alpha)\,Rot(\hat y',\beta)\,Rot(\hat x'',\psi)\qquad\text{(local axes)} $$
+
+<h2>5. Kinematics</h2>
+$$ {}^{i-1}_{i}T=Rot(\hat z,\theta_i)\,Trans(\hat z,d_i)\,Rot(\hat x,\alpha_i)\,Trans(\hat x,a_i),\qquad {}^{0}_{n}T={}^{0}_{1}T\cdots{}^{n-1}_{n}T $$
+$$ \text{2R: } x=L_1c_1+L_2c_{12},\ \ y=L_1s_1+L_2s_{12};\qquad \theta_2=\pm\arccos\frac{x^2+y^2-L_1^2-L_2^2}{2L_1L_2} $$
+$$ \dot x=J\dot q,\qquad \tau=J^TF,\qquad \tau=M\ddot q+C\dot q+G $$
+</main>
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/nav.js"></script>
+<script>
+const g=id=>document.getElementById(id);
+function u(){ const a=g('ax').value, t=+g('an').value*Math.PI/180; g('anO').textContent=g('an').value+'°';
+  const R=Rob.M.rot(a,t); Rob.tex(g('mo'),`Rot(\\hat ${a},${g('an').value}^\\circ)=${Rob.R3tex(R)}`,true); }
+g('ax').onchange=u; g('an').oninput=u; u();
+</script>
+</body></html>

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>04 · Frames: position & orientation — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body data-id="04" data-root="../">
+<main>
+<span class="tag">Lecture 11</span><span class="tag">From your notes</span>
+<h1 class="title">Frames: representing position & orientation</h1>
+<p class="lede">Everything in robot kinematics starts here: how do we describe <em>where</em> a hand is and <em>which way</em> it points?</p>
+
+<div class="callout"><b class="h">Your notes · Lecture 11 (NPTEL IIT KGP)</b>
+Questions you wrote down: how to represent position and orientation in robotics · what is a normal (n), sliding (s) and approach (a) vector for a robot hand · what is a frame (a set of 4 vectors) · what is translation of a frame (pure translation).</div>
+
+<h2>1. Position of a point</h2>
+<p>A point $Q$ is described by a $3\times1$ vector. The leading superscript tells you <em>which frame the numbers are measured in</em> (here $U$ = universal / fixed frame):</p>
+$$ {}^{U}\bar{Q} = \begin{bmatrix} q_x \\ q_y \\ q_z \end{bmatrix} \quad (3\times 1 \text{ matrix} \to \text{position}) $$
+
+<h2>2. Orientation of a frame</h2>
+<p>A body frame $B$ is attached to the object. Its orientation relative to $U$ is the $3\times3$ matrix whose columns are the unit axes of $B$ written in $U$:</p>
+$$ {}^{U}_{B}R = \begin{bmatrix} {}^{U}\hat{x}_B & {}^{U}\hat{y}_B & {}^{U}\hat{z}_B \end{bmatrix} \quad (3\times 3 \text{ matrix} \to \text{rotation}) $$
+
+<div class="callout own"><b class="h">Reading the notation</b>
+${}^{U}_{B}R$: <b>lower</b> index = the frame being described ($B$), <b>upper</b> index = the frame we describe it in ($U$). Read it as "<i>B expressed in U</i>". The same reading applies to ${}^{U}\bar Q$ — "$Q$ expressed in $U$".</div>
+
+<h2>3. The robot hand: normal, sliding, approach</h2>
+<p>For a gripper, the three columns of ${}^{U}_{B}R$ get physical names:</p>
+$$ {}^{U}_{B}R = \begin{bmatrix} n_x & s_x & a_x \\ n_y & s_y & a_y \\ n_z & s_z & a_z \end{bmatrix},\qquad \vec n=\hat x_B,\ \ \vec s=\hat y_B,\ \ \vec a=\hat z_B $$
+<ul>
+<li>$\vec a$ — <b>approach</b> vector: the direction the fingers point (toward the object).</li>
+<li>$\vec s$ — <b>sliding</b> vector: the direction along which the fingers open/close (slide).</li>
+<li>$\vec n$ — <b>normal</b> vector: $\vec n=\vec s\times\vec a$, perpendicular to both.</li>
+</ul>
+<p>A <b>frame</b> = these three orientation vectors + one position vector = <b>4 vectors</b>. That is why we will soon pack everything into a $4\times4$ matrix.</p>
+
+<h2>4. Pure translation of a frame</h2>
+<p>If frame $B$ has the <em>same orientation</em> as $U$ but its origin sits at ${}^{U}\bar Q_{Borg}$, a point whose coordinates in $B$ are ${}^{B}\bar Q$ has coordinates in $U$:</p>
+$$ {}^{U}\bar{Q} = {}^{B}\bar{Q} + {}^{U}\bar{Q}_{Borg}\qquad\text{(pure translation)} $$
+
+<div class="lab" id="lab1"></div>
+
+<h3>Try this</h3>
+<ol>
+<li>Set all angles to 0 and move $Q_{Borg}$ — the green point (fixed in $B$) just shifts: pure translation.</li>
+<li>Now set the origin to 0 and change only $\alpha$. Watch the columns of ${}^{U}_{B}R$ — they are exactly the arrow directions of $B$.</li>
+<li>Find a pose where the approach vector $\vec a$ points straight down $(0,0,-1)^T$. (Hint: pitch $\beta=180^\circ$ or roll $\alpha=180^\circ$.)</li>
+</ol>
+
+<h3>Check yourself</h3>
+<details><summary>Q1. A point is $(1,0,0)^T$ in $B$. $B$ is rotated $90^\circ$ about $\hat z$ and its origin is at $(2,3,0)$. Where is the point in $U$?</summary>
+Rotation about $\hat z$ by $90^\circ$ turns $(1,0,0)$ into $(0,1,0)$; add the origin: ${}^{U}\bar Q=(2,\,4,\,0)^T$. (This uses the full transformation of the next lecture.)</details>
+<details><summary>Q2. Why does a frame need 6 numbers even though ${}^U_B R$ has 9 entries?</summary>
+The nine entries are not independent: columns are orthonormal (6 constraints), leaving 3 free orientation numbers + 3 for position = 6 DOF.</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M, D2R} = Rob;
+const L = Rob.lab('lab1', {title:'Frame B relative to the universal frame U', sub:'drag to orbit', view:{dist:7, target:[1,1,0.8]}});
+const v = L.view;
+v.add(Rob.axes(1.6, 'U'));
+const B = new THREE.Group(); v.add(B);
+B.add(Rob.axes(1.2, 'B'));
+const hand = Rob.box(0.5, 0.3, 0.2, 0xf0b429, {opacity:0.55}); B.add(hand);
+const Qb = [0.8, 0.5, 0.6];                         // fixed point in B
+const pt = Rob.sphere(0.07, 0x3ddc84); B.add(pt); pt.position.set(...Qb);
+const lineBorg = Rob.line([[0,0,0],[0,0,0]], 0xffcc66, {dashed:true}); v.add(lineBorg);
+const lineQ = Rob.line([[0,0,0],[0,0,0]], 0x3ddc84, {dashed:true}); v.add(lineQ);
+const qU = Rob.sphere(0.05, 0xffffff); v.add(qU);
+
+L.slider('ox','{}^U Q_{Borg,x}',-3,3,1.5,{step:0.1,unit:''});
+L.slider('oy','{}^U Q_{Borg,y}',-3,3,1,{step:0.1,unit:''});
+L.slider('oz','{}^U Q_{Borg,z}',-1,3,0.5,{step:0.1,unit:''});
+L.slider('al','\\alpha\\ (\\text{roll}, x)',-180,180,20);
+L.slider('be','\\beta\\ (\\text{pitch}, y)',-180,180,30);
+L.slider('ps','\\psi\\ (\\text{yaw}, z)',-180,180,45);
+L.note('Q is a point fixed in B at <b>(0.8, 0.5, 0.6)</b>. The white dot is its position expressed in U.');
+
+L.on(s => {
+  const R = M.rpy(L.rad('al'), L.rad('be'), L.rad('ps'));
+  const T = M.mul(M.trans(s.ox, s.oy, s.oz), R);
+  Rob.setM(B, T);
+  const q = M.pt(T, Qb);
+  qU.position.set(...q);
+  Rob.setLine(lineBorg, [[0,0,0],[s.ox,s.oy,s.oz]]);
+  Rob.setLine(lineQ, [[s.ox,s.oy,s.oz], q]);
+  L.show(`{}^U_B R=${Rob.R3tex(R)}=\\begin{bmatrix}\\vec n & \\vec s & \\vec a\\end{bmatrix},\\quad {}^U\\bar Q = {}^U_B R\\,{}^B\\bar Q + {}^U\\bar Q_{Borg} = ${Rob.vecTex(q)}`);
+});
+</script>
+</body></html>

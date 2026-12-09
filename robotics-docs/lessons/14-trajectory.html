@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>14 · Trajectory planning — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body data-id="14" data-root="../">
+<main>
+<span class="tag">Lectures 21–22</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Trajectory planning</h1>
+<p class="lede">A <b>path</b> is a curve in space; a <b>trajectory</b> is a path <i>with timing</i>. We choose smooth functions of time so the motors and the structure are not jerked.</p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Written in your notation; verify against Lectures 21–22.</div>
+
+<h2>1. Two ways to plan</h2>
+<table><tr><th></th><th>Joint space</th><th>Cartesian (task) space</th></tr>
+<tr><td>Interpolate</td><td>joint angles $q(t)$</td><td>tool pose $x(t)$, then IK at every step</td></tr>
+<tr><td>Tool path</td><td>generally curved, not predictable</td><td>exactly what you specified (e.g. a straight line)</td></tr>
+<tr><td>Cost</td><td>cheap, no IK needed while moving</td><td>IK each sample; can hit singularities / joint limits</td></tr>
+<tr><td>Use</td><td>free moves (pick-and-place transit)</td><td>welding, cutting, gluing</td></tr></table>
+
+<h2>2. Polynomial time-scaling</h2>
+<p>Move from $q_0$ to $q_f$ in time $t_f$. Write $q(t)=q_0+(q_f-q_0)\,s(\tau)$ with $\tau=t/t_f\in[0,1]$.</p>
+<table><tr><th>profile</th><th>$s(\tau)$</th><th>boundary conditions met</th></tr>
+<tr><td>linear</td><td>$\tau$</td><td>positions only — velocity jumps at both ends (infinite acceleration)</td></tr>
+<tr><td>cubic</td><td>$3\tau^2-2\tau^3$</td><td>$s,\dot s$: start/end at rest ($\dot s(0)=\dot s(1)=0$)</td></tr>
+<tr><td>quintic</td><td>$10\tau^3-15\tau^4+6\tau^5$</td><td>$s,\dot s,\ddot s$: rest <i>and</i> zero acceleration at both ends</td></tr></table>
+<details><summary>Derivation of the cubic</summary>
+$q(t)=a_0+a_1t+a_2t^2+a_3t^3$ with $q(0)=q_0,\ \dot q(0)=0,\ q(t_f)=q_f,\ \dot q(t_f)=0$ gives $a_0=q_0,\ a_1=0,\ a_2=\frac{3(q_f-q_0)}{t_f^2},\ a_3=-\frac{2(q_f-q_0)}{t_f^3}$.</details>
+<p>Peak velocity of the cubic is $1.5\,\Delta q/t_f$ at mid-time; for the quintic it is $1.875\,\Delta q/t_f$. Peak acceleration scales with $\Delta q/t_f^2$ — <b>halving the time quadruples the torque you need</b>.</p>
+
+<h2>3. Other practical ingredients</h2>
+<ul>
+<li><b>Via points:</b> chain segments and match velocity at the joins (cubic splines).</li>
+<li><b>Linear segment with parabolic blends (LSPB / trapezoidal velocity):</b> constant cruise speed, constant acceleration at ends — standard in industrial controllers.</li>
+<li><b>Cartesian lines</b> interpolate position linearly and orientation with a rotation interpolation (e.g. a fixed-axis rotation); never interpolate Euler angles linearly near gimbal lock.</li>
+<li>Check <b>singularities</b> (lesson 13) and <b>joint limits</b> along the whole path, not just at the endpoints.</li>
+</ul>
+
+<div class="lab" id="lab1"></div>
+
+<h3>Try this</h3>
+<ol>
+<li>Start $(\theta_1,\theta_2)=(-40^\circ,\,90^\circ)$, end $(70^\circ,\,60^\circ)$. In <b>joint-space</b> the tip draws a curve; switch to <b>Cartesian</b>: a straight line, but the joints do something non-uniform.</li>
+<li>Compare profiles: linear has a velocity step at the ends; quintic has smooth velocity <i>and</i> acceleration.</li>
+<li>Choose an end pose which makes the Cartesian line pass near the base (tiny radius): the joint speeds explode (look at the arm swinging). That is a near-singularity.</li>
+</ol>
+<details><summary>Check yourself · $q_0=0$, $q_f=90^\circ$, $t_f=2$ s, cubic. Position and speed at $t=1$ s?</summary>$\tau=0.5$: $s=3(0.25)-2(0.125)=0.5\Rightarrow45^\circ$. $\dot s=(6\tau-6\tau^2)/t_f=1.5/2$ per second $\Rightarrow\dot q=0.75\times90^\circ=67.5^\circ/s$ (the peak).</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/presets.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M,D2R} = Rob;
+const L = Rob.lab('lab1', {title:'Joint-space vs Cartesian trajectory (planar 2R)', view:{dist:7, az:-70, el:50, target:[1.2,0.6,0]}});
+const v = L.view, rows=Rob.PRESETS.planar2R.rows.map(r=>({...r})), l1=rows[0].a, l2=rows[1].a;
+const arm = new Rob.Arm(v, rows, {frameLen:0.25, linkR:0.06});
+const startG = new Rob.Arm(v, rows.map(r=>({...r})), {frames:false, linkR:0.03, color:0x6fb1ff});
+const endG = new Rob.Arm(v, rows.map(r=>({...r})), {frames:false, linkR:0.03, color:0x3ddc84});
+const pathLine = Rob.line([[0,0,0],[0,0,0]],0xffffff); v.add(pathLine);
+const prof = {linear:{s:t=>t,v:t=>1,a:t=>0}, cubic:{s:t=>3*t*t-2*t**3,v:t=>6*t-6*t*t,a:t=>6-12*t}, quintic:{s:t=>10*t**3-15*t**4+6*t**5,v:t=>30*t*t-60*t**3+30*t**4,a:t=>60*t-180*t*t+120*t**3}};
+const fk=q=>[l1*Math.cos(q[0])+l2*Math.cos(q[0]+q[1]), l1*Math.sin(q[0])+l2*Math.sin(q[0]+q[1])];
+function ik(x,y,sg){ const c2=Math.max(-1,Math.min(1,(x*x+y*y-l1*l1-l2*l2)/(2*l1*l2))), s2=sg*Math.sqrt(1-c2*c2); return [Math.atan2(y,x)-Math.atan2(l2*s2,l1+l2*c2), Math.atan2(s2,c2)]; }
+L.slider('a1','\\theta_1^{start}',-180,180,-40); L.slider('a2','\\theta_2^{start}',-170,170,90);
+L.slider('b1','\\theta_1^{end}',-180,180,70);   L.slider('b2','\\theta_2^{end}',-170,170,60);
+L.slider('tf','t_f',0.5,5,2,{step:0.1,unit:' s'});
+L.select('prof',[['quintic','quintic'],['cubic','cubic'],['linear','linear (bad)']]);
+L.select('mode',[['joint','joint-space'],['cart','Cartesian straight line']]);
+const time = L.slider('tau','\\tau=t/t_f',0,1,0,{step:0.005,unit:''});
+let playing=false; const pb=L.button('▶ Play',b=>{playing=!playing; b.textContent=playing?'⏸ Pause':'▶ Play'; if(playing&&L.v.tau>=1) time.set(0);});
+v.tick(()=>{ if(!playing) return; const dt=1/60/L.v.tf; const nv=Math.min(1,L.v.tau+dt); time.set(nv); if(nv>=1){playing=false; pb.textContent='▶ Play';} L.fire(); });
+const cv=document.createElement('canvas'); cv.className='plot'; L.el.appendChild(cv);
+function pose(s,mode,q0,q1,sg){ if(mode==='joint') return q0.map((a,i)=>a+(q1[i]-a)*s);
+  const p0=fk(q0),p1=fk(q1); return ik(p0[0]+(p1[0]-p0[0])*s,p0[1]+(p1[1]-p0[1])*s,sg); }
+L.on(s=>{
+  const q0=[s.a1*D2R,s.a2*D2R], q1=[s.b1*D2R,s.b2*D2R], sg=q0[1]>=0?1:-1, P=prof[s.prof||'quintic'], mode=s.mode||'joint';
+  startG.set(q0); endG.set(q1);
+  const pts=[]; for(let i=0;i<=80;i++){ const q=pose(i/80,mode,q0,q1,sg); pts.push([...fk(q),0.02]); } Rob.setLine(pathLine,pts);
+  const tau=s.tau, q=pose(P.s(tau),mode,q0,q1,sg); arm.set(q);
+  const T=[...Array(101)].map((_,i)=>i/100);
+  Rob.plot(cv,[{x:T.map(t=>t*s.tf),y:T.map(t=>P.s(t)),label:'s(t) position'},{x:T.map(t=>t*s.tf),y:T.map(t=>P.v(t)/s.tf),label:'ṡ velocity'},{x:T.map(t=>t*s.tf),y:T.map(t=>P.a(t)/s.tf/s.tf),label:'s̈ acceleration'}],{marker:tau*s.tf,xlabel:'t [s]'});
+  const j=q.map(a=>Rob.num(a/D2R,1)+'^\\circ');
+  L.show(`s(\\tau)=${Rob.num(P.s(tau),3)},\\quad \\theta_1=${j[0]},\\ \\theta_2=${j[1]},\\quad \\text{tip}=(${fk(q).map(x=>Rob.num(x,2)).join(',\\ ')})`);
+});
+</script>
+</body></html>

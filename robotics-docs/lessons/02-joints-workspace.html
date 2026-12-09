@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>02 · Joints, DOF & workspace — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body data-id="02" data-root="../">
+<main>
+<span class="tag">Lectures 5–7</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Joints, degrees of freedom & workspace</h1>
+<p class="lede">How many numbers define a robot's pose, and which poses can the hand actually reach?</p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Foundation block written from the usual syllabus. Verify against Lectures 5–7.</div>
+
+<h2>1. Joint types</h2>
+<table><tr><th>joint</th><th>symbol</th><th>DOF</th><th>motion</th></tr>
+<tr><td>Revolute</td><td>R</td><td>1</td><td>rotation about an axis (hinge)</td></tr>
+<tr><td>Prismatic</td><td>P</td><td>1</td><td>translation along an axis (slider)</td></tr>
+<tr><td>Cylindrical</td><td>C</td><td>2</td><td>rotation + translation about/along the same axis</td></tr>
+<tr><td>Universal</td><td>U</td><td>2</td><td>two intersecting rotations</td></tr>
+<tr><td>Spherical</td><td>S</td><td>3</td><td>ball-and-socket</td></tr>
+<tr><td>Screw (helical)</td><td>H</td><td>1</td><td>rotation tied to translation by a pitch</td></tr></table>
+<p>Serial industrial robots use only R and P: each such joint has one variable ($\theta_i$ or $d_i$ — see DH, lesson 09). A multi-DOF joint is modelled as several 1-DOF joints with zero-length links.</p>
+
+<h2>2. Degrees of freedom (DOF)</h2>
+<p>The DOF of a mechanism is the number of independent parameters that fix its configuration. A free rigid body in space has <b>6</b> (3 position + 3 orientation — recall lesson 04); in a plane it has <b>3</b>.</p>
+<h3>Grübler–Kutzbach formula</h3>
+$$ M=6(N-1)-\sum_{i}(6-f_i)\quad(\text{spatial}),\qquad M=3(N-1)-2J_1-J_2\quad(\text{planar}) $$
+<p>$N$ = number of links including the fixed base, $f_i$ = DOF of joint $i$ ($J_1$ one-DOF joints, $J_2$ two-DOF joints in the planar case).</p>
+<p><b>Example — serial 6R arm:</b> $N=7$ links, 6 joints with $f=1$: $M=6\cdot6-6\cdot5=6$ ✔. <b>Planar four-bar:</b> $N=4,\ J_1=4$: $M=3\cdot3-8=1$ ✔.</p>
+<div class="callout own"><b class="h">Rule of thumb</b>
+$\text{DOF}\ge6$ for arbitrary 6-D tool poses. DOF $=6$: exactly enough. DOF $>6$: <i>redundant</i> — infinitely many IK solutions (can avoid obstacles/singularities). DOF $<6$: some tool poses are unreachable (a SCARA has 4: $x,y,z,$ yaw).</div>
+
+<h2>3. Configurations & workspace</h2>
+<p>The first three joints place the wrist: the pattern of R/P joints gives five standard shapes (table in lesson 11). The <b>workspace</b> is the set of all positions the tool can reach:</p>
+<ul>
+<li><b>Reachable</b> workspace — reachable in at least one orientation.</li>
+<li><b>Dexterous</b> workspace — reachable in every orientation (always a subset).</li>
+</ul>
+<p>It depends on link lengths and joint limits: a 2R arm without limits reaches the annulus $|L_1-L_2|\le r\le L_1+L_2$.</p>
+
+<div class="lab" id="lab1"></div>
+
+<h3>Try this</h3>
+<ol>
+<li>Cycle through the five types and compare the cloud shape: box · cylinder · shell · flat ring + height · almost sphere.</li>
+<li>Articulated: the cloud has a hole near the base — the arm cannot reach inside radius $|a_2-a_3|$ (and the joint limits cut a "dead zone" below).</li>
+<li>Estimate the maximum reach of each preset from the bounding-box readout.</li>
+</ol>
+<details><summary>Check yourself · DOF of a SCARA (RRP + wrist yaw R)</summary>Four DOF: 3 translations $(x,y,z)$ plus rotation about the vertical. It cannot tilt the tool, which is fine for assembly from above.</details>
+<details><summary>Check yourself · spatial mechanism with 5 links (incl. base) and 4 R joints in a chain: $M$?</summary>$M=6(5-1)-4\cdot5=4$.</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/presets.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M} = Rob;
+const L = Rob.lab('lab1', {title:'Workspace explorer', sub:'cloud = 6000 random reachable positions', view:{dist:9, az:-55, el:22, target:[0,0,1]}});
+const v=L.view; let arm=null, cloud=null, key='articulated';
+const keys=['cartesian','cylindrical','spherical','scara','articulated'];
+function build(k){ key=k; const P=Rob.PRESETS[k]; if(arm) v.scene.remove(arm.root); if(cloud) v.scene.remove(cloud); L.clear();
+  L.select('p',keys.map(n=>[n,Rob.PRESETS[n].title]),n=>build(n)).value=k;
+  arm=new Rob.Arm(v,P.rows,{frameLen:0.25,linkR:0.05});
+  P.rows.forEach((r,i)=>L.slider('q'+i,r.t==='R'?`\\theta_${i+1}`:`d_${i+1}`,r.lo,r.hi,P.q0[i],r.t==='R'?{}:{step:0.05,unit:' m'}));
+  L.note(P.desc);
+  const N=6000, pos=new Float32Array(N*3), col=new Float32Array(N*3); let mn=[1e9,1e9,1e9], mx=[-1e9,-1e9,-1e9];
+  for(let n=0;n<N;n++){ const u=P.rows.map(r=>r.lo+Math.random()*(r.hi-r.lo)), T=Rob.fkChain(P.rows,Rob.qFromUI(P.rows,u))[P.rows.length], p=M.pos(T);
+    pos.set(p,n*3); const h=Math.min(1,Math.max(0,p[2]/3)); col.set([0.3+0.5*h,0.55,1-0.5*h],n*3); p.forEach((x,i)=>{mn[i]=Math.min(mn[i],x);mx[i]=Math.max(mx[i],x);}); }
+  const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.BufferAttribute(pos,3)); g.setAttribute('color',new THREE.BufferAttribute(col,3));
+  cloud=new THREE.Points(g,new THREE.PointsMaterial({size:0.035,vertexColors:true,transparent:true,opacity:0.6})); v.add(cloud);
+  cloud.userData.bb=[mn,mx]; L.fire(); }
+L.on(s=>{ if(!arm) return; const P=Rob.PRESETS[key], u=P.rows.map((_,i)=>s['q'+i]); if(u.some(x=>x===undefined)) return; arm.set(Rob.qFromUI(P.rows,u));
+  const [mn,mx]=cloud.userData.bb, f=x=>Rob.num(x,2);
+  L.show(`\\text{bounding box: }x\\in[${f(mn[0])},${f(mx[0])}],\\ y\\in[${f(mn[1])},${f(mx[1])}],\\ z\\in[${f(mn[2])},${f(mx[2])}]\\ \\text{m}\\qquad \\text{DOF}=${P.rows.length}\\ (${P.cfg})`); });
+build('articulated');
+</script>
+</body></html>

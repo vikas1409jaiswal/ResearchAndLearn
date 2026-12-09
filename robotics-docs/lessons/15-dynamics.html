@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>15 · Robot dynamics — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body data-id="15" data-root="../">
+<main>
+<span class="tag">Lectures 24–29</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Robot dynamics</h1>
+<p class="lede">Kinematics ignores forces. Dynamics connects <b>joint torques</b> to <b>motion</b> — the equations a controller or simulator actually needs.</p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Written in your notation. The NPTEL course derives these with the Lagrange–Euler method; I show the same for the planar 2R arm.</div>
+
+<h2>1. The equation of motion</h2>
+$$ \tau=M(q)\,\ddot q+C(q,\dot q)\,\dot q+G(q)\ \ \big(+\ \text{friction}\big) $$
+<table><tr><th>term</th><th>meaning</th></tr>
+<tr><td>$M(q)$</td><td>inertia matrix — symmetric, positive definite, depends on the pose (arm extended ⇒ more inertia)</td></tr>
+<tr><td>$C\dot q$</td><td>Coriolis & centrifugal torques — velocity-squared and cross terms</td></tr>
+<tr><td>$G(q)$</td><td>gravity torque</td></tr></table>
+<p><b>Inverse dynamics:</b> given $q,\dot q,\ddot q$ → torques (used for feed-forward / computed-torque control). <b>Forward dynamics:</b> given torques → accelerations $\ddot q=M^{-1}(\tau-C\dot q-G)$ → integrate (simulation, as in the lab).</p>
+
+<h2>2. Lagrange–Euler method</h2>
+<p>Lagrangian $\mathcal L=K-P$ (kinetic minus potential energy). For each joint:</p>
+$$ \tau_i=\frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot q_i}-\frac{\partial\mathcal L}{\partial q_i} $$
+<h3>Planar 2R in a vertical plane</h3>
+<p>Masses $m_1,m_2$, centre-of-mass distances $l_{c1},l_{c2}$, link inertias $I_1,I_2$ about their centres, $q$ measured from the horizontal:</p>
+$$ M_{11}=m_1l_{c1}^2+I_1+m_2\big(L_1^2+l_{c2}^2+2L_1l_{c2}c_2\big)+I_2,\quad M_{12}=m_2\big(l_{c2}^2+L_1l_{c2}c_2\big)+I_2,\quad M_{22}=m_2l_{c2}^2+I_2 $$
+$$ h=m_2L_1l_{c2}\,s_2,\qquad C\dot q=\begin{bmatrix}-h\,(2\dot q_1\dot q_2+\dot q_2^{\,2})\\ h\,\dot q_1^{\,2}\end{bmatrix} $$
+$$ G=\begin{bmatrix}(m_1l_{c1}+m_2L_1)\,g\,c_1+m_2l_{c2}\,g\,c_{12}\\ m_2l_{c2}\,g\,c_{12}\end{bmatrix} $$
+<p>Energy: $K=\tfrac12\dot q^TM\dot q$, $\ P=m_1gl_{c1}s_1+m_2g(L_1s_1+l_{c2}s_{12})$. Without friction or torque, $K+P$ is conserved — a good test of any simulator.</p>
+<details><summary>Where the Coriolis term comes from</summary>$M$ depends on $q_2$ through $c_2$. Differentiating $M\dot q$ in time produces $\dot M\dot q$ with terms $\propto\dot q_2\,\dot q_j\,s_2$, and the $-\partial K/\partial q$ part adds the rest. Regrouping gives the $h$-terms above: $\dot q_1\dot q_2$ is the Coriolis, $\dot q_i^2$ the centrifugal.</details>
+
+<h2>3. Alternative: Newton–Euler</h2>
+<p>A recursive method: propagate velocities/accelerations <i>outward</i> from the base to the tool using the DH frames (lesson 09 matrices), then propagate forces/torques <i>inward</i>. Cost $O(n)$, ideal for real-time control. It gives the same equation as Lagrange–Euler, which is $O(n^4)$ when written in closed form but gives insight into the structure.</p>
+
+<h2>4. Control preview</h2>
+<ul>
+<li><b>PD control</b> $\tau=K_p(q_d-q)-K_d\dot q$ — simple, but gravity causes steady-state error.</li>
+<li><b>PD + gravity compensation</b> $\tau=K_p(q_d-q)-K_d\dot q+G(q)$ — settles exactly at $q_d$.</li>
+<li><b>Computed torque</b> $\tau=M(q)\big(\ddot q_d+K_v\dot e+K_pe\big)+C\dot q+G$ — cancels the nonlinearity, leaving a linear error equation $\ddot e+K_v\dot e+K_pe=0$.</li>
+</ul>
+
+<div class="lab" id="lab1"></div>
+
+<h3>Try this</h3>
+<ol>
+<li><b>Free swing:</b> mode "free", damping 0 — the arm swings like a double pendulum; the total energy readout stays constant (chaotic motion, conserved energy).</li>
+<li>Add damping: energy decays and the arm settles hanging straight down ($q_1=-90^\circ$).</li>
+<li><b>PD without gravity comp:</b> target $q_d=(30^\circ,40^\circ)$: the arm sags and stops slightly short. Turn gravity compensation <i>on</i>: it reaches the target exactly.</li>
+<li>Increase $m_2$ (heavy payload): the sag grows, because $G$ grows.</li>
+</ol>
+<details><summary>Check yourself · why does PD alone sag?</summary>At rest, $\dot q=\ddot q=0$ so $\tau=G(q)$: the spring term $K_p(q_d-q)$ must <i>equal</i> $G$, hence the error $e=K_p^{-1}G\ne0$. Raising $K_p$ shrinks the sag; gravity compensation removes it.</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/presets.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M,D2R,R2D} = Rob;
+const L = Rob.lab('lab1', {title:'2R arm dynamics simulator (vertical plane, gravity down)', view:{dist:7, az:-80, el:12, target:[0.8,0,0.2]}});
+const v = L.view, g=9.81, L1=1.2, L2=1.0;
+const rows=[{t:'R',th:0,d:0,a:L1,al:0},{t:'R',th:0,d:0,a:L2,al:0}];
+const arm = new Rob.Arm(v, rows, {base:M.rot('x',Math.PI/2), frameLen:0.25, linkR:0.07});
+const tgt = new Rob.Arm(v, rows.map(r=>({...r})), {base:M.rot('x',Math.PI/2), frames:false, linkR:0.03, color:0x3ddc84}); tgt.root.visible=false;
+let q=[0.5,0.3], w=[0,0], run=true, gc=false, hist=[];
+L.slider('m1','m_1',0.5,10,3,{step:0.5,unit:' kg'}); L.slider('m2','m_2',0.5,10,2,{step:0.5,unit:' kg'});
+L.slider('b','\\text{damping } b',0,3,0,{step:0.05,unit:''});
+L.select('mode',[['free','free (τ = 0)'],['torque','constant torque'],['pd','PD to target']]);
+L.slider('t1','\\tau_1',-30,30,0,{unit:' N·m'}); L.slider('t2','\\tau_2',-30,30,0,{unit:' N·m'});
+L.slider('d1','q_{d1}',-180,180,30); L.slider('d2','q_{d2}',-170,170,40);
+L.slider('kp','K_p',5,300,120,{unit:''}); L.slider('kd','K_d',0,60,20,{unit:''});
+const gcb=L.button('Gravity comp: off',b=>{gc=!gc; b.textContent='Gravity comp: '+(gc?'on':'off'); b.className=gc?'on':'';});
+L.button('⏸ Pause',b=>{run=!run; b.textContent=run?'⏸ Pause':'▶ Run';});
+L.button('Reset pose',()=>{q=[0.5,0.3]; w=[0,0]; hist=[];});
+L.button('Kick',()=>{w=[w[0]+2*(Math.random()-.5)*3,w[1]+2*(Math.random()-.5)*3];});
+function dyn(q,p){ const [m1,m2]=[p.m1,p.m2], lc1=L1/2, lc2=L2/2, I1=m1*L1*L1/12, I2=m2*L2*L2/12, c2=Math.cos(q[1]), s2=Math.sin(q[1]);
+  const Mm=[[m1*lc1*lc1+I1+m2*(L1*L1+lc2*lc2+2*L1*lc2*c2)+I2, m2*(lc2*lc2+L1*lc2*c2)+I2],[0,m2*lc2*lc2+I2]]; Mm[1][0]=Mm[0][1];
+  const h=m2*L1*lc2*s2, c12=Math.cos(q[0]+q[1]);
+  return {Mm,h,G:[(m1*lc1+m2*L1)*g*Math.cos(q[0])+m2*lc2*g*c12, m2*lc2*g*c12], P:m1*g*lc1*Math.sin(q[0])+m2*g*(L1*Math.sin(q[0])+lc2*Math.sin(q[0]+q[1]))}; }
+function torque(q,w,p,s){ const d=dyn(q,p); let t=[0,0];
+  if(s.mode==='torque') t=[s.t1,s.t2];
+  if(s.mode==='pd'){ t=[s.kp*(s.d1*D2R-q[0])-s.kd*w[0], s.kp*(s.d2*D2R-q[1])-s.kd*w[1]]; if(gc) t=[t[0]+d.G[0],t[1]+d.G[1]]; }
+  return t; }
+function acc(q,w,p,s){ const d=dyn(q,p), t=torque(q,w,p,s), h=d.h;
+  const r=[t[0]-p.b*w[0]+h*(2*w[0]*w[1]+w[1]*w[1])-d.G[0], t[1]-p.b*w[1]-h*w[0]*w[0]-d.G[1]], [[a,b],[,c]]=d.Mm, det=a*c-b*b;
+  return [(c*r[0]-b*r[1])/det,(-b*r[0]+a*r[1])/det]; }
+function step(dt,p,s){ // RK4 on (q,w)
+  const f=(q,w)=>({dq:w,dw:acc(q,w,p,s)}), add=(x,y,k)=>x.map((v,i)=>v+y[i]*k);
+  const k1=f(q,w), k2=f(add(q,k1.dq,dt/2),add(w,k1.dw,dt/2)), k3=f(add(q,k2.dq,dt/2),add(w,k2.dw,dt/2)), k4=f(add(q,k3.dq,dt),add(w,k3.dw,dt));
+  q=q.map((x,i)=>x+dt/6*(k1.dq[i]+2*k2.dq[i]+2*k3.dq[i]+k4.dq[i])); w=w.map((x,i)=>x+dt/6*(k1.dw[i]+2*k2.dw[i]+2*k3.dw[i]+k4.dw[i])); }
+const cv=document.createElement('canvas'); cv.className='plot'; L.el.appendChild(cv);
+let simT=0;
+v.tick(()=>{ if(!run) return; const s=L.v, p={m1:s.m1,m2:s.m2,b:s.b}; for(let i=0;i<4;i++){ step(1/240,p,s); simT+=1/240; }
+  hist.push([simT,q[0]*R2D,q[1]*R2D]); if(hist.length>600) hist.shift(); L.fire(); });
+L.on(s=>{
+  const p={m1:s.m1,m2:s.m2,b:s.b}, d=dyn(q,p); arm.set(q); tgt.root.visible=s.mode==='pd'; tgt.set([s.d1*D2R,s.d2*D2R]);
+  const K=0.5*(w[0]*(d.Mm[0][0]*w[0]+d.Mm[0][1]*w[1])+w[1]*(d.Mm[1][0]*w[0]+d.Mm[1][1]*w[1])), P=d.P, tq=torque(q,w,p,s);
+  if(hist.length>2) Rob.plot(cv,[{x:hist.map(h=>h[0]),y:hist.map(h=>h[1]),label:'q1 [deg]'},{x:hist.map(h=>h[0]),y:hist.map(h=>h[2]),label:'q2 [deg]'}],{xlabel:'t [s]'});
+  L.show(`K=${Rob.num(K,1)}\\,\\text{J},\\ P=${Rob.num(P,1)}\\,\\text{J},\\ K+P=${Rob.num(K+P,1)}\\,\\text{J}\\qquad \\tau=(${tq.map(x=>Rob.num(x,1)).join(',\\ ')})\\,\\text{N\\,m},\\ \\ G=(${d.G.map(x=>Rob.num(x,1)).join(',\\ ')})`);
+});
+</script>
+</body></html>

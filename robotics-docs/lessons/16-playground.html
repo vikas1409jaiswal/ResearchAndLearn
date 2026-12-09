@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16 · DH playground — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+ .dhtab input,.dhtab select{font:inherit;font-size:13px;width:70px;padding:3px 5px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);text-align:center}
+ .dhtab select{width:56px}
+ .dhtab td,.dhtab th{padding:4px 6px}
+ .dhtab button{font:inherit;font-size:13px;padding:3px 9px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+</style></head>
+<body data-id="16" data-root="../">
+<main>
+<span class="tag">Experiment</span>
+<h1 class="title">DH playground</h1>
+<p class="lede">Type any DH table, see the arm, move its joints, read off the forward-kinematics matrix. This is the sandbox for your own experiments — the same $Rot(\hat z,\theta)\,Trans(\hat z,d)\,Rot(\hat x,\alpha)\,Trans(\hat x,a)$ convention as your Lecture 15 notes.</p>
+
+<div class="callout"><b class="h">How to read the table</b>
+Each row is one joint $i$ (from base to tool). <b>R</b> joint: the $\theta$ column is the <i>offset</i> added to the slider angle; <b>P</b> joint: the $d$ column is the offset added to the slider length. Angles in degrees, lengths in metres. Frame $i{-}1$ is drawn with its small triad; the tool frame is the last.</div>
+
+<div class="lab" id="lab1"></div>
+
+<h3>DH table (edit live)</h3>
+<div class="eq"><table class="dhtab" id="tab"><thead><tr><th>#</th><th>type</th><th>$\theta_i$ (°)</th><th>$d_i$ (m)</th><th>$a_i$ (m)</th><th>$\alpha_i$ (°)</th><th></th></tr></thead><tbody></tbody></table></div>
+<p><button id="add" class="badge" style="cursor:pointer;border:0">+ add joint</button> &nbsp; Load preset: <select id="pre"></select> &nbsp; <button id="copy" class="badge" style="cursor:pointer;border:0">copy table</button></p>
+
+<h3>Experiment ideas</h3>
+<ol>
+<li><b>Reproduce your notes:</b> load "Planar 2R" and compare the matrix with $\begin{bmatrix}c_{12}&-s_{12}&0&L_1c_1+L_2c_{12}\\ s_{12}&c_{12}&0&L_1s_1+L_2s_{12}\end{bmatrix}$.</li>
+<li><b>Break a rule:</b> set $\alpha_1=90^\circ$ on a planar arm and see the plane tilt. Every twist angle is a change of axis direction.</li>
+<li><b>Make a prismatic joint:</b> change a row's type to P; the slider now slides the link along $\hat z_{i-1}$.</li>
+<li><b>Design a 4-joint SCARA</b> (RRPR with $\alpha_2=180^\circ$) and a three-axis wrist (three rows with $a=0$, $\alpha=\pm90^\circ$).</li>
+<li><b>Find singularities by eye:</b> in a 3R arm, line up two consecutive axes and watch the tool lose a motion.</li>
+</ol>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/presets.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M,D2R,R2D} = Rob;
+const L = Rob.lab('lab1', {title:'Custom serial arm', sub:'edit the table below', view:{dist:8, az:-55, el:24, target:[0,0,1.2]}});
+const v = L.view; let arm=null, data=[], trace=[];
+const tl = Rob.line([[0,0,0],[0,0,0]],0xffffff); v.add(tl); let tracing=false;
+function fromPreset(k){ const P=Rob.PRESETS[k]; data=P.rows.map((r,i)=>({t:r.t, th:r.t==='R'?0:Math.round(r.th*R2D), d:r.t==='R'?r.d:0, a:r.a, al:Math.round(r.al*R2D), q:P.q0[i]})); }
+function rebuild(){
+  if(arm) v.scene.remove(arm.root);
+  const rows=data.map(r=>({t:r.t, th:r.t==='R'?0:r.th*D2R, d:r.d, a:r.a, al:r.al*D2R, off:r.t==='R'?r.th*D2R:r.d}));
+  arm=new Rob.Arm(v,rows,{frameLen:0.3,linkR:0.05});
+  L.clear();
+  data.forEach((r,i)=>{ const R=r.t==='R'; L.slider('q'+i,R?`q_${i+1}\\ (\\theta)`:`q_${i+1}\\ (d)`,R?-180:-2,R?180:2,r.q??0,R?{}:{step:0.05,unit:' m'}); });
+  L.button('Random pose',()=>{ [...L.ctl.querySelectorAll('.row')].forEach((row,i)=>row.set(data[i].t==='R'?Math.round(Math.random()*360-180):+(Math.random()*2-1).toFixed(2))); L.fire(); });
+  L.button('Zero pose',()=>{ [...L.ctl.querySelectorAll('.row')].forEach(r=>r.set(0)); L.fire(); });
+  const tb=L.button('Trace tool: off',b=>{tracing=!tracing; b.textContent='Trace tool: '+(tracing?'on':'off'); b.className=tracing?'on':''; trace.length=0;});
+  L.fire(); drawTable();
+}
+function drawTable(){
+  const tb=document.querySelector('#tab tbody'); tb.innerHTML='';
+  data.forEach((r,i)=>{ const tr=document.createElement('tr');
+    tr.innerHTML=`<td>${i+1}</td><td><select><option>R</option><option>P</option></select></td>`+['th','d','a','al'].map(k=>`<td><input type="number" step="any" data-k="${k}" value="${r[k]}"></td>`).join('')+`<td><button title="remove">✕</button></td>`;
+    tr.querySelector('select').value=r.t;
+    tr.querySelector('select').onchange=e=>{ r.t=e.target.value; rebuild(); };
+    tr.querySelectorAll('input').forEach(inp=>inp.onchange=()=>{ r[inp.dataset.k]=parseFloat(inp.value)||0; keepQ(); rebuild(); });
+    tr.querySelector('button').onclick=()=>{ if(data.length>1){ keepQ(); data.splice(i,1); rebuild(); } };
+    tb.appendChild(tr); });
+}
+function keepQ(){ data.forEach((r,i)=>{ if(L.v['q'+i]!==undefined) r.q=L.v['q'+i]; }); }
+L.on(s=>{
+  if(!arm) return; const q=data.map((r,i)=>{ const u=s['q'+i]; return u===undefined?0:(r.t==='R'?u*D2R:u); });
+  const Ts=arm.set(q), T=Ts[data.length], p=Rob.M.pos(T);
+  if(tracing){ trace.push(p); if(trace.length>1) Rob.setLine(tl,trace.slice(-600)); } else Rob.setLine(tl,[[0,0,0],[0,0,0]]);
+  const r=(i,j)=>T[i*4+j], be=Math.atan2(-r(2,0),Math.hypot(r(0,0),r(1,0))), ps=Math.atan2(r(1,0),r(0,0)), al=Math.atan2(r(2,1),r(2,2));
+  L.show(`{}^{0}_{${data.length}}T=${Rob.T4tex(T)}\\qquad \\text{RPY}:\\ \\alpha=${Rob.num(al*R2D,1)}^\\circ,\\ \\beta=${Rob.num(be*R2D,1)}^\\circ,\\ \\psi=${Rob.num(ps*R2D,1)}^\\circ`);
+});
+const sel=document.getElementById('pre'); Object.entries(Rob.PRESETS).forEach(([k,p])=>sel.add(new Option(p.title,k)));
+sel.value='articulated'; sel.onchange=()=>{ fromPreset(sel.value); rebuild(); };
+document.getElementById('add').onclick=()=>{ if(data.length<8){ keepQ(); data.push({t:'R',th:0,d:0,a:0.8,al:0,q:0}); rebuild(); } };
+document.getElementById('copy').onclick=()=>{ keepQ(); const txt='i  type theta d a alpha\n'+data.map((r,i)=>`${i+1}  ${r.t}  ${r.th}  ${r.d}  ${r.a}  ${r.al}`).join('\n'); navigator.clipboard&&navigator.clipboard.writeText(txt); alert('Copied:\n'+txt); };
+fromPreset('articulated'); rebuild();
+</script>
+</body></html>

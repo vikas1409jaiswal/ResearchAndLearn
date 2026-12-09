@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>10 · DH table & forward kinematics — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body data-id="10" data-root="../">
+<main>
+<span class="tag">Lecture 16</span><span class="tag">From your notes</span>
+<h1 class="title">DH parameter table & forward kinematics</h1>
+<p class="lede">Joint values in → hand pose out. Multiply one DH matrix per link, left to right.</p>
+
+<div class="callout"><b class="h">Your notes · Lecture 16</b>
+For seeing the final matrix $4\times4$ for ${}^{i-1}_{i}T$ (timestamp 6:35) · what is the DH parameters table? (timestamp 16:48) · what is forward kinematics in robotics?<br>
+Two-link example: ${}^{Base}_{2}T={}^{Base}_{1}T\ {}^{1}_{2}T=\begin{bmatrix}c_{12}&-s_{12}&0&L_1c_1+L_2c_{12}\\ s_{12}&c_{12}&0&L_1s_1+L_2s_{12}\\ 0&0&1&0\\ 0&0&0&1\end{bmatrix}$</div>
+
+<h2>1. What is forward kinematics (FK)?</h2>
+<p>Given the <b>joint variables</b> $(\theta_1,\dots,\theta_n)$ for revolute and $d_i$ for prismatic joints, find the <b>position and orientation of the end-effector</b> in the base frame. It is purely geometry (no forces), and always has exactly one answer.</p>
+$$ {}^{Base}_{n}T(q)={}^{0}_{1}T(q_1)\;{}^{1}_{2}T(q_2)\cdots{}^{n-1}_{n}T(q_n) $$
+<div class="callout own"><b class="h">FK recipe</b>
+1. Draw the arm and assign frames with the DH rules.<br>
+2. Fill the <b>DH table</b> — one row per joint: $(\theta_i,\ d_i,\ a_i,\ \alpha_i)$, marking the variable.<br>
+3. Plug each row into the generic ${}^{i-1}_{i}T$ matrix.<br>
+4. Multiply: ${}^{0}_{1}T\,{}^{1}_{2}T\cdots$. Last column = tool position, $3\times3$ block = tool orientation ($\vec n,\vec s,\vec a$).</div>
+
+<h2>2. Example: planar 2R arm</h2>
+<p>Both joints revolute with parallel axes ($\hat z$ up), link lengths $L_1,L_2$.</p>
+<table><tr><th>link $i$</th><th>$\theta_i$</th><th>$d_i$</th><th>$a_i$</th><th>$\alpha_i$</th></tr>
+<tr><td>1</td><td>$\theta_1$ (var)</td><td>0</td><td>$L_1$</td><td>0</td></tr>
+<tr><td>2</td><td>$\theta_2$ (var)</td><td>0</td><td>$L_2$</td><td>0</td></tr></table>
+<p>With $d=0,\ \alpha=0$ the generic matrix collapses to ${}^{i-1}_{i}T=\begin{bmatrix}c_i&-s_i&0&L_ic_i\\ s_i&c_i&0&L_is_i\\0&0&1&0\\0&0&0&1\end{bmatrix}$. Multiply and use $c_1c_2-s_1s_2=c_{12}$, $s_1c_2+c_1s_2=s_{12}$:</p>
+$$ {}^{Base}_{2}T={}^{Base}_{1}T\,{}^{1}_{2}T=\begin{bmatrix}c_{12}&-s_{12}&0&L_1c_1+L_2c_{12}\\ s_{12}&c_{12}&0&L_1s_1+L_2s_{12}\\0&0&1&0\\0&0&0&1\end{bmatrix},\qquad c_{12}=\cos(\theta_1+\theta_2) $$
+<p>Reading it off: the hand sits at $x=L_1c_1+L_2c_{12}$, $y=L_1s_1+L_2s_{12}$ and its heading is simply $\theta_1+\theta_2$ about $\hat z$.</p>
+
+<div class="lab" id="lab1"></div>
+
+<h3>Try this</h3>
+<ol>
+<li>Set $\theta_2=0$: the arm is a straight bar of length $L_1+L_2$. Check $x=(L_1+L_2)\cos\theta_1$.</li>
+<li>Set $\theta_1=90^\circ,\theta_2=-90^\circ$ with $L_1=L_2=1$: hand at $(1,1)$, heading $0^\circ$. Verify with the formula.</li>
+<li>Move $\theta_2$ only: the tip draws a circle around the elbow; the heading changes by exactly the same amount.</li>
+<li>Find all $\theta_2$ for which the tip lies at the base ($L_1=L_2$). (Answer: $\theta_2=180^\circ$ — the arm folds back.)</li>
+</ol>
+
+<h3>Worked numeric example</h3>
+<p>$L_1=2,\ L_2=1,\ \theta_1=30^\circ,\ \theta_2=45^\circ$: $x=2\cos30^\circ+\cos75^\circ=1.732+0.259=1.991$, $y=2\sin30^\circ+\sin75^\circ=1+0.966=1.966$, heading $75^\circ$.</p>
+<details><summary>Check yourself · reachable region of this arm?</summary>An annulus around the base with inner radius $|L_1-L_2|$ and outer radius $L_1+L_2$ (the workspace; see lesson 02). Anything with $\theta_2\in[-180^\circ,180^\circ]$ fills it.</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M} = Rob;
+const L = Rob.lab('lab1', {title:'Planar 2R arm — forward kinematics', view:{dist:7, az:-70, el:42, target:[1,0.8,0]}});
+const v = L.view;
+const rows=[{t:'R',th:0,d:0,a:2,al:0},{t:'R',th:0,d:0,a:1.5,al:0}];
+const arm = new Rob.Arm(v, rows, {frameLen:0.5, linkR:0.07});
+const trail=[]; const tl = Rob.line([[0,0,0],[0,0,0]],0xffffff); v.add(tl);
+const circ = Rob.line([[0,0,0],[0,0,0]],0x888888,{dashed:true}); v.add(circ);
+L.slider('t1','\\theta_1',-180,180,35); L.slider('t2','\\theta_2',-180,180,50);
+L.slider('l1','L_1',0.5,3,2,{step:0.1,unit:''}); L.slider('l2','L_2',0.5,3,1.5,{step:0.1,unit:''});
+L.button('Clear trail',()=>{trail.length=0;});
+L.on(s=>{
+  rows[0].a=s.l1; rows[1].a=s.l2;
+  const T=arm.set([L.rad('t1'),L.rad('t2')])[2];
+  const p=arm.tipPos(); trail.push(p); if(trail.length>1) Rob.setLine(tl,trail.slice(-400));
+  const c1=Math.cos(L.rad('t1')), s1=Math.sin(L.rad('t1')), c12=Math.cos(L.rad('t1')+L.rad('t2')), s12=Math.sin(L.rad('t1')+L.rad('t2'));
+  const e=Math.abs(p[0]-(s.l1*c1+s.l2*c12))+Math.abs(p[1]-(s.l1*s1+s.l2*s12));
+  L.show(`{}^{Base}_{2}T=${Rob.T4tex(T)}\\quad\\text{(closed form }x=L_1c_1+L_2c_{12},\\ y=L_1s_1+L_2s_{12};\\ \\text{error}=${e.toExponential(0)}\\text{)}`);
+});
+</script>
+</body></html>

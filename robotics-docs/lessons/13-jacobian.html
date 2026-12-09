@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13 · Jacobian & singularity — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body data-id="13" data-root="../">
+<main>
+<span class="tag">Lecture 23 (singularity)</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Jacobian, velocity & singularity</h1>
+<p class="lede">Position kinematics relates angles to poses. The Jacobian does the same for <b>velocities</b> — and tells you when the arm loses the ability to move in some direction.</p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Written in your notation. Cross-check with the lecture on singularity checking.</div>
+
+<h2>1. Velocity kinematics</h2>
+<p>Differentiate the forward kinematics $x=f(q)$:</p>
+$$ \dot x=J(q)\,\dot q,\qquad J=\frac{\partial f}{\partial q}\ \ (\text{an }m\times n\text{ matrix}) $$
+<p>For the planar 2R arm, $x=L_1c_1+L_2c_{12},\ y=L_1s_1+L_2s_{12}$:</p>
+$$ J=\begin{bmatrix}-L_1s_1-L_2s_{12} & -L_2s_{12}\\ L_1c_1+L_2c_{12} & L_2c_{12}\end{bmatrix},\qquad \det J=L_1L_2\,s_2 $$
+
+<h2>2. Geometric Jacobian from DH frames (any arm)</h2>
+<p>With ${}^{0}\hat z_{i-1}$ and ${}^{0}p_{i-1}$ read from ${}^{0}_{i-1}T$, and $p_n$ the tool origin:</p>
+<table><tr><th>joint $i$</th><th>linear velocity column $J_{v,i}$</th><th>angular velocity column $J_{\omega,i}$</th></tr>
+<tr><td>revolute</td><td>$\hat z_{i-1}\times(p_n-p_{i-1})$</td><td>$\hat z_{i-1}$</td></tr>
+<tr><td>prismatic</td><td>$\hat z_{i-1}$</td><td>$0$</td></tr></table>
+<p>Each column answers: "if only joint $i$ moves at unit speed, how does the tool move?" The lab builds $J$ this way, so it works for every preset arm.</p>
+
+<h2>3. Singularities</h2>
+<p>$J$ loses rank when $\det J=0$ (square case). There the tool <b>cannot move in some direction</b> no matter how fast the joints turn, and the inverse $\dot q=J^{-1}\dot x$ demands infinite joint speeds.</p>
+<ul>
+<li>2R: $\det J=L_1L_2s_2=0\Rightarrow\theta_2=0$ (arm fully stretched) or $180^\circ$ (folded). At the boundary of the workspace.</li>
+<li>Articulated 3R: $a_3s_3=0$ (elbow straight/folded) or $r=a_2c_2+a_3c_{23}=0$ (wrist above the base axis).</li>
+<li>6R spherical wrist: $s_5=0$ (axes 4 and 6 align) — gimbal lock again (lesson 08).</li>
+</ul>
+<p><b>Manipulability</b> (Yoshikawa): $w=\sqrt{\det(JJ^T)}$; the image of the unit sphere of joint speeds, $\{J\dot q:\ \|\dot q\|=1\}$, is an ellipsoid. Its axes are the singular values of $J$; as $w\to0$ the ellipsoid collapses into a flat disc or line.</p>
+<h3>Statics (duality)</h3>
+$$ \tau=J^{T}F $$
+<p>Joint torques needed to push with force $F$ at the tool. At a singular pose some tool forces need zero torque — the structure carries them, which is why a straight-armed human can hold a heavy load.</p>
+
+<div class="lab" id="lab1"></div>
+
+<h3>Try this</h3>
+<ol>
+<li>2R: set $\theta_2=0$. The cyan ellipse collapses to a line: no velocity possible along the arm. Click "go to singularity".</li>
+<li>Give $\dot\theta_2$ some value near that pose — the yellow tip-velocity arrow is perpendicular to the arm only.</li>
+<li>3R: move $\theta_3\to0$ (elbow straight) or $\theta_2\to90^\circ,\theta_3\to-90^\circ$ (wrist over the base). Watch $w$ drop to 0.</li>
+<li>Find a pose of the 2R arm with the largest $w$. (Answer: $\theta_2=\pm90^\circ$, the "most dexterous" pose.)</li>
+</ol>
+<details><summary>Check yourself · $L_1=L_2=1$, $\theta_1=0,\theta_2=90^\circ$. Find $J$.</summary>$s_1=0,c_1=1,s_{12}=1,c_{12}=0$: $J=\begin{bmatrix}-1&-1\\1&0\end{bmatrix}$, $\det J=1=L_1L_2s_2$ ✔.</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/presets.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M,R2D} = Rob;
+const L = Rob.lab('lab1', {title:'Jacobian, tip velocity and manipulability ellipsoid', view:{dist:7.5, az:-60, el:30, target:[0.5,0,1]}});
+const v = L.view; let arm=null, mode='2r';
+const vel = Rob.arrow(new THREE.Vector3(1,0,0),1,0xffe066,0.03,0.12); v.add(vel);
+const ell = new THREE.Mesh(new THREE.SphereGeometry(1,32,20), new THREE.MeshLambertMaterial({color:0x4de3e3,transparent:true,opacity:0.35}));
+ell.matrixAutoUpdate=false; v.add(ell);
+function jac(a){ const n=a.n, Ts=a.Ts, p=M.pos(Ts[n]), J=[[],[],[],[],[],[]];
+  for(let i=0;i<n;i++){ const z=M.col(Ts[i],2), o=M.pos(Ts[i]), r=a.rows[i].t==='R';
+    const jv = r ? [z[1]*(p[2]-o[2])-z[2]*(p[1]-o[1]), z[2]*(p[0]-o[0])-z[0]*(p[2]-o[2]), z[0]*(p[1]-o[1])-z[1]*(p[0]-o[0])] : z;
+    for(let k=0;k<3;k++){J[k][i]=jv[k]; J[3+k][i]=r?z[k]:0;} }
+  return J; }
+const det3=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+function build(m){ mode=m; L.clear(); if(arm) v.scene.remove(arm.root);
+  L.button('Planar 2R',()=>build('2r'),m==='2r'?'on':''); L.button('Articulated 3R',()=>build('3r'),m==='3r'?'on':'');
+  const P=Rob.PRESETS[m==='2r'?'planar2R':'articulated']; arm=new Rob.Arm(v,P.rows.map(r=>({...r})),{frameLen:0.25,linkR:0.06});
+  P.rows.forEach((r,i)=>L.slider('q'+i,`\\theta_${i+1}`,r.lo,r.hi,P.q0[i]));
+  P.rows.forEach((r,i)=>L.slider('w'+i,`\\dot\\theta_${i+1}`,-2,2,i===0?0.5:0.3,{step:0.1,unit:' rad/s'}));
+  L.button('go to singularity',()=>{ const sl=[...L.ctl.querySelectorAll('input')]; if(m==='2r'){ const r=L.ctl.querySelectorAll('.row')[1]; r.set(0);} else { L.ctl.querySelectorAll('.row')[2].set(0);} L.fire(); });
+  L.fire(); }
+L.on(s=>{
+  if(!arm||s.q0===undefined) return; const n=mode==='2r'?2:3; const rows=arm.rows;
+  const u=[...Array(n)].map((_,i)=>s['q'+i]), dq=[...Array(n)].map((_,i)=>s['w'+i]); if(u.some(x=>x===undefined)) return;
+  arm.set(Rob.qFromUI(rows,u)); const J=jac(arm), p=arm.tipPos();
+  const tv=[0,1,2].map(k=>J[k].reduce((a,x,i)=>a+x*dq[i],0));
+  Rob.setArrow(vel,new THREE.Vector3(...tv).add(new THREE.Vector3(1e-9,0,0)),Math.hypot(...tv)*0.6); vel.position.set(...p);
+  const E=[0,1,2].map(k=>[0,1,2].map(j=>(J[k][j]??0)*0.5)); Rob.setM(ell,[E[0][0],E[0][1],E[0][2],p[0], E[1][0],E[1][1],E[1][2],p[1], E[2][0],E[2][1],E[2][2],p[2], 0,0,0,1]);
+  let w; if(n===2){ const a=J[0],b=J[1]; w=Math.abs(a[0]*b[1]-a[1]*b[0]); } else w=Math.abs(det3([J[0],J[1],J[2]]));
+  const Jt=J.slice(0,n===2?2:3).map(r=>r.map(x=>x));
+  const wt = w<0.05?`\\color{#e5484d}{w=${w.toFixed(3)}\\ \\text{(near singular!)}}`:`w=${w.toFixed(3)}`;
+  L.show(`J_v=${Rob.matTex(Jt)}\\qquad \\dot x=J\\dot q=(${tv.map(x=>Rob.num(x,2)).join(',\\ ')})^T\\qquad |\\det J|=${wt}`);
+});
+build('2r');
+</script>
+</body></html>

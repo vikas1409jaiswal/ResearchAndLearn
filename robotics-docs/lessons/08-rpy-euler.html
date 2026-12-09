@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>08 · Roll-pitch-yaw & Euler angles — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body data-id="08" data-root="../">
+<main>
+<span class="tag">Lecture 14</span><span class="tag">From your notes</span>
+<h1 class="title">Roll, pitch, yaw & Euler angles</h1>
+<p class="lede">Three numbers that describe any orientation — and what happens when you apply them about fixed axes vs. the body's own axes.</p>
+
+<div class="callout"><b class="h">Your notes · Lecture 14</b>
+What is roll, pitch and yaw angles? (from a ship) — $z$ up: <b>yawing</b> about $\hat z$, $x$ forward: <b>rolling</b> about $\hat x$, $y$ sideways: <b>pitching</b> about $\hat y$.<br>
+${}^{U}_{B}R_{composite,RPY}=ROT(\hat z_U,\psi)\,ROT(\hat y_U,\beta)\,ROT(\hat x_U,\alpha)$ and the matrix with $\vec n,\vec s,\vec a$. Then <i>using Euler angles</i> (what if we rotate about the local coordinate system instead of the universal).</div>
+
+<h2>1. Roll–pitch–yaw (fixed axes)</h2>
+<table><tr><th>name</th><th>angle</th><th>axis</th><th>ship</th></tr>
+<tr><td>roll</td><td>$\alpha$</td><td>$\hat x$</td><td>tilting side to side</td></tr>
+<tr><td>pitch</td><td>$\beta$</td><td>$\hat y$</td><td>bow up / down</td></tr>
+<tr><td>yaw</td><td>$\psi$</td><td>$\hat z$</td><td>turning left / right</td></tr></table>
+<p>Rotate $\alpha$ about $\hat x_U$, then $\beta$ about $\hat y_U$, then $\psi$ about $\hat z_U$ — all <i>fixed</i> axes, so each new rotation is pre-multiplied (lecture 13):</p>
+$$ {}^{U}_{B}R_{RPY}=Rot(\hat z,\psi)\,Rot(\hat y,\beta)\,Rot(\hat x,\alpha)= \begin{bmatrix} c_\beta c_\psi & -c_\alpha s_\psi+s_\alpha s_\beta c_\psi & s_\alpha s_\psi+c_\alpha s_\beta c_\psi\\ c_\beta s_\psi & c_\alpha c_\psi+s_\alpha s_\beta s_\psi & -s_\alpha c_\psi+c_\alpha s_\beta s_\psi\\ -s_\beta & c_\beta s_\alpha & c_\alpha c_\beta \end{bmatrix} $$
+<p>The three columns are the hand vectors from Lecture 11: $\vec n=(n_x,n_y,n_z)^T$, $\vec s$, $\vec a$ — e.g. $\vec n=(c_\beta c_\psi,\ c_\beta s_\psi,\ -s_\beta)^T$.</p>
+
+<h3>Inverse problem: matrix → angles</h3>
+<p>Given a numeric ${}^{U}_{B}R=[r_{ij}]$: from the first column and last row,</p>
+$$ \beta=\mathrm{atan2}\!\left(-r_{31},\ \sqrt{r_{11}^2+r_{21}^2}\right),\quad \psi=\mathrm{atan2}\!\left(r_{21},\,r_{11}\right),\quad \alpha=\mathrm{atan2}\!\left(r_{32},\,r_{33}\right)\qquad(c_\beta\neq0) $$
+<div class="callout warn"><b class="h">Gimbal lock</b>At $\beta=\pm90^\circ$, $c_\beta=0$: $r_{11}=r_{21}=0$ and only $\alpha\mp\psi$ can be recovered — two of the three axes line up and you lose a degree of freedom. The lab shows this: at $\beta=90^\circ$, changing $\alpha$ and $\psi$ rotates the ship the <i>same</i> way (up to sign).</div>
+
+<h2>2. Euler angles (rotations about the local axes)</h2>
+<p>Now rotate about the axes of the <b>moving</b> frame instead: first $\alpha$ about $\hat z_B$, then $\beta$ about the new $\hat y_B'$, then $\psi$ about the new $\hat x_B''$. Each rotation is post-multiplied, so</p>
+$$ {}^{U}_{B}R_{Euler}=Rot(\hat z,\alpha)\,Rot(\hat y',\beta)\,Rot(\hat x'',\psi) $$
+<p>and its inverse (frame $U$ seen from $B$) is the product in reverse order with negated angles — what you wrote in the notes:</p>
+$$ {}^{B}_{U}R_{Euler}=Rot(\hat x_B,-\psi)\;Rot(\hat y_B',-\beta)\;Rot(\hat z_B,-\alpha),\qquad {}^{U}_{B}R=\left[{}^{B}_{U}R_{Euler}\right]^{-1}. $$
+<div class="callout own"><b class="h">Neat equivalence</b>Roll-pitch-yaw about fixed axes $x\to y\to z$ with angles $(\alpha,\beta,\psi)$ gives the <i>same matrix</i> as Euler rotations about local axes $z\to y\to x$ with angles $(\psi,\beta,\alpha)$. Reverse the order of the axes and swap fixed ↔ local — you get the same orientation.</div>
+
+<div class="lab" id="lab1"></div>
+
+<h3>Try this</h3>
+<ol>
+<li>Choose “fixed axes”, step to 1: only roll. Step to 2: pitch is applied about the <i>world</i> $y$. Step to 3: yaw.</li>
+<li>Switch to “local axes” with the same sliders: the final ship attitude is different (Lecture 13's non-commutativity again).</li>
+<li>Set $\beta=90^\circ$ and move $\alpha$ then $\psi$ — see the gimbal-lock warning in the readout.</li>
+</ol>
+<details><summary>Check yourself · $\alpha=0,\ \beta=0,\ \psi=90^\circ$. What are $\vec n,\vec s,\vec a$?</summary>Pure yaw. $\vec n=(0,1,0)$, $\vec s=(-1,0,0)$, $\vec a=(0,0,1)$: the ship turns left, the approach (up) axis is unchanged.</details>
+<details><summary>Check yourself · $\alpha=90^\circ$ roll only. Which way does $\hat z_B$ point?</summary>$\hat z_B=(0,-1,0)$: roll about $x$ tips $z$ toward $-y$ (right-hand rule).</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M,R2D} = Rob;
+const L = Rob.lab('lab1', {title:'A ship in 3D: roll, pitch, yaw', sub:'x forward · y port · z up', view:{dist:7, az:-60, el:22, target:[0,0,0.3]}});
+const v = L.view; v.add(Rob.axes(1.8,'U'));
+const ship = new THREE.Group(); v.add(ship);
+ship.add(Rob.box(1.8,0.6,0.25,0xf0b429,{opacity:0.9}));
+const cab = Rob.box(0.6,0.4,0.3,0xffffff,{opacity:0.9}); cab.position.set(-0.2,0,0.27); ship.add(cab);
+const bow = new THREE.Mesh(new THREE.ConeGeometry(0.3,0.5,4), Rob.mat(0xf0b429)); bow.rotation.z=-Math.PI/2; bow.rotation.x=Math.PI/4; bow.position.set(1.15,0,0); ship.add(bow);
+ship.add(Rob.axes(1.1,'B',{th:0.02}));
+const ghost = Rob.box(1.8,0.6,0.25,0x888888,{opacity:0.12}); v.add(ghost);
+L.slider('al','\\alpha\\ (\\text{roll},\\hat x)',-180,180,30);
+L.slider('be','\\beta\\ (\\text{pitch},\\hat y)',-180,180,25);
+L.slider('ps','\\psi\\ (\\text{yaw},\\hat z)',-180,180,40);
+L.select('mode',[['fixed','Fixed axes (RPY: Rz·Ry·Rx)'],['local','Local axes (x then y′ then z″: Rx·Ry·Rz)']]);
+L.slider('step','\\text{apply first … rotations}',0,3,3,{unit:''});
+L.on(s=>{
+  const a=L.rad('al'), b=L.rad('be'), p=L.rad('ps'), k=s.step;
+  const Rx=M.rot('x',a), Ry=M.rot('y',b), Rz=M.rot('z',p);
+  let R=M.I();
+  if(s.mode==='fixed'){ if(k>=1)R=M.mul(Rx,R); if(k>=2)R=M.mul(Ry,R); if(k>=3)R=M.mul(Rz,R); }
+  else { if(k>=1)R=M.mul(R,Rx); if(k>=2)R=M.mul(R,Ry); if(k>=3)R=M.mul(R,Rz); }
+  Rob.setM(ship,R);
+  const r=(i,j)=>R[i*4+j];
+  const be=Math.atan2(-r(2,0),Math.hypot(r(0,0),r(1,0))), lock=Math.abs(Math.cos(be))<1e-3;
+  const ps=Math.atan2(r(1,0),r(0,0)), al=Math.atan2(r(2,1),r(2,2));
+  const f=x=>Rob.num(x*R2D,1)+'^\\circ';
+  const name = s.mode==='fixed' ? 'R_z(\\psi)R_y(\\beta)R_x(\\alpha)' : 'R_x(\\alpha)R_y(\\beta)R_z(\\psi)';
+  let t=`${name}\\ (k=${k})=\\left[\\vec n\\ \\vec s\\ \\vec a\\right]=${Rob.R3tex(R)}`;
+  if(s.mode==='fixed' && k===3) t+= lock ? `\\quad\\textbf{gimbal lock: }c_\\beta=0\\Rightarrow\\text{only }\\alpha\\mp\\psi\\text{ recoverable}` : `\\quad\\Rightarrow\\ \\beta=${f(be)},\\ \\psi=${f(ps)},\\ \\alpha=${f(al)}`;
+  L.show(t);
+});
+</script>
+</body></html>

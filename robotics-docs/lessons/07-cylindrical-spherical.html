@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>07 · Cylindrical & spherical — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body data-id="07" data-root="../">
+<main>
+<span class="tag">Lectures 13–14</span><span class="tag">From your notes</span>
+<h1 class="title">Position in cylindrical & spherical coordinates</h1>
+<p class="lede">Many arms are naturally described by $(r,\theta,z)$ or $(r,\alpha,\beta)$ rather than $(x,y,z)$. A composite of operators gives the exact pose.</p>
+
+<div class="callout"><b class="h">Your notes</b>
+Cylindrical: $[T]_{composite}=TRANS(\hat z,z)\,ROT(\hat z,\theta)\,TRANS(\hat x,r)$.<br>
+Spherical: $[T]_{composite}=ROT(\hat z,\beta)\,ROT(\hat y,\alpha)\,TRANS(\hat z,r)$.</div>
+
+<h2>1. Cylindrical</h2>
+<p>Three steps from the origin: lift by $z$ along $\hat z$, turn by $\theta$ about $\hat z$, then go out by $r$ along the (now turned) $\hat x$ axis. Because the operators are multiplied in this order, the matrix nearest the point acts first on the point <i>but</i> they are read as moving the frame along its own axes (post-multiplication):</p>
+$$ [T]=Trans(\hat z,z)\,Rot(\hat z,\theta)\,Trans(\hat x,r)= \left[\begin{array}{ccc|c} c_\theta & -s_\theta & 0 & r\,c_\theta\\ s_\theta & c_\theta & 0 & r\,s_\theta\\ 0&0&1& z\\ \hline 0&0&0&1\end{array}\right] $$
+<p>So a point $(r,\theta,z)$ is at $(x,y,z)=(r\cos\theta,\ r\sin\theta,\ z)$, and the hand frame is rotated by $\theta$ about $\hat z$.</p>
+<p><i>Inverse (Cartesian → cylindrical):</i> $r=\sqrt{x^2+y^2}$, $\theta=\mathrm{atan2}(y,x)$, $z=z$.</p>
+
+<h2>2. Spherical</h2>
+<p>Turn by $\beta$ about $\hat z$ (azimuth), tilt by $\alpha$ about the new $\hat y$ (polar angle measured from $\hat z$), then move out by $r$ along the new $\hat z$:</p>
+$$ [T]=Rot(\hat z,\beta)\,Rot(\hat y,\alpha)\,Trans(\hat z,r)= \left[\begin{array}{ccc|c} c_\alpha c_\beta & -s_\beta & s_\alpha c_\beta & r\,s_\alpha c_\beta\\ c_\alpha s_\beta & c_\beta & s_\alpha s_\beta & r\,s_\alpha s_\beta\\ -s_\alpha & 0 & c_\alpha & r\,c_\alpha\\ \hline 0&0&0&1\end{array}\right] $$
+<p>Position: $(x,y,z)=(r\sin\alpha\cos\beta,\ r\sin\alpha\sin\beta,\ r\cos\alpha)$. The approach axis $\hat z_{hand}$ always points radially outward.</p>
+<p><i>Inverse:</i> $r=\sqrt{x^2+y^2+z^2}$, $\alpha=\arccos(z/r)$, $\beta=\mathrm{atan2}(y,x)$.</p>
+
+<div class="callout own"><b class="h">Same trick, always</b>
+Whatever the coordinate system: write each motion as an operator ($Rot$ or $Trans$ about a named axis), multiply them in the order they act on the moving frame, and the last column is the position. This is the same recipe the Denavit–Hartenberg convention formalises later.</div>
+
+<div class="lab" id="lab1"></div>
+
+<h3>Try this</h3>
+<ol>
+<li>Cylindrical: keep $r$ and $z$ fixed, sweep $\theta$: the point traces a circle on a cylinder of radius $r$.</li>
+<li>Spherical: sweep $\beta$ for fixed $\alpha$: a circle of latitude with radius $r\sin\alpha$. Set $\alpha=0$ — the point sits on the $z$ axis and $\beta$ no longer matters (a coordinate singularity, like the poles of the Earth).</li>
+<li>Compare the readout with the matrices above — find $r\cos\theta$ in the last column.</li>
+</ol>
+<details><summary>Check yourself · $r=2,\ \theta=60^\circ,\ z=1$ in cylindrical. Cartesian point?</summary>$(2\cos60^\circ,\,2\sin60^\circ,\,1)=(1,\ 1.73,\ 1)$.</details>
+<details><summary>Check yourself · spherical $r=2,\ \alpha=90^\circ,\ \beta=45^\circ$?</summary>$(2\cdot1\cdot0.707,\ 2\cdot1\cdot0.707,\ 0)=(1.41,\,1.41,\,0)$ — on the equator.</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M} = Rob;
+const L = Rob.lab('lab1', {title:'Build a position from operators', view:{dist:8, az:-45, el:25, target:[0.6,0.6,1]}});
+const v = L.view; v.add(Rob.axes(2,'U'));
+const hand = Rob.axes(0.9,'h'); v.add(hand);
+const P = Rob.sphere(0.09, 0xffffff); v.add(P);
+const path = Rob.line([[0,0,0],[0,0,0],[0,0,0]], 0xffcc66, {dashed:true}); v.add(path);
+const arcA = Rob.line([[0,0,0],[0,0,0]], 0x3ddc84); v.add(arcA);
+const arcB = Rob.line([[0,0,0],[0,0,0]], 0x5b8cff); v.add(arcB);
+const drop = Rob.line([[0,0,0],[0,0,0]], 0x888888, {dashed:true}); v.add(drop);
+let mode='cyl';
+const ctlDefs = {
+  cyl: ()=>{ L.slider('r','r',0,3,2,{step:0.1,unit:''}); L.slider('th','\\theta',-180,180,50); L.slider('z','z',0,3,1.2,{step:0.1,unit:''}); },
+  sph: ()=>{ L.slider('r','r',0.1,3.5,2.5,{step:0.1,unit:''}); L.slider('al','\\alpha\\ (\\text{polar, from } z)',0,180,55); L.slider('be','\\beta\\ (\\text{azimuth})',-180,180,40); },
+};
+function build(m){ mode=m; L.clear(); L.button('Cylindrical',()=>build('cyl'),m==='cyl'?'on':''); L.button('Spherical',()=>build('sph'),m==='sph'?'on':''); ctlDefs[m](); L.fire(); }
+L.on(s=>{
+  let T, tex;
+  if(mode==='cyl'){
+    if(s.th===undefined) return;
+    const th=L.rad('th'); T=M.mulN(M.trans(0,0,s.z),M.rot('z',th),M.trans(s.r,0,0));
+    Rob.setLine(path,[[0,0,0],[0,0,s.z],M.pos(T)]);
+    Rob.setLine(arcA,Rob.arcPoints(0.8,0,th).map(p=>[p[0],p[1],s.z]));
+    Rob.setLine(arcB,[[0,0,0],[0,0,0]]); Rob.setLine(drop,[M.pos(T),[T[3],T[7],0]]);
+    tex=`T=Trans(\\hat z,z)\\,Rot(\\hat z,\\theta)\\,Trans(\\hat x,r)=${Rob.T4tex(T)}`;
+  } else {
+    if(s.al===undefined) return;
+    const al=L.rad('al'), be=L.rad('be'); T=M.mulN(M.rot('z',be),M.rot('y',al),M.trans(0,0,s.r));
+    const p=M.pos(T); Rob.setLine(path,[[0,0,0],p,p]);
+    Rob.setLine(arcB,Rob.arcPoints(0.8,0,be)); // azimuth on the floor
+    const arc=[]; for(let i=0;i<=30;i++){const a=al*i/30; arc.push(M.pt(M.mul(M.rot('z',be),M.rot('y',a)),[0,0,0.9]));}
+    Rob.setLine(arcA,arc); Rob.setLine(drop,[p,[p[0],p[1],0]]);
+    tex=`T=Rot(\\hat z,\\beta)\\,Rot(\\hat y,\\alpha)\\,Trans(\\hat z,r)=${Rob.T4tex(T)}`;
+  }
+  Rob.setM(hand,T); P.position.set(...M.pos(T));
+  L.show(tex);
+});
+build('cyl');
+</script>
+</body></html>

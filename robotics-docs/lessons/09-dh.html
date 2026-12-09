@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>09 · Denavit–Hartenberg — Robotics Lab Notes</title>
+<link rel="stylesheet" href="../css/style.css"></head>
+<body data-id="09" data-root="../">
+<main>
+<span class="tag">Lectures 15–16</span><span class="tag">From your notes</span>
+<h1 class="title">Denavit–Hartenberg (DH) notation</h1>
+<p class="lede">Four numbers per joint, one $4\times4$ matrix per link. The universal bookkeeping system of serial robot arms.</p>
+
+<div class="callout"><b class="h">Your notes · Lecture 15</b>
+Link and joint parameters ⇒ length of link ($a_i$), angle of twist of link ($\alpha_i$), offset of link ($d_i$), joint angle ($\theta_i$).<br>
+Notes: for <b>revolute</b> joints $\theta_i$ is the variable, the rest 3 constant; for <b>prismatic</b> joints $d_i$ is the variable, the rest 3 constant.<br>
+Rules for coordinate assignment → after this all joints have $x,y,z$ lines for $X_iY_iZ_i$ and $X_{i-1}Y_{i-1}Z_{i-1}$.<br>
+${}^{i-1}_{i}T={}^{i-1}_{A}T\ {}^{A}_{B}T\ {}^{B}_{C}T\ {}^{C}_{i}T = ROT(\hat z,\theta_i)\,TRANS(\hat z,d_i)\,ROT(\hat x,\alpha_i)\,TRANS(\hat x,a_i)$ — i.e. $Screw_z\cdot Screw_x$ (forward direction).</div>
+
+<h2>1. The four parameters</h2>
+<table>
+<tr><th>symbol</th><th>name (your notes)</th><th>measured</th><th>variable for</th></tr>
+<tr><td>$\theta_i$</td><td>joint angle</td><td>about $\hat z_{i-1}$, from $\hat x_{i-1}$ to $\hat x_i$</td><td>revolute joint</td></tr>
+<tr><td>$d_i$</td><td>offset of link</td><td>along $\hat z_{i-1}$, from origin $i{-}1$ to the foot of the common normal</td><td>prismatic joint</td></tr>
+<tr><td>$a_i$</td><td>length of link</td><td>along $\hat x_i$, the common normal distance</td><td>—</td></tr>
+<tr><td>$\alpha_i$</td><td>twist of link</td><td>about $\hat x_i$, from $\hat z_{i-1}$ to $\hat z_i$</td><td>—</td></tr>
+</table>
+
+<h2>2. Rules for assigning frames</h2>
+<ol>
+<li>Number joints $1\dots n$, links $0\dots n$ (link 0 = fixed base).</li>
+<li>$\hat z_{i-1}$ lies along the axis of joint $i$ (rotation axis if revolute, sliding direction if prismatic).</li>
+<li>$\hat x_i$ lies along the <b>common normal</b> from $\hat z_{i-1}$ to $\hat z_i$, pointing away from $\hat z_{i-1}$. If the two axes intersect, $\hat x_i=\pm\hat z_{i-1}\times\hat z_i$; if they are parallel, choose any common normal (commonly the one making $d_i=0$).</li>
+<li>$\hat y_i=\hat z_i\times\hat x_i$ completes the right-handed frame.</li>
+<li>The tool frame is attached to the last link; choose $\hat z_n$ along the approach direction.</li>
+</ol>
+<p>Two rules this makes true: $\hat x_i\perp\hat z_{i-1}$ and $\hat x_i$ <i>intersects</i> $\hat z_{i-1}$. Exactly these two conditions are what let four parameters describe a full rigid motion that normally needs six.</p>
+
+<h2>3. The link transformation</h2>
+<p>Going from frame $i{-}1$ to frame $i$ takes four elementary moves (a "screw" about $z$, then a "screw" about $x$):</p>
+$$ {}^{i-1}_{i}T=Rot(\hat z,\theta_i)\,Trans(\hat z,d_i)\,Rot(\hat x,\alpha_i)\,Trans(\hat x,a_i)=\underbrace{Screw_z(\theta_i,d_i)}_{\text{about/along }z_{i-1}}\ \underbrace{Screw_x(\alpha_i,a_i)}_{\text{about/along }x_i} $$
+$$ {}^{i-1}_{i}T=\left[\begin{array}{ccc|c} c\theta_i & -s\theta_i c\alpha_i & s\theta_i s\alpha_i & a_i c\theta_i\\ s\theta_i & c\theta_i c\alpha_i & -c\theta_i s\alpha_i & a_i s\theta_i\\ 0 & s\alpha_i & c\alpha_i & d_i\\ \hline 0&0&0&1\end{array}\right] $$
+<p>(The order of $Rot(z)$ and $Trans(z)$ is interchangeable, as is $Rot(x)$ with $Trans(x)$ — they act on the same axis.)</p>
+
+<h3>The inverse form from your notes (Lecture 16)</h3>
+<p>Your notes write the matrix for ${}^{i}_{i-1}T$, the <i>inverse</i>:</p>
+$$ {}^{i}_{i-1}T=\left[{}^{i-1}_{i}T\right]^{-1}=\left[\begin{array}{ccc|c} c\theta_i & s\theta_i & 0 & -a_i\\ -s\theta_i c\alpha_i & c\theta_i c\alpha_i & s\alpha_i & -d_i s\alpha_i\\ s\theta_i s\alpha_i & -c\theta_i s\alpha_i & c\alpha_i & -d_i c\alpha_i\\ \hline 0&0&0&1\end{array}\right] $$
+<p>It is the rotation transposed in the $3\times3$ block, and $-R^T p$ in the last column. For forward kinematics we multiply the <i>forward</i> matrices ${}^{i-1}_{i}T$ (first one above).</p>
+
+<div class="lab" id="lab1"></div>
+
+<h3>Try this</h3>
+<ol>
+<li>Vary only $\theta$: frame $i$ spins about the blue $\hat z_{i-1}$ axis (revolute joint).</li>
+<li>Vary only $d$: frame $i$ slides along $\hat z_{i-1}$ (prismatic joint).</li>
+<li>Vary only $a$: frame $i$ slides along its own $\hat x_i$ axis.</li>
+<li>Vary only $\alpha$: $\hat z_i$ tilts about $\hat x_i$. At $\alpha=90^\circ$ the next joint axis is perpendicular to the previous one (typical shoulder/elbow).</li>
+<li>Check: the last column of the matrix is always $(a c\theta,\ a s\theta,\ d)$ — the "walk" $d$ up, $a$ out.</li>
+</ol>
+
+<h3>Worked example: one link</h3>
+<p>$\theta=90^\circ,\ d=0.5,\ a=1,\ \alpha=0$. Then $c\theta=0,\ s\theta=1$, so
+$${}^{0}_{1}T=\begin{bmatrix}0&-1&0&0\\1&0&0&1\\0&0&1&0.5\\0&0&0&1\end{bmatrix}.$$
+The origin is at $(0,1,0.5)$: up 0.5 along $z_0$, then 1 along the rotated $x_1=(0,1,0)$. ✔</p>
+<details><summary>Check yourself · what does $\alpha=180^\circ$ do to $\hat z_i$ and $\hat y_i$?</summary>It flips both: $\hat z_i=-\hat z_{i-1}$ and $\hat y_i=-\hat y_{i-1}$ (when $\theta=0$). SCARA robots use this to point the last axis downward.</details>
+</main>
+
+<script src="../vendor/three.min.js"></script><script src="../vendor/katex.min.js"></script><script src="../vendor/auto-render.min.js"></script>
+<script src="../js/rob.js"></script><script src="../js/nav.js"></script>
+<script>
+const {M} = Rob;
+const L = Rob.lab('lab1', {title:'One DH link: frame i−1 → frame i', sub:'yellow = d along z, cyan = a along x', view:{dist:5.5, az:-45, el:22, target:[0.4,0.4,0.6]}});
+const v = L.view;
+const base = Rob.axes(1,'0',{th:0.018}); v.add(base);                         // frame i-1 (called 0 here)
+const rows=[{t:'R',th:0,d:0.5,a:1,al:0}];
+const arm = new Rob.Arm(v, rows, {frameLen:1, linkR:0.025});                  // arm.frames[1] = frame i
+arm.frames[0].visible=false;
+const zline = Rob.line([[0,0,-1.2],[0,0,3]],0x5b8cff,{dashed:true}); v.add(zline);
+const zi = Rob.line([[0,0,0],[0,0,0]],0x5b8cff,{dashed:true}); v.add(zi);
+const dSeg = Rob.line([[0,0,0],[0,0,0]],0xffe066); const aSeg = Rob.line([[0,0,0],[0,0,0]],0x4de3e3); v.add(dSeg,aSeg);
+const thArc = Rob.line([[0,0,0],[0,0,0]],0xffffff); const alArc = Rob.line([[0,0,0],[0,0,0]],0xff9f43); v.add(thArc,alArc);
+L.slider('th','\\theta_i',-180,180,40);
+L.slider('d','d_i',-1,2,0.5,{step:0.05,unit:''});
+L.slider('a','a_i',-1,2,1,{step:0.05,unit:''});
+L.slider('al','\\alpha_i',-180,180,60);
+L.on(s=>{
+  const th=L.rad('th'), al=L.rad('al');
+  arm.rows[0].d=s.d; arm.rows[0].a=s.a; arm.rows[0].al=al; arm.set([th]);
+  const Ta=M.mulN(M.rot('z',th),M.transAx('z',s.d)), Tb=M.mul(Ta,M.rot('x',al)), Ti=arm.Ts[1];
+  Rob.setLine(dSeg,[[0,0,0],M.pos(Ta)]); Rob.setLine(aSeg,[M.pos(Ta),M.pos(Ti)]);
+  const zc=M.col(Ti,2), o=M.pos(Ti);
+  Rob.setLine(zi,[[o[0]-1.5*zc[0],o[1]-1.5*zc[1],o[2]-1.5*zc[2]],[o[0]+2*zc[0],o[1]+2*zc[1],o[2]+2*zc[2]]]);
+  Rob.setLine(thArc,Rob.arcPoints(0.45,0,th).map(p=>[p[0],p[1],s.d]));
+  const ar=[]; for(let i=0;i<=24;i++) ar.push(M.pt(M.mul(Ta,M.rot('x',al*i/24)),[0,0,0.5]));
+  Rob.setLine(alArc,ar);
+  const T=Ti, Tinv=M.inv(Ti);
+  L.show(`{}^{i-1}_{i}T=${Rob.T4tex(T)}\\qquad {}^{i}_{i-1}T=${Rob.T4tex(Tinv)}`);
+});
+</script>
+</body></html>
