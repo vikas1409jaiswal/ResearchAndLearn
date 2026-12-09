@@ -16,6 +16,7 @@ export const groups: Group[] = [
 export const cfg = {
   title: 'Fluid Mechanics',
   subtitle: 'NPTEL · Fluid Mechanics (IIT Kharagpur)',
+  branch: 'Mechanical',
   groups,
   labs: {
     '01': lazy(() => import('./labs/L01Viscosity')),

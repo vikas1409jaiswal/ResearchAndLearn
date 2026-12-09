@@ -16,6 +16,7 @@ export const groups: Group[] = [
 export const cfg = {
   title: 'Basic Electrical Circuits',
   subtitle: 'NPTEL · Basic Electrical Circuits (IIT Madras)',
+  branch: 'Electrical',
   groups,
   labs: {
     '01': lazy(() => import('./labs/L01Ohm')),

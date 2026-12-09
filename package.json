@@ -6,7 +6,16 @@
     "robotics-lab",
     "fluid-mechanics",
     "basic-electrical-circuits",
-    "digital-electronics"
+    "digital-electronics",
+    "control-systems",
+    "thermodynamics",
+    "strength-of-materials",
+    "electrical-machines",
+    "analog-electronics",
+    "signals-and-systems",
+    "engineering-mechanics",
+    "heat-transfer",
+    "theory-of-machines"
   ],
   "scripts": {
     "build:all": "node tools/build-all.cjs",

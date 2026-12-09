@@ -1,4 +1,55 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research &amp; Learn — B.Tech interactive notes</title>
-<style>body{margin:0;background:#0f141d;color:#e6ecf7;font:16px/1.55 system-ui,sans-serif}main{max-width:980px;margin:0 auto;padding:40px 20px}h1{font-size:32px;margin:0 0 6px}p{color:#9db0d4}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-top:26px}a{display:block;padding:16px;border:1px solid #2b3750;border-radius:12px;background:#171f2d;color:inherit;text-decoration:none}a:hover{border-color:#5b8cff}a b{display:block;font-size:17px}a span{color:#9db0d4;font-size:13.5px}</style></head>
-<body><main><h1>Research &amp; Learn</h1><p>Interactive notes and playgrounds for B.Tech Mechanical, Electrical and Electronics courses, following NPTEL lecture series.</p><div class="grid"><!--CARDS--></div></main></body></html>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research &amp; Learn — B.Tech interactive notes</title>
+<style>
+:root{--bg:#0f141d;--panel:#171f2d;--line:#2b3750;--ink:#e6ecf7;--muted:#9db0d4;--accent:#5b8cff}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+main{max-width:1100px;margin:0 auto;padding:44px 20px 80px}
+h1{font-size:34px;margin:0 0 6px;letter-spacing:-.5px}p.sub{color:var(--muted);margin:0 0 22px;max-width:720px}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
+.bar button,.bar input{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
+.bar button{cursor:pointer}.bar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.bar input{min-width:220px;border-radius:10px}
+h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:30px 0 10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+a.card,div.card{display:block;padding:16px 16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;text-decoration:none;position:relative}
+a.card:hover{border-color:var(--accent);transform:translateY(-1px)}
+.card b{display:block;font-size:17px;margin-bottom:2px}.card span{color:var(--muted);font-size:13.5px;display:block}
+.pill{display:inline-block;margin-top:10px;font-size:11.5px;padding:2px 9px;border-radius:999px;background:#22304b;color:#9bb7ff}
+.soon{opacity:.5}.soon .pill{background:#2a2f3a;color:#9aa3b5}
+.mech{border-top:3px solid #ff9f43}.elec{border-top:3px solid #5b8cff}.eln{border-top:3px solid #3ddc84}
+</style></head>
+<body><main>
+<h1>Research &amp; Learn</h1>
+<p class="sub">Interactive notes, playgrounds, worked derivations and quizzes for B.Tech Mechanical, Electrical and Electronics engineering — following NPTEL lecture series. Every topic has something you can drag.</p>
+<div class="bar" id="bar"></div>
+<div id="out"></div>
+<script>
+const COURSES = /*COURSES*/[]
+const PLANNED = [
+ ['Mechanical','Engineering Mechanics','Statics, friction, dynamics'],['Mechanical','Strength of Materials','Stress, beams, torsion, columns'],['Mechanical','Theory of Machines','Mechanisms, gears, vibrations'],['Mechanical','Machine Design','Fasteners, shafts, bearings'],['Mechanical','Manufacturing Processes','Casting, forming, machining'],['Mechanical','IC Engines & Refrigeration','Cycles and performance'],
+ ['Electrical','Electrical Machines','Transformers, DC and induction machines'],['Electrical','Power Systems','Transmission lines, load flow, faults'],['Electrical','Power Electronics','Rectifiers, choppers, inverters'],['Electrical','Electromagnetic Fields','Fields, waves, transmission lines'],
+ ['Electronics','Analog Electronics','Diodes, BJT/MOSFET, amplifiers'],['Electronics','Signals & Systems','Fourier, Laplace, sampling'],['Electronics','Communication Systems','AM/FM, digital modulation'],['Electronics','Microprocessors','Architecture and assembly']]
+const BR = {Mechanical:'mech',Electrical:'elec',Electronics:'eln'}
+let branch='All', q=''
+const done = new Set(COURSES.map(c=>c.title.toLowerCase()))
+function render(){
+  const bar=document.getElementById('bar');bar.innerHTML=''
+  for(const b of ['All','Mechanical','Electrical','Electronics']){const x=document.createElement('button');x.textContent=b;x.className=b===branch?'on':'';x.onclick=()=>{branch=b;render()};bar.appendChild(x)}
+  const s=document.createElement('input');s.placeholder='Search courses…';s.value=q;s.oninput=e=>{q=e.target.value;renderList()};bar.appendChild(s)
+  renderList(); if(document.activeElement!==s&&q)s.focus()
+}
+function renderList(){
+  const out=document.getElementById('out');out.innerHTML=''
+  const ok=(b,t,s)=>(branch==='All'||b===branch)&&(t+' '+s).toLowerCase().includes(q.toLowerCase())
+  for(const b of ['Mechanical','Electrical','Electronics']){
+    const live=COURSES.filter(c=>c.branch===b&&ok(b,c.title,c.sub)), soon=PLANNED.filter(p=>p[0]===b&&!done.has(p[1].toLowerCase())&&ok(b,p[1],p[2]))
+    if(!live.length&&!soon.length)continue
+    out.insertAdjacentHTML('beforeend',`<h2>${b} engineering</h2>`)
+    const g=document.createElement('div');g.className='grid'
+    g.innerHTML=live.map(c=>`<a class="card ${BR[b]}" href="./${c.slug}/"><b>${c.title}</b><span>${c.sub}</span><i class="pill">${c.lessons} pages · playgrounds</i></a>`).join('')+soon.map(p=>`<div class="card soon ${BR[b]}"><b>${p[1]}</b><span>${p[2]}</span><i class="pill">coming soon</i></div>`).join('')
+    out.appendChild(g)
+  }
+}
+render()
+</script>
+</main></body></html>
