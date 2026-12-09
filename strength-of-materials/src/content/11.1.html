@@ -1,0 +1,18 @@
+
+<h2>1. Procedure</h2>
+<ol><li>Find internal forces and moments at the critical section ($P,M,V,T$).</li>
+<li>Superpose stresses at the critical point: $\sigma_x=\dfrac PA+\dfrac{Mc}I$, $\tau_{xy}=\dfrac{Tc}J$ (plus transverse shear if significant).</li>
+<li>Draw Mohr's circle: $\sigma_{1,2}=\dfrac{\sigma_x}{2}\pm\sqrt{\left(\dfrac{\sigma_x}2\right)^2+\tau_{xy}^2}$, $\tau_{max}=\sqrt{(\sigma_x/2)^2+\tau_{xy}^2}$.</li>
+<li>Check against a yield criterion.</li></ol>
+<h2>2. Yield criteria (ductile)</h2>
+<p>Tresca (max shear): $\max(|\sigma_1-\sigma_2|,|\sigma_1|,|\sigma_2|)\le\sigma_y/n$. von Mises (distortion energy): $\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}\le\sigma_y/n$. For pure shear: Tresca $\tau_y=\sigma_y/2$, von Mises $\tau_y=\sigma_y/\sqrt3=0.577\sigma_y$.</p>
+<h3>Try this</h3>
+<ol><li>Set $M=P=0$ (pure torsion) and compare the two safety factors: von Mises is 15 % higher.</li>
+<li>Pure bending ($T=P=0$): the two criteria agree exactly.</li>
+<li>Add torque to an already highly bent shaft: watch $\sigma_1$ rise and $\sigma_2$ become negative.</li></ol>
+<details><summary>Check yourself · when do Tresca and von Mises coincide?</summary>For uniaxial stress ($\sigma_2=0$) and for equal biaxial tension ($\sigma_1=\sigma_2$) both reduce to $\sigma_1=\sigma_y$. They differ most in pure shear ($\sigma_1=-\sigma_2$), by about 15 %.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Mohr circle for σx, τxy</summary><p>The two stress states on perpendicular faces are $(\sigma_x,\tau_{xy})$ and $(0,-\tau_{xy})$ (for $\sigma_y=0$). The circle through them has centre $\sigma_x/2$ on the $\sigma$ axis and radius $\sqrt{(\sigma_x/2)^2+\tau_{xy}^2}$.</p></details>
+<details class="deriv"><summary>Derivation · von Mises in terms of σ and τ</summary><p>For $\sigma_y=0$: $\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=(\sigma_1+\sigma_2)^2-3\sigma_1\sigma_2=\sigma_x^2+3\tau_{xy}^2$ since $\sigma_1+\sigma_2=\sigma_x$ and $\sigma_1\sigma_2=-\tau_{xy}^2$. Hence $\sigma_{vM}=\sqrt{\sigma_x^2+3\tau_{xy}^2}$.</p></details>

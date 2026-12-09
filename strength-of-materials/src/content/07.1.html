@@ -1,0 +1,16 @@
+
+<h2>1. Method (always the same four steps)</h2>
+<ol><li>Equilibrium: $P_s+P_c=P$.</li><li>Compatibility: both parts elongate by the same $\delta$.</li><li>Force–deformation: $\delta_i=\dfrac{P_iL}{A_iE_i}+\alpha_i\Delta T\,L$.</li><li>Solve the simultaneous equations.</li></ol>
+<p>Result for a steel core in a copper tube:</p>
+$$ P_s=\frac{P/(A_cE_c)+(\alpha_c-\alpha_s)\Delta T}{1/(A_sE_s)+1/(A_cE_c)},\qquad P_c=P-P_s. $$
+<p>Without a load ($P=0$) a temperature change still causes stresses: $\sigma=-E\alpha\Delta T$ for a fully restrained bar.</p>
+<h3>Try this</h3>
+<ol><li>At $\Delta T=0$ the load splits in proportion to $AE$: a stiffer or larger part takes more.</li>
+<li>Set $P=0$, $\Delta T=+50$: copper (larger $\alpha$) is compressed, steel stretched.</li>
+<li>Make $A_c$ much larger than $A_s$: the copper dominates the deformation.</li></ol>
+<details><summary>Check yourself · why is the force in each part not simply $P/2$?</summary>Equal elongation requires the stiffer part to carry more force; only equal $AE$ gives equal sharing.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Load sharing</summary><p>$\delta=\dfrac{P_sL}{A_sE_s}=\dfrac{P_cL}{A_cE_c}$ gives $P_s:P_c=A_sE_s:A_cE_c$, so $P_s=P\dfrac{A_sE_s}{A_sE_s+A_cE_c}$.</p></details>
+<details class="deriv"><summary>Derivation · Thermal term</summary><p>Free thermal expansion is $\delta_T=\alpha\Delta T\,L$ and produces no stress. Stress arises only from the part of the thermal expansion that is prevented: $\sigma=E(\varepsilon_{total}-\alpha\Delta T)$.</p></details>

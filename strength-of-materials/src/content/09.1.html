@@ -1,0 +1,16 @@
+
+<h2>1. Elastic bending</h2>
+$$ \sigma=-\frac{My}{I},\qquad \sigma_{max}=\frac{Mc}{I}=\frac MS,\qquad S=\frac Ic,\qquad \frac1\rho=\frac M{EI}. $$
+<p>$I=\int y^2dA$. Rectangle: $bh^3/12$; circle: $\pi d^4/64$. $I$ is large when area is far from the neutral axis, which is why I-beams are efficient.</p>
+<h2>2. Beyond yield</h2>
+<p>When $M>M_y=\sigma_yS$ the outer fibres yield and an elastic core remains; the limit moment (plastic hinge) is $M_p=\sigma_yZ$ with $Z=\int|y|\,dA$. The <b>shape factor</b> $f=M_p/M_y=Z/S$: rectangle 1.5, circle $16/3\pi\approx1.70$, rolled I-beams 1.1–1.2. A rectangle with elastic core $y_Y$: $M=\tfrac32M_y\!\left(1-\tfrac13\tfrac{y_Y^2}{c^2}\right)$.</p>
+<h3>Try this</h3>
+<ol><li>Compare the rectangle and I-beam at the same $M$: much lower $\sigma_{max}$ for the I-beam.</li>
+<li>Raise $M$ above $M_y$: the stress plot flattens at $\sigma_y$ and an elastic core remains.</li>
+<li>Read the shape factor for the three sections.</li></ol>
+<details><summary>Check yourself · why does the neutral axis pass through the centroid?</summary>Pure bending gives zero net axial force: $\int\sigma\,dA=-\dfrac ME\!\int y\,dA=0$ only if $y$ is measured from the centroid.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Flexure formula</summary><p>Strain varies linearly: $\varepsilon=-y/\rho$. Hooke: $\sigma=-Ey/\rho$. Moment equilibrium $M=-\int y\sigma\,dA=\dfrac E\rho\int y^2dA=\dfrac{EI}\rho$. Hence $\sigma=-My/I$ and $1/\rho=M/EI$.</p></details>
+<details class="deriv"><summary>Derivation · Plastic moment of a rectangle</summary><p>Fully plastic stress $\pm\sigma_y$ over the depth: $M_p=2\sigma_y\,b\int_0^{h/2}y\,dy=\sigma_y\dfrac{bh^2}4$. Elastic limit $M_y=\sigma_y\dfrac{bh^2}6$. Ratio $=1.5$.</p></details>

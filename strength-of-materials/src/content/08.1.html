@@ -1,0 +1,15 @@
+
+<h2>1. Elastic torsion formulas</h2>
+$$ \tau=\frac{T\rho}{J},\quad \tau_{max}=\frac{Tc}J,\quad \varphi=\frac{TL}{GJ},\quad J_{solid}=\frac{\pi D^4}{32},\quad J_{hollow}=\frac{\pi(D^4-d^4)}{32}. $$
+<p>Power transmitted: $P=T\omega=2\pi nT/60$ ($n$ in rpm). For a design stress $\tau_{all}$: solid $D=\left(\dfrac{16T}{\pi\tau_{all}}\right)^{1/3}$.</p>
+<p>Assumptions: circular section, plane sections remain plane, linear elastic ($\tau\le\tau_y$), uniform torque.</p>
+<h3>Try this</h3>
+<ol><li>Make the shaft hollow ($d/D=0.7$): the peak stress rises only slightly but the weight falls by about half.</li>
+<li>Double $D$: $\tau_{max}$ falls 8-fold and $\varphi$ falls 16-fold.</li>
+<li>Raise the speed at the same torque: more power, no change in stress.</li></ol>
+<details><summary>Check yourself · why is a thin tube efficient in torsion?</summary>Stress is highest at the outer radius, and the material there has the largest lever arm; the core adds little to $J$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Shear strain distribution</summary><p>In a shaft of length $L$ twisted through $\varphi$, the arc length at radius $\rho$ is $\rho\varphi=\gamma L$, so $\gamma=\rho\varphi/L$. Hooke's law $\tau=G\gamma$ gives $\tau=G\rho\varphi/L$, linear in $\rho$.</p></details>
+<details class="deriv"><summary>Derivation · Torque–stress relation</summary><p>Moment of the shear stresses: $T=\int\rho\tau\,dA=\dfrac{G\varphi}{L}\int\rho^2dA=\dfrac{G\varphi}LJ$. Eliminate $G\varphi/L$ using $\tau/\rho$: $\tau=T\rho/J$ and $\varphi=TL/GJ$.</p></details>

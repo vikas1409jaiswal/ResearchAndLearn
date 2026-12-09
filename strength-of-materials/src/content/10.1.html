@@ -1,0 +1,15 @@
+
+<h2>1. Shear formula</h2>
+$$ \tau=\frac{VQ}{Ib},\qquad Q=\int_{y}^{c}y'\,dA'=\bar y'A'. $$
+<p>$Q$ is the first moment, about the neutral axis, of the area beyond the cut; $b$ is the width at the cut. $\tau=0$ at the free surfaces and is largest near the neutral axis.</p>
+<table><tr><th>section</th><th>$\tau_{max}$</th></tr><tr><td>rectangle</td><td>$\dfrac{3V}{2A}$</td></tr><tr><td>circle</td><td>$\dfrac{4V}{3A}$</td></tr><tr><td>I-beam</td><td>$\approx V/A_{web}$ (web carries ≈ 90–95 % of $V$)</td></tr></table>
+<h3>Try this</h3>
+<ol><li>Rectangle: confirm $\tau_{max}/\tau_{avg}=1.5$.</li>
+<li>I-beam: note the sudden jump of $\tau$ at the flange–web junction because $b$ changes.</li>
+<li>Thicken the web: the maximum shear falls sharply, flanges barely matter.</li></ol>
+<details><summary>Check yourself · why is shear usually ignored for long slender beams?</summary>$\sigma\propto M\propto VL$ while $\tau\propto V$; for $L\gg h$ the bending stress is much larger.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Shear formula from bending stress</summary><p>Take a slice $dx$ and the part of the cross-section above level $y$. The unbalanced axial force from bending stresses on its two faces is $dF=\dfrac{dM\,Q}{I}$. Equate to the shear force on the cut $\tau b\,dx$: $\tau=\dfrac{(dM/dx)Q}{Ib}=\dfrac{VQ}{Ib}$.</p></details>
+<details class="deriv"><summary>Derivation · Rectangle</summary><p>$Q=b\left(\dfrac{h^2}4-y^2\right)\dfrac12$, so $\tau=\dfrac{V}{2I}\left(\dfrac{h^2}4-y^2\right)$, a parabola with $\tau_{max}=\dfrac{Vh^2}{8I}=\dfrac{3V}{2bh}$.</p></details>

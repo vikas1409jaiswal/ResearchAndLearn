@@ -1,0 +1,19 @@
+
+<h2>1. Quantities</h2>
+$$ \sigma=\frac PA,\qquad \varepsilon=\frac{\delta}{L},\qquad \sigma=E\varepsilon\ \text{(Hooke)},\qquad \nu=-\frac{\varepsilon_{lat}}{\varepsilon_{axial}},\qquad \delta=\frac{PL}{AE}. $$
+<h2>2. Regions of the curve</h2>
+<ul><li><b>Elastic:</b> linear to the proportional limit; the slope is $E$. Fully recoverable.</li>
+<li><b>Yield:</b> $\sigma_y$; permanent deformation begins (for steel often a plateau; otherwise use the 0.2 % offset).</li>
+<li><b>Strain hardening</b> up to the ultimate strength $\sigma_u$, then <b>necking</b>: engineering stress falls.</li>
+<li><b>Unloading</b> from a plastic state follows a line of slope $E$, leaving a permanent set $\varepsilon_p=\varepsilon-\sigma/E$.</li></ul>
+<p>Ductility is the strain (or area reduction) at fracture; toughness is the area under the curve. Allowable stress design: $\sigma_{all}=\sigma_y/n$ (or $\sigma_u/n$) with factor of safety $n$.</p>
+<h3>Try this</h3>
+<ol><li>Move the strain slider past yield and read the permanent set shown.</li>
+<li>Raise $E$: only the initial slope changes, not the strengths.</li>
+<li>Reduce $\sigma_u-\sigma_y$: the material hardens less and necks earlier.</li></ol>
+<details><summary>Check yourself · why does the curve fall after $\sigma_u$?</summary>Engineering stress divides by the original area; once necking starts the true area shrinks faster than the load rises, so $P$ and $P/A_0$ fall even though true stress still grows.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Elongation of an axially loaded bar</summary><p>$\sigma=P/A$, $\varepsilon=\sigma/E=P/AE$ and $\delta=\varepsilon L=PL/AE$. For varying load or area, sum: $\delta=\sum P_iL_i/A_iE_i$ or integrate $\int P\,dx/AE$.</p></details>
+<details class="deriv"><summary>Derivation · Permanent set</summary><p>Unloading is elastic, so the stress drops by $\sigma$ along a line of slope $E$. The recovered strain is $\sigma/E$; what remains is $\varepsilon_p=\varepsilon-\sigma/E$.</p></details>

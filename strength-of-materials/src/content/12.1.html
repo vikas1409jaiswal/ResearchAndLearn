@@ -1,0 +1,18 @@
+
+<h2>1. Strain energy</h2>
+<p>Axial: $U=\dfrac{P^2L}{2AE}$; torsion: $U=\dfrac{T^2L}{2GJ}$; bending: $U=\displaystyle\int\dfrac{M^2}{2EI}dx$. Strain energy density at uniaxial stress: $u=\sigma^2/2E$.</p>
+<h2>2. Castigliano's theorem</h2>
+$$ \delta_i=\frac{\partial U}{\partial P_i},\qquad \theta_i=\frac{\partial U}{\partial M_i}. $$
+<p>Cantilever, end load: $U=\dfrac{P^2L^3}{6EI}\Rightarrow\delta=\dfrac{PL^3}{3EI}$.</p>
+<h2>3. Impact</h2>
+<p>A weight $W$ falling through height $h$ onto a structure of static deflection $\delta_{st}$ gives $\delta_{max}=\delta_{st}\left(1+\sqrt{1+2h/\delta_{st}}\right)$. A suddenly applied load ($h=0$) doubles the static values.</p>
+<h3>Try this</h3>
+<ol><li>Set $h=0$: the impact factor is 2.</li>
+<li>Make the beam more flexible (smaller $EI$): $\delta_{st}$ rises, so $h/\delta_{st}$ and the impact factor <em>fall</em>. A more flexible member absorbs the same impact with a lower dynamic-to-static ratio.</li>
+<li>Check $U=\tfrac12P\delta$ in the readout.</li></ol>
+<details><summary>Check yourself · why isn't $U=P\delta$?</summary>The load grows from 0 to $P$ as the deflection grows, so the work is the area of a triangle, $\tfrac12P\delta$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Castigliano for the cantilever</summary><p>$M=P(L-x)$, $U=\int_0^L\dfrac{P^2(L-x)^2}{2EI}dx=\dfrac{P^2L^3}{6EI}$. $\delta=\partial U/\partial P=\dfrac{PL^3}{3EI}$.</p></details>
+<details class="deriv"><summary>Derivation · Impact factor</summary><p>Energy balance: $W(h+\delta)=\tfrac12K\delta^2$ with $K=W/\delta_{st}$. So $\delta^2-2\delta_{st}\delta-2\delta_sth=0$, giving $\delta=\delta_{st}\pm\sqrt{\delta_{st}^2+2\delta_sth}$ and the positive root above.</p></details>
