@@ -1,0 +1,16 @@
+
+<h2>1. Geometry</h2>
+<p>For a spur gear with $N$ teeth and module $m$ (mm per tooth): pitch radius $r=mN/2$, addendum $a=m$, base radius $r_b=r\cos\phi$. Two meshing gears have centre distance $C=r_1+r_2$ and velocity ratio $\omega_1/\omega_2=N_2/N_1=r_{b2}/r_{b1}$, independent of $C$ — a property of the involute.</p>
+<p>The <b>contact ratio</b> is the length of the line of action divided by the base pitch $p_b=\pi m\cos\phi$:</p>
+$$ CR=\frac{\sqrt{r_{a1}^2-r_{b1}^2}+\sqrt{r_{a2}^2-r_{b2}^2}-C\sin\phi}{p_b}\ge1.2\ \text{(rule of thumb)}. $$
+<p>A full-depth pinion cut by a rack is undercut below $N_{min}=2/\sin^2\phi$ (17 teeth at $20^\circ$, 32 at $14.5^\circ$).</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($N_1=20$, $N_2=40$, $20^\circ$, $m=2$): $C=60$ mm, $CR=1.64$.</li>
+<li>Reduce the pinion to 12 teeth: $CR$ falls and you are below $N_{min}=17.1$ — the tooth is undercut at the root.</li>
+<li>Raise $\phi$ to $25^\circ$: $N_{min}$ drops to 11.2, but $CR$ is smaller.</li></ol>
+<details><summary>Check yourself · why does a larger module not change CR?</summary>$CR$ is dimensionless: radii and $p_b$ all scale with $m$, so it depends only on tooth numbers and $\phi$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Constant velocity ratio of the involute</summary><p>Contact always lies on the common tangent to the two base circles (the line of action), which cuts the line of centres at a fixed pitch point $P$. The ratio of angular velocities equals the inverse ratio of $O_1P$ to $O_2P$, and by similar triangles that equals $r_{b2}/r_{b1}$ — fixed by the base circles alone.</p></details>
+<details class="deriv"><summary>Derivation · Undercut limit</summary><p>The rack addendum line (height $m$) must end before the point where it crosses the base circle on the line of action. At the pitch circle that requires $m\le r\sin^2\phi$, i.e. $N\ge2/\sin^2\phi$.</p></details>

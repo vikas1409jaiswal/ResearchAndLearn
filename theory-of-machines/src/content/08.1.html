@@ -1,0 +1,17 @@
+
+<h2>1. Instant centre method</h2>
+<p>For the four-bar $O_2ABO_4$, the coupler’s instant centre $I_{24}$ (where the extension of the crank and rocker lines meet) has the same velocity as seen from links 2 and 4:</p>
+$$ \frac{\omega_4}{\omega_2}=\frac{O_2I_{24}}{O_4I_{24}}\quad(\text{same sign if }I_{24}\text{ is outside the pivots}). $$
+<p>The <b>transmission angle</b> $\mu$ between the coupler and the rocker (with $D$ the length of the diagonal $O_4A$)</p>
+$$ \cos\mu=\frac{c^2+d^2-D^2}{2cd} $$
+<p>should stay between about $40^\circ$ and $140^\circ$. When $\mu$ goes to $0$ or $180^\circ$ the mechanism locks (toggle) and the velocity ratio goes to zero.</p>
+<h3>Try this</h3>
+<ol><li>Defaults (100, 40, 80, 70): a crank-rocker. Sweep $\theta_2$ and watch $\omega_4/\omega_2$ change sign (rocker reverses).</li>
+<li>Make the crank 80 mm: the linkage no longer closes for all angles and the plots break — a non-Grashof, rocker-rocker.</li>
+<li>Keep an eye on $\mu$: the worst point is at the extreme positions.</li></ol>
+<details><summary>Check yourself · what does $\omega_4/\omega_2=0$ mean?</summary>The rocker is at an extreme position (dead point): the output stops, even though the crank still turns.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Instant centre of the coupler</summary><p>Points $A$ and $B$ on the coupler move perpendicular to $O_2A$ and $O_4B$. $I_{24}$ is on both lines. Then $v_A=\omega_2\,O_2A$ and $v_B=\omega_4\,O_4B$, and with the coupler rotating about $I_{24}$, $v_A/v_B=AI/BI$; using the similar triangles one finds the pivot-distance ratio above.</p></details>
+<details class="deriv"><summary>Derivation · Transmission angle</summary><p>The cosine rule on triangle $ABO_4$ with sides $c$, $d$ and diagonal $D=|O_4A|$ gives $D^2=c^2+d^2-2cd\cos\mu$.</p></details>

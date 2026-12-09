@@ -1,0 +1,15 @@
+
+<h2>1. Equilibrium</h2>
+<p>For a Porter governor with equal arms of length $l$ pivoted on the axis, ball mass $m$, sleeve mass $M$:</p>
+$$ \omega^2=\frac{(m+M)\,g}{m\,h},\qquad h=l\cos\alpha. $$
+<p>With $M=0$ this is the Watt governor $\omega^2=g/h$, so $h=g/\omega^2$: at 60 rpm $h=0.25$ m, at 300 rpm only 10 mm — useless at high speed.</p>
+<p><b>Sensitiveness</b> $=\dfrac{N_2-N_1}{N_{mean}}$ (smaller means a more sensitive governor). The Porter governor gives a larger height change for a given speed change.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($m=2$, $M=10$, $l=250$, $\alpha=40^\circ$): $h=250\cos40^\circ=192$ mm, $\omega^2=12(9.81)/(2\cdot0.192)=307$, so $N\approx167$ rpm.</li>
+<li>Set $M=0$ (Watt): $\omega^2=g/h$ and the speed drops to about 68 rpm; the heavier the sleeve, the faster the governor runs.</li>
+<li>Raise the arm angle toward 70°: $h$ falls and $N$ rises steeply.</li></ol>
+<details><summary>Check yourself · why use a central load?</summary>The factor $(m+M)/m$ raises the operating speed for the same height without increasing the size of the governor.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Equilibrium of the ball</summary><p>Take moments about the instantaneous centre of a ball: centrifugal force $m\omega^2r$ with $r=h\tan\alpha$ and moment arm $h$ against the weight $mg$ and half the sleeve load $Mg/2$ (two arms), arm $r$ each, with equal arm angles. Dividing by $\tan\alpha$: $m\omega^2h=(m+M)g$.</p></details>

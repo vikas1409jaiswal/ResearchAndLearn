@@ -1,0 +1,14 @@
+
+<h2>1. Condition</h2>
+<p>A mass $m$ at radius $r$ and angle $\theta$ rotating at $\omega$ exerts a centrifugal force $mr\omega^2$ along its radius. For a set of masses in <em>one plane</em> the shaft is statically balanced if</p>
+$$ \sum m_ir_i\cos\theta_i=0,\qquad \sum m_ir_i\sin\theta_i=0, $$
+<p>i.e. the vector polygon of the $m_ir_i$ closes. Otherwise the balancing mass has $m_br_b=\sqrt{S_x^2+S_y^2}$ at $\theta_b=\operatorname{atan2}(-S_y,-S_x)$. If the masses lie in different planes, the couples about a reference plane $\sum m_ir_il_i$ must also vanish (dynamic balance).</p>
+<h3>Try this</h3>
+<ol><li>Defaults: the three vectors do not close; the red arrow is the balancing $mr$.</li>
+<li>Set $m_1=m_2=m_3$ with angles $0^\circ,120^\circ,240^\circ$: the polygon is an equilateral triangle, already balanced.</li>
+<li>The force on the bearing is $\omega^2\times$ the residual: at 3000 rpm ($314$ rad/s) a 100 kg·mm residual is $9.9$ kN.</li></ol>
+<details><summary>Check yourself · what is the unit of $mr$ and the force?</summary>$100\ \text{kg·mm}=0.1$ kg·m, and $F=0.1\times314^2=9{,}870$ N, about 9.9 kN.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Why the polygon</summary><p>Each force is $mr\omega^2$ in the direction $\theta$. The sum is zero if and only if $\sum m_ir_i\,e^{j\theta_i}=0$, since $\omega^2$ is common. Placing the vectors head to tail draws that sum.</p></details>

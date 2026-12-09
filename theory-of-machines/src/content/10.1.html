@@ -1,0 +1,16 @@
+
+<h2>1. Design equation</h2>
+<p>With engine torque $T(\theta)$ above and below the load torque $T_m$, the net work between the two extreme speeds is $\Delta E=\int(T-T_m)\,d\theta$ (the largest area between crossings of the torque curve and the mean). Then</p>
+$$ \Delta E=\tfrac12I(\omega_{max}^2-\omega_{min}^2)=I\omega^2C_s,\qquad C_s=\frac{\omega_{max}-\omega_{min}}{\omega}. $$
+$$ I=\frac{\Delta E}{C_s\,\omega^2}. $$
+<p>Typical $C_s$: 0.002 for generators, 0.01–0.05 for engines, 0.2 for crushers.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $\Delta E=800$ J; at 1000 rpm ($\omega=104.7$) $I_{req}(C_s=0.02)=3.65$ kg·m² — the flywheel I=2 gives $C_s\approx0.037$.</li>
+<li>Double the speed: the required $I$ falls to a quarter.</li>
+<li>Increase $K$ (more pulsating torque): $\Delta E$ and $C_s$ rise proportionally.</li></ol>
+<details><summary>Check yourself · why mount the flywheel on the high-speed shaft?</summary>$I\propto1/\omega^2$: the same energy storage needs a much smaller flywheel on a faster shaft.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Energy–speed relation</summary><p>$I\omega\,d\omega=(T-T_m)\,d\theta$, so $\tfrac12I\,d(\omega^2)=(T-T_m)d\theta$ and $\Delta E=\tfrac12I(\omega_{max}^2-\omega_{min}^2)=\tfrac12I(\omega_{max}+\omega_{min})(\omega_{max}-\omega_{min})=I\omega_{mean}^2C_s$.</p></details>
+<details class="deriv"><summary>Derivation · Energy swing for $T=T_m(1+K\sin\theta)$</summary><p>The excess torque $T_mK\sin\theta$ is positive from $0$ to $\pi$: $\Delta E=\int_0^\pi T_mK\sin\theta\,d\theta=2KT_m$.</p></details>

@@ -1,0 +1,18 @@
+
+<h2>1. Rise programs</h2>
+<p>With $x=\theta/\beta$ over a rise $h$ at cam speed $\omega$:</p>
+<table><tr><th>program</th><th>$s/h$</th><th>$C_v$</th><th>$C_a$</th></tr>
+<tr><td>SHM</td><td>$\tfrac12(1-\cos\pi x)$</td><td>1.57</td><td>4.93</td></tr>
+<tr><td>cycloidal</td><td>$x-\dfrac{\sin2\pi x}{2\pi}$</td><td>2.00</td><td>6.28</td></tr>
+<tr><td>parabolic</td><td>$2x^2$ then $1-2(1-x)^2$</td><td>2.00</td><td>4.00</td></tr></table>
+$$ v_{max}=C_v\frac{h\omega}{\beta},\qquad a_{max}=C_a\frac{h\omega^2}{\beta^2}. $$
+<p>The follower inertia force $F=ma$, so a gentle acceleration gives low loads; but sudden jumps in acceleration (infinite jerk) excite vibration. Cycloidal motion has a smooth acceleration that starts and ends at zero.</p>
+<h3>Try this</h3>
+<ol><li>20 mm rise, $\beta=90^\circ$, 600 rpm: cycloidal peak acceleration $=6.28\cdot0.02\cdot62.8^2/(1.571)^2\approx200$ m/s².</li>
+<li>Halve $\beta$: all accelerations quadruple.</li>
+<li>Look at the parabolic acceleration plot: a rectangle with sudden steps.</li></ol>
+<details><summary>Check yourself · why is $a\propto N^2$?</summary>Angles are fixed per cam revolution; time scales as $1/N$, and acceleration has units of $\text{length}/\text{time}^2$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Cycloidal motion</summary><p>Choose $s''$ proportional to $\sin2\pi x$ so that it starts and ends at zero: $s''=C\sin2\pi x$. Integrate twice with $s'(0)=s(0)=0$ and $s(1)=h$: $s=h(x-\sin2\pi x/2\pi)$, giving $s'=h(1-\cos2\pi x)$ and $s''=2\pi h\sin2\pi x$ per unit $\beta^{-1}$, $\beta^{-2}$.</p></details>

@@ -1,0 +1,14 @@
+
+<h2>1. Transmissibility</h2>
+<p>For a machine of mass $m$ on an isolator of stiffness $k$ and damping ratio $\zeta$, with $r=\omega/\omega_n$:</p>
+$$ TR=\frac{F_T}{F_0}=\frac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}. $$
+<p>$TR>1$ for $r<\sqrt2$ (amplification), $TR=1$ at $r=\sqrt2$, and $TR<1$ for $r>\sqrt2$ (isolation). For small damping and large $r$, $TR\approx1/(r^2-1)$. The static deflection $\delta_{st}=mg/k$ gives $\omega_n=\sqrt{g/\delta_{st}}$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $\omega_n=\sqrt{200{,}000/200}=31.6$ rad/s (302 rpm); running at 1500 rpm gives $r=4.97$ and $TR\approx0.05$: 1000 N becomes about 60 N.</li>
+<li>Stiffen the mount to 1000 kN/m: $r$ falls, $TR$ increases.</li>
+<li>Set the speed so $r\approx1$: the transmitted force is large, limited only by $\zeta$.</li></ol>
+<details><summary>Check yourself · does more damping always help?</summary>No: it cuts the resonant peak but raises $TR$ above $r=\sqrt2$ (the $2\zeta r$ term in the numerator).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Force transmitted through spring and damper</summary><p>Steady response amplitude $X=\dfrac{F_0/k}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$. The force in spring and damper has amplitudes $kX$ and $c\omega X$ at $90^\circ$ to each other: $F_T=X\sqrt{k^2+(c\omega)^2}=kX\sqrt{1+(2\zeta r)^2}$. Divide by $F_0$.</p></details>
