@@ -19,7 +19,7 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `theory-of-machines/` | Kinematics of Machines & Vibrations | slider-crank, four-bar/Grashof, epicyclic gears, SDOF vibration, involute gears & contact ratio, four-bar velocity ratio, cam motion programs, flywheel, balancing, governors, gyroscopic couple, vibration isolation |
 | `machine-design/` | Design of Machine Elements (IIT KGP) | fatigue/Goodman, helical springs, shaft design, failure theories, stress concentration, rolling bearings, Lewis gear stress, eccentric welds, clutches, flat belts, Petroff journal bearing, column buckling |
 | `manufacturing-processes/` | Manufacturing Processes | Merchant cutting, Taylor tool life/economics, casting solidification, deep drawing, rolling, wire drawing, forging, weld heat input/HAZ, injection moulding cooling, milling, process capability |
-| `ic-engines-refrigeration/` | IC Engines, Refrigeration & AC | engine performance/Willans, air refrigeration, psychrometrics |
+| `ic-engines-refrigeration/` | IC Engines, Refrigeration & AC | engine performance/Willans, air refrigeration, psychrometrics, fuel–air stoichiometry, air-standard cycles, gas exchange/volumetric efficiency, SI combustion & MBT, knock (Livengood–Wu), NOx & catalyst, Woschni heat transfer, friction, turbocharging |
 | `power-systems/` | Power System Analysis | transmission line ABCD/Ferranti, swing equation & equal area, power-factor correction |
 | `power-electronics/` | Power Electronics | controlled rectifier, buck/boost/buck-boost simulation, PWM inverter harmonics |
 | `electromagnetics/` | Electromagnetic Field Theory | point-charge fields, transmission-line reflection/VSWR, skin effect |

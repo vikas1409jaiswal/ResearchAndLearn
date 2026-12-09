@@ -1,0 +1,14 @@
+
+<h2>1. Autoignition criterion</h2>
+<p>The unburned mixture ahead of the flame is compressed: $T_u$ and $p$ rise. The ignition delay at constant conditions (Douaud–Eyzat, $p$ in atm, $T$ in K):</p>
+$$ \tau=17.68\Big(\frac{ON}{100}\Big)^{3.402}p^{-1.7}\,e^{3800/T}\ \text{ms}. $$
+<p>With variable conditions, auto-ignition occurs when $\displaystyle\int_0^t\frac{dt'}{\tau(t')}=1$ (Livengood–Wu). The flame consumes the end gas before this happens in a non-knocking cycle.</p>
+<h3>Try this</h3>
+<ol><li>Raise $r$ and watch the integral at the end of the burn: knock is flagged when it first reaches 1 — the limiting $r$ depends on octane, spark advance and speed.</li>
+<li>Raise the octane number: the curve drops.</li>
+<li>Increase speed: less time, so lower integral: knock is mostly a low-speed, high-load problem.</li></ol>
+<details><summary>Check yourself · why does retarding the spark stop knock?</summary>The end gas pressure and temperature are lower in the later, lower-pressure combustion, so $\tau$ is longer.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Why the integral</summary><p>If conditions were constant, ignition occurs at $t=\tau$, i.e. $t/\tau=1$. Livengood and Wu generalised: the fraction of the “pre-reaction” completed at each instant accumulates as $dt/\tau$.</p></details>

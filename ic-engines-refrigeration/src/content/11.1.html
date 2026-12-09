@@ -1,0 +1,13 @@
+
+<h2>1. Convective coefficient</h2>
+$$ h=3.26\,B^{-0.2}p^{0.8}T^{-0.55}w^{0.8}\ \ (\text{W/m}^2\text{K};\ B\ \text{m},\ p\ \text{kPa},\ T\ \text{K}),\qquad w=2.28\,\bar S_p\ (\text{compression and expansion}). $$
+<p>The instantaneous heat flux is $q=h(T_g-T_w)$; wall area includes the head, the piston crown and the exposed liner ($\pi B\,x$). The combustion term in $w$ (proportional to the pressure rise above motoring) is ignored here. The heat loss is typically 15–25 % of the fuel energy; this reduces efficiency and increases the thermal load on piston and valves.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: read $h_{max}$ and its crank angle from the readout; it occurs just after TDC.</li>
+<li>Double the speed: $h$ rises (as $\bar S_p^{0.8}$), but the time per cycle falls, so the fractional loss drops.</li>
+<li>Cool the wall: the loss increases slightly.</li></ol>
+<details><summary>Check yourself · why is heat loss fraction higher at low speed?</summary>The time available for heat transfer per cycle is longer, while the heat release is the same.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Dimensional form</summary><p>Woschni’s correlation is a turbulent forced convection form $Nu=C\,Re^{0.8}$ with $Re=\rho wB/\mu$ and $\rho\propto p/T$, $\mu\propto T^{0.75}$, $k\propto T^{0.75}$. Substituting gives $h\propto B^{-0.2}p^{0.8}w^{0.8}T^{-0.55}$: the $T^{-0.55}$ combines the density ($\propto1/T$) and the property exponents.</p></details>

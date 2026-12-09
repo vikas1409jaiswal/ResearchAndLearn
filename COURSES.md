@@ -19,7 +19,7 @@ One course per folder in this repo, each paired with one well-regarded English t
 | 13 | Kinematics of Machines & Vibrations (`theory-of-machines/`) | NPTEL | ✅ *Theory of Machines and Mechanisms* — Shigley & Uicker |
 | 14 | Design of Machine Elements (`machine-design/`) | IIT KGP | ✅ *Shigley's Mechanical Engineering Design* — Richard G. Budynas & J. Keith Nisbett |
 | 15 | Manufacturing Processes (`manufacturing-processes/`) | NPTEL | ✅ *Fundamentals of Modern Manufacturing* — Mikell P. Groover |
-| 16 | IC Engines, Refrigeration & AC (`ic-engines-refrigeration/`) | NPTEL | *Internal Combustion Engine Fundamentals* — John B. Heywood |
+| 16 | IC Engines, Refrigeration & AC (`ic-engines-refrigeration/`) | NPTEL | ✅ *Internal Combustion Engine Fundamentals* — John B. Heywood |
 | 17 | Power System Analysis (`power-systems/`) | NPTEL | *Power System Analysis and Design* — J. Duncan Glover, Mulukutla Sarma & Thomas Overbye |
 | 18 | Power Electronics (`power-electronics/`) | NPTEL | *Power Electronics: Converters, Applications, and Design* — Mohan, Undeland & Robbins |
 | 19 | Electromagnetic Field Theory (`electromagnetics/`) | NPTEL | *Engineering Electromagnetics* — William H. Hayt Jr. & John A. Buck |

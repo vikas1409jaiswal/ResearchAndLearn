@@ -1,0 +1,16 @@
+
+<h2>1. Burn rate and cylinder pressure</h2>
+<p>The mass fraction burned follows the Wiebe function</p>
+$$ x_b=1-\exp\Big[-a\Big(\frac{\theta-\theta_s}{\Delta\theta}\Big)^{m+1}\Big],\qquad a=5,\ m=2. $$
+<p>For a single zone of ideal gas with ratio of specific heats $\gamma$, the first law gives</p>
+$$ V\,dp=(\gamma-1)\,dQ-\gamma\,p\,dV. $$
+<p>The indicated work $W=\oint p\,dV$, with $IMEP=W/V_d$. For maximum torque (MBT) the burn is centred about 8–10° after TDC and the peak pressure occurs at about 15° after TDC.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($r=10$, 20° BTDC, 50° burn): read $p_{max}$ and the angle of the peak.</li>
+<li>Retard the spark to 5°: the peak falls and moves later, IMEP drops.</li>
+<li>Advance to 45°: the peak is before TDC and IMEP also falls — the optimum is in between.</li></ol>
+<details><summary>Check yourself · why is MBT, not maximum pressure, the optimum?</summary>Net work depends on the whole pressure–volume history; a high peak early in the compression stroke does negative work.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · First law for the closed cycle</summary><p>$dU=\delta Q-p\,dV$ with $U=\dfrac{pV}{\gamma-1}$ gives $\dfrac{d(pV)}{\gamma-1}=\delta Q-p\,dV$. Expanding $d(pV)=V\,dp+p\,dV$: $V\,dp=(\gamma-1)\delta Q-\gamma p\,dV$.</p></details>

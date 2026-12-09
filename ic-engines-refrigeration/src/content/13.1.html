@@ -1,0 +1,13 @@
+
+<h2>1. Compressor and intercooler</h2>
+$$ T_2=T_1\Big[1+\frac{\pi_c^{(\gamma-1)/\gamma}-1}{\eta_c}\Big],\qquad T_3=T_2-\varepsilon_{ic}(T_2-T_1),\qquad \frac{\rho_3}{\rho_1}=\frac{p_3}{p_1}\frac{T_1}{T_3}. $$
+<p>The engine’s air mass flow per cycle (and so its power at the same $\eta_f$, $F/A$) is proportional to the charge density. Intercooling raises density and lowers the knock tendency. In a turbocharger the turbine, driven by the exhaust, supplies the compressor work: $\dot m_c c_p(T_2-T_1)=\eta_m\dot m_tc_p(T_{t,in}-T_{t,out})$; the exhaust back pressure is higher than the boost for a small turbine.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($\pi_c=2$, $\eta_c=0.72$, $\varepsilon=0.7$): $T_2=391$ K, $T_3=327$ K, density ratio $\approx1.8$.</li>
+<li>Set $\varepsilon=0$: the density ratio falls to about 1.5.</li>
+<li>Increase $\pi_c$ to 3: compressor outlet reaches about 450 K; intercooling is essential.</li></ol>
+<details><summary>Check yourself · why does a better compressor efficiency help power?</summary>Lower outlet temperature gives a higher density at the same pressure ratio.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Compressor outlet temperature</summary><p>Isentropic: $T_{2s}=T_1\pi_c^{(\gamma-1)/\gamma}$. The real work is $c_p(T_{2s}-T_1)/\eta_c$, so $T_2-T_1=(T_{2s}-T_1)/\eta_c$.</p></details>
