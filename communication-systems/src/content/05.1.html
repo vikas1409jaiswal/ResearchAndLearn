@@ -1,0 +1,14 @@
+
+<h2>1. The sampling theorem</h2>
+<p>A signal $g(t)$ with no frequency components above $W$ is determined by its samples spaced $T_s\le 1/2W$. Ideal sampling by an impulse train gives</p>
+$$ G_\delta(f)=f_s\sum_{n=-\infty}^{\infty}G(f-nf_s), $$
+<p>copies of the spectrum at multiples of $f_s$. They do not overlap if $f_s\ge2W$ and an ideal low-pass filter then recovers $g(t)$. If $f_s<2W$ the copies overlap: a tone at $f$ appears at $|f-kf_s|$ (aliasing).</p>
+<h3>Try this</h3>
+<ol><li>Defaults: 1500 Hz sampled at 2000 Hz: it appears at 500 Hz.</li>
+<li>Raise $f_s$ to 3000 Hz: no aliasing, the apparent frequency is 1500 Hz.</li>
+<li>At $f=f_s$ the tone appears at 0 Hz (dc): you see a constant.</li></ol>
+<details><summary>Check yourself · a 3.4 kHz speech band is sampled at 8 kHz. Is there a guard band?</summary>Yes: Nyquist is 6.8 kHz, so 1.2 kHz is left for a practical (non-ideal) anti-alias filter.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Spectrum of the sampled signal</summary><p>The impulse train $\sum\delta(t-nT_s)$ has Fourier series $\tfrac1{T_s}\sum_ke^{j2\pi kf_st}$. Multiplying by $g(t)$ shifts $G(f)$ to $kf_s$ for every $k$, so $G_\delta(f)=f_s\sum_kG(f-kf_s)$.</p></details>

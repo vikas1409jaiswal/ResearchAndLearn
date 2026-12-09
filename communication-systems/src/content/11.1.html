@@ -1,0 +1,13 @@
+
+<h2>1. Definitions</h2>
+$$ H=-\sum_ip_i\log_2p_i,\qquad H_b(p)=-p\log_2p-(1-p)\log_2(1-p),\qquad C_{BSC}=1-H_b(p). $$
+<p>Source coding theorem: the average code length $\bar L\ge H$, and a Huffman code gets $\bar L<H+1$. Mutual information $I(X;Y)=H(Y)-H(Y|X)$; capacity is its maximum over the input distribution.</p>
+<h3>Try this</h3>
+<ol><li>$p=0.5$: $H=1$ bit and the BSC capacity is 0.</li>
+<li>$p=0.11$: $H_b=0.5$, capacity 0.5 bit per use.</li>
+<li>Very small $p$: capacity close to 1.</li></ol>
+<details><summary>Check yourself · four equally likely symbols have entropy?</summary>$\log_24=2$ bits.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · BSC capacity</summary><p>For input distribution $P(X=1)=q$ and flip probability $p$: $H(Y|X)=H_b(p)$ for any $q$. $H(Y)\le1$, with equality at $q=\tfrac12$ (the output is then uniform). So $C=\max I=1-H_b(p)$.</p></details>

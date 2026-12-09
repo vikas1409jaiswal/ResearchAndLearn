@@ -1,0 +1,14 @@
+
+<h2>1. Hamming codes</h2>
+<p>$(n,k)=(2^m-1,\,2^m-1-m)$, $d_{min}=3$, so one error per block is corrected ($t=\lfloor(d_{min}-1)/2\rfloor$). Syndrome decoding: the $m$-bit syndrome $\mathbf s=\mathbf r H^T$ is the column of $H$ at the error position. Rate $R=k/n$. With coded bits of energy $RE_b$:</p>
+$$ p=Q\big(\sqrt{2RE_b/N_0}\big),\qquad P_b\approx\frac1n\sum_{j=2}^{n}j\binom njp^j(1-p)^{n-j}. $$
+<p>The coding gain is the reduction in $E_b/N_0$ needed for a given BER. Convolutional (Viterbi) and iterative codes are far stronger.</p>
+<h3>Try this</h3>
+<ol><li>(7,4) at 7 dB: the uncoded BER is $7.7\times10^{-4}$ and the coded one about $4\times10^{-4}$; the gain at $10^{-5}$ is a fraction of a dB.</li>
+<li>Lower $E_b/N_0$ to 2 dB: the coded curve is worse; coding loses at low SNR.</li>
+<li>Larger $m$ (higher rate) generally gives more gain at high SNR.</li></ol>
+<details><summary>Check yourself · (7,4) rate and number of check bits?</summary>$R=4/7=0.571$, 3 parity bits.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Syndrome decoding</summary><p>A parity-check matrix $H$ has all non-zero $m$-bit columns. If the received word is $\mathbf r=\mathbf c+\mathbf e$ with a single error at position $i$, then $\mathbf rH^T=\mathbf eH^T=\mathbf h_i$ (the $i$th column), which identifies $i$ uniquely, so the error is corrected.</p></details>

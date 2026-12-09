@@ -12,6 +12,21 @@ const BANK: Q[] = [
   { topic: 'dig', q: 'QPSK compared with BPSK has…', o: ['the same BER vs $E_b/N_0$ but twice the bit rate per bandwidth', 'half the bit rate', 'a lower BER', 'a larger bandwidth'], a: 0, why: 'Two orthogonal BPSK streams on I and Q.' },
   { topic: 'dig', q: 'Increasing the constellation size at fixed energy…', o: ['increases bits/symbol but also errors', 'reduces errors', 'reduces bandwidth need only', 'does nothing'], a: 0, why: 'Points get closer together.' },
   { topic: 'dig', q: 'The Q-function gives…', o: ['the tail probability of a standard Gaussian', 'the quality factor', 'the signal power', 'the noise bandwidth'], a: 0, why: '$Q(x)=P(Z>x)$.' },
+  { topic: 'samp', q: 'The minimum sampling rate for a signal bandlimited to $W$ is…', o: ['$2W$', '$W$', '$W/2$', '$4W$'], a: 0, why: 'Nyquist rate.' },
+  { topic: 'samp', q: 'A 3 kHz tone sampled at 4 kHz appears at…', o: ['1 kHz', '3 kHz', '4 kHz', '0 Hz'], a: 0, why: '$|3-4|=1$ kHz.' },
+  { topic: 'samp', q: 'Each extra bit in a uniform PCM quantiser increases SQNR by about…', o: ['6 dB', '3 dB', '12 dB', '1 dB'], a: 0, why: '$6.02n$.' },
+  { topic: 'samp', q: 'Companding is used to…', o: ['keep SQNR nearly constant over signal levels', 'reduce sampling rate', 'remove aliasing', 'increase bandwidth'], a: 0, why: '$\\mu$-law / A-law.' },
+  { topic: 'analog', q: 'A constant phase error $\\phi$ in a DSB-SC product detector scales the output by…', o: ['$\\cos\\phi$', '$\\sin\\phi$', '$\\cos^2\\phi$', 'nothing'], a: 0, why: 'Zero at quadrature.' },
+  { topic: 'analog', q: 'The figure of merit of single-tone AM at $\\mu=1$ is…', o: ['1/3', '1', '3/2', '1/2'], a: 0, why: '$\\mu^2/(2+\\mu^2)$.' },
+  { topic: 'analog', q: 'The FM threshold effect is…', o: ['collapse of output SNR below a CNR of about 10 dB', 'a bandwidth limit', 'a phase error', 'a quantisation effect'], a: 0, why: 'Click noise.' },
+  { topic: 'analog', q: 'FM output SNR for a tone, relative to the reference, is…', o: ['$\\tfrac32\\beta^2$', '$\\beta$', '$2\\beta$', '$\\tfrac12\\beta^2$'], a: 0, why: 'Wideband gain.' },
+  { topic: 'pulse', q: 'A raised-cosine pulse with roll-off $\\alpha$ has bandwidth…', o: ['$(1+\\alpha)R_s/2$', '$R_s/2$', '$(1+\\alpha)R_s$', '$\\alpha R_s$'], a: 0, why: 'Zero ISI at symbol instants.' },
+  { topic: 'pulse', q: 'As $B\\to\\infty$ the minimum $E_b/N_0$ tends to…', o: ['$-1.59$ dB', '0 dB', '3 dB', '$-\\infty$'], a: 0, why: '$\\ln 2$.' },
+  { topic: 'pulse', q: 'The capacity of a BSC with crossover 0.5 is…', o: ['0', '1', '0.5', '2'], a: 0, why: '$1-H(0.5)=0$.' },
+  { topic: 'pulse', q: 'Entropy of four equally likely symbols is…', o: ['2 bits', '4 bits', '1 bit', '0.25 bit'], a: 0, why: '$\\log_24$.' },
+  { topic: 'code', q: 'A Hamming code (any $m$) corrects…', o: ['one error per block', 'two errors per block', 'no errors', 'burst errors'], a: 0, why: '$d_{min}=3$.' },
+  { topic: 'code', q: 'Direct-sequence processing gain is…', o: ['$R_c/R_b$', '$R_b/R_c$', '$R_c-R_b$', '$R_cR_b$'], a: 0, why: 'Chip rate over bit rate.' },
+  { topic: 'code', q: 'Spread spectrum helps against a narrowband jammer because…', o: ['despreading spreads the jammer’s power', 'it raises transmit power', 'it removes noise', 'it shortens the symbol'], a: 0, why: 'Only $R_b/R_c$ of it falls in band.' },
 ]
-const TOPICS = [['am', 'AM', '01'], ['fm', 'FM', '02'], ['dig', 'Digital modulation', '03']].map(([id, name, lesson]) => ({ id, name, lesson }))
+const TOPICS = [['am', 'AM', '01'], ['fm', 'FM', '02'], ['dig', 'Digital modulation', '03'], ['samp', 'Sampling & PCM', '05'], ['analog', 'Analogue noise', '07'], ['pulse', 'Pulses & capacity', '09'], ['code', 'Coding & spreading', '12']].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() { return <><Quiz course="communication-systems" bank={BANK} n={8} /><h3>Your mastery</h3><ProgressPanel course="communication-systems" topics={TOPICS} /></> }

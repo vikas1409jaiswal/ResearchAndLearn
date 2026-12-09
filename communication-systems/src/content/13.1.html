@@ -1,0 +1,13 @@
+
+<h2>1. Processing gain and jamming margin</h2>
+$$ G_p=\frac{T_b}{T_c}=\frac{R_c}{R_b},\qquad \Big(\frac{J}{S}\Big)_{max}=G_p-\Big(\frac{E_b}{N_0}\Big)_{req}-L_{sys}\ \ [\text{dB}]. $$
+<p>A PN sequence of period $N$ chips has good autocorrelation ($1$ at zero shift, $-1/N$ elsewhere); maximal-length (m-) sequences are generated with an $m$-stage shift register, $N=2^m-1$. Applications: CDMA, GPS (C/A code of 1023 chips at 1.023 Mchip/s), anti-jamming, low probability of intercept.</p>
+<h3>Try this</h3>
+<ol><li>Defaults (10 kbit/s, 10 Mchip/s): $G_p=30$ dB; with $(E_b/N_0)_{req}=10$ dB the jamming margin is 20 dB.</li>
+<li>Reduce the chip rate to 100 kchip/s: $G_p=10$ dB, no margin left.</li>
+<li>Raise J/S above the margin: the link falls under the required line.</li></ol>
+<details><summary>Check yourself · a 127-chip m-sequence per bit has $G_p$?</summary>$10\log_{10}127=21$ dB.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Despreading a narrowband jammer</summary><p>The receiver multiplies by the PN code $c(t)$ ($c^2=1$). The signal $d(t)c(t)\to d(t)$ returns to bandwidth $R_b$. A jammer $j(t)$ becomes $j(t)c(t)$, whose power is unchanged but is spread over $R_c$; the portion inside the data filter $R_b$ is a fraction $R_b/R_c$ of it. Hence $E_b/I_0=G_p\,S/J$.</p></details>

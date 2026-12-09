@@ -1,0 +1,14 @@
+
+<h2>1. Zero ISI</h2>
+<p>With pulse $h(t)$ and sampling times $nT$, ISI is absent if $h(nT)=\delta_{n0}$, equivalently $\sum_kH(f-k/T)=T$. The minimum bandwidth is $1/2T$ (sinc pulse). The raised-cosine family is</p>
+$$ h(t)=\operatorname{sinc}\!\Big(\frac tT\Big)\frac{\cos(\pi\alpha t/T)}{1-(2\alpha t/T)^2},\qquad B=\frac{1+\alpha}{2T}. $$
+<p>The tails fall as $1/t^3$. The maximum binary rate in bandwidth $B$ is $R_b=2B/(1+\alpha)$.</p>
+<h3>Try this</h3>
+<ol><li>$\alpha=0$: the sinc, with oscillating tails.</li>
+<li>$\alpha=1$: bandwidth $R_s$ but the tail is tiny (≈ 0 beyond 2$T$).</li>
+<li>Default (10 kbaud, $\alpha=0.35$): $B=6.75$ kHz.</li></ol>
+<details><summary>Check yourself · 3 kHz channel with $\alpha=0.5$, maximum binary rate?</summary>$2\times3000/1.5=4$ kbit/s.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Nyquist condition in frequency</summary><p>Sampling $h(t)$ at $nT$ gives a spectrum $\tfrac1T\sum_kH(f-k/T)$. For $h(nT)=\delta_{n0}$ the sampled spectrum must be constant ($=1$), i.e. $\sum_kH(f-k/T)=T$. The raised-cosine roll-off is odd-symmetric about $1/2T$, so adjacent copies add to a constant.</p></details>

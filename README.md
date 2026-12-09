@@ -23,7 +23,7 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `power-systems/` | Power System Analysis | transmission line ABCD/Ferranti, swing equation & equal area, power-factor correction, per-unit, symmetrical components, unsymmetrical faults, PV nose curve, economic dispatch, load–frequency control, transformer efficiency, SIL/series compensation |
 | `power-electronics/` | Power Electronics | controlled rectifier, buck/boost/buck-boost simulation, PWM inverter harmonics, diode bridge with capacitor filter, 3-phase thyristor rectifier with overlap, DCM, flyback/forward, switch loss & thermal, series-resonant converter, 3-phase PWM modulation, boost PFC, dc motor drive |
 | `electromagnetics/` | Electromagnetic Field Theory | point-charge fields, transmission-line reflection/VSWR, skin effect, Gauss’s law, layered dielectrics, Laplace relaxation, Helmholtz coils, magnetic circuits, Faraday’s law, lossy plane waves, Fresnel/Brewster, waveguide cutoff, dipole antennas & Friis |
-| `communication-systems/` | Analog & Digital Communication | AM, FM Bessel spectrum, constellations & BER |
+| `communication-systems/` | Analog & Digital Communication | AM, FM Bessel spectrum, constellations & BER, sampling/aliasing, PCM, coherent detection, noise performance & FM threshold, raised-cosine pulses, Shannon capacity, entropy/BSC, Hamming codes, DSSS |
 | `microprocessors/` | Microprocessors & Microcontrollers | single-step 8-bit CPU, address decoding, timers |
 | `shared/` | shared kit: lab shell (3D + 2D), sliders with hover definitions, quiz/progress, drawing helpers | — |
 

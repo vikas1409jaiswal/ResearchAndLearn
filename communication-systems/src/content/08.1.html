@@ -1,0 +1,17 @@
+
+<h2>1. Output SNR relative to the reference</h2>
+<p>Let $\text{SNR}_{ref}=P_{tx}/N_0W$ (channel SNR with the message band $W$ and white noise $N_0/2$).</p>
+<table><tr><th>System</th><th>$\text{SNR}_o/\text{SNR}_{ref}$</th><th>Bandwidth</th></tr>
+<tr><td>DSB-SC, SSB (coherent)</td><td>$1$</td><td>$2W$ / $W$</td></tr>
+<tr><td>AM, envelope detector (large CNR), single tone</td><td>$\dfrac{\mu^2}{2+\mu^2}$</td><td>$2W$</td></tr>
+<tr><td>FM, single tone</td><td>$\tfrac32\beta^2$</td><td>$2(\beta+1)W$</td></tr></table>
+<p>The FM gain needs a carrier-to-noise ratio $A_c^2/(2B_TN_0)\gtrsim10$ dB at the discriminator; below that, click noise appears (threshold effect). Pre-emphasis and de-emphasis improve the audio SNR further.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($\mu=1$, $\beta=5$): AM $-4.8$ dB, FM $+15.7$ dB relative to DSB-SC.</li>
+<li>Reduce the channel SNR below about 21 dB with $\beta=5$: the FM line leaves its straight path (threshold).</li>
+<li>Increase $\beta$: the gain rises but so does the threshold SNR.</li></ol>
+<details><summary>Check yourself · AM with $\mu=0.3$?</summary>$0.09/2.09=0.043$ (−13.7 dB): most of the power sits in the carrier.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · FM figure of merit (tone)</summary><p>Above threshold the discriminator output noise has PSD $\propto f^2N_0/A_c^2$ over $|f|\le W$, giving noise power $\tfrac{2N_0W^3}{3A_c^2}$. Signal power with $\Delta f=\beta W$: $\tfrac12\Delta f^2$ per unit (for the unit-amplitude tone), so $\text{SNR}_o=\tfrac{\Delta f^2/2}{2N_0W^3/3A_c^2}=\tfrac{3A_c^2\beta^2}{4N_0W}=\tfrac32\beta^2\cdot\tfrac{A_c^2/2}{N_0W}$.</p></details>

@@ -1,0 +1,14 @@
+
+<h2>1. Capacity</h2>
+$$ C=B\log_2\!\Big(1+\frac{S}{N_0B}\Big),\qquad \frac{E_b}{N_0}\ge\frac{2^{C/B}-1}{C/B}\to\ln2=-1.59\text{ dB}\ (B\to\infty). $$
+<p>Wideband limit: $C_\infty=\tfrac{S}{N_0}\log_2e$. Rates below $C$ can be achieved with arbitrarily small error by suitable coding; above $C$ they cannot.</p>
+<h3>Try this</h3>
+<ol><li>Defaults (100 kHz, 20 dB): $C=666$ kbit/s, $6.66$ bit/s/Hz, minimum $E_b/N_0=11.8$ dB.</li>
+<li>Lower the SNR to 0 dB: 1 bit/s/Hz.</li>
+<li>Take SNR to $-5$ dB: the efficiency tends toward the Eb/N0 asymptote of $-1.59$ dB.</li></ol>
+<details><summary>Check yourself · telephone line 3.1 kHz, 30 dB SNR?</summary>$C=3100\log_2(1001)=30.9$ kbit/s.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Capacity of the AWGN channel</summary><p>A signal of power $S$ in bandwidth $B$ with noise $N_0B$ has $2B$ independent samples per second. Each carries $\tfrac12\log_2(1+S/N_0B)$ bits (Gaussian input maximises the mutual information $\tfrac12\log(1+\text{SNR})$). Total: $B\log_2(1+S/N_0B)$.</p></details>
+<details class="deriv"><summary>Derivation · The −1.59 dB limit</summary><p>$S=E_bR_b$ and at the limit $R_b=C$. With $\eta=C/B$: $\eta=\log_2(1+\eta E_b/N_0)\Rightarrow E_b/N_0=(2^\eta-1)/\eta$. As $\eta\to0$, $(2^\eta-1)/\eta\to\ln2$.</p></details>

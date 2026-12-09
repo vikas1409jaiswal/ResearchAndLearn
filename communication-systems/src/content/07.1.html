@@ -1,0 +1,14 @@
+
+<h2>1. Product detector</h2>
+<p>Multiply $s(t)=A_cm(t)\cos\omega_ct$ by $\cos(\omega_ct+\phi)$ and low-pass filter:</p>
+$$ v_o(t)=\tfrac12A_cm(t)\cos\phi. $$
+<p>A frequency error $\Delta f$ replaces $\phi$ by $2\pi\Delta f\,t$: the output is multiplied by $\cos(2\pi\Delta f t)$. For SSB the output becomes $\tfrac14A_c[m(t)\cos\phi\mp\hat m(t)\sin\phi]$ with $\hat m$ the Hilbert transform. Carrier recovery: Costas loop (DSB-SC) or squaring loop.</p>
+<h3>Try this</h3>
+<ol><li>$\phi=30^\circ$: amplitude $0.87$ (−1.25 dB).</li>
+<li>$\phi=60^\circ$: half amplitude; $\phi=90^\circ$: nothing.</li>
+<li>Set $\Delta f=2$ Hz: the output envelope pulsates at 2 Hz.</li></ol>
+<details><summary>Check yourself · why can an envelope detector demodulate AM with no synchronisation?</summary>It recovers $|A_c(1+\mu m)|$, which does not depend on the carrier phase: the large carrier carries its own reference.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Product detector</summary><p>$\cos\omega_ct\cos(\omega_ct+\phi)=\tfrac12[\cos\phi+\cos(2\omega_ct+\phi)]$. The second term is removed by the low-pass filter, leaving $\tfrac12\cos\phi$ times the message.</p></details>

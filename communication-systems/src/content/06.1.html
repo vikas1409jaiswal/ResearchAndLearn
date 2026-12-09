@@ -1,0 +1,14 @@
+
+<h2>1. Uniform quantiser</h2>
+<p>With $L=2^n$ levels over $\pm m_{max}$, step $\Delta=2m_{max}/L$ and error uniform on $[-\Delta/2,\Delta/2]$:</p>
+$$ \sigma_q^2=\frac{\Delta^2}{12},\qquad \text{SQNR}=\frac{P}{\Delta^2/12}. $$
+<p>For a full-scale sine: $\text{SQNR}=\tfrac32 L^2=6.02n+1.76$ dB. A signal of relative amplitude $A$ loses $20\log_{10}A$. The bit rate is $R_b=nf_s$ and the (baseband) bandwidth at least $R_b/2$. Companding ($\mu$-law, A-law) compresses the signal before a uniform quantiser and expands it afterwards, so SQNR is nearly level independent.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $n=4$ gives $25.8$ dB; $n=8$ gives $49.9$ dB (compare with telephony: 8 bits, 8 kHz, 64 kbit/s).</li>
+<li>Halve the amplitude: SQNR drops by 6 dB.</li>
+<li>The measured value matches the formula except at very small $n$.</li></ol>
+<details><summary>Check yourself · bits needed for 90 dB SQNR?</summary>$n\ge(90-1.76)/6.02=14.7$, so 15 bits (CD audio uses 16).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Quantisation noise power</summary><p>The error $e$ is uniform on $[-\Delta/2,\Delta/2]$ with density $1/\Delta$: $E[e^2]=\tfrac1\Delta\int_{-\Delta/2}^{\Delta/2}e^2de=\Delta^2/12$. For a sine of amplitude $m_{max}=L\Delta/2$, $P=m_{max}^2/2=L^2\Delta^2/8$, so $\text{SQNR}=\tfrac{L^2\Delta^2/8}{\Delta^2/12}=\tfrac32L^2$.</p></details>
