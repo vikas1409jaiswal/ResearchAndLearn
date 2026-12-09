@@ -1,0 +1,15 @@
+
+<h2>1. Theory</h2>
+<p>The stator mmf $F\cos\omega t\cos\theta$ is the sum of two travelling waves: $\tfrac F2\cos(\omega t-\theta)+\tfrac F2\cos(\omega t+\theta)$. The rotor, spinning at slip $s$ w.r.t. the forward wave, sees slip $2-s$ with respect to the backward one. In the equivalent circuit each field has half the magnetising and rotor impedance.</p>
+$$ \tau_{net}=\tau_f-\tau_b=\frac{I_1^2}{\omega_s}\big(R_f-R_b\big). $$
+<p>At standstill $s=1$, $R_f=R_b$, so $\tau_{start}=0$. The motor continues in either direction if given a push. Starting aids: split-phase (auxiliary winding with higher $R/X$), capacitor-start, capacitor-run, shaded-pole.</p>
+<h3>Try this</h3>
+<ol><li>Read $T_{start}$ in the readout: it is zero.</li>
+<li>Find where the net curve crosses zero near synchronous speed.</li>
+<li>Read $T_{max}$ and its speed: just below synchronous speed, where the forward torque peaks.</li></ol>
+<details><summary>Check yourself · why does the motor hum?</summary>The two revolving fields beat to give a torque pulsating at twice supply frequency.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Pulsating field as two rotating fields</summary><p>$\cos\omega t\cos\theta=\tfrac12[\cos(\omega t-\theta)+\cos(\omega t+\theta)]$.</p></details>
+<details class="deriv"><summary>Derivation · Slip with respect to the backward field</summary><p>Backward field speed $-n_s$; rotor speed $n=(1-s)n_s$. Slip $=\dfrac{-n_s-n}{-n_s}=\dfrac{n_s+(1-s)n_s}{n_s}=2-s$.</p></details>

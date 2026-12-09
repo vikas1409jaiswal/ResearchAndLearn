@@ -1,0 +1,15 @@
+
+<h2>1. Magnetisation curve</h2>
+<p>$E_A=K\phi\omega$. At constant speed, $E_A$ versus field current $I_F$ is the magnetisation curve: it starts at a small residual voltage $E_{res}$ and saturates. Another speed scales the curve linearly.</p>
+<h2>2. Build-up</h2>
+<p>The shunt field has $V_t=R_FI_F$ (line through origin). A loop: residual $E\to I_F\to\phi\to E$. The field equation $L_F\dfrac{di_F}{dt}=E_A(i_F)-R_Fi_F$ grows until the two curves cross. Conditions: (1) residual flux, (2) correct polarity of the field winding, (3) $R_F<R_{crit}$ (slope of the curve at the origin).</p>
+<h3>Try this</h3>
+<ol><li>Slowly increase $R_f$ until the build-up fails: that's $R_{crit}$.</li>
+<li>Lower the speed: $R_{crit}$ falls and the final voltage falls.</li>
+<li>Reduce $R_f$ to raise the final voltage until saturation flattens the benefit.</li></ol>
+<details><summary>Check yourself · what if the generator has lost residual magnetism?</summary>"Flash" the field with a battery for a moment to restore it.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Build-up equation</summary><p>Field loop: $v=E_A(i)-R_Fi=L_F\,di/dt$. Near the origin $E_A\approx E_{res}+ki$, so $\dot i=\dfrac{E_{res}+(k-R_F)i}{L_F}$: growth if $R_F<k$, i.e. below the critical resistance.</p></details>
+<details class="deriv"><summary>Derivation · Speed dependence</summary><p>$E_A\propto\omega$ at fixed $I_F$; the curve scales vertically, so its initial slope $k\propto n$ and $R_{crit}\propto n$.</p></details>

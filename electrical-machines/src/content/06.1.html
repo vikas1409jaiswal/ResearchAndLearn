@@ -1,0 +1,17 @@
+
+<h2>1. Ampère's law and the circuit analogy</h2>
+$$ \oint\vec H\cdot d\vec l=NI=\mathcal F,\qquad \Phi=BA,\qquad \mathcal R=\frac{l}{\mu A},\qquad \mathcal F=\Phi\mathcal R. $$
+<table><tr><th>electric</th><th>magnetic</th></tr><tr><td>voltage $V$</td><td>mmf $\mathcal F=NI$</td></tr><tr><td>current $I$</td><td>flux $\Phi$</td></tr><tr><td>resistance $R$</td><td>reluctance $\mathcal R$</td></tr></table>
+<p>For a core with air gap: $NI=H_cl_c+H_gg$ with $H_g=B/\mu_0$. Inductance $L=N^2/\mathcal R=N\Phi/I$.</p>
+<h2>2. Saturation</h2>
+<p>$\mu=B/H$ is not constant: the B–H curve flattens above the knee (about 1.5–1.8 T for silicon steel). Then $\mathcal R_{core}$ rises and the flux no longer grows in proportion to current. Hysteresis and eddy currents cause the core loss.</p>
+<h3>Try this</h3>
+<ol><li>Set the gap to 0: the load line is almost vertical and the iron saturates at modest $I$.</li>
+<li>Add a 1 mm gap: B is much lower at the same current, and nearly proportional to $I$ — the gap linearises the circuit.</li>
+<li>Look at $\mathcal R_{gap}$ vs $\mathcal R_{core}$: even 1 mm of air dominates unsaturated iron.</li></ol>
+<details><summary>Check yourself · why do machines use small air gaps?</summary>The gap needs most of the mmf; keeping it small minimises the field current required to establish a given flux.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Reluctance of a uniform path</summary><p>$\Phi=BA=\mu HA=\mu A\dfrac{\mathcal F}{l}$ so $\mathcal F=\Phi\dfrac l{\mu A}=\Phi\mathcal R$.</p></details>
+<details class="deriv"><summary>Derivation · Inductance</summary><p>Flux linkage $\lambda=N\Phi=N\dfrac{NI}{\mathcal R}=\dfrac{N^2}{\mathcal R}I$, so $L=\lambda/I=N^2/\mathcal R$.</p></details>

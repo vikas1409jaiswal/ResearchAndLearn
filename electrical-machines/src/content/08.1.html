@@ -1,0 +1,15 @@
+
+<h2>1. Three phases, three axes</h2>
+<p>Three windings displaced $120^\circ$ in space, carrying $i_a=I_m\sin\omega t$, $i_b=I_m\sin(\omega t-120^\circ)$, $i_c=I_m\sin(\omega t-240^\circ)$. Each produces a sinusoidally distributed mmf along its own axis; the sum is</p>
+$$ B_{net}(\theta,t)=\tfrac32B_{max}\sin(\omega t-\theta), $$
+<p>a field of constant amplitude $\tfrac32B_{max}$ rotating at the electrical angular speed $\omega$. For $P$ poles the mechanical speed is the <b>synchronous speed</b> $n_s=\dfrac{120f}{P}$ rpm. Reversing two phases reverses the rotation.</p>
+<h3>Try this</h3>
+<ol><li>Watch the three coloured arrows pulsate while the yellow resultant keeps a constant length.</li>
+<li>Click "Swap two phases": the resultant reverses.</li>
+<li>Poles 2→4 at 50 Hz: $n_s$ 3000→1500 rpm.</li></ol>
+<details><summary>Check yourself · why 3/2?</summary>Each phase contributes a forward-travelling term of amplitude $B_{max}/2$; the three are identical and add to $3B_{max}/2$, while the three backward-travelling terms cancel.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Net field from three windings</summary><p>$B_a=B\sin\omega t\,\sin\theta$, $B_b=B\sin(\omega t-120^\circ)\sin(\theta-120^\circ)$, $B_c=B\sin(\omega t-240^\circ)\sin(\theta-240^\circ)$. Use $\sin A\sin B=\tfrac12[\cos(A-B)-\cos(A+B)]$. The $\tfrac B2\cos(\omega t-\theta)$ terms are identical for the three phases and add to $\tfrac32B\cos(\omega t-\theta)$; the $\cos(\omega t+\theta)$ terms are spaced $240^\circ$ apart and cancel.</p></details>
+<details class="deriv"><summary>Derivation · Synchronous speed</summary><p>One electrical cycle moves the field by two poles ($360^\circ$ electrical). So $f_e=\dfrac P2f_m$ and $n_s=60f_m=\dfrac{120f_e}P$.</p></details>

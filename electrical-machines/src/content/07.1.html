@@ -1,0 +1,15 @@
+
+<h2>1. Connection</h2>
+<p>The series winding $N_{SE}$ and the common winding $N_C$ are on one core. With $V_H=V_C+V_{SE}$ and $V_L=V_C$: $\dfrac{V_H}{V_L}=\dfrac{N_{SE}+N_C}{N_C}=a$.</p>
+<h2>2. Apparent power advantage</h2>
+$$ \frac{S_{IO}}{S_W}=\frac{N_{SE}+N_C}{N_{SE}}=\frac{a}{a-1}. $$
+<p>The fraction $1/a$ of the power passes by direct conduction; only $1-1/a$ is transformed. The closer $a$ is to 1 the greater the advantage — used for voltage matching (e.g. 230→240 V, motor starting). Disadvantage: no isolation.</p>
+<h3>Try this</h3>
+<ol><li>At $a=2$: advantage 2. Raise $a$ to 8: advantage 1.14, little saving.</li>
+<li>Near $a=1.1$ the windings carry only 9 % of the power.</li>
+<li>Compare $I_{series}=I_H$ and $I_{common}=I_L-I_H$.</li></ol>
+<details><summary>Check yourself · what is the danger of an autotransformer with a large ratio?</summary>If the common winding opens, the load sees almost the full high-side voltage. Also, a ground fault on the high side is not isolated from the low side.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Rating advantage</summary><p>Input/output apparent power $S_{IO}=V_LI_L=V_HI_H$. The series winding carries $I_H$ at voltage $V_{SE}=V_H-V_L$: $S_W=V_{SE}I_H=(V_H-V_L)I_H=S_{IO}\left(1-\dfrac{V_L}{V_H}\right)=S_{IO}\dfrac{a-1}a$.</p></details>

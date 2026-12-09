@@ -1,0 +1,16 @@
+
+<h2>1. Power chain</h2>
+$$ P_{in}\to P_{AG}=P_{in}-P_{SCL}-P_{core}\to P_{conv}=(1-s)P_{AG}\to P_{out}=P_{conv}-P_{F\&W}-P_{stray}. $$
+<p>Rotor copper loss $P_{RCL}=sP_{AG}$. The induced torque $\tau_{ind}=\dfrac{P_{AG}}{\omega_s}=\dfrac{P_{conv}}{\omega_m}$. Efficiency $\eta=P_{out}/P_{in}$.</p>
+<h2>2. Equivalent circuit</h2>
+<p>Per phase: $R_1+jX_1$, then $jX_M$ in parallel with $(R_2/s+jX_2)$. The rotor resistance $R_2/s=R_2+R_2\dfrac{1-s}{s}$ — the second term is the "load resistance" representing converted power.</p>
+<h3>Try this</h3>
+<ol><li>At $s=0.04$: 96 % of $P_{AG}$ becomes mechanical, 4 % rotor heat.</li>
+<li>Raise $R_2$: copper loss at the same slip is greater, efficiency lower.</li>
+<li>Look at power factor: it is low at tiny slip (light load) and rises with slip.</li></ol>
+<details><summary>Check yourself · why can't an induction motor be both efficient and run at high slip?</summary>$P_{RCL}/P_{AG}=s$: the rotor circuit wastes fraction $s$ of the air-gap power, so $\eta\le1-s$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Rotor copper loss</summary><p>$P_{AG}=3I_2^2R_2/s$ (power in $R_2/s$), $P_{RCL}=3I_2^2R_2$. Ratio $P_{RCL}/P_{AG}=s$. $P_{conv}=P_{AG}-P_{RCL}=(1-s)P_{AG}$.</p></details>
+<details class="deriv"><summary>Derivation · Torque</summary><p>$\tau=\dfrac{P_{conv}}{\omega_m}=\dfrac{(1-s)P_{AG}}{(1-s)\omega_s}=\dfrac{P_{AG}}{\omega_s}$.</p></details>

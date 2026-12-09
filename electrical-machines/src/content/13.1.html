@@ -1,0 +1,17 @@
+
+<h2>1. Principle</h2>
+<p>The stator phases are switched on in sequence by a driver. In a variable-reluctance stepper the rotor tooth nearest the energised pole is pulled to alignment, so each pulse advances the rotor one step.</p>
+$$ \theta_{step}=\frac{360^\circ}{m\,N_r},\qquad n=\frac{60\,f\,\theta_{step}}{360^\circ}=\frac{60f}{mN_r}. $$
+<p>Half-stepping (two phases energised alternately with one) halves the step. Microstepping splits it further using proportional currents.</p>
+<h2>2. Dynamics</h2>
+<p>Each step is a second-order response with natural frequency $\omega_n$ and damping $\zeta$; when the step rate is comparable to $\omega_n$ the rotor may lose steps or resonate, so the drive is ramped or damped.</p>
+<h3>Try this</h3>
+<ol><li>$m=4$, $N_r=50$: 1.8°, 200 steps per revolution.</li>
+<li>Raise the step rate to 500 Hz with low damping: the rotor lags and rings.</li>
+<li>Increase $\zeta$: the response becomes smooth.</li></ol>
+<details><summary>Check yourself · why is a stepper called open-loop?</summary>Position is determined by counting pulses; no encoder is needed as long as no steps are lost.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Step angle</summary><p>The rotor tooth pitch is $360^\circ/N_r$. Energising successive phases moves the alignment by $1/m$ of a tooth pitch: $\theta_{step}=\dfrac{360^\circ}{mN_r}$.</p></details>
+<details class="deriv"><summary>Derivation · Step response</summary><p>For $\ddot\theta+2\zeta\omega_n\dot\theta+\omega_n^2\theta=\omega_n^2\theta_{cmd}$ with a unit step: $\theta(t)=1-e^{-\zeta\omega_nt}\Big[\cos\omega_dt+\dfrac\zeta{\sqrt{1-\zeta^2}}\sin\omega_dt\Big]$, $\omega_d=\omega_n\sqrt{1-\zeta^2}$. Successive pulses superpose.</p></details>

@@ -1,0 +1,18 @@
+
+<h2>1. Per-phase equivalent circuit</h2>
+$$ \bar E_A=\bar V_\phi+R_A\bar I_A+jX_S\bar I_A,\qquad E_A=K\phi\omega\ (\text{field current}) . $$
+<p>$X_S$ combines armature-reaction reactance and leakage. Voltage regulation:</p>
+$$ VR=\frac{V_{nl}-V_{fl}}{V_{fl}}\times100\%=\frac{E_A-V_\phi}{V_\phi}\times100\%. $$
+<h2>2. Effect of power factor</h2>
+<ul><li><b>Lagging</b> (inductive load): $E_A>V_\phi$, positive regulation, large droop.</li><li><b>Unity:</b> small positive regulation.</li><li><b>Leading</b> (capacitive): $E_A<V_\phi$ is possible; regulation can be negative.</li></ul>
+<p>Power angle $\delta$ between $\bar E_A$ and $\bar V_\phi$; $P=\dfrac{3V_\phi E_A}{X_S}\sin\delta$ (when $R_A$ is negligible).</p>
+<h3>Try this</h3>
+<ol><li>Rated current at 0.8 lagging: regulation about 60–100 %.</li>
+<li>Slide $\varphi$ negative (leading): $E_A$ falls and regulation goes negative.</li>
+<li>Raise $X_S$: regulation worsens, especially for lagging loads.</li></ol>
+<details><summary>Check yourself · how is terminal voltage kept constant in practice?</summary>An automatic voltage regulator adjusts the field current so $E_A$ follows the load.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Power transferred</summary><p>With $R_A=0$: $I_A\cos\varphi=\dfrac{E_A\sin\delta}{X_S}$ (from the vertical component of $jX_SI_A=E_A-V_\phi$). $P=3V_\phi I_A\cos\varphi=\dfrac{3V_\phi E_A}{X_S}\sin\delta$.</p></details>
+<details class="deriv"><summary>Derivation · Terminal voltage at fixed E_A</summary><p>Phasor equation components: $E_A^2=(V+I(R_A\cos\varphi+X_S\sin\varphi))^2+(I(X_S\cos\varphi-R_A\sin\varphi))^2$. Solve for $V$: $V=-I(R_A\cos\varphi+X_S\sin\varphi)+\sqrt{E_A^2-I^2(X_S\cos\varphi-R_A\sin\varphi)^2}$ — the curves in the lab.</p></details>
