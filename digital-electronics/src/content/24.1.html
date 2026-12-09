@@ -1,0 +1,20 @@
+
+<h2>1. Operation</h2>
+<p>Each stage has a 4-to-1 multiplexer before its D input. Mode inputs $S_1S_0$:</p>
+<table><tr><th>$S_1S_0$</th><th>function</th></tr>
+<tr><td>00</td><td>hold (no change)</td></tr><tr><td>01</td><td>shift right (serial input enters the MSB)</td></tr>
+<tr><td>10</td><td>shift left (serial input enters the LSB)</td></tr><tr><td>11</td><td>parallel load</td></tr></table>
+<h2>2. Uses</h2>
+<ul><li><b>Serial ↔ parallel conversion</b>: shift in $n$ bits, read all $n$ at once (UARTs, SPI).</li>
+<li><b>Arithmetic</b>: shift right = ÷2, shift left = ×2 (unsigned; an arithmetic shift preserves the sign bit).</li>
+<li><b>Sequence generators</b>: ring, Johnson and LFSR counters (lesson 13).</li>
+<li>Datapath register in shift-and-add multipliers (lesson 26).</li></ul>
+<h3>Try this</h3>
+<ol><li>Load a pattern, then shift right 3 times with serial input 0: the value is divided by 8 (integer).</li>
+<li>Shift left with serial input 0 until a 1 falls off the end: overflow of the multiplication by 2.</li>
+<li>Use 'hold' for a few pulses and confirm nothing changes.</li></ol>
+<details><summary>Check yourself · what limits the shift rate?</summary>Every stage samples its neighbour's old value, so the limit is the usual $t_{pd}+t_{mux}+t_{su}$; hold-time violations (clock skew) are the real danger in a long chain.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Why shifting is multiplication</summary><p>An $n$-bit unsigned value $\sum b_i2^i$ shifted left becomes $\sum b_i2^{i+1}=2\sum b_i2^i$, and shifted right (dropping $b_0$) becomes $\lfloor\tfrac12\sum b_i2^i\rfloor$.</p></details>

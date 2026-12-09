@@ -1,0 +1,18 @@
+
+<h2>1. PLA, PAL and ROM</h2>
+<table><tr><th>device</th><th>AND plane</th><th>OR plane</th></tr>
+<tr><td>ROM</td><td>fixed (full decoder, $2^n$ minterms)</td><td>programmable</td></tr>
+<tr><td>PAL</td><td>programmable</td><td>fixed (few products per output)</td></tr>
+<tr><td>PLA</td><td>programmable</td><td>programmable (products can be shared)</td></tr></table>
+<p>A PLA is limited by the number of product terms, not by $2^n$, so minimise first (lesson 18) and share terms between outputs. Size measure: fuses $=P(2n+m)$ for $n$ inputs, $P$ products, $m$ outputs.</p>
+<h2>2. Programming table</h2>
+<p>For each product term list the input literal per column (1, 0 or –) and mark which outputs use it. This is exactly what the lab shows. CPLDs and FPGAs generalise the idea (macrocells, look-up tables).</p>
+<h3>Try this</h3>
+<ol><li>Full adder: count the product terms for S and Cout and how many are shared (none).</li>
+<li>BCD → excess-3 with don't-cares 10–15: fewer products than a ROM's 10 minterms per output.</li>
+<li>Gray → binary: the outputs need more and more XOR-like terms towards the LSB.</li></ol>
+<details><summary>Check yourself · why is a ROM wasteful as logic?</summary>It stores one word per input combination ($2^n$ rows) even though most functions need far fewer product terms, so a PLA of equal functionality is much smaller.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Fuse count</summary><p>The AND plane has $P$ rows × $2n$ columns (true and complemented inputs) and the OR plane $P\times m$ cross-points, so $F=P(2n+m)$.</p></details>

@@ -35,6 +35,18 @@ const BANK: Q[] = [
   { topic: 'memory', q: 'How many 1K×4 chips make a 4K×8 memory?', o: ['8', '4', '2', '16'], a: 0, why: '4 rows (depth) × 2 columns (width), with a 2-to-4 decoder on A11–A10.' },
   { topic: 'conv', q: 'An n-bit successive-approximation ADC takes…', o: ['n clock cycles', '1 clock cycle', '$2^n$ cycles', '$n^2$ cycles'], a: 0, why: 'One binary-search decision per bit.' },
   { topic: 'conv', q: 'Ideal SQNR of an n-bit converter for a full-scale sine:', o: ['$6.02n+1.76$ dB', '$3n$ dB', '$20n$ dB', '$2^n$ dB'], a: 0, why: 'Each extra bit adds about 6 dB.' },
+  { topic: "kmap", q: "In the Quine–McCluskey method two terms combine if they differ in…", o: ["exactly one bit","two bits","no bits","all bits"], a: 0, why: "$xy+xy\\prime=x$: adjacent terms differ in one literal." },
+  { topic: "kmap", q: "An essential prime implicant is one that…", o: ["covers a minterm no other prime covers","has the most literals","covers don't-cares only","is always the largest"], a: 0, why: "It must be in every minimal cover." },
+  { topic: "comb", q: "A BCD adder must add 6 when the binary sum exceeds…", o: ["9","7","15","5"], a: 0, why: "Six codes (1010–1111) are unused, so the correction skips them." },
+  { topic: "comb", q: "A priority encoder outputs…", o: ["the index of the highest-priority active input","all active inputs","the lowest input only","a parity bit"], a: 0, why: "Lower-priority inputs are don't-cares." },
+  { topic: "seq", q: "A level-sensitive JK with J=K=1 and a long clock pulse…", o: ["races around (toggles repeatedly)","toggles once","holds","resets"], a: 0, why: "Cured by edge or master–slave triggering." },
+  { topic: "seq", q: "The JK excitation for a 0→1 transition is…", o: ["J=1, K=X","J=X, K=1","J=0, K=0","J=1, K=1"], a: 0, why: "The K input is a don't-care when Q=0." },
+  { topic: "seq", q: "A ripple counter of n stages with delay t_pd settles after about…", o: ["n·t_pd","t_pd","2t_pd","t_pd/n"], a: 0, why: "The carry ripples through every stage." },
+  { topic: "seq", q: "Shifting an unsigned binary number left by one bit…", o: ["multiplies it by 2","divides it by 2","adds 1","complements it"], a: 0, why: "Each bit gains weight 2." },
+  { topic: "memory", q: "A PLA differs from a ROM in that…", o: ["its AND plane is also programmable","it is volatile","it has no OR plane","it stores more bits"], a: 0, why: "A ROM has a fixed AND plane (full decoder)." },
+  { topic: "seq", q: "In a shift-and-add multiplier, the add step occurs when…", o: ["the multiplier bit Q0 is 1","the multiplicand is 0","the carry is 1","always"], a: 0, why: "Add M to A if Q0 = 1, then shift." },
+  { topic: "seq", q: "Releasing S=R=1 simultaneously in a NOR SR latch can cause…", o: ["a race / metastability","a clean set","a clean reset","no change"], a: 0, why: "Both outputs try to go high." },
+  { topic: "family", q: "A PAL has…", o: ["a programmable AND plane and a fixed OR plane","a fixed AND plane","no logic","only flip-flops"], a: 0, why: "Compare PLA (both programmable) and ROM (OR plane only)." },
 ]
 const TOPICS = [['numbers', 'Number systems', '01'], ['codes', 'Error-correcting codes', '02'], ['gates', 'Gates & Boolean algebra', '03'], ['family', 'Logic families', '05'], ['kmap', 'K-map minimisation', '06'], ['hazard', 'Hazards', '07'], ['comb', 'Combinational blocks', '08'], ['seq', 'Sequential circuits', '11'], ['memory', 'Memory', '15'], ['conv', 'Data converters', '16']].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L07Quiz() {

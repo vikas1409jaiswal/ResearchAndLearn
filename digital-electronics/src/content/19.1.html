@@ -1,0 +1,18 @@
+
+<h2>1. BCD addition</h2>
+<p>Add two BCD digits $A$ and $B$ (and a carry in) with a 4-bit binary adder. The binary sum $Z$ ranges 0–19. If $Z\le9$ it is already correct; if $Z\ge10$ the result is wrong by 6 (the six unused codes) so add $0110$ and generate a decimal carry:</p>
+$$ K=C_4+Z_3Z_2+Z_3Z_1,\qquad \text{digit}=Z+6K. $$
+<h2>2. Seven-segment decoder</h2>
+<p>A BCD-to-7-segment decoder is a 4-input, 7-output combinational circuit. Inputs 10–15 never occur, so they are don't-cares and simplify the equations (Mano Ch. 4 code converters).</p>
+<table><tr><th>digit</th><th>segments on</th></tr>
+<tr><td>0</td><td>a b c d e f</td></tr><tr><td>1</td><td>b c</td></tr><tr><td>2</td><td>a b d e g</td></tr><tr><td>3</td><td>a b c d g</td></tr><tr><td>4</td><td>b c f g</td></tr>
+<tr><td>5</td><td>a c d f g</td></tr><tr><td>6</td><td>a c d e f g</td></tr><tr><td>7</td><td>a b c</td></tr><tr><td>8</td><td>all</td></tr><tr><td>9</td><td>a b c d f g</td></tr></table>
+<h3>Try this</h3>
+<ol><li>$A=7$, $B=5$: binary $12$ → correction → $0001\,0010$ (BCD 12).</li>
+<li>$A=9$, $B=9$, $C_{in}=1$: sum 19 → BCD 19; the tens digit shows 1.</li>
+<li>Find a sum that triggers the correction through $Z_3Z_2$ or $Z_3Z_1$ rather than through $C_4$.</li></ol>
+<details><summary>Check yourself · why exactly 6?</summary>A decimal carry means 10 was subtracted; a 4-bit binary carry means 16 was subtracted. The difference is $16-10=6$, so adding 6 turns the binary carry into a decimal one.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Correction logic</summary><p>The correction is needed when $Z\ge10$: either a carry out of the 4-bit adder ($Z\ge16$, $C_4=1$) or $Z=1010..1111$, i.e. $Z_3=1$ and ($Z_2=1$ or $Z_1=1$). Hence $K=C_4+Z_3(Z_2+Z_1)$.</p></details>

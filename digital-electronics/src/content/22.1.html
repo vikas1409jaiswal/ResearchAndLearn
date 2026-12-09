@@ -1,0 +1,21 @@
+
+<h2>1. Excitation tables</h2>
+<p>Given the present state $Q$ and desired next state $Q^+$, the flip-flop inputs are:</p>
+<table><tr><th>$Q\to Q^+$</th><th>D</th><th>T</th><th>J K</th></tr>
+<tr><td>0 → 0</td><td>0</td><td>0</td><td>0 X</td></tr><tr><td>0 → 1</td><td>1</td><td>1</td><td>1 X</td></tr>
+<tr><td>1 → 0</td><td>0</td><td>1</td><td>X 1</td></tr><tr><td>1 → 1</td><td>1</td><td>0</td><td>X 0</td></tr></table>
+<h2>2. Procedure</h2>
+<ol><li>Write the required state sequence (state diagram) and assign binary codes.</li>
+<li>Tabulate present state → next state → flip-flop inputs.</li>
+<li>Treat <b>unused states</b> as don't-cares and minimise each input as a function of the present state.</li>
+<li>Draw the logic. Finally check the unused states: where does each one go? A counter that can lock up in an invalid cycle needs extra logic (self-starting).</li></ol>
+<h3>Try this</h3>
+<ol><li>Mod-6 with JK flip-flops: the equations come out small because many J/K entries are X.</li>
+<li>Switch to D flip-flops for the same sequence: simpler flip-flops, bigger logic.</li>
+<li>3-bit Gray sequence with T flip-flops: compare the number of product terms.</li></ol>
+<details><summary>Check yourself · why can JK designs use fewer gates?</summary>Each transition leaves one of J, K as a don't-care, so the minimiser has more freedom than for D or T where every entry is fixed.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · JK excitation derivation</summary><p>$Q^+=JQ'+K'Q$. For $0\to0$: $J=0$ ($K$ irrelevant since $Q=0$); $0\to1$: $J=1$; $1\to0$: $K=1$ ($J$ irrelevant since $Q'=0$); $1\to1$: $K=0$. The X entries correspond to the term multiplied by 0.</p></details>
+<details class="deriv"><summary>Derivation · Mod-6 counter with JK</summary><p>States $000\to001\to010\to011\to100\to101\to000$; states 110, 111 unused. Minimising $J_A$: its only 1 is at $011$ (next state 100); the don't-cares are the states with $A=1$ and the unused states, so $J_A=BC$. The lab shows the full set.</p></details>

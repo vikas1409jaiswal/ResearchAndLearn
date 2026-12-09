@@ -1,0 +1,20 @@
+
+<h2>1. Procedure</h2>
+<ol><li>List all minterms (and don't-cares) in binary, grouped by the number of 1s.</li>
+<li>Compare adjacent groups: two terms that differ in <b>exactly one bit</b> combine into one with a dash in that position (e.g. $0110$ and $0111\to011-$). Tick the terms that were used.</li>
+<li>Repeat on the new column until nothing combines. Unticked terms are the <b>prime implicants</b>.</li>
+<li>Build the prime-implicant chart (rows = PIs, columns = minterms you must cover — <i>not</i> don't-cares). A column with a single mark gives an <b>essential</b> prime implicant.</li>
+<li>Cover the remaining minterms with as few extra PIs as possible.</li></ol>
+<p>Don't-cares take part in the combining (they enlarge groups) but need no covering. The minimal cover is not always unique.</p>
+<h2>2. Why it matters</h2>
+<p>The K-map becomes unwieldy beyond 5–6 variables; CAD tools use QM or its descendants (Espresso). Minimising sum-of-products is the first step towards NAND–NAND or NOR–NOR realisations (Mano Ch. 3): a two-level AND–OR network becomes all-NAND by bubble pushing.</p>
+<h3>Try this</h3>
+<ol><li>Press <i>Example</i> and follow the columns down to the primes.</li>
+<li>Turn a 0 into an X: bigger groups appear and the cover usually shrinks.</li>
+<li>Set a parity function (1s on odd-weight minterms): no two minterms combine — every minterm is its own prime.</li></ol>
+<details><summary>Check yourself · why are don't-cares left out of the chart's columns?</summary>The function does not care about their output, so covering them is unnecessary; they only help by letting PIs grow larger.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Why combine terms differing in one bit</summary><p>$xy'+xy=x(y'+y)=x$: two minterms that are logically adjacent differ in one literal, which the combination removes. Repeating gives groups of $2^k$ minterms with $k$ dashes.</p></details>
+<details class="deriv"><summary>Derivation · Essential prime implicants</summary><p>If a minterm is covered by exactly one prime implicant, that prime must appear in <i>every</i> minimal cover; remove it and all minterms it covers, then repeat the search on what remains.</p></details>

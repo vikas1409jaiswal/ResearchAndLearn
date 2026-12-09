@@ -1,0 +1,17 @@
+
+<h2>1. Magnitude comparator</h2>
+<p>For 4-bit $A,B$ define $x_i=A_i\odot B_i$ (XNOR): bit $i$ is equal. Then</p>
+$$ (A=B)=x_3x_2x_1x_0,\quad (A>B)=A_3B_3'+x_3A_2B_2'+x_3x_2A_1B_1'+x_3x_2x_1A_0B_0'. $$
+<p>$(A&lt;B)$ is the same with $A,B$ swapped (or the NOR of the other two). Cascading inputs let several chips build wider comparators.</p>
+<h2>2. Priority encoder</h2>
+<p>A plain encoder assumes exactly one active input. A <b>priority</b> encoder outputs the index of the highest-numbered active input, plus a valid flag $V$ (so that "no input" is distinguishable from input 0). For 4 inputs: $y_1=D_3+D_2$, $y_0=D_3+D_2'D_1$, $V=D_3+D_2+D_1+D_0$.</p>
+<h3>Try this</h3>
+<ol><li>$A=9$, $B=6$: $A_3B_3'=1$ at the MSB, so $A>B$ immediately.</li>
+<li>Make $A=B$: all four $x_i=1$.</li>
+<li>Encoder: pattern 44 ($00101100$) outputs the position of the highest 1, $D_5$ ($101$).</li></ol>
+<details><summary>Check yourself · why compare from the MSB?</summary>The most significant differing bit alone decides the order, whatever the lower bits are; lower bits matter only when all higher bits are equal.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Comparator for A &gt; B</summary><p>$A>B$ iff at the most significant position where they differ, $A_i=1$ and $B_i=0$. "All higher bits equal" is $x_3\cdots x_{i+1}$, so OR over $i$ of $x_3\cdots x_{i+1}A_iB_i'$ gives the equation above.</p></details>
+<details class="deriv"><summary>Derivation · Priority encoder equations (4 inputs)</summary><p>Truth table with don't-cares: $D_3=1\to11$; $D_3=0,D_2=1\to10$; $D_3D_2=0,D_1=1\to01$; else $00$. Minimising with the X entries gives $y_1=D_3+D_2$ and $y_0=D_3+D_2'D_1$.</p></details>

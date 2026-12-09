@@ -1,0 +1,15 @@
+
+<h2>1. Fundamental mode</h2>
+<p>Asynchronous circuits are analysed with a flow table; operation assumes <b>fundamental mode</b>: only one input changes at a time, and the circuit settles before the next change. The simplest example is the cross-coupled NOR latch $Q=\overline{R+Q'}$, $Q'=\overline{S+Q}$ with propagation delays $t_{d1},t_{d2}$.</p>
+<h2>2. Critical races</h2>
+<p>Releasing $S=R=1\to00$ at the same instant leaves both outputs 0 (both NORs see 0 at once), and both try to go to 1: a <b>critical race</b>. With identical delays the circuit oscillates at a period of $2t_d$; any mismatch (or input skew) lets one gate win and the other output is forced to 0. In a real circuit the outcome can also hang at an intermediate voltage for a random time: <b>metastability</b>. Cures: avoid the forbidden input, add delay elements, choose race-free state assignments (Gray-coded states change one variable at a time), or use synchronous design with proper setup/hold margins.</p>
+<h3>Try this</h3>
+<ol><li>Equal delays, skew 0: Q and Q' oscillate together.</li>
+<li>Add skew (R lags S): the latch settles to a definite state.</li>
+<li>Unequal delays with zero skew: the faster gate wins and the latch settles.</li></ol>
+<details><summary>Check yourself · why is a synchronizer used for asynchronous inputs?</summary>An input that violates a flip-flop's setup/hold window may drive it metastable; two flip-flops in series give the first time to resolve, making the failure probability (MTBF) acceptably small.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Oscillation period</summary><p>Both gates see 00, so both outputs go to 1 after $t_d$; then each sees a 1 on its cross-coupled input, so both fall after another $t_d$. The cycle repeats with period $2t_d$ for equal delays.</p></details>
+<details class="deriv"><summary>Derivation · NOR latch truth table</summary><p>$S=R=0$: hold; $S=1,R=0$: $Q=1,Q'=0$; $S=0,R=1$: $Q=0,Q'=1$; $S=R=1$: $Q=Q'=0$ (invalid because $Q'\ne\overline Q$, and the next state is undefined when both are released together).</p></details>

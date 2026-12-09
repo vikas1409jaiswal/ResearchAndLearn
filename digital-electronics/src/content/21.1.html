@@ -1,0 +1,20 @@
+
+<h2>1. Level versus edge</h2>
+<table><tr><th>element</th><th>samples</th><th>property</th></tr>
+<tr><td>SR latch (NOR/NAND)</td><td>any time</td><td>basic memory cell; S=R=1 forbidden (NOR)</td></tr>
+<tr><td>gated D latch</td><td>whole time CLK = 1</td><td>transparent: output follows D</td></tr>
+<tr><td>master–slave / edge-triggered D FF</td><td>only at the active edge</td><td>output changes at most once per clock</td></tr>
+<tr><td>JK, T flip-flops</td><td>at the edge</td><td>JK: 00 hold, 01 reset, 10 set, 11 toggle; T: toggle when T=1</td></tr></table>
+<p>Characteristic equations: $Q^+=D$; $Q^+=JQ'+K'Q$; $Q^+=T\oplus Q$.</p>
+<h2>2. Why edge triggering</h2>
+<p>A level-sensitive latch inside a feedback loop (like a counter) races: with $J=K=1$ the output toggles repeatedly while CLK is high, as many times as the propagation delay allows. Master–slave and edge-triggered flip-flops open their input only for an instant so each clock gives exactly one transition. Timing parameters: setup, hold, clock-to-Q (lesson 12).</p>
+<h3>Try this</h3>
+<ol><li>D latch: count how many times Q changes during one clock-high phase when the data period is short.</li>
+<li>D flip-flop: Q only changes at rising edges, holding the sampled D in between.</li>
+<li>JK level-sensitive: increase $t_{pd}$ to see fewer, slower oscillations; JK edge: exactly one toggle per clock.</li></ol>
+<details><summary>Check yourself · is a master–slave flip-flop edge-triggered?</summary>Functionally yes: the master follows D while CLK is high, the slave copies it when CLK falls, so Q changes only on the falling edge — though the master can still catch glitches while it is open ("1s catching").</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Characteristic equation of the JK flip-flop</summary><p>From the characteristic table: $Q^+=1$ for $(J,K,Q)=(1,0,0),(1,0,1),(1,1,0),(0,0,1)$. A K-map gives $Q^+=JQ'+K'Q$.</p></details>
+<details class="deriv"><summary>Derivation · Race-around rate</summary><p>With $J=K=1$ and level-sensitive clocking the output flips once each loop delay $t_{pd}$ while CLK is high; the number of flips in a pulse of width $t_w$ is about $t_w/t_{pd}$ — the final value depends on whether it is even or odd and so is unpredictable.</p></details>

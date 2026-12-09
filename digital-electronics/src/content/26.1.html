@@ -1,0 +1,18 @@
+
+<h2>1. Algorithm</h2>
+<p>Multiplicand $M$, multiplier $Q$ ($n$ bits), accumulator $A=0$, carry $C=0$, counter $P=n$. Repeat $n$ times: if $Q_0=1$ then $A\leftarrow A+M$ (carry into $C$); then <b>shift right</b> the concatenation $C\,A\,Q$ (the LSB of $A$ enters the MSB of $Q$, $C$ enters the MSB of $A$). After $n$ shifts, $AQ$ holds the $2n$-bit product.</p>
+<h2>2. Datapath and control</h2>
+<table><tr><th>state</th><th>micro-operation</th></tr>
+<tr><td>IDLE</td><td>on start: $A\leftarrow0,C\leftarrow0,P\leftarrow n$</td></tr>
+<tr><td>ADD</td><td>if $Q_0$: $CA\leftarrow A+M$</td></tr>
+<tr><td>SHIFT</td><td>$CAQ\leftarrow\text{shr}(CAQ)$, $P\leftarrow P-1$; if $P=0$ → DONE else ADD</td></tr></table>
+<p>The same structure is described in an ASM chart or in HDL (Mano Ch. 8–9). Latency: at most $2n$ clock cycles (an add and a shift per bit).</p>
+<h3>Try this</h3>
+<ol><li>$M=11$, $Q=13$: step through; the product is $143=1000\,1111_2$.</li>
+<li>Choose $Q=0$: every iteration skips the add; the result is 0.</li>
+<li>Choose $Q=15$: four adds — the worst case.</li></ol>
+<details><summary>Check yourself · why shift the partial product right instead of the multiplicand left?</summary>The adder stays $n$ bits wide: the accumulated low-order result is shifted out into $Q$, rather than needing a $2n$-bit adder.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Correctness</summary><p>With $Q=\sum q_i2^i$, $MQ=\sum_i q_iM2^i$. Adding $M$ to the upper half and then shifting right once per bit weights the addend of bit $i$ by $2^{i}$ relative to the final alignment (earlier additions are halved by the later shifts). After $n$ iterations all partial products have been added with the right weights.</p></details>
