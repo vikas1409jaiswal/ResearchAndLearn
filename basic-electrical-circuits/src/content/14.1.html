@@ -1,0 +1,16 @@
+
+<h2>1. Instantaneous and average power</h2>
+<p>For $v=V_m\cos\omega t$, $i=I_m\cos(\omega t-\varphi)$: $p=vi=\tfrac12V_mI_m[\cos\varphi+\cos(2\omega t-\varphi)]$. The average is $P=V_{rms}I_{rms}\cos\varphi$. The $2\omega$ term averages to zero.</p>
+<h2>2. Complex power</h2>
+$$ S=V_{rms}I_{rms}^*=P+jQ,\quad P=VI\cos\varphi\ [\text{W}],\ Q=VI\sin\varphi\ [\text{var}],\ |S|=VI\ [\text{VA}],\ pf=\cos\varphi=\frac PS. $$
+<p>Inductive load: $Q&gt;0$, current <b>lags</b>. Capacitive: $Q&lt;0$, current <b>leads</b>. Utilities charge for low pf because the same $P$ needs more current ($I=P/(V\,pf)$), so wire loss $I^2R$ rises. Fix: a capacitor with $Q_c=P(\tan\varphi_1-\tan\varphi_2)$.</p>
+<h3>Try this</h3>
+<ol><li>$R=20$, $X=15$: $pf=0.8$ lagging; read $P$, $Q$, $S$.</li>
+<li>Add $Q_c$ equal to $Q$: the corrected triangle collapses to the real axis and $pf\to1$.</li>
+<li>Make $X$ negative: the triangle flips and the current leads.</li></ol>
+<details><summary>Check yourself · why is average power zero for a pure inductor?</summary>$\varphi=90^\circ$ so $\cos\varphi=0$: the instantaneous power is $\tfrac12V_mI_m\sin2\omega t$, alternately absorbed and returned.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Average power</summary><p>$P=\dfrac1T\int_0^T vi\,dt=\dfrac{V_mI_m}{2}\cos\varphi$ since $\dfrac1T\int\cos(2\omega t-\varphi)dt=0$; with $V_{rms}=V_m/\sqrt2$ this is $V_{rms}I_{rms}\cos\varphi$.</p></details>
+<details class="deriv"><summary>Derivation · Capacitor for pf correction</summary><p>Initially $Q_1=P\tan\varphi_1$; target $Q_2=P\tan\varphi_2$. A shunt capacitor supplies $Q_c=Q_1-Q_2$ and leaves $P$ unchanged.</p></details>

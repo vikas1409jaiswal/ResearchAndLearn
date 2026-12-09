@@ -1,0 +1,20 @@
+
+<h2>1. Parameter sets</h2>
+<table><tr><th>set</th><th>relation</th><th>defined with</th></tr>
+<tr><td>impedance $z$</td><td>$V_1=z_{11}I_1+z_{12}I_2,\ V_2=z_{21}I_1+z_{22}I_2$</td><td>open-circuit ports</td></tr>
+<tr><td>admittance $y$</td><td>$I=yV$</td><td>short-circuit ports</td></tr>
+<tr><td>hybrid $h$</td><td>$V_1=h_{11}I_1+h_{12}V_2,\ I_2=h_{21}I_1+h_{22}V_2$</td><td>transistor models</td></tr>
+<tr><td>transmission $ABCD$</td><td>$V_1=AV_2-BI_2,\ I_1=CV_2-DI_2$</td><td>cascades (multiply matrices)</td></tr></table>
+<p>Reciprocal networks (R, L, C only): $z_{12}=z_{21}$, $AD-BC=1$. For the T network: $z_{11}=R_a+R_b$, $z_{12}=R_b$, $z_{22}=R_c+R_b$.</p>
+<h2>2. Loaded two-port</h2>
+$$ Z_{in}=z_{11}-\frac{z_{12}z_{21}}{z_{22}+Z_L},\quad \frac{V_2}{V_1}=\frac{z_{21}Z_L}{z_{11}(z_{22}+Z_L)-z_{12}z_{21}},\quad Z_{out}=z_{22}-\frac{z_{12}z_{21}}{z_{11}+Z_s}. $$
+<h3>Try this</h3>
+<ol><li>Check $AD-BC=1$ in the readout for any resistor values.</li>
+<li>Increase $R_L$ to $1000$ Ω: $V_2/V_1\to z_{21}/z_{11}$ (open circuit).</li>
+<li>Cascade two networks mentally: the overall $ABCD$ matrix is the product.</li></ol>
+<details><summary>Check yourself · why use $ABCD$ for cascades?</summary>The output variables of stage 1 are the input variables of stage 2, so $\begin{bmatrix}V_1\\I_1\end{bmatrix}=T_1T_2\begin{bmatrix}V_3\\-I_3\end{bmatrix}$ with a plain matrix product.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Loaded gain</summary><p>With $V_2=-I_2Z_L$ and $V_2=z_{21}I_1+z_{22}I_2$: $I_2=-\dfrac{z_{21}I_1}{z_{22}+Z_L}$. Then $V_1=z_{11}I_1+z_{12}I_2=\Big(z_{11}-\dfrac{z_{12}z_{21}}{z_{22}+Z_L}\Big)I_1=Z_{in}I_1$, and $V_2=\dfrac{z_{21}Z_L}{z_{22}+Z_L}I_1$, so dividing gives the gain.</p></details>
+<details class="deriv"><summary>Derivation · T-network parameters</summary><p>Open port 2 ($I_2=0$): $z_{11}=V_1/I_1=R_a+R_b$, $z_{21}=V_2/I_1=R_b$ (no current in $R_c$). Open port 1: $z_{22}=R_c+R_b$, $z_{12}=R_b$.</p></details>

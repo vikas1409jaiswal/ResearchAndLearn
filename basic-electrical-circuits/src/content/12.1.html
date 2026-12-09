@@ -1,0 +1,16 @@
+
+<h2>1. Wheatstone bridge</h2>
+<p>Two dividers $R_1,R_2$ and $R_3,R_x$ feed a detector $R_g$ between their midpoints. The detector current is zero when $\dfrac{R_1}{R_2}=\dfrac{R_3}{R_x}$, so $R_x=\dfrac{R_2R_3}{R_1}$. Near balance the detector current is proportional to the change in $R_x$ — which is why strain gauges and sensors use bridges.</p>
+<h2>2. Δ–Y transformation</h2>
+$$ R_a=\frac{R_{ab}R_{ca}}{R_{ab}+R_{bc}+R_{ca}},\quad R_b=\frac{R_{ab}R_{bc}}{R_{ab}+R_{bc}+R_{ca}},\quad R_c=\frac{R_{bc}R_{ca}}{R_{ab}+R_{bc}+R_{ca}}. $$
+<p>Y→Δ: $R_{ab}=\dfrac{R_aR_b+R_bR_c+R_cR_a}{R_c}$ (and cyclic). Mnemonic: Y resistor = product of the two adjacent delta arms ÷ sum. Equal arms: $R_Y=R_\Delta/3$.</p>
+<h3>Try this</h3>
+<ol><li>$R_1=R_2=100$, $R_3=200$: the bridge balances at $R_x=200$; confirm the green marker and zero current.</li>
+<li>Change $R_x$ by 1 Ω around balance: the current changes almost linearly.</li>
+<li>Δ–Y mode with all arms 30 Ω: $R_Y=10$ Ω.</li></ol>
+<details><summary>Check yourself · why is $R_g$ irrelevant when the bridge is balanced?</summary>The two midpoints are at the same potential, so no current flows in $R_g$ regardless of its value — the circuit is equivalent with $R_g$ removed or shorted.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Δ–Y by terminal resistances</summary><p>Require the same resistance between each pair of terminals with the third open. For $a$–$b$: $R_a+R_b=R_{ab}\parallel(R_{bc}+R_{ca})=\dfrac{R_{ab}(R_{bc}+R_{ca})}{\Sigma}$, and similar for the other two. Adding and subtracting the three equations gives the formulas above.</p></details>
+<details class="deriv"><summary>Derivation · Balance condition</summary><p>$v_a=V_s\dfrac{R_2}{R_1+R_2}$ and $v_b=V_s\dfrac{R_x}{R_3+R_x}$ with $R_g$ removed. Equal means $R_2(R_3+R_x)=R_x(R_1+R_2)\Rightarrow R_2R_3=R_1R_x$.</p></details>

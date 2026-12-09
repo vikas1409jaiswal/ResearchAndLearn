@@ -1,0 +1,19 @@
+
+<h2>1. Defining relations</h2>
+<table><tr><th></th><th>capacitor</th><th>inductor</th></tr>
+<tr><td>derivative form</td><td>$i=C\,dv/dt$</td><td>$v=L\,di/dt$</td></tr>
+<tr><td>integral form</td><td>$v=\dfrac1C\int i\,dt+v_0$</td><td>$i=\dfrac1L\int v\,dt+i_0$</td></tr>
+<tr><td>stored energy</td><td>$\tfrac12Cv^2$</td><td>$\tfrac12Li^2$</td></tr>
+<tr><td>continuity</td><td>$v$ cannot jump</td><td>$i$ cannot jump</td></tr>
+<tr><td>DC steady state</td><td>open circuit</td><td>short circuit</td></tr></table>
+<p>Combinations: capacitors add in parallel ($C_{eq}=\sum C$), inductors add in series. Series capacitors and parallel inductors combine like parallel resistors.</p>
+<h3>Try this</h3>
+<ol><li>Capacitor with a square-wave current: the voltage is a triangle whose slope is $\pm I/C$.</li>
+<li>Switch to a sine: the response is a cosine (90° shifted); the power waveform has zero average.</li>
+<li>Halve $C$ and check that the voltage swing doubles for the same current.</li></ol>
+<details><summary>Check yourself · why must the inductor current be continuous?</summary>A jump in $i$ would need infinite $v=L\,di/dt$ (and infinite power), which is physically impossible; the stored energy $\tfrac12Li^2$ cannot change instantly.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Energy in a capacitor</summary><p>$w=\int p\,dt=\int vi\,dt=\int Cv\,\dfrac{dv}{dt}dt=\tfrac12Cv^2$ (zero when uncharged). The same steps with $v=L\,di/dt$ give $\tfrac12Li^2$.</p></details>
+<details class="deriv"><summary>Derivation · Parallel capacitors</summary><p>The same voltage $v$ across all; total current $i=\sum C_k\,dv/dt=(\sum C_k)dv/dt$, so $C_{eq}=\sum C_k$.</p></details>

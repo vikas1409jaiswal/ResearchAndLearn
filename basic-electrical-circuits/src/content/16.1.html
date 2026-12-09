@@ -1,0 +1,20 @@
+
+<h2>1. Series RLC filters</h2>
+<p>With the input across the whole series circuit and the output taken across:</p>
+<table><tr><th>output across</th><th>$H(j\omega)$</th><th>type</th></tr>
+<tr><td>$C$</td><td>$\dfrac{1}{1-\omega^2LC+j\omega RC}$</td><td>low-pass</td></tr>
+<tr><td>$R$</td><td>$\dfrac{j\omega RC}{1-\omega^2LC+j\omega RC}$</td><td>band-pass</td></tr>
+<tr><td>$L$</td><td>$\dfrac{-\omega^2LC}{1-\omega^2LC+j\omega RC}$</td><td>high-pass</td></tr>
+<tr><td>$L+C$</td><td>$\dfrac{1-\omega^2LC}{1-\omega^2LC+j\omega RC}$</td><td>band-stop (notch)</td></tr></table>
+<p>$\omega_0=\dfrac1{\sqrt{LC}}$, $Q=\dfrac{\omega_0L}{R}=\dfrac1R\sqrt{L/C}$, bandwidth $B=\omega_0/Q$, half-power at $|H|=1/\sqrt2$ ($-3$ dB). Series resonance: $X_L=X_C$, impedance minimum $=R$, current maximum.</p>
+<h2>2. Bode asymptotes</h2>
+<p>Each simple pole gives $-20$ dB/decade after its corner and $-90^\circ$ of phase; each zero gives $+20$ dB/decade and $+90^\circ$.</p>
+<h3>Try this</h3>
+<ol><li>Band-pass with $L=10$ mH, $C=10$ µF: $f_0\approx503$ Hz. Lower $R$ and watch $Q$ rise and the band narrow.</li>
+<li>Low-pass: look for a resonant peak when $Q&gt;0.707$.</li>
+<li>Notch: the response dips to $-\infty$ dB exactly at $f_0$.</li></ol>
+<details><summary>Check yourself · what is $Q$ in terms of bandwidth?</summary>$Q=f_0/B$ — a narrower pass band means a higher $Q$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Half-power bandwidth</summary><p>For the band-pass, $|H|^2=\dfrac{(\omega RC)^2}{(1-\omega^2LC)^2+(\omega RC)^2}=\tfrac12$ when $|1-\omega^2LC|=\omega RC$, giving $\omega_{1,2}=\mp\dfrac{R}{2L}+\sqrt{\Big(\dfrac{R}{2L}\Big)^2+\omega_0^2}$ and $B=\omega_2-\omega_1=R/L=\omega_0/Q$.</p></details>

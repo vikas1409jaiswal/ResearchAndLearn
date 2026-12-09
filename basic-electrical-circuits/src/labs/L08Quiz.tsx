@@ -20,6 +20,18 @@ const BANK: Q[] = [
   { topic: 'ac', q: 'The power factor of a series RL load is…', o: ['$R/|Z|$', '$X/|Z|$', '$|Z|/R$', '$R\\cdot X$'], a: 0, why: '$\\cos\\varphi=R/|Z|$.' },
   { topic: 'opamp', q: 'The gain of an ideal inverting amplifier is…', o: ['$-R_f/R_{in}$', '$1+R_f/R_{in}$', '$R_f/R_{in}$', '$-R_{in}/R_f$'], a: 0, why: 'Virtual short + no input current.' },
   { topic: 'opamp', q: 'The "virtual short" of an ideal op-amp with negative feedback means…', o: ['$V_+\\approx V_-$', '$V_{out}=0$', 'the input is shorted to ground', '$I_{out}=0$'], a: 0, why: 'The huge open-loop gain forces the difference to nearly zero.' },
+  { topic: "analysis", q: "Superposition cannot be applied directly to…", o: ["power","voltage","current","a resistor network with two sources"], a: 0, why: "Power is quadratic in current/voltage." },
+  { topic: "analysis", q: "A Wheatstone bridge is balanced when…", o: ["$R_1R_x=R_2R_3$","$R_1=R_x$","$R_g=0$","$V_s=0$"], a: 0, why: "The two midpoint voltages are equal so no detector current flows." },
+  { topic: "analysis", q: "Equal delta resistors $R_\\Delta$ convert to a wye of…", o: ["$R_\\Delta/3$","$3R_\\Delta$","$R_\\Delta/2$","$R_\\Delta$"], a: 0, why: "$R_Y=R_\\Delta^2/(3R_\\Delta)$." },
+  { topic: "transient", q: "The energy stored in a capacitor is…", o: ["$\\tfrac12Cv^2$","$Cv^2$","$\\tfrac12Li^2$","$vi$"], a: 0, why: "$w=\\int vi\\,dt=\\tfrac12Cv^2$." },
+  { topic: "ac", q: "A load has $P=800$ W and $Q=600$ var. Its apparent power and power factor are…", o: ["1000 VA, 0.8","1400 VA, 0.57","1000 VA, 0.6","800 VA, 1"], a: 0, why: "$S=\\sqrt{P^2+Q^2}=1000$, $pf=P/S=0.8$." },
+  { topic: "ac", q: "A shunt capacitor bank used for power-factor correction reduces…", o: ["reactive power drawn from the source","real power consumed","the load voltage to zero","frequency"], a: 0, why: "It supplies Q locally; P is unchanged." },
+  { topic: "ac", q: "The coupling coefficient of two coils with $M=0.5$ H, $L_1=1$ H, $L_2=1$ H is…", o: ["0.5","1","0.25","2"], a: 0, why: "$k=M/\\sqrt{L_1L_2}$." },
+  { topic: "ac", q: "For a series RLC circuit $Q$ equals…", o: ["$f_0/\\text{bandwidth}$","$R/\\omega_0L$","$\\text{bandwidth}\\times f_0$","$1/f_0$"], a: 0, why: "Narrow band means high Q." },
+  { topic: "rlc", q: "A pole in the left half of the s-plane gives a response that…", o: ["decays","grows","is constant","is undefined"], a: 0, why: "$e^{st}$ with $\\mathrm{Re}(s)<0$ decays." },
+  { topic: "ac", q: "A square wave of peak $A$ contains…", o: ["only odd harmonics","only even harmonics","a DC term","no harmonics"], a: 0, why: "Half-wave symmetry removes even harmonics; the mean is zero." },
+  { topic: "ac", q: "A narrow pulse in time has a spectrum that is…", o: ["wide","narrow","zero","a single line"], a: 0, why: "Bandwidth is inversely proportional to duration." },
+  { topic: "analysis", q: "For a reciprocal two-port, $AD-BC$ equals…", o: ["1","0","−1","$z_{11}$"], a: 0, why: "Reciprocity condition on the transmission matrix." },
 ]
 const TOPICS = [['basics', 'Ohm, KVL, KCL', '01'], ['analysis', 'Nodal & Thevenin', '03'], ['transient', 'RC / RL transients', '04'], ['rlc', 'RLC response', '05'], ['ac', 'AC & phasors', '06'], ['opamp', 'Op-amps', '07']].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L08Quiz() {

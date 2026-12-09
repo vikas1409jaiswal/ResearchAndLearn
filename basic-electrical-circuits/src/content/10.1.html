@@ -1,0 +1,18 @@
+
+<h2>1. The method</h2>
+<ol><li>Assign a clockwise mesh current to each independent loop (planar circuits).</li>
+<li>Apply KVL around each mesh, expressing resistor voltages with the mesh currents.</li>
+<li>Solve the linear system $\mathbf R\,\mathbf i=\mathbf v$.</li></ol>
+<p>The matrix is built by inspection: $R_{kk}$ = sum of resistances in mesh $k$; $R_{kj}$ = minus the resistance shared by meshes $k$ and $j$; $v_k$ = algebraic sum of source rises around mesh $k$ (clockwise). For this circuit:</p>
+$$ \begin{bmatrix}R_1+R_3&-R_3\\-R_3&R_2+R_3\end{bmatrix}\begin{bmatrix}i_1\\i_2\end{bmatrix}=\begin{bmatrix}V_1\\-V_2\end{bmatrix}. $$
+<p>A current source in a single mesh just fixes that mesh current; one shared by two meshes creates a <b>supermesh</b>. Nodal analysis is the dual: use whichever gives fewer equations.</p>
+<h3>Try this</h3>
+<ol><li>Set $V_2=0$: the right mesh is driven only through $R_3$; check $i_2=i_1R_3/(R_2+R_3)$.</li>
+<li>Choose $V_1=V_2$ and $R_1=R_2$: the shared resistor current is zero (a balanced bridge-like situation).</li>
+<li>Verify power balance: $V_1i_1-V_2i_2=\sum i^2R$.</li></ol>
+<details><summary>Check yourself · why does the shared resistor appear with a minus sign off the diagonal?</summary>Both mesh currents are clockwise, so in the shared branch they flow in opposite directions; the branch current is $i_1-i_2$, and the coupling term is $-R_3i_2$ in mesh 1.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · KVL for mesh 1 and 2</summary><p>Mesh 1 clockwise: $-V_1+R_1i_1+R_3(i_1-i_2)=0\Rightarrow(R_1+R_3)i_1-R_3i_2=V_1$. Mesh 2: $R_3(i_2-i_1)+R_2i_2+V_2=0\Rightarrow-R_3i_1+(R_2+R_3)i_2=-V_2$ (the right source's polarity opposes $i_2$).</p></details>
+<details class="deriv"><summary>Derivation · Cramer’s rule</summary><p>$\det=(R_1+R_3)(R_2+R_3)-R_3^2=R_1R_2+R_1R_3+R_2R_3$; $i_1=\dfrac{V_1(R_2+R_3)-V_2R_3}{\det}$, $i_2=\dfrac{-V_2(R_1+R_3)+V_1R_3}{\det}$.</p></details>

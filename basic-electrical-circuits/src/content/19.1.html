@@ -1,0 +1,19 @@
+
+<h2>1. Definition and pairs</h2>
+$$ F(\omega)=\int_{-\infty}^\infty f(t)e^{-j\omega t}dt,\qquad f(t)=\frac1{2\pi}\int F(\omega)e^{j\omega t}d\omega. $$
+<table><tr><th>$f(t)$</th><th>$F(\omega)$</th></tr>
+<tr><td>rectangular pulse, width $\tau$, height $A$</td><td>$A\tau\,\mathrm{sinc}(\omega\tau/2)$</td></tr>
+<tr><td>$e^{-at}u(t)$</td><td>$\dfrac{1}{a+j\omega}$</td></tr>
+<tr><td>Gaussian $e^{-t^2/2\sigma^2}$</td><td>$\sigma\sqrt{2\pi}\,e^{-\sigma^2\omega^2/2}$</td></tr>
+<tr><td>$\delta(t)$</td><td>$1$</td></tr></table>
+<p>Properties: linearity, time shift (phase factor $e^{-j\omega t_0}$), scaling (compress in time ⇒ spread in frequency), convolution ↔ multiplication, Parseval: $\int f^2dt=\dfrac1{2\pi}\int|F|^2d\omega$. Circuit use: $V_o(j\omega)=H(j\omega)V_i(j\omega)$.</p>
+<h3>Try this</h3>
+<ol><li>Halve the pulse width: the spectrum main lobe doubles in width.</li>
+<li>Exponential: the spectrum is down 3 dB at $\omega=a=1/\tau$.</li>
+<li>Switch to the Gaussian: both time and frequency shapes are bell curves.</li></ol>
+<details><summary>Check yourself · why does a delta function have a flat spectrum?</summary>The integral picks $f(0)e^0=1$ for every $\omega$: an infinitely narrow event contains all frequencies equally.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Rectangular pulse</summary><p>$F=\int_{-\tau/2}^{\tau/2}Ae^{-j\omega t}dt=\dfrac{A}{-j\omega}\big(e^{-j\omega\tau/2}-e^{j\omega\tau/2}\big)=\dfrac{2A\sin(\omega\tau/2)}{\omega}=A\tau\,\dfrac{\sin(\omega\tau/2)}{\omega\tau/2}$. The first null is at $\omega=2\pi/\tau$.</p></details>
+<details class="deriv"><summary>Derivation · Exponential</summary><p>$F=\int_0^\infty e^{-at}e^{-j\omega t}dt=\dfrac{1}{a+j\omega}$, with $|F|=1/\sqrt{a^2+\omega^2}$, i.e. a first-order low-pass spectrum.</p></details>

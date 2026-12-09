@@ -1,0 +1,20 @@
+
+<h2>1. Trigonometric series</h2>
+$$ f(t)=a_0+\sum_{n=1}^\infty\big(a_n\cos n\omega_0t+b_n\sin n\omega_0t\big),\quad a_n=\frac2T\!\int_T\!f\cos n\omega_0t\,dt,\ b_n=\frac2T\!\int_T\!f\sin n\omega_0t\,dt. $$
+<table><tr><th>waveform</th><th>series</th></tr>
+<tr><td>square (±A)</td><td>$\dfrac{4A}{\pi}\sum_{n\ odd}\dfrac{\sin n\omega_0t}{n}$</td></tr>
+<tr><td>triangle (peak A)</td><td>$\dfrac{8A}{\pi^2}\sum_{n\ odd}\dfrac{(-1)^{(n-1)/2}}{n^2}\sin n\omega_0t$</td></tr>
+<tr><td>sawtooth</td><td>$\dfrac{2A}{\pi}\sum\dfrac{(-1)^{n+1}}{n}\sin n\omega_0t$</td></tr>
+<tr><td>full-wave rectified</td><td>$\dfrac{2A}{\pi}-\dfrac{4A}{\pi}\sum_{n\ even}\dfrac{\cos n\omega_0t}{n^2-1}$</td></tr></table>
+<h2>2. RMS, Parseval and THD</h2>
+$$ V_{rms}^2=a_0^2+\tfrac12\sum c_n^2,\qquad THD=\frac{\sqrt{\sum_{n\ge2}c_n^2}}{c_1}. $$
+<h3>Try this</h3>
+<ol><li>Square wave: increase $N$ from 1 to 15 and watch the overshoot stay near 9% (Gibbs).</li>
+<li>Triangle: with $N=3$ it already looks very close.</li>
+<li>Rectified sine: note the DC term and the even harmonics only.</li></ol>
+<details><summary>Check yourself · why does the square wave have only odd harmonics?</summary>It has half-wave symmetry, $f(t+T/2)=-f(t)$, which cancels every even harmonic.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Coefficient formula (orthogonality)</summary><p>Over one period $\int\sin n\omega_0t\sin m\omega_0t\,dt=\tfrac T2\delta_{nm}$ and sine/cosine and different frequencies are orthogonal. Multiply the series by $\sin m\omega_0t$, integrate, and only the $b_m$ term survives, giving $b_m=\tfrac2T\int f\sin m\omega_0t\,dt$.</p></details>
+<details class="deriv"><summary>Derivation · Square-wave coefficients</summary><p>$b_n=\dfrac2\pi\int_0^\pi A\sin nt\,dt=\dfrac{2A}{\pi n}(1-\cos n\pi)=\dfrac{4A}{n\pi}$ for odd $n$, $0$ for even $n$.</p></details>

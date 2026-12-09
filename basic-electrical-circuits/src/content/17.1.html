@@ -1,0 +1,23 @@
+
+<h2>1. s-domain elements</h2>
+<table><tr><th></th><th>time</th><th>s-domain</th></tr>
+<tr><td>R</td><td>$v=Ri$</td><td>$V=RI$</td></tr>
+<tr><td>L</td><td>$v=L\,di/dt$</td><td>$V=sLI-Li_0$</td></tr>
+<tr><td>C</td><td>$i=C\,dv/dt$</td><td>$V=\dfrac{I}{sC}+\dfrac{v_0}{s}$</td></tr></table>
+<h2>2. Series RLC response</h2>
+<p>Capacitor voltage: $V_C(s)=\dfrac{V_s/s\cdot\omega_0^2+\ldots}{s^2+2\alpha s+\omega_0^2}$ with $\alpha=R/2L$, $\omega_0^2=1/LC$. Poles $s_{1,2}=-\alpha\pm\sqrt{\alpha^2-\omega_0^2}$:</p>
+<table><tr><th>case</th><th>poles</th><th>response</th></tr>
+<tr><td>$\alpha&gt;\omega_0$</td><td>two real, negative</td><td>overdamped: $Ae^{s_1t}+Be^{s_2t}$</td></tr>
+<tr><td>$\alpha=\omega_0$</td><td>double real</td><td>critical: $(A+Bt)e^{-\alpha t}$</td></tr>
+<tr><td>$\alpha&lt;\omega_0$</td><td>complex pair</td><td>underdamped: $e^{-\alpha t}(A\cos\omega_dt+B\sin\omega_dt)$, $\omega_d=\sqrt{\omega_0^2-\alpha^2}$</td></tr></table>
+<p>Useful theorems: initial value $f(0^+)=\lim_{s\to\infty}sF(s)$, final value $f(\infty)=\lim_{s\to0}sF(s)$ (if all poles in the left half-plane).</p>
+<h3>Try this</h3>
+<ol><li>$R=4$, $L=1$, $C=0.1$: $\alpha=2$, $\omega_0=3.16$: underdamped; the poles sit at $-2\pm j2.45$.</li>
+<li>Raise $R$ until the poles meet on the real axis (critical damping, $R=2\sqrt{L/C}=6.32$ Ω).</li>
+<li>Set $V_s=0$ and $i_0\neq0$: pure natural response from stored energy.</li></ol>
+<details><summary>Check yourself · what does a pole in the right half-plane mean?</summary>An exponentially growing response; a passive RLC never has one, but active circuits and feedback systems can.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Natural response in the s-domain</summary><p>KVL with $i_0$, $v_0$: $v_C''+\dfrac RLv_C'+\dfrac1{LC}v_C=\dfrac{V_s}{LC}$. Laplace: $(s^2+2\alpha s+\omega_0^2)V_C=sv_0+v_C'(0)+2\alpha v_0+\omega_0^2V_s/s$, where $v_C'(0)=i_0/C$. Partial fractions on the two roots give the time response.</p></details>
+<details class="deriv"><summary>Derivation · Critical damping</summary><p>$\alpha=\omega_0\Rightarrow R=2\sqrt{L/C}$. The double pole at $-\alpha$ gives the factor $te^{-\alpha t}$ — fastest approach without overshoot.</p></details>

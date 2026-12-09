@@ -1,0 +1,15 @@
+
+<h2>1. Superposition</h2>
+<p>In a linear circuit the response to several independent sources is the sum of the responses to each acting alone. Turn the others off: <b>voltage source → short circuit, current source → open circuit</b>. Dependent sources stay. It applies to voltage and current, <b>not to power</b>.</p>
+<h2>2. Source transformation</h2>
+<p>A voltage source $V_s$ in series with $R$ is equivalent (as seen from the terminals) to a current source $I_s=V_s/R$ in parallel with the same $R$. The reverse also holds. It simplifies series/parallel reduction and node equations, but it does not preserve power dissipated <i>inside</i> the source and resistor.</p>
+<h3>Try this</h3>
+<ol><li>$V_1=12$, $I_2=1$: read the two contributions and see they add to the total.</li>
+<li>Set $I_2=0$: the circuit is just a voltage divider with the parallel load.</li>
+<li>Calculate $I=V_1/R_1$ in the Norton form and verify the same node voltage from $v=(V_1/R_1+I_2)R_{eq}$.</li></ol>
+<details><summary>Check yourself · why can't you superpose power?</summary>$P=Ri^2$ is quadratic: $(i_a+i_b)^2\ne i_a^2+i_b^2$ (the cross term $2i_ai_b$ is missing).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Node equation with both sources</summary><p>KCL at the common node: $\dfrac{V_1-v}{R_1}+I_2=\dfrac{v}{R_2}+\dfrac{v}{R_L}\Rightarrow v=\Big(\dfrac{V_1}{R_1}+I_2\Big)R_{eq}$ with $R_{eq}=R_1\parallel R_2\parallel R_L$. The two terms are exactly the two superposition contributions.</p></details>
+<details class="deriv"><summary>Derivation · Source transformation</summary><p>Terminal law of $V_s$ + $R$: $v=V_s-Ri$. Terminal law of $I_s\parallel R$: $i=I_s-v/R\Rightarrow v=RI_s-Ri$. They match when $V_s=RI_s$.</p></details>
