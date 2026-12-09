@@ -2,20 +2,10 @@ import { useState } from 'react'
 import { Btn, Slider } from '../components/Controls'
 import { Lab } from '../components/Lab'
 import { Arm, Arrow, Frame } from '../components/three'
-import { col, fkChain, num, pos, qFromUI, matTex, type Mat4, type Vec3 } from '../lib/math'
+import { fkChain, num, pos, qFromUI, matTex, type Mat4, type Vec3 } from '../lib/math'
+import { det3, jac } from '../lib/jacobian'
 import { PRESETS } from '../lib/presets'
 
-/** Geometric Jacobian (6×n) from DH frames. */
-function jac(rows: typeof PRESETS.articulated.rows, Ts: Mat4[]): number[][] {
-  const n = rows.length, p = pos(Ts[n]), J: number[][] = Array.from({ length: 6 }, () => [])
-  rows.forEach((r, i) => {
-    const z = col(Ts[i], 2), o = pos(Ts[i]), d = [p[0] - o[0], p[1] - o[1], p[2] - o[2]]
-    const jv = r.t === 'R' ? [z[1] * d[2] - z[2] * d[1], z[2] * d[0] - z[0] * d[2], z[0] * d[1] - z[1] * d[0]] : z
-    for (let k = 0; k < 3; k++) { J[k][i] = jv[k]; J[3 + k][i] = r.t === 'R' ? z[k] : 0 }
-  })
-  return J
-}
-const det3 = (m: number[][]) => m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1]) - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0]) + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0])
 
 export default function L13Jacobian() {
   const [mode, setMode] = useState<'2r' | '3r'>('2r')

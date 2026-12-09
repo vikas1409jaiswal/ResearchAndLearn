@@ -22,6 +22,14 @@ export const GROUPS: Group[] = [
     { id: '14', title: 'Trajectory planning', sub: 'Lectures 21–22' },
     { id: '15', title: 'Robot dynamics', sub: 'Lectures 24–29' } ] },
   { name: 'D · Experiment', pages: [{ id: '16', title: 'DH playground', sub: 'build any arm' }] },
+  { name: 'E · Challenges (test yourself)', pages: [
+    { id: '17', title: 'Pose Match', sub: 'frames & roll-pitch-yaw' },
+    { id: '18', title: 'IK Challenge', sub: 'reach the target' },
+    { id: '19', title: 'DH Detective', sub: 'rebuild a mystery arm' },
+    { id: '20', title: 'Singularity Hunter', sub: 'where det J = 0' },
+    { id: '21', title: 'Rotation Predictor', sub: 'order of rotations' },
+    { id: '22', title: 'Concept Quiz', sub: '8 random questions' },
+    { id: 'progress', title: 'Progress & skills', sub: 'your mastery per topic' } ] },
 ]
 export const FLAT: Page[] = GROUPS.flatMap((g) => g.pages)
 

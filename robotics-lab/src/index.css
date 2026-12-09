@@ -128,3 +128,16 @@ body.open #side{transform:none}
 .lab .ctl .row{position:relative}
 .tip{position:fixed;z-index:200;width:270px;background:#0b1220;color:#e6e8ec;border:1px solid #3a4a6a;border-radius:8px;padding:8px 11px;font-size:12.5px;line-height:1.45;box-shadow:0 6px 20px #0008;pointer-events:none}
 .tip b{display:block;color:#ffd166;margin-bottom:2px;font-size:12px;letter-spacing:.03em;text-transform:uppercase}
+.stat{border:1px solid var(--line);border-radius:8px;padding:8px 11px;margin:8px 0;font-size:13.5px;background:var(--bg)}
+.stat.ok{border-color:#2e9560;background:#16301f;color:#bfeccf}
+.stat b{font-weight:600}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:4px}
+.meter>i{display:block;height:100%;background:var(--accent)}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin:12px 0}
+.opts button{font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;text-align:left}
+.opts button:hover:not(:disabled){border-color:var(--accent)}
+.opts button.right{border-color:#2e9560;background:#16301f}
+.opts button.wrong{border-color:#c5463d;background:#3a1f1d}
+.bars .bar{display:grid;grid-template-columns:200px 1fr 60px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
+.bars .bar small{display:block;color:var(--muted)}
+.bars .meter{height:12px;margin:0}
