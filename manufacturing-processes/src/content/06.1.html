@@ -1,0 +1,13 @@
+
+<h2>1. Relations</h2>
+$$ d=t_0-t_f,\quad d_{max}=\mu^2R,\quad L=\sqrt{R\,d},\quad F=\bar Y_f\,w\,L,\quad \bar Y_f=\frac{K\varepsilon^n}{1+n},\ \varepsilon=\ln\frac{t_0}{t_f}. $$
+<p>Torque per roll $T=0.5FL$ and power $P=2\pi NFL$ for two rolls ($N$ in rev/s, $F$ in N, $L$ in m gives W). Spread in width and forward slip are neglected.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $d_{max}=0.04\cdot250=10$ mm; at $d=4$ mm, $L=31.6$ mm, $\bar Y_f=293$ MPa, $F=2.8$ MN.</li>
+<li>Set $\mu=0.05$: $d_{max}=0.6$ mm — the 4 mm pass cannot bite.</li>
+<li>A smaller roll radius reduces $L$ and so $F$ (but the roll bends more).</li></ol>
+<details><summary>Check yourself · why does cold rolling use lubricant but hot rolling of thick slab often does not?</summary>Cold rolling wants low $\mu$ to cut force; hot rolling of heavy slabs needs high $\mu$ (rough rolls) to bite the large draft.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Maximum draft</summary><p>At entry the strip is pulled forward only if the friction component beats the roll’s push back: $\mu\ge\tan\alpha$ for contact angle $\alpha$, and the draft is $d=R(1-\cos\alpha)$. For small angles $1-\cos\alpha\approx\alpha^2/2$; Groover quotes the rounded working form $d_{max}=\mu^2R$ (the strict small-angle geometry gives about half of that), so treat it as an upper estimate.</p></details>

@@ -1,0 +1,13 @@
+
+<h2>1. Cooling time</h2>
+$$ t_c=\frac{h^2}{\pi^2\alpha}\ln\Big[\frac4\pi\,\frac{T_i-T_m}{T_x-T_m}\Big]. $$
+<p>$h$ = thickest wall (cooled from both faces), $\alpha$ the thermal diffusivity, $T_i$ initial melt, $T_m$ mould wall, $T_x$ ejection temperature (taken at mid-plane). The clamp force: $F_c=p\,A_p$ (cavity pressure times projected area).</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $t_c=14.4$ s, clamp force $50\ \text{MPa}\times20{,}000\ \text{mm}^2=1000$ kN.</li>
+<li>Double the thickness to 6 mm: $t_c=57.6$ s, four times as long.</li>
+<li>Lower the mould temperature: $t_c$ drops, but too cold a mould causes short shots.</li></ol>
+<details><summary>Check yourself · why design uniform wall thickness?</summary>The thickest section sets the cycle time; thin sections freeze early and warp or sink where thick sections shrink later.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Cooling of a slab</summary><p>Slab of thickness $h$, initial uniform $T_i$, faces at $T_m$: $\theta=T-T_m$ satisfies $\partial_t\theta=\alpha\theta_{xx}$ with $\theta=0$ at $x=\pm h/2$. The first Fourier mode: $\theta(0,t)\approx\dfrac4\pi\theta_ie^{-\pi^2\alpha t/h^2}$. Setting $\theta(0,t_c)=T_x-T_m$ and solving for $t_c$ gives the formula.</p></details>

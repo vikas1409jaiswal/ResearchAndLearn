@@ -1,0 +1,13 @@
+
+<h2>1. Relations</h2>
+$$ v=\pi DN,\quad f_r=Nn_tf_t,\quad MRR=wd\,f_r,\quad P_c=P_s\,MRR,\quad T_m=\frac{L+A}{f_r},\quad A=\sqrt{d(D-d)}\ \text{(slab milling)}. $$
+<p>$P_s$ is the specific cutting energy (steel about 2.7, aluminium 0.7 W·s/mm³). Motor power $P_g=P_c/E$ with machine efficiency $E\approx0.9$. For face milling, $A=0.5(D-\sqrt{D^2-w^2})$ and the cutter overtravel are added.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $v=94$ m/min, $f_r=120$ mm/min, $MRR=240$ mm³/s, $P_c=0.65$ kW, $T_m=2.2$ min.</li>
+<li>Double $f_t$: the removal rate and power double but the time halves.</li>
+<li>Double the speed $N$: same effect on time; higher tool wear by Taylor’s law.</li></ol>
+<details><summary>Check yourself · units of $MRR$ if $f_r$ is mm/min?</summary>$wdf_r$ is mm³/min; divide by 60 for mm³/s and the power in W·s/mm³ × mm³/s gives watts.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Approach distance</summary><p>The cutter of radius $D/2$ reaches full depth $d$ after advancing $x$ with $(D/2)^2=x^2+(D/2-d)^2\Rightarrow x^2=dD-d^2$, so $A=\sqrt{d(D-d)}$.</p></details>

@@ -12,6 +12,19 @@ const BANK: Q[] = [
   { topic: 'casting', q: 'For equal volumes, which shape freezes last?', o: ['sphere', 'cube', 'thin plate', 'long rod'], a: 0, why: 'Smallest surface area ⇒ largest modulus.' },
   { topic: 'casting', q: 'A riser must…', o: ['solidify after the casting', 'solidify first', 'be smaller than the casting', 'be solid at pouring'], a: 0, why: 'It supplies liquid metal to compensate shrinkage.' },
   { topic: 'casting', q: 'A thin section solidifies faster because…', o: ['its modulus $V/A$ is small', 'it is hotter', 'its volume is larger', 'sand is a better conductor there'], a: 0, why: 'High surface area per volume.' },
+  { topic: 'form', q: 'The limiting drawing ratio for a cylindrical cup is about…', o: ['2.0', '1.0', '4.0', '0.5'], a: 0, why: 'Beyond it the cup wall tears at the punch corner.' },
+  { topic: 'form', q: 'The maximum draft in flat rolling is…', o: ['$\\mu^2R$', '$\\mu R$', '$R/\\mu$', '$\\mu/R$'], a: 0, why: 'The rolls must be able to bite the strip.' },
+  { topic: 'form', q: 'Rolling force is approximately…', o: ['average flow stress × width × contact length', 'flow stress × thickness', 'UTS × width', 'friction × draft'], a: 0, why: '$F=\\bar Y_fwL$.' },
+  { topic: 'form', q: 'The ideal maximum reduction in wire drawing (non-hardening metal) is about…', o: ['63 %', '30 %', '90 %', '10 %'], a: 0, why: '$\\ln(A_0/A_f)=1$.' },
+  { topic: 'form', q: 'In upset forging, as the billet flattens the force rises because…', o: ['area and friction both increase', 'the metal softens', 'the die heats', 'volume increases'], a: 0, why: '$K_f=1+0.4\\mu D/h$ and $A\\propto1/h$.' },
+  { topic: 'join', q: 'Heat input per unit length in arc welding is…', o: ['$\\eta VI/v$', '$VI\\,v$', '$\\eta v/VI$', '$V/I$'], a: 0, why: 'Slower travel puts more heat in.' },
+  { topic: 'join', q: 'Doubling the travel speed (everything else fixed) makes the weld HAZ…', o: ['narrower', 'wider', 'unchanged', 'longer'], a: 0, why: 'Heat input per length halves.' },
+  { topic: 'join', q: 'Cooling time in injection moulding varies with wall thickness as…', o: ['$h^2$', '$h$', '$1/h$', '$h^{1/2}$'], a: 0, why: 'Conduction: $t\\propto h^2/\\alpha$.' },
+  { topic: 'join', q: 'The clamping force of an injection moulding machine must exceed…', o: ['cavity pressure × projected area', 'melt temperature × area', 'shot weight', 'ejector force'], a: 0, why: 'Otherwise the mould opens and flash forms.' },
+  { topic: 'mach', q: 'The milling feed rate is…', o: ['$Nn_tf_t$', '$\\pi DN$', '$N/f_t$', '$wdN$'], a: 0, why: 'Teeth × feed per tooth × rev/min.' },
+  { topic: 'mach', q: 'The cutting power in milling is…', o: ['specific energy × removal rate', 'force × feed', 'torque × feed', 'MRR / specific energy'], a: 0, why: '$P=P_s\\cdot MRR$.' },
+  { topic: 'mach', q: 'An off-centre process has…', o: ['$C_{pk}<C_p$', '$C_{pk}>C_p$', '$C_{pk}=C_p$', 'no $C_p$'], a: 0, why: '$C_{pk}$ includes the distance to the nearer limit.' },
+  { topic: 'mach', q: 'A $C_{pk}$ of 1.33 means the nearer limit is about…', o: ['4 standard deviations away', '3 standard deviations away', '1 standard deviation away', '6 standard deviations away'], a: 0, why: '$C_{pk}=z/3$.' },
 ]
-const TOPICS = [['cutting', 'Metal cutting', '01'], ['life', 'Tool life', '02'], ['casting', 'Casting', '03']].map(([id, name, lesson]) => ({ id, name, lesson }))
+const TOPICS = [['cutting', 'Metal cutting', '01'], ['life', 'Tool life', '02'], ['casting', 'Casting', '03'], ['form', 'Forming', '05'], ['join', 'Welding & moulding', '09'], ['mach', 'Milling & quality', '11']].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() { return <><Quiz course="manufacturing-processes" bank={BANK} n={8} /><h3>Your mastery</h3><ProgressPanel course="manufacturing-processes" topics={TOPICS} /></> }

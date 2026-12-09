@@ -1,0 +1,13 @@
+
+<h2>1. Indices</h2>
+$$ C_p=\frac{USL-LSL}{6\sigma},\qquad C_{pk}=\frac{\min(USL-\mu,\ \mu-LSL)}{3\sigma}\le C_p. $$
+<p>Fraction within tolerance for a normal distribution: $\Phi\!\big(\tfrac{USL-\mu}\sigma\big)-\Phi\!\big(\tfrac{LSL-\mu}\sigma\big)$. $C_{pk}=1$ is $\pm3\sigma$ (about 2700 ppm out if centred), $1.33$ is about 63 ppm, and $2.0$ is six-sigma quality.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $C_p=1.11$, $C_{pk}=0.89$, yield $99.6\%$ — the process is off-centre.</li>
+<li>Set $\mu=10.00$: $C_{pk}$ rises to $C_p$.</li>
+<li>Lower $\sigma$ to $0.008$: $C_p=2.1$ and the centred-limit tails fall to a fraction of a part per million.</li></ol>
+<details><summary>Check yourself · is a high $C_p$ enough?</summary>No: $C_p$ ignores the mean. Always check $C_{pk}$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Normal tail probability</summary><p>$P(X>USL)=1-\Phi\big(\tfrac{USL-\mu}{\sigma}\big)$ and by symmetry for the lower limit. If centred, $\mu=\text{mid}$, $z=\dfrac{USL-\mu}{\sigma}=3C_p$.</p></details>

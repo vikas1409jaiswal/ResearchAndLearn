@@ -1,0 +1,14 @@
+
+<h2>1. Heat input and peak temperature</h2>
+$$ H_{net}=\frac{\eta VI}{v}\ \text{(J/mm)},\qquad \frac1{T_p-T_0}=\frac{4.13\,\rho c\,t\,y}{H_{net}}+\frac1{T_m-T_0}. $$
+<p>(Adams, thin plate): $T_p$ is the peak temperature at distance $y$ from the weld line; plate thickness $t$. The HAZ edge is conventionally where $T_p$ falls to the lower critical temperature (723 °C for steel):</p>
+$$ y_{HAZ}=\frac{H_{net}}{4.13\rho ct}\Big(\frac1{T-T_0}-\frac1{T_m-T_0}\Big). $$
+<h3>Try this</h3>
+<ol><li>Defaults ($25$ V, $200$ A, $5$ mm/s, $\eta=0.8$): $H_{net}=800$ J/mm, HAZ about 6.6 mm.</li>
+<li>Double the travel speed: heat input halves and so does the HAZ width.</li>
+<li>Thicker plate: faster conduction away (3-D flow) and a narrower HAZ per unit heat input in this model.</li></ol>
+<details><summary>Check yourself · why is a high cooling rate a worry in steel welds?</summary>It produces hard, brittle martensite (and hydrogen cracks); preheating slows cooling.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Heat balance</summary><p>Power into the plate $\eta VI$; per millimetre of weld travelled: $\eta VI/v$ J/mm.</p></details>

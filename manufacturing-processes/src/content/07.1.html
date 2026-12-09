@@ -1,0 +1,13 @@
+
+<h2>1. Draw stress</h2>
+$$ \sigma_d=\bar Y_f\Big(1+\frac{\mu}{\tan\alpha}\Big)\phi\,\ln\frac{A_0}{A_f},\qquad \phi=0.88+0.12\frac{D}{L_c},\ D=\frac{D_0+D_f}2,\ L_c=\frac{D_0-D_f}{2\sin\alpha}. $$
+<p>The drawn wire has already hardened, so its strength at the exit is $Y_f=K\varepsilon^n$ with $\varepsilon=\ln\frac1{1-r}$. The maximum reduction is where $\sigma_d=Y_f$: ideally $\varepsilon=1$ ($r=0.632$) for a perfectly plastic material.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $r=0.3$, $\alpha=10^\circ$, $\mu=0.1$; the draw stress is below the exit strength, so it is safe.</li>
+<li>Increase friction to 0.2 and the angle to 3°: the long contact (small $\alpha$) raises friction effects and cuts the maximum reduction.</li>
+<li>Large $\alpha$ increases $\phi$ (redundant work): there is an optimum between.</li></ol>
+<details><summary>Check yourself · why multi-stage drawing?</summary>One die is limited to about 40–50 % reduction in practice; wire is reduced stepwise with intermediate annealing when strain hardening is high.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Ideal drawing stress</summary><p>Work per unit volume to reduce area: $u=\bar Y_f\varepsilon$ with $\varepsilon=\ln(A_0/A_f)$. The draw force does work $F\,dL$ on volume $A_f\,dL$: $\sigma_d=F/A_f=u=\bar Y_f\ln(A_0/A_f)$. Failure: $\sigma_d=Y_f$. For $n=0$: $\ln(A_0/A_f)=1$, $r=1-e^{-1}=0.632$.</p></details>
