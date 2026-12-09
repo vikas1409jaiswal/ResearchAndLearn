@@ -12,6 +12,8 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `thermodynamics/` | Basic Thermodynamics (IIT KGP / IISc) | ideal-gas processes, Otto/Diesel/Brayton/Carnot, Rankine |
 | `strength-of-materials/` | Strength of Materials (IIT KGP / IIT Madras) | Mohr circle, beam SFD/BMD/deflection, Euler buckling |
 | `electrical-machines/` | Electrical Machines | transformer, DC motor, induction motor |
+| `analog-electronics/` | Analog Electronic Circuits | rectifier + filter, BJT bias/gain, frequency response |
+| `signals-and-systems/` | Signals and Systems | Fourier synthesis, convolution, sampling/aliasing |
 | `shared/` | shared kit: lab shell (3D + 2D), sliders with hover definitions, quiz/progress, drawing helpers | — |
 
 Planned next: thermodynamics, heat transfer, control systems, analog electronics, electrical machines, signals & systems, engineering mechanics, strength of materials, theory of machines, machine design, power systems.

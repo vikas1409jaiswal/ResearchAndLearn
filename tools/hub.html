@@ -26,9 +26,9 @@ a.card:hover{border-color:var(--accent);transform:translateY(-1px)}
 <script>
 const COURSES = /*COURSES*/[]
 const PLANNED = [
- ['Mechanical','Engineering Mechanics','Statics, friction, dynamics'],['Mechanical','Strength of Materials','Stress, beams, torsion, columns'],['Mechanical','Theory of Machines','Mechanisms, gears, vibrations'],['Mechanical','Machine Design','Fasteners, shafts, bearings'],['Mechanical','Manufacturing Processes','Casting, forming, machining'],['Mechanical','IC Engines & Refrigeration','Cycles and performance'],
- ['Electrical','Electrical Machines','Transformers, DC and induction machines'],['Electrical','Power Systems','Transmission lines, load flow, faults'],['Electrical','Power Electronics','Rectifiers, choppers, inverters'],['Electrical','Electromagnetic Fields','Fields, waves, transmission lines'],
- ['Electronics','Analog Electronics','Diodes, BJT/MOSFET, amplifiers'],['Electronics','Signals & Systems','Fourier, Laplace, sampling'],['Electronics','Communication Systems','AM/FM, digital modulation'],['Electronics','Microprocessors','Architecture and assembly']]
+ ['Mechanical','Engineering Mechanics','Statics, friction, dynamics'],['Mechanical','Theory of Machines','Mechanisms, gears, vibrations'],['Mechanical','Machine Design','Fasteners, shafts, bearings'],['Mechanical','Manufacturing Processes','Casting, forming, machining'],['Mechanical','IC Engines & Refrigeration','Cycles and performance'],
+ ['Electrical','Power Systems','Transmission lines, load flow, faults'],['Electrical','Power Electronics','Rectifiers, choppers, inverters'],['Electrical','Electromagnetic Fields','Fields, waves, transmission lines'],
+ ['Electronics','Communication Systems','AM/FM, digital modulation'],['Electronics','Microprocessors','Architecture and assembly']]
 const BR = {Mechanical:'mech',Electrical:'elec',Electronics:'eln'}
 let branch='All', q=''
 const done = new Set(COURSES.map(c=>c.title.toLowerCase()))
