@@ -1,0 +1,15 @@
+
+<h2>1. Pattern and directivity</h2>
+<p>Far-field of a centre-fed thin dipole of length $L$ (current distribution $\sin k(L/2-|z|)$):</p>
+$$ E_\theta\propto\frac{\cos\big(\tfrac{\pi L}{\lambda}\cos\theta\big)-\cos\tfrac{\pi L}\lambda}{\sin\theta},\qquad D=\frac{4\pi\,U_{max}}{P_{rad}}. $$
+<p>Short dipole: $D=1.5$, pattern $\sin\theta$. Half-wave: $D=1.64$ (2.15 dBi), $R_{rad}=73\ \Omega$, $\theta$ half-power width $78^\circ$. Friis: $P_r=P_tG_tG_r\big(\lambda/4\pi R\big)^2$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($L=0.5\lambda$, 10 W, 1 km, 900 MHz, $G_r=2.15$ dBi): $D=1.64$ and the received power is in the nanowatt range.</li>
+<li>Set $L$ to $0.1\lambda$: the pattern is the broad figure-of-eight of a short dipole, $D\approx1.5$.</li>
+<li>Take $L=1.5\lambda$: extra lobes appear.</li></ol>
+<details><summary>Check yourself · doubling the distance reduces the received power by?</summary>A factor of 4 (6 dB).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Directivity from the pattern</summary><p>$U(\theta)\propto F^2(\theta)$ and $P_{rad}=2\pi\int_0^\pi U\sin\theta\,d\theta$. Directivity $D=4\pi U_{max}/P_{rad}=2F_{max}^2\Big/\int_0^\pi F^2\sin\theta\,d\theta$.</p></details>
+<details class="deriv"><summary>Derivation · Friis transmission</summary><p>Power density at range $R$: $S=P_tG_t/4\pi R^2$. The effective aperture of the receiver is $A_e=G_r\lambda^2/4\pi$, so $P_r=SA_e=P_tG_tG_r(\lambda/4\pi R)^2$.</p></details>

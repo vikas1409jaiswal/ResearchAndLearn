@@ -1,0 +1,14 @@
+
+<h2>1. Gauss’s law</h2>
+$$ \oint_S\mathbf D\cdot d\mathbf S=Q_{enc},\qquad \nabla\cdot\mathbf D=\rho_v. $$
+<p>For a sphere of radius $a$ with uniform volume charge density $\rho_v$, choose a concentric spherical surface of radius $r$:</p>
+$$ E_r=\begin{cases}\dfrac{\rho_vr}{3\varepsilon_0}&r<a\\[2mm]\dfrac{\rho_va^3}{3\varepsilon_0r^2}=\dfrac{Q}{4\pi\varepsilon_0r^2}&r>a\end{cases}\qquad V(r)=-\int_\infty^rE\,dr=\begin{cases}\dfrac{\rho_v}{6\varepsilon_0}(3a^2-r^2)&r<a\\ \dfrac Q{4\pi\varepsilon_0r}&r>a\end{cases} $$
+<h3>Try this</h3>
+<ol><li>Defaults: $a=0.1$ m, $\rho_v=10\ \mu$C/m³: $Q=4.19\times10^{-8}$ C and $E(a)=37.6$ kV/m.</li>
+<li>Move the probe outside: $E$ halves each time $r$ grows by $\sqrt2$.</li>
+<li>Double $a$ at constant $\rho_v$: the total charge grows eightfold.</li></ol>
+<details><summary>Check yourself · potential at the centre relative to the surface?</summary>$V(0)-V(a)=\rho_va^2/6\varepsilon_0$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Interior field</summary><p>A Gaussian sphere of radius $r<a$ encloses $\tfrac43\pi r^3\rho_v$. $D_r\,4\pi r^2=\tfrac43\pi r^3\rho_v\Rightarrow D_r=\rho_vr/3$.</p></details>

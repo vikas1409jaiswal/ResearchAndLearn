@@ -1,0 +1,13 @@
+
+<h2>1. Circuit laws</h2>
+$$ \mathcal F=NI=\Phi\mathcal R,\qquad \mathcal R=\frac{l}{\mu A},\qquad L=\frac{N^2}{\mathcal R_{total}},\qquad W=\tfrac12LI^2. $$
+<p>With a core and a gap in series $\mathcal R=\dfrac{l_c}{\mu_0\mu_rA}+\dfrac{g}{\mu_0A}$ (fringing neglected). The core flux density must stay below saturation (about 1.5 T for silicon steel); the gap lets the inductor carry a larger current without saturating. Energy stored per volume is $B^2/2\mu$: almost all of it is in the gap.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $\mathcal R_c=0.30$ MA/Wb, $\mathcal R_g=1.99$ MA/Wb, $B=1.09$ T, $L=109$ mH.</li>
+<li>Close the gap to 0: $L$ rises by a factor 7.7 but $B$ exceeds saturation — the model flags it.</li>
+<li>Open the gap to 5 mm: $L$ drops to about 25 mH and $B$ to about 0.25 T.</li></ol>
+<details><summary>Check yourself · gap length equal in reluctance to the core path?</summary>$g=l_c/\mu_r=0.3\ \text{m}/2000=0.15$ mm.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Reluctance from Ampère</summary><p>$\oint\mathbf H\cdot d\mathbf l=NI$: $H_cl_c+H_gg=NI$ with $B=\mu_0\mu_rH_c=\mu_0H_g$ (flux continuity): $NI=\dfrac{B}{\mu_0}\Big(\dfrac{l_c}{\mu_r}+g\Big)$; with $\Phi=BA$ this is $\mathcal R\Phi$.</p></details>

@@ -1,0 +1,13 @@
+
+<h2>1. Biot–Savart</h2>
+$$ d\mathbf H=\frac{I\,d\mathbf L\times\mathbf a_R}{4\pi R^2},\qquad B_z(z)=\frac{\mu_0Ia^2}{2(a^2+z^2)^{3/2}}\ \text{(on the axis of a loop)}. $$
+<p>For two coaxial coils of $N$ turns, spaced $s$ apart, on the axis midway: $B=\mu_0NIa^2\big[a^2+(s/2)^2\big]^{-3/2}$. At $s=a$ (Helmholtz) $B=\left(\tfrac45\right)^{3/2}\dfrac{\mu_0NI}{a}=0.716\dfrac{\mu_0NI}a$ and the second derivative of $B$ is zero at the centre.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($a=100$ mm, $N=100$, $1$ A): $B=0.90$ mT at the centre; the change at $z=0.2a$ is only a few hundredths of a percent.</li>
+<li>Move the coils together ($s/a=0.5$): a peak appears at the centre.</li>
+<li>Move them apart ($s/a=1.5$): a dip appears at the centre.</li></ol>
+<details><summary>Check yourself · single loop centre field?</summary>$B=\mu_0I/2a$ (one turn); with $N$ turns, $\mu_0NI/2a$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · On-axis field of a loop</summary><p>Each element $dL=a\,d\phi$ is perpendicular to $\mathbf a_R$ with $R^2=a^2+z^2$. The axial component of $dB$ is $\dfrac{\mu_0Ia\,d\phi}{4\pi R^2}\cdot\dfrac aR$; the radial components cancel in pairs. Integrate over $2\pi$: $B_z=\dfrac{\mu_0Ia^2}{2R^3}$.</p></details>

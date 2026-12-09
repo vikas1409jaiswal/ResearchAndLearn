@@ -1,0 +1,14 @@
+
+<h2>1. Boundary condition</h2>
+<p>At an uncharged interface $D_{N1}=D_{N2}$ and $E_{t1}=E_{t2}$. For a parallel-plate capacitor with two layers:</p>
+$$ D=\varepsilon_0\varepsilon_{r1}E_1=\varepsilon_0\varepsilon_{r2}E_2,\quad V=E_1d_1+E_2d_2,\quad C=\frac{\varepsilon_0A}{d_1/\varepsilon_{r1}+d_2/\varepsilon_{r2}}. $$
+<p>Stored energy $W=\tfrac12CV^2=\tfrac12\int\mathbf D\cdot\mathbf E\,dv$. Breakdown occurs in the layer where $E$ first reaches its dielectric strength.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($A=100$ cm², $2$ mm of $\varepsilon_r=4$ and $3$ mm of $\varepsilon_r=2$, $1000$ V): $C=44$ pF, $E_1=125$, $E_2=250$ kV/m.</li>
+<li>Make layer 2 air-like ($\varepsilon_{r2}=1$): $E_2$ becomes large; this is why gas voids in solid insulation break down first.</li>
+<li>Check: $E_1d_1+E_2d_2=V$ always.</li></ol>
+<details><summary>Check yourself · two layers of equal thickness and $\varepsilon_{r1}=2\varepsilon_{r2}$, how do the fields compare?</summary>$E_2=2E_1$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Series combination</summary><p>$V=E_1d_1+E_2d_2=D\Big(\dfrac{d_1}{\varepsilon_0\varepsilon_{r1}}+\dfrac{d_2}{\varepsilon_0\varepsilon_{r2}}\Big)$ and $Q=DA$, so $C=Q/V$.</p></details>

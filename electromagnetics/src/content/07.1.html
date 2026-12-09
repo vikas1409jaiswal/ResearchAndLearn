@@ -1,0 +1,13 @@
+
+<h2>1. Laplace and uniqueness</h2>
+$$ \nabla^2V=\frac{\partial^2V}{\partial x^2}+\frac{\partial^2V}{\partial y^2}+\frac{\partial^2V}{\partial z^2}=0\ \text{(no free charge)},\qquad \nabla^2V=-\rho_v/\varepsilon\ \text{(Poisson)}. $$
+<p>The solution is unique for given boundary potentials. On a square grid of spacing $h$: $V_{i,j}=\tfrac14(V_{i+1,j}+V_{i-1,j}+V_{i,j+1}+V_{i,j-1})$. Superposition: the potential for several walls at different voltages is the sum of those for each wall alone.</p>
+<h3>Try this</h3>
+<ol><li>Defaults (top 100 V, others 0): centre $=25$ V (the mean of the walls).</li>
+<li>Set top 100, bottom $-100$: the centre is 0 and the equipotentials are symmetrical.</li>
+<li>Set all four walls to the same value: the potential is uniform and there is no field.</li></ol>
+<details><summary>Check yourself · why is the centre exactly the wall average for a square?</summary>Rotating the square by 90° maps each wall to the next; the four single-wall problems therefore give equal centre potentials, and they add by superposition to the average.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Five-point formula</summary><p>Taylor: $V(x\pm h)=V\pm hV_x+\tfrac{h^2}2V_{xx}\pm\ldots$ so $V(x+h)+V(x-h)-2V\approx h^2V_{xx}$. Do the same in $y$ and add: $V_E+V_W+V_N+V_S-4V=h^2\nabla^2V=0$.</p></details>

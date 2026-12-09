@@ -1,0 +1,16 @@
+
+<h2>1. Propagation constant</h2>
+$$ \gamma=\alpha+j\beta=j\omega\sqrt{\mu\varepsilon\Big(1-j\frac\sigma{\omega\varepsilon}\Big)},\qquad \eta=\sqrt{\frac{j\omega\mu}{\sigma+j\omega\varepsilon}},\qquad \langle S\rangle=\tfrac12|E|^2\text{Re}\big(1/\eta^*\big). $$
+<table><tr><th>$\sigma/\omega\varepsilon$</th><th>$\alpha$</th><th>$\beta$</th><th>$\eta$</th></tr>
+<tr><td>$\ll1$ (dielectric)</td><td>$\dfrac\sigma2\sqrt{\mu/\varepsilon}$</td><td>$\omega\sqrt{\mu\varepsilon}$</td><td>$\sqrt{\mu/\varepsilon}$</td></tr>
+<tr><td>$\gg1$ (conductor)</td><td>$\sqrt{\pi f\mu\sigma}$</td><td>$\sqrt{\pi f\mu\sigma}$</td><td>$(1+j)\sqrt{\pi f\mu/\sigma}$</td></tr></table>
+<p>Free space: $\eta_0=377\ \Omega$, $v=c$. Skin depth $\delta=1/\alpha$ in a good conductor.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($100$ MHz, $\varepsilon_r=4$, $\sigma=0.01$ S/m): $\tan\delta=0.45$ — a lossy dielectric; read $\alpha$, $\beta$ and the wave’s speed.</li>
+<li>Set $\sigma=0$: a lossless wave with $\lambda=1.5$ m and $v=c/2$.</li>
+<li>Increase $\sigma$ to 5 S/m: a good conductor, rapid decay in a short distance.</li></ol>
+<details><summary>Check yourself · seawater $\sigma=4$ S/m at 1 MHz, skin depth?</summary>$\delta=1/\sqrt{\pi f\mu\sigma}=0.25$ m.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Low-loss approximation</summary><p>$\sqrt{1-jx}\approx1-jx/2$ for $x\ll1$: $\gamma\approx j\omega\sqrt{\mu\varepsilon}(1-j\tfrac x2)=\dfrac{\sigma}2\sqrt{\mu/\varepsilon}+j\omega\sqrt{\mu\varepsilon}$ with $x=\sigma/\omega\varepsilon$.</p></details>

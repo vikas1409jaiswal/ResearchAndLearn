@@ -12,6 +12,21 @@ const BANK: Q[] = [
   { topic: 'skin', q: 'Skin depth decreases as…', o: ['frequency or conductivity increases', 'frequency decreases', 'conductivity decreases', 'temperature falls'], a: 0, why: '$\\delta=1/\\sqrt{\\pi f\\mu\\sigma}$.' },
   { topic: 'skin', q: 'At high frequency the AC resistance of a wire is…', o: ['larger than its DC resistance', 'smaller', 'equal', 'zero'], a: 0, why: 'Current is confined to a thin surface layer.' },
   { topic: 'skin', q: 'A good conductor is one where…', o: ['$\\sigma\\gg\\omega\\varepsilon$', '$\\sigma\\ll\\omega\\varepsilon$', '$\\sigma=0$', '$\\mu=0$'], a: 0, why: 'Conduction current dominates displacement current.' },
+  { topic: 'stat', q: 'Inside a uniformly charged sphere the electric field is…', o: ['proportional to $r$', 'proportional to $1/r^2$', 'zero', 'constant'], a: 0, why: 'Enclosed charge grows as $r^3$.' },
+  { topic: 'stat', q: 'Across an uncharged dielectric interface the continuous quantity is…', o: ['normal $D$', 'normal $E$', 'tangential $D$', 'normal $P$'], a: 0, why: 'And tangential $E$.' },
+  { topic: 'stat', q: 'For two dielectric layers in series, the field is larger in the layer with…', o: ['smaller permittivity', 'larger permittivity', 'equal field', 'larger thickness always'], a: 0, why: '$\\varepsilon_1E_1=\\varepsilon_2E_2$.' },
+  { topic: 'stat', q: 'The potential at a node in a Laplace solution is…', o: ['the average of its neighbours', 'the maximum of its neighbours', 'zero', 'the sum of its neighbours'], a: 0, why: 'The mean-value property.' },
+  { topic: 'mag', q: 'Helmholtz coils have a separation equal to…', o: ['the coil radius', 'twice the radius', 'half the radius', 'the circumference'], a: 0, why: 'This makes the field uniform at the centre.' },
+  { topic: 'mag', q: 'The reluctance of a magnetic path is…', o: ['$l/\\mu A$', '$\\mu A/l$', '$lA/\\mu$', '$\\mu l/A$'], a: 0, why: 'Analogue of resistance.' },
+  { topic: 'mag', q: 'An air gap in a magnetic circuit mainly…', o: ['lowers the inductance and prevents saturation', 'raises the inductance', 'removes losses', 'raises the flux'], a: 0, why: 'Gap reluctance dominates.' },
+  { topic: 'mag', q: 'The emf induced in a coil is…', o: ['$-N\\,d\\Phi/dt$', '$N\\Phi$', '$-\\Phi/N$', '$\\mu NI$'], a: 0, why: 'Faraday’s law with Lenz’s sign.' },
+  { topic: 'wave', q: 'In a good conductor the skin depth is…', o: ['$1/\\sqrt{\\pi f\\mu\\sigma}$', '$\\sqrt{\\pi f\\mu\\sigma}$', '$1/\\sigma$', 'independent of frequency'], a: 0, why: 'Falls with frequency.' },
+  { topic: 'wave', q: 'The wave impedance of free space is about…', o: ['377 Ω', '50 Ω', '75 Ω', '120 Ω'], a: 0, why: '$\\sqrt{\\mu_0/\\varepsilon_0}$.' },
+  { topic: 'wave', q: 'The Brewster angle is where…', o: ['TM reflection vanishes', 'TE reflection vanishes', 'total reflection begins', 'transmission vanishes'], a: 0, why: '$\\tan\\theta_B=n_2/n_1$.' },
+  { topic: 'wave', q: 'Total internal reflection requires…', o: ['$n_1>n_2$ and an angle above critical', '$n_1<n_2$', 'normal incidence', 'a conducting interface'], a: 0, why: '$\\sin\\theta_c=n_2/n_1$.' },
+  { topic: 'guide', q: 'In a waveguide the group velocity is…', o: ['less than $c$', 'greater than $c$', 'equal to the phase velocity', 'zero above cutoff'], a: 0, why: '$v_pv_g=c^2$.' },
+  { topic: 'guide', q: 'The cutoff frequency of the TE$_{10}$ mode is…', o: ['$c/2a$', '$c/2b$', '$c/a$', '$2c/a$'], a: 0, why: 'The dominant mode.' },
+  { topic: 'guide', q: 'The Friis equation shows received power varies with distance as…', o: ['$1/R^2$', '$1/R$', '$1/R^3$', 'constant'], a: 0, why: 'Free-space spreading loss.' },
 ]
-const TOPICS = [['field', 'Static fields', '01'], ['tline', 'Transmission lines', '02'], ['skin', 'Skin effect', '03']].map(([id, name, lesson]) => ({ id, name, lesson }))
+const TOPICS = [['field', 'Static fields', '01'], ['tline', 'Transmission lines', '02'], ['skin', 'Skin effect', '03'], ['stat', 'Static fields', '05'], ['mag', 'Magnetic fields', '08'], ['wave', 'Waves', '11'], ['guide', 'Guides & antennas', '13']].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() { return <><Quiz course="electromagnetics" bank={BANK} n={8} /><h3>Your mastery</h3><ProgressPanel course="electromagnetics" topics={TOPICS} /></> }
