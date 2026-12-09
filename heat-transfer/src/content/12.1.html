@@ -1,0 +1,15 @@
+
+<h2>1. View factor</h2>
+$$ F_{ij}=\frac1{A_i}\int_{A_i}\!\int_{A_j}\frac{\cos\theta_i\cos\theta_j}{\pi R^2}\,dA_j\,dA_i. $$
+<ul><li>Reciprocity: $A_iF_{ij}=A_jF_{ji}$.</li><li>Summation: $\sum_jF_{ij}=1$ in an enclosure.</li><li>Plane or convex surface: $F_{ii}=0$.</li></ul>
+<p>For black surfaces $q_{12}=A_1F_{12}\sigma(T_1^4-T_2^4)$. For diffuse grey surfaces the network includes surface resistances $(1-\varepsilon)/(\varepsilon A)$ and the space resistance $1/(A_1F_{12})$.</p>
+<h3>Try this</h3>
+<ol><li>Equal disks, 50 mm radius, 50 mm apart: $F_{12}=0.382$.</li>
+<li>Move them far apart: $F_{12}\to0$ and the exchange nearly vanishes.</li>
+<li>Make disk 2 much bigger than disk 1: $F_{12}$ rises toward 1 but $F_{21}$ stays small — reciprocity.</li></ol>
+<details><summary>Check yourself · two infinite parallel plates, $F_{12}=$?</summary>1: each sees only the other.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Reciprocity</summary><p>The double integral for $A_iF_{ij}$ is symmetric in $i$ and $j$, so $A_iF_{ij}=A_jF_{ji}$.</p></details>
+<details class="deriv"><summary>Derivation · Net exchange between black surfaces</summary><p>Surface 1 emits $A_1\sigma T_1^4$; the fraction $F_{12}$ reaches surface 2. In the opposite direction $A_2F_{21}\sigma T_2^4=A_1F_{12}\sigma T_2^4$. Net $=A_1F_{12}\sigma(T_1^4-T_2^4)$.</p></details>

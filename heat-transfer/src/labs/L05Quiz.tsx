@@ -12,6 +12,20 @@ const BANK: Q[] = [
   { topic: 'trans', q: 'The time constant of a lumped body is…', o: ['$\\rho c V/(hA)$', '$hA/(\\rho cV)$', '$kL/h$', '$V/A$'], a: 0, why: 'After one $\\tau$ the temperature difference drops to 37 %.' },
   { topic: 'hx', q: 'Which arrangement gives the higher effectiveness for the same NTU and $C_r$?', o: ['counter-flow', 'parallel-flow', 'they are equal', 'depends on fluid'], a: 0, why: 'A more uniform temperature difference along the length.' },
   { topic: 'hx', q: 'In a parallel-flow exchanger the maximum effectiveness is…', o: ['$1/(1+C_r)$', '1', '$C_r$', '0.5 always'], a: 0, why: 'Both streams approach a common temperature, so the outlets cannot cross.' },
+  { topic: 'cond', q: 'The critical radius of insulation for a cylinder is…', o: ['$k/h$', '$2k/h$', '$h/k$', '$kh$'], a: 0, why: 'Heat loss is maximal there; below it, adding insulation increases loss.' },
+  { topic: 'cond', q: 'With internal generation in a plane wall cooled on both sides the maximum temperature is at…', o: ['the centreline', 'the surface', 'a quarter thickness', 'the cooler side only'], a: 0, why: 'Symmetry makes $dT/dx=0$ there.' },
+  { topic: 'cond', q: 'In a wall with generation, doubling $\\dot q$ doubles…', o: ['the temperature rise above the fluid', 'the thermal conductivity', 'the surface area', 'the Biot number'], a: 0, why: 'Both the surface rise and the centre rise are linear in $\\dot q$.' },
+  { topic: 'conv', q: 'For laminar flow on a flat plate the local $h_x$ varies as…', o: ['$x^{-1/2}$', '$x^{1/2}$', '$x^{0}$', '$x^{-1}$'], a: 0, why: '$Nu_x\\propto Re_x^{1/2}$ so $h\\propto x^{-1/2}$.' },
+  { topic: 'conv', q: 'The average laminar $\\bar h_L$ over a flat plate is…', o: ['twice the local value at $L$', 'equal to the local value at $L$', 'half of it', 'the value at $L/2$'], a: 0, why: '$\\bar h=2h_L$.' },
+  { topic: 'conv', q: 'Fully developed laminar pipe flow at constant wall temperature has $Nu_D=$…', o: ['3.66', '4.36', '0.023', '1'], a: 0, why: '4.36 is for uniform heat flux.' },
+  { topic: 'conv', q: 'The Dittus–Boelter equation applies to…', o: ['turbulent flow in smooth tubes', 'laminar flow', 'free convection', 'boiling'], a: 0, why: '$Nu=0.023Re^{4/5}Pr^n$.' },
+  { topic: 'conv', q: 'Natural convection is characterised by the…', o: ['Rayleigh number', 'Reynolds number', 'Biot number', 'Mach number'], a: 0, why: '$Ra=g\\beta\\Delta TL^3/\\nu\\alpha$.' },
+  { topic: 'conv', q: 'The mean fluid temperature in a pipe at constant wall temperature approaches $T_s$…', o: ['exponentially', 'linearly', 'as a parabola', 'with overshoot'], a: 0, why: '$T_s-T_m\\propto e^{-Phx/\\dot mc_p}$.' },
+  { topic: 'rad', q: 'Reciprocity of view factors states…', o: ['$A_1F_{12}=A_2F_{21}$', '$F_{12}=F_{21}$', '$F_{12}+F_{21}=1$', '$A_1=A_2$'], a: 0, why: 'Geometry only.' },
+  { topic: 'rad', q: 'For a flat surface the self-view factor $F_{11}$ is…', o: ['0', '1', '0.5', 'depends on area'], a: 0, why: 'A flat surface cannot see itself.' },
+  { topic: 'rad', q: 'The penetration depth of a semi-infinite solid after time $t$ is roughly…', o: ['$4\\sqrt{\\alpha t}$', '$\\alpha t$', '$t/\\alpha$', '$\\sqrt{t}/\\alpha$'], a: 0, why: 'Where erf is nearly 1.' },
+  { topic: 'rad', q: 'At the critical heat flux with a power-controlled heater the surface…', o: ['jumps to film boiling (burnout)', 'cools down', 'stays the same', 'starts condensing'], a: 0, why: 'No nucleate state exists above the critical flux.' },
+  { topic: 'rad', q: 'In the nucleate boiling regime the heat flux varies roughly as…', o: ['$\\Delta T_e^3$', '$\\Delta T_e$', '$\\Delta T_e^{1/3}$', 'constant'], a: 0, why: 'Rohsenow correlation.' },
 ]
-const TOPICS = [['cond', 'Conduction', '01'], ['fin', 'Fins', '02'], ['trans', 'Transient', '03'], ['hx', 'Heat exchangers', '04']].map(([id, name, lesson]) => ({ id, name, lesson }))
+const TOPICS = [['cond', 'Conduction', '01'], ['fin', 'Fins', '02'], ['trans', 'Transient', '03'], ['hx', 'Heat exchangers', '04'], ['conv', 'Convection', '09'], ['rad', 'Radiation & boiling', '12']].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L05Quiz() { return <><Quiz course="heat-transfer" bank={BANK} n={8} /><h3>Your mastery</h3><ProgressPanel course="heat-transfer" topics={TOPICS} /></> }

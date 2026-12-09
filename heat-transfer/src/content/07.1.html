@@ -1,0 +1,15 @@
+
+<h2>1. Cylinder</h2>
+$$ q'=\frac{2\pi k\,(T_1-T_2)}{\ln(r_2/r_1)},\qquad R'_{cond}=\frac{\ln(r_2/r_1)}{2\pi k},\qquad R'_{conv}=\frac1{2\pi r h}. $$
+<p>Insulating a pipe of radius $r_1$ with an outer radius $r_2$ puts the conduction and convection resistances in series. The conduction term grows slowly (a logarithm), while the convection term falls as $1/r_2$. Maximum loss when $\dfrac{d R'}{dr_2}=0$:</p>
+$$ r_{c}=\frac kh\ \ (\text{cylinder}),\qquad r_c=\frac{2k}{h}\ \ (\text{sphere}). $$
+<h3>Try this</h3>
+<ol><li>Defaults: $r_c=0.15/10=15$ mm, bare pipe 10 mm. Slide $r_2$ from 10 to 15 mm: $q'$ <em>rises</em>. Only at a larger radius does the loss fall back below the bare-pipe value.</li>
+<li>Set $r_1=30$ mm (larger than $r_c$): insulation always reduces the loss.</li>
+<li>Raise $h$ (forced air): $r_c$ shrinks and the problem disappears.</li></ol>
+<details><summary>Check yourself · $k=0.05$, $h=8$: critical radius?</summary>$r_c=0.05/8=6.25$ mm. Thin electrical wires (smaller than this) benefit from insulation that carries heat away.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Cylindrical conduction</summary><p>Steady, no generation: $q=-k(2\pi rL)\,dT/dr$ is constant. Separate: $dT=-\dfrac{q}{2\pi kL}\dfrac{dr}{r}$; integrate from $r_1$ to $r_2$ to get $T_1-T_2=\dfrac{q\ln(r_2/r_1)}{2\pi kL}$.</p></details>
+<details class="deriv"><summary>Derivation · Critical radius</summary><p>$R'(r_2)=\dfrac{\ln(r_2/r_1)}{2\pi k}+\dfrac1{2\pi r_2h}$. $\dfrac{dR'}{dr_2}=\dfrac1{2\pi k r_2}-\dfrac1{2\pi h r_2^2}=0\Rightarrow r_2=k/h$. The second derivative is positive, so $R'$ is a minimum (and $q'$ a maximum) there.</p></details>

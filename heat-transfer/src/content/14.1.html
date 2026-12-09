@@ -1,0 +1,18 @@
+
+<h2>1. Regimes (water, 1 atm)</h2>
+<table><tr><th>regime</th><th>excess temperature</th><th>law</th></tr>
+<tr><td>natural convection</td><td>below 5 K</td><td>$q''\propto\Delta T_e^{5/4}$</td></tr>
+<tr><td>nucleate</td><td>5–30 K</td><td>Rohsenow: $q''=\mu_lh_{fg}\big[\tfrac{g(\rho_l-\rho_v)}\sigma\big]^{1/2}\big[\tfrac{c_p\Delta T_e}{C_{sf}h_{fg}Pr^n}\big]^3$</td></tr>
+<tr><td>critical heat flux</td><td>about 20–30 K</td><td>Zuber: $q''_{max}=0.131h_{fg}\rho_v^{1/2}[\sigma g(\rho_l-\rho_v)]^{1/4}$</td></tr>
+<tr><td>transition</td><td>to Leidenfrost</td><td>unstable, falling</td></tr>
+<tr><td>film</td><td>above about 150 K</td><td>vapour blanket, rising with radiation</td></tr></table>
+<p>For water at 1 atm $q''_{max}\approx1.1$ MW/m².</p>
+<h3>Try this</h3>
+<ol><li>500 kW/m²: $\Delta T_e\approx 15$ K — a safe nucleate-boiling point.</li>
+<li>Push the flux above 1100 kW/m²: no nucleate state exists; the wall jumps to film boiling at a few hundred kelvin more.</li>
+<li>Lower $C_{sf}$ (a better surface): the nucleate branch moves to smaller $\Delta T_e$ and the heater runs cooler.</li></ol>
+<details><summary>Check yourself · why is it “burnout” with controlled heat flux but not with controlled temperature?</summary>With a controlled wall temperature you can sit on the falling transition branch. With controlled power the supply keeps delivering flux that exceeds what the vapour blanket can remove, so the wall heats to the film branch.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Origin of the critical flux (Zuber)</summary><p>Hydrodynamic instability: vapour leaves in columns, liquid returns in the opposite direction. Counter-flow is limited by Kelvin–Helmholtz instability at a vapour velocity scaling as $[\sigma g(\rho_l-\rho_v)/\rho_v^2]^{1/4}$. Multiply by $\rho_vh_{fg}$ to get the maximum flux.</p></details>

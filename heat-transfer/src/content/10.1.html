@@ -1,0 +1,15 @@
+
+<h2>1. Heat transfer coefficient</h2>
+$$ Re_D=\frac{4\dot m}{\pi D\mu}. $$
+<p>Laminar and fully developed: $Nu_D=3.66$ (uniform $T_s$) or $4.36$ (uniform flux). Turbulent ($Re_D>10^4$): Dittus–Boelter $Nu_D=0.023Re_D^{4/5}Pr^{n}$, $n=0.4$ heating, $0.3$ cooling.</p>
+<h2>2. Mean temperature</h2>
+$$ \frac{T_s-T_m(x)}{T_s-T_{m,i}}=\exp\!\Big(-\frac{P\,\bar h\,x}{\dot m c_p}\Big),\qquad q=\dot mc_p(T_{m,o}-T_{m,i}). $$
+<h3>Try this</h3>
+<ol><li>Default (0.3 kg/s, 25 mm): $Re\approx 19{,}000$, turbulent. Read $h$, $T_{out}$ and $q$ from the readout and note how close $T_{out}$ gets to $T_s$.</li>
+<li>Lower $\dot m$ to 0.04: $Re$ below 2300, laminar, $Nu=3.66$, $h\approx 90$ W/m²K — yet the slow flow still heats nearly to the wall temperature because it spends longer there.</li>
+<li>Double the pipe length: the approach to $T_s$ is exponential, so the gain per metre shrinks.</li></ol>
+<details><summary>Check yourself · why can $T_m$ never exceed $T_s$?</summary>The driving difference $T_s-T_m$ decays exponentially to zero; it is the quantity that decreases, not $T_m$ that overshoots.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Energy balance on a slice</summary><p>$\dot mc_p\,dT_m=h(T_s-T_m)P\,dx$. With $\theta=T_s-T_m$, $d\theta/\theta=-(Ph/\dot mc_p)dx$. Integrate from $0$.</p></details>

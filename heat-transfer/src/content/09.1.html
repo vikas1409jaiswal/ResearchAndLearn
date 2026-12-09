@@ -1,0 +1,18 @@
+
+<h2>1. Similarity results</h2>
+<p>Reynolds number $Re_x=u_\infty x/\nu$; transition near $Re_c\approx5\times10^5$.</p>
+<table><tr><th></th><th>laminar</th><th>turbulent</th></tr>
+<tr><td>thickness</td><td>$\delta=5x/\sqrt{Re_x}$</td><td>$\delta\approx0.37x\,Re_x^{-1/5}$</td></tr>
+<tr><td>local Nusselt</td><td>$Nu_x=0.332Re_x^{1/2}Pr^{1/3}$</td><td>$Nu_x=0.0296Re_x^{4/5}Pr^{1/3}$</td></tr>
+<tr><td>average over $L$</td><td>$\overline{Nu}_L=0.664Re_L^{1/2}Pr^{1/3}$</td><td>mixed: $(0.037Re_L^{4/5}-871)Pr^{1/3}$</td></tr></table>
+<p>$h_x=Nu_x\,k/x$. Note laminar $\bar h=2h_L$ (the average is twice the end value).</p>
+<h3>Try this</h3>
+<ol><li>3 m/s over 1 m of air: $Re_L=1.9\times10^5$, still entirely laminar, $\bar h\approx 6.5$ W/m²K.</li>
+<li>Raise to 10 m/s: $Re_L=6.4\times10^5$, transition at $x_c=0.78$ m; $h(x)$ jumps up there.</li>
+<li>Lower the transition Reynolds number (a rough or disturbed surface): the jump moves toward the leading edge.</li></ol>
+<details><summary>Check yourself · why does $h$ fall with $x$ in laminar flow?</summary>The layer thickens ($\delta\propto\sqrt x$), so the temperature gradient at the wall and $h\propto1/\delta$ both fall.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Scale argument for $\delta\sim x/\sqrt{Re_x}$</summary><p>Within the layer, inertia $\rho u_\infty^2/x$ is balanced by viscous stress $\mu u_\infty/\delta^2$. So $\delta^2\sim\nu x/u_\infty$, i.e. $\delta/x\sim Re_x^{-1/2}$. Blasius’ exact solution fixes the constant at 5.</p></details>
+<details class="deriv"><summary>Derivation · Average vs local</summary><p>$\bar h_L=\dfrac1L\int_0^L C x^{-1/2}dx=2CL^{-1/2}=2h_L$.</p></details>

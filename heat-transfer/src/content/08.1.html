@@ -1,0 +1,14 @@
+
+<h2>1. Plane wall, half thickness $L$, cooled both sides</h2>
+<p>The heat equation $\dfrac{d^2T}{dx^2}+\dfrac{\dot q}{k}=0$ with symmetry at $x=0$ and convection at $x=\pm L$ gives</p>
+$$ T(x)=T_s+\frac{\dot qL^2}{2k}\Big(1-\frac{x^2}{L^2}\Big),\qquad T_s=T_\infty+\frac{\dot qL}{h}. $$
+<p>For a solid cylinder of radius $r_o$: $T(r)=T_s+\dfrac{\dot qr_o^2}{4k}\big(1-r^2/r_o^2\big)$, $T_s=T_\infty+\dfrac{\dot qr_o}{2h}$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $T_s=30+10^6(0.02)/1000=50^\circ$C, centre $=50+10^6(0.02)^2/(2\cdot20)=60^\circ$C.</li>
+<li>Double $\dot q$: both temperature rises double.</li>
+<li>Increase $h$ a lot: the surface drops to the fluid temperature but the centre stays at $T_s+\dot qL^2/2k$ — only a larger $k$ or a thinner wall helps then.</li></ol>
+<details><summary>Check yourself · where does the largest temperature occur?</summary>At the centreline, where $dT/dx=0$ — no heat crosses the plane of symmetry.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Integrating the heat equation</summary><p>$T''=-\dot q/k\Rightarrow T=-\dfrac{\dot q}{2k}x^2+C_1x+C_2$. Symmetry $T'(0)=0$ gives $C_1=0$. Boundary: $-kT'(L)=h(T(L)-T_\infty)\Rightarrow \dot qL=h(T_s-T_\infty)$. With $T(L)=T_s$, $C_2=T_s+\dot qL^2/2k$.</p></details>
