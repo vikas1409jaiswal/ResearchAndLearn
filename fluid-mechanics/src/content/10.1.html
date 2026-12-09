@@ -1,0 +1,13 @@
+
+<h2>Key ideas</h2>
+$$F_D=\tfrac12\rho C_dAv^2,\qquad C_d=C_d(Re),\quad Re=\dfrac{vd}{\nu}$$
+<ul><li><b>Stokes</b> ($Re\ll1$): $C_d=24/Re$, i.e. $F_D=3\pi\mu dv$, so $v_t=\dfrac{(\rho_s-\rho)gd^2}{18\mu}$ — quadratic in diameter.</li>
+<li><b>Intermediate</b> ($1\lt Re\lt10^3$): wake appears; $C_d$ falls more slowly than $1/Re$.</li>
+<li><b>Newton</b> ($10^3\lt Re\lt2\times10^5$): $C_d\approx0.4$ — $v_t=\sqrt{\dfrac{4(\rho_s-\rho)gd}{3\rho C_d}}$.</li>
+<li><b>Drag crisis</b> near $Re\approx3\times10^5$: the boundary layer turns turbulent, separation moves aft, $C_d$ drops to about 0.1 (why golf balls have dimples).</li></ul>
+<h3>Try this</h3><ol><li>Glycerin, 2 mm steel ball: $Re\ll1$, Stokes; the white dot sits on the $24/Re$ line.</li><li>Water, 10 mm steel ball: $Re\sim10^4$, $C_d\approx0.4$.</li><li>Double the diameter in the Stokes regime: $v_t$ quadruples; in the Newton regime only $\sqrt2$ times.</li><li>Reduce the sphere density toward the fluid density (e.g. 1100 kg/m³ in water): the net weight vanishes and the fall slows to a crawl, since \propto\sqrt{\rho_s-\rho}$ in the Newton regime.</li></ol>
+<details><summary>Check yourself · 1 mm glass bead (2500) in glycerin: Stokes $v_t$?</summary>$(2500-1260)\cdot9.81\cdot10^{-6}/(18\cdot1.5)=4.5\times10^{-4}$ m/s (with $\mu\approx1.5$ Pa·s); $Re\approx3\times10^{-4}$, so Stokes applies.</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Stokes terminal velocity</summary><p>At steady fall, weight − buoyancy = drag: $(\rho_s-\rho)g\tfrac{\pi d^3}{6}=3\pi\mu dv_t$, so $v_t=\dfrac{(\rho_s-\rho)gd^2}{18\mu}$. The relation $C_d=24/Re$ follows from $F_D=\tfrac12\rho C_d\tfrac{\pi d^2}{4}v^2=3\pi\mu dv$.</p></details>
+<details class="deriv"><summary>Derivation · Where the drag comes from</summary><p>Low $Re$: viscous (friction) drag dominates and the flow stays attached. High $Re$: separation leaves a low-pressure wake behind the body, so pressure (form) drag dominates and becomes nearly independent of viscosity — hence the constant $C_d$.</p></details>
+

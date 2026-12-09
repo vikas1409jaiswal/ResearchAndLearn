@@ -1,0 +1,13 @@
+
+<h2>Key ideas</h2>
+<ul><li><b>Kutta–Joukowski:</b> lift per span $L'=\rho U\Gamma$, so $C_L=\dfrac{2\Gamma}{Uc}$.</li>
+<li>Circulation is not free: the <b>Kutta condition</b> demands that the flow leaves the sharp trailing edge smoothly. That fixes $\Gamma$ uniquely.</li>
+<li>Joukowski map $\zeta=z+a^2/z$ takes an off-centre circle through $z=a$ to an airfoil with a cusped trailing edge. Thickness ↔ circle shifted left; camber ↔ circle shifted up.</li>
+<li>Thin-airfoil theory: $C_L\approx2\pi(\alpha-\alpha_{L=0})$, with zero-lift angle $\alpha_{L=0}<0$ for positive camber.</li>
+<li>Pressure: $C_p=1-(V/U)^2$ — suction (low pressure) on the upper surface, strongest near the leading edge.</li></ul>
+<h3>Try this</h3><ol><li>Default section at $\alpha=6^\circ$: the streamlines crowd above the front half and the upper-surface $-C_p$ is high. Read $C_L$.</li><li>Set camber to 0 and $\alpha=0$: $C_L=0$ and the pressure pattern is symmetric.</li><li>Add camber $0.1$: $C_L>0$ at $\alpha=0$.</li><li>Increase $\alpha$: $C_L$ rises linearly, close to $2\pi\alpha$. A real wing stalls near $15^\circ$ — outside what potential flow can show.</li></ol>
+<details><summary>Check yourself · why does lift disappear with no circulation?</summary>Without circulation the flow is symmetric front-to-back (d'Alembert's paradox): zero drag and zero lift. Circulation speeds the top and slows the bottom, giving a net pressure difference.</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Kutta condition fixes Γ</summary><p>With $w=U[(z-z_c)e^{-i\alpha}+R^2e^{i\alpha}/(z-z_c)]+\tfrac{i\Gamma}{2\pi}\ln(z-z_c)$, the map has $d\zeta/dz=1-a^2/z^2=0$ at the trailing edge $z=a$. For finite velocity $dw/dz$ must also vanish there. Solving gives $\Gamma=4\pi UR\sin(\alpha+\beta)$ where $\beta=\sin^{-1}(y_c/R)$ is the camber angle.</p></details>
+<details class="deriv"><summary>Derivation · Kutta–Joukowski theorem</summary><p>Integrating $p=p_0-\tfrac12\rho V^2$ around a closed contour, only the cross-term between $U$ and the circulation velocity survives: $L'=\rho U\Gamma$, perpendicular to $U$.</p></details>
+

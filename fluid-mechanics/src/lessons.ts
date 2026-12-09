@@ -11,7 +11,13 @@ export const groups: Group[] = [
     { id: '05', title: '05 · Bernoulli & energy', sub: 'Torricelli · Venturi' },
     { id: '06', title: '06 · Momentum equation', sub: 'jets, vanes, Pelton wheel' },
     { id: '07', title: '07 · Pipe flow & losses', sub: 'Reynolds · Moody' } ] },
-  { name: 'C · Test yourself', pages: [{ id: '08', title: 'Concept quiz', sub: '19 questions · progress' }] },
+  { name: 'C · Textbook extras (White · Çengel · Chow)', pages: [
+    { id: '09', title: '09 · Boundary layer', sub: 'Blasius, transition, skin friction' },
+    { id: '10', title: '10 · Drag on a sphere', sub: 'Cd–Re curve, terminal velocity' },
+    { id: '11', title: '11 · Airfoil lift', sub: 'Joukowski, Kutta condition' },
+    { id: '12', title: '12 · Compressible nozzle', sub: 'choking, normal shocks' },
+    { id: '13', title: '13 · Open channel & hydraulic jump', sub: 'specific energy, Froude' } ] },
+  { name: 'D · Test yourself', pages: [{ id: '08', title: 'Concept quiz', sub: '19 questions · progress' }] },
 ]
 export const cfg = {
   title: 'Fluid Mechanics',
@@ -26,6 +32,11 @@ export const cfg = {
     '05': lazy(() => import('./labs/L05Bernoulli')),
     '06': lazy(() => import('./labs/L06Momentum')),
     '07': lazy(() => import('./labs/L07Pipe')),
+    '09': lazy(() => import('./labs/L09BoundaryLayer')),
+    '10': lazy(() => import('./labs/L10Drag')),
+    '11': lazy(() => import('./labs/L11Airfoil')),
+    '12': lazy(() => import('./labs/L12Nozzle')),
+    '13': lazy(() => import('./labs/L13OpenChannel')),
     '08': lazy(() => import('./labs/L08Quiz')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>,
