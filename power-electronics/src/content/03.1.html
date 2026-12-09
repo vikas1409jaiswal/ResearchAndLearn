@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>Sine-triangle PWM: switch state set by comparing the reference $m_a\sin\omega t$ with a carrier at $f_c=m_ff_1$.</li>
+<li>Fundamental: $V_{o1}=m_aV_{dc}$ (bipolar full bridge, $m_a\le1$).</li>
+<li>Harmonics appear near $m_f,2m_f,\dots$ with sidebands; choose $m_f$ odd (or a multiple of 3 for three-phase) to cancel low-order terms.</li>
+<li>Over-modulation ($m_a>1$) raises the fundamental but reintroduces low-order harmonics; the limit is square-wave: $\dfrac{4}{\pi}V_{dc}$.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Why the average follows the sine</summary><p>Over one carrier period the output is $+V_{dc}$ for a fraction $d$ of the time and $-V_{dc}$ for $1-d$, so its local average is $(2d-1)V_{dc}$. The comparator gives $d=\tfrac12(1+r(t))$ for reference $r=m_a\sin\omega t$, hence the average is $m_aV_{dc}\sin\omega t$.</p></details>
+<h2>Try this</h2><ul><li>Increase $m_f$ from 9 to 31 — where do the harmonics go?</li><li>Push $m_a$ to 1 and read the fundamental.</li></ul>

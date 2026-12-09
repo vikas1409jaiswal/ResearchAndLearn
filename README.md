@@ -20,9 +20,11 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `machine-design/` | Design of Machine Elements (IIT KGP) | fatigue/Goodman, helical springs, shaft design |
 | `manufacturing-processes/` | Manufacturing Processes | Merchant cutting, Taylor tool life/economics, casting solidification |
 | `ic-engines-refrigeration/` | IC Engines, Refrigeration & AC | engine performance/Willans, air refrigeration, psychrometrics |
+| `power-systems/` | Power System Analysis | transmission line ABCD/Ferranti, swing equation & equal area, power-factor correction |
+| `power-electronics/` | Power Electronics | controlled rectifier, buck/boost/buck-boost simulation, PWM inverter harmonics |
 | `shared/` | shared kit: lab shell (3D + 2D), sliders with hover definitions, quiz/progress, drawing helpers | — |
 
-Planned next: power systems, power electronics, electromagnetics, communication systems, microprocessors (and more labs per course).
+Planned next: electromagnetics, communication systems, microprocessors (and more labs per course).
 (`robotics-docs/` is the older static-HTML version of the robotics notes.)
 
 ## Run

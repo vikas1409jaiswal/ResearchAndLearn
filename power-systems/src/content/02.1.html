@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>Swing equation $\dfrac{2H}{\omega_s}\dfrac{d^2\delta}{dt^2}=P_m-P_e$, with $P_e=P_{max}\sin\delta$.</li>
+<li>During the fault $P_{max}$ falls, so $P_e<P_m$ and the rotor accelerates; after clearing it can decelerate.</li>
+<li>Equal-area criterion: accelerating area $A_1=$ decelerating area $A_2$ at the limit.</li>
+<li>Critical clearing angle/time: the latest clearing that still keeps $A_2\ge A_1$ up to $\delta_{max}=\pi-\sin^{-1}(P_m/P_{max,post})$.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Equal-area criterion</summary><p>Multiply the swing equation by $d\delta/dt$: $\dfrac{d}{dt}\left[\dfrac12\left(\dfrac{d\delta}{dt}\right)^2\right]=\dfrac{\omega_s}{2H}(P_m-P_e)\dfrac{d\delta}{dt}$. Integrating from $\delta_0$ to $\delta$: kinetic energy $\propto\int(P_m-P_e)d\delta$. The rotor returns to synchronous speed when the net area is zero, i.e. $\int_{\delta_0}^{\delta_c}(P_m-P_{e,f})d\delta=\int_{\delta_c}^{\delta_{max}}(P_{e,post}-P_m)d\delta$.</p></details>
+<h2>Try this</h2><ul><li>Fix severity 0.25 and push $t_c$ above $t_{crit}$.</li><li>Raise $P_m$ — how does $t_{crit}$ change?</li></ul>

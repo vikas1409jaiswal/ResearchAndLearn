@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>Power triangle: $S^2=P^2+Q^2$, $\cos\phi=P/S$.</li>
+<li>Capacitor rating $Q_c=P(\tan\phi_1-\tan\phi_2)$; per phase (Δ) $C=\dfrac{Q_c}{3\omega V_{LL}^2}$.</li>
+<li>Line current $I=\dfrac{P}{\sqrt3V\cos\phi}$ falls, so $I^2R$ loss and voltage drop fall.</li>
+<li>Avoid over-correction (leading pf) — it can raise the voltage and cause resonance with harmonics.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Capacitor size</summary><p>Before: $Q_1=P\tan\phi_1$. After: $Q_2=P\tan\phi_2$. The capacitor supplies the difference $Q_c=Q_1-Q_2$ and, in a delta bank, each phase carries $Q_c/3=\omega CV_{LL}^2$, so $C=Q_c/(3\omega V_{LL}^2)$.</p></details>
+<h2>Try this</h2><ul><li>100 kW at 0.7 → 0.95: find the kVAr and the current drop.</li><li>Set the target to 1.0 — compare with 0.95 (diminishing returns).</li></ul>

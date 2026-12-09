@@ -1,0 +1,9 @@
+
+<h2>Key ideas</h2><ul>
+<li>Buck $V_o=DV_{in}$; boost $V_o=\dfrac{V_{in}}{1-D}$; buck-boost $|V_o|=\dfrac{D}{1-D}V_{in}$ (CCM, ideal).</li>
+<li>Buck ripple: $\Delta i_L=\dfrac{(V_{in}-V_o)D}{Lf_s}$, $\Delta v_o\approx\dfrac{\Delta i_L}{8f_sC}$.</li>
+<li>CCM/DCM boundary: $L_{crit}=\dfrac{(1-D)R}{2f_s}$ for the buck.</li>
+<li>Higher $f_s$ shrinks the passives but increases switching loss.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Volt-second balance (buck)</summary><p>In steady state the average inductor voltage is zero. On: $v_L=V_{in}-V_o$ for $DT$; off: $v_L=-V_o$ for $(1-D)T$. So $(V_{in}-V_o)DT-V_o(1-D)T=0\Rightarrow V_o=DV_{in}$.</p></details>
+<details class="deriv"><summary>Derivation · Boost gain</summary><p>On: $v_L=V_{in}$ for $DT$; off: $v_L=V_{in}-V_o$ for $(1-D)T$. Balance: $V_{in}DT+(V_{in}-V_o)(1-D)T=0\Rightarrow V_o=\dfrac{V_{in}}{1-D}$.</p></details>
+<h2>Try this</h2><ul><li>Buck, $D=0.5$, $R=10$ then $R=100$: what happens to $V_o$ and the mode?</li><li>Boost at $D=0.8$: ideal output vs simulated.</li></ul>

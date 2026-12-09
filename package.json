@@ -18,7 +18,9 @@
     "theory-of-machines",
     "machine-design",
     "manufacturing-processes",
-    "ic-engines-refrigeration"
+    "ic-engines-refrigeration",
+    "power-systems",
+    "power-electronics"
   ],
   "scripts": {
     "build:all": "node tools/build-all.cjs",

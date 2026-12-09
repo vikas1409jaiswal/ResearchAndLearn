@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>A thyristor conducts once triggered and keeps conducting until its current falls to zero.</li>
+<li>Fully controlled bridge, continuous current: $V_o=\dfrac{2V_m}{\pi}\cos\alpha$.</li>
+<li>For $\alpha>90^\circ$ the average voltage is negative: line-commutated <b>inversion</b> (needs a source on the DC side).</li>
+<li>With small load inductance the current becomes discontinuous and $V_o$ no longer follows the formula; a resistive load gives $V_o=\dfrac{V_m}{\pi}(1+\cos\alpha)$ for the half-controlled/diode case.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Average output voltage</summary><p>With continuous current the output follows $|v_s|$ shifted by $\alpha$: $V_o=\dfrac1\pi\int_\alpha^{\pi+\alpha}V_m\sin\theta\,d\theta=\dfrac{V_m}{\pi}\left[-\cos\theta\right]_\alpha^{\pi+\alpha}=\dfrac{V_m}{\pi}(\cos\alpha+\cos\alpha)=\dfrac{2V_m}{\pi}\cos\alpha$.</p></details>
+<h2>Try this</h2><ul><li>At $\alpha=60^\circ$, $L=300$ mH: compare the simulated $V_o$ with $\tfrac{2V_m}\pi\cos\alpha$.</li><li>Drop $L$ to 1 mH. What happens to the current waveform and the average?</li></ul>

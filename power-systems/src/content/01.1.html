@@ -1,0 +1,9 @@
+
+<h2>Key ideas</h2><ul>
+<li>Per-phase series impedance $Z=(r+jx)\ell$ and shunt admittance $Y=jb\ell$.</li>
+<li>Short line: $A=D=1$, $B=Z$, $C=0$. Nominal-π: $A=D=1+\dfrac{ZY}{2}$, $B=Z$, $C=Y\left(1+\dfrac{ZY}{4}\right)$.</li>
+<li>$V_s=AV_r+BI_r$, $I_s=CV_r+DI_r$. Regulation $=\dfrac{|V_s|/|A|-|V_r|}{|V_r|}$.</li>
+<li>Lagging loads give positive regulation; leading loads or light load on a long line give the <b>Ferranti rise</b>.</li>
+<li>Loss $=3|I|^2R$, so higher voltage (lower $I$ for the same $P$) means lower loss.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Nominal-π ABCD</summary><p>Put half of the shunt admittance at each end. At the receiving end the shunt current is $V_rY/2$, so the series current is $I_r+V_rY/2$. Then $V_s=V_r+Z(I_r+V_rY/2)=\left(1+\dfrac{ZY}2\right)V_r+ZI_r$. The sending shunt current $V_sY/2$ adds: $I_s=I_r+\dfrac{V_rY}2+\dfrac{V_sY}2=Y\left(1+\dfrac{ZY}4\right)V_r+\left(1+\dfrac{ZY}2\right)I_r$.</p></details>
+<h2>Try this</h2><ul><li>Set 0.9 lagging at 150 MW, then switch to leading. What happens to regulation?</li><li>Lightly load a 400 km line (20 MW, unity) — is the receiving end above the sending end?</li></ul>
