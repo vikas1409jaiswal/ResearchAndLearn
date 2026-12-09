@@ -8,7 +8,7 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `fluid-mechanics/` | Fluid Mechanics (IIT Kharagpur) | viscosity, hydrostatics, buoyancy, potential flow, Bernoulli, jets, pipe flow |
 | `basic-electrical-circuits/` | Basic Electrical Circuits (IIT Madras) | Ohm/KVL/KCL, nodal, Thevenin, RC/RL, RLC, phasors, op-amps |
 | `digital-electronics/` | Digital Circuits and Systems (IIT Madras) | number codes, gates, K-map solver, adders, flip-flops, FSM |
-| `control-systems/` | Control Engineering (IIT Madras) | second-order response, PID, Routh, root locus, Bode/Nyquist, state space |
+| `control-systems/` | Control Engineering (IIT Madras) | second-order response, PID, Routh, root locus, Bode/Nyquist, state space, pole–zero explorer, lead/lag design, steady-state error, sensitivity S/T, digital control |
 | `thermodynamics/` | Basic Thermodynamics (IIT KGP / IISc) | ideal-gas processes, Otto/Diesel/Brayton/Carnot, Rankine |
 | `strength-of-materials/` | Strength of Materials (IIT KGP / IIT Madras) | Mohr circle, beam SFD/BMD/deflection, Euler buckling |
 | `electrical-machines/` | Electrical Machines | transformer, DC motor, induction motor |
