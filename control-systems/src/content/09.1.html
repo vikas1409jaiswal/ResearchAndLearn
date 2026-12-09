@@ -1,0 +1,11 @@
+
+<h2>Key ideas</h2>
+<p>$C(s)=K\dfrac{1+s/z}{1+s/p}$. <b>Lead</b> ($p>z$) adds phase up to $\phi_{max}=\sin^{-1}\dfrac{\alpha-1}{\alpha+1}$ at $\omega_m=\sqrt{zp}$, with $\alpha=p/z$. <b>Lag</b> ($z>p$) lowers high-frequency gain, adding margin by moving the crossover to where the phase is better, and raising the DC gain relative to it for better steady-state error.</p>
+<table><tr><th></th><th>lead</th><th>lag</th></tr><tr><td>improves</td><td>phase margin, speed</td><td>steady-state accuracy, margin by gain reduction</td></tr><tr><td>costs</td><td>high-frequency noise gain</td><td>slower response</td></tr><tr><td>PID analogue</td><td>PD</td><td>PI</td></tr></table>
+<p><b>Design recipe (lead):</b> 1) set $K$ for the required error constant; 2) find the PM shortfall, add 5–10° margin for the crossover shift; 3) $\alpha=\dfrac{1+\sin\phi}{1-\sin\phi}$; 4) put $\omega_m$ at the new crossover; 5) check.</p>
+<h3>Try this</h3><ol><li>"gain only", $K=1$: crossover near 3 rad/s, PM about 17°, a ringing step.</li><li>Pick <b>lead</b>, $\omega_m=6$, $\alpha=8$: PM rises to about 60°; overshoot drops, speed rises.</li><li>Increase $\alpha$ to 30: more phase but check the |L| curve — high-frequency gain grows by $\sqrt\alpha$.</li><li>Move $\omega_m$ far from the crossover: the lead is wasted. The phase peak must sit at $\omega_{gc}$.</li><li>Try a <b>lag</b> with $K=3$: PM is restored by cutting the gain near crossover, at the cost of a slower step.</li></ol>
+<details><summary>Check yourself · a lead with $\alpha=10$ adds how much phase?</summary>$\sin^{-1}(9/11)=54.9^\circ$.</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Maximum lead phase</summary><p>$\phi(\omega)=\tan^{-1}(\omega/z)-\tan^{-1}(\omega/p)$. Setting $d\phi/d\omega=0$ gives $\omega_m=\sqrt{zp}$. There $\tan\phi_{max}=\dfrac{p-z}{2\sqrt{zp}}=\dfrac{\alpha-1}{2\sqrt\alpha}$, i.e. $\sin\phi_{max}=\dfrac{\alpha-1}{\alpha+1}$.</p></details>
+<details class="deriv"><summary>Derivation · Phase margin and overshoot</summary><p>For a loop that looks like a second-order system near crossover, $\zeta\approx PM/100$ (PM in degrees, up to about 60°). So PM = 50° suggests $\zeta\approx0.5$ and overshoot about 16 %.</p></details>
+

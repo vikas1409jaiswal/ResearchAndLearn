@@ -1,0 +1,13 @@
+
+<h2>Key ideas</h2>
+<ul><li><b>Sampling</b> at $T_s$ turns $y(t)$ into $y[k]$. Frequencies above $\omega_s/2=\pi/T_s$ alias (the Nyquist–Shannon limit from signals &amp; systems).</li>
+<li>A <b>zero-order hold</b> keeps $u$ constant between updates; on average it delays the signal by $T_s/2$, i.e. extra phase lag $-\omega T_s/2$ at frequency $\omega$.</li>
+<li>Rule of thumb: sample 10–20 times faster than the closed-loop bandwidth. Below that the delay eats the phase margin.</li>
+<li>Mapping: continuous pole $s$ ↔ discrete pole $z=e^{sT_s}$; stable discrete systems have poles inside the unit circle $|z|<1$.</li>
+<li><b>Quantisation</b> (finite ADC bits) adds a deadband: the output can hunt in a small limit cycle around the target.</li></ul>
+<h3>Try this</h3><ol><li>$T_s=50$ ms: the blue sampled response overlays the green ideal curve.</li><li>Increase $T_s$ to 200 ms, then 500 ms: more overshoot and ringing; at 500 ms the output no longer settles (it keeps oscillating, bounded only by the ±20 torque limit) — same controller, only slower sampling.</li><li>Lower $K$ and $T_d$ to recover a clean response at a slow sample rate: you have to detune the loop.</li><li>Set $T_s=20$ ms and bits to 4: the output hunts about the target with the amplitude of one ADC level.</li></ol>
+<details><summary>Check yourself · closed-loop bandwidth 10 rad/s: required sampling rate?</summary>Sample at $\omega_s\ge10$–$20\times\omega_{bw}=100$–$200$ rad/s, i.e. $T_s\le0.03$–$0.06$ s (about 20–30 Hz).</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Zero-order hold is about a half-sample delay</summary><p>$\text{ZOH}(s)=\dfrac{1-e^{-sT_s}}{s}=T_se^{-sT_s/2}\dfrac{\sin(\omega T_s/2)}{\omega T_s/2}$ on $s=j\omega$. For $\omega T_s\ll1$ the last factor is about 1, leaving gain $T_s$ (absorbed by the sampler scaling) and phase $-\omega T_s/2$: a pure delay of $T_s/2$.</p></details>
+<details class="deriv"><summary>Derivation · Pole mapping $z=e^{sT_s}$</summary><p>A sampled exponential $e^{st}$ at $t=kT_s$ is $(e^{sT_s})^k$, so each continuous pole $s$ becomes a discrete pole $z=e^{sT_s}$, with $|z|=e^{\operatorname{Re}(s)T_s}<1\iff\operatorname{Re}(s)<0$. Fast sampling puts all poles near $z=1$; slow sampling moves them around the circle and can drive a stable analogue design out of it.</p></details>
+

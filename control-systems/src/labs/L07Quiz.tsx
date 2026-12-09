@@ -18,8 +18,13 @@ const BANK: Q[] = [
   { topic: 'freq', q: 'A pure time delay in the loop…', o: ['adds phase lag but no magnitude change', 'adds gain', 'changes the poles only', 'improves stability'], a: 0, why: '$e^{-sT}$ has magnitude 1 and phase $-\\omega T$.' },
   { topic: 'state', q: 'With full state feedback $u=-Kx$ the closed-loop poles are the eigenvalues of…', o: ['$A-BK$', '$A+BK$', '$A$', '$BK$'], a: 0, why: 'Arbitrary placement is possible iff $(A,B)$ is controllable.' },
   { topic: 'state', q: 'The controllability matrix is…', o: ['$[B\\ AB\\ A^2B\\ \\ldots]$', '$[C\\ CA\\ CA^2\\ \\ldots]$', '$[A\\ B]$', '$A^{-1}B$'], a: 0, why: 'The observability matrix stacks $C,CA,\\ldots$.' },
+  { topic: 'extras', q: 'A right-half-plane zero makes the step response…', o: ['start in the opposite direction (undershoot)', 'overshoot more', 'settle faster', 'become unstable by itself'], a: 0, why: 'Non-minimum-phase systems initially move the wrong way.' },
+  { topic: 'extras', q: 'A lead compensator with pole/zero ratio α=10 adds a maximum phase of about…', o: ['55°', '10°', '90°', '84°'], a: 0, why: '$\\sin^{-1}((\\alpha-1)/(\\alpha+1))=\\sin^{-1}(9/11)\\approx55^\\circ$.' },
+  { topic: 'extras', q: 'A type-1 unity-feedback system tracks a unit ramp with steady-state error…', o: ['1/Kv', '0', '1/(1+Kp)', 'infinity'], a: 0, why: 'One integrator: zero step error, finite ramp error.' },
+  { topic: 'extras', q: 'S + T equals…', o: ['1', '0', 'L', '1/L'], a: 0, why: '/(1+L)+L/(1+L)=1$: you cannot make both small at the same frequency.' },
+  { topic: 'extras', q: 'A zero-order hold adds roughly what delay?', o: ['Ts/2', 'Ts', '2Ts', 'none'], a: 0, why: 'Its phase is about −ωTs/2.' },
 ]
-const TOPICS = [['time', 'Time response', '01'], ['pid', 'PID control', '02'], ['stability', 'Routh stability', '03'], ['rootlocus', 'Root locus', '04'], ['freq', 'Frequency response', '05'], ['state', 'State space', '06']].map(([id, name, lesson]) => ({ id, name, lesson }))
+const TOPICS = [['time', 'Time response', '01'], ['pid', 'PID control', '02'], ['stability', 'Routh stability', '03'], ['rootlocus', 'Root locus', '04'], ['freq', 'Frequency response', '05'], ['state', 'State space', '06'], ['extras', 'Design extras', '09']].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L07Quiz() {
   return <><Quiz course="control-systems" bank={BANK} n={8} /><h3>Your mastery</h3><ProgressPanel course="control-systems" topics={TOPICS} /></>
 }

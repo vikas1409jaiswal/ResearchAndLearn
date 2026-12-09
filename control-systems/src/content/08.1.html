@@ -1,0 +1,11 @@
+
+<h2>Key ideas</h2>
+<ul><li>A complex pair $s=-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$ lies on a ray at angle $\cos^{-1}\zeta$ from the negative real axis. Overshoot depends on that angle only; speed on $\omega_n$.</li>
+<li><b>Dominant poles:</b> a real pole with $p\gg\zeta\omega_n$ (about 5× or more) hardly changes the response; a nearby one makes it sluggish.</li>
+<li>A LHP zero adds a derivative-like kick: more overshoot, faster rise. A <b>RHP zero</b> (non-minimum phase) makes the output go the wrong way first, and limits the achievable bandwidth to roughly $z/2$.</li></ul>
+<h3>Try this</h3><ol><li>Set $\zeta=0.4$, no extra pole: read $M_p$. Compare $e^{-\pi\zeta/\sqrt{1-\zeta^2}}\approx25\%$.</li><li>Add a real pole at $p=12$: nearly unchanged. Slide $p$ down to 2: the response becomes slow and the overshoot drops.</li><li>Add a LHP zero at $|z|=2$: overshoot jumps. At $|z|=12$ it fades away.</li><li>Choose RHP zero at $|z|=4$: the curve dips below zero before rising.</li></ol>
+<details><summary>Check yourself · poles at $-2\pm j4$: $\zeta$ and $\omega_n$?</summary>$\omega_n=\sqrt{4+16}=4.47$, $\zeta=2/4.47=0.447$, overshoot about 21 %.</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Why a RHP zero gives undershoot</summary><p>For $G=\dfrac{(1-s/z)}{(\dots)}$ the response is $y=y_0-\tfrac1z\dot y_0$ where $y_0$ is the response without the zero. At $t=0^+$ the slope of $y_0$ is positive, so the term $-\dot y_0/z$ is negative and dominates: $y$ starts negative. The initial sign is opposite to the final value.</p></details>
+<details class="deriv"><summary>Derivation · Dominant-pole approximation</summary><p>A far pole $s=-p$ contributes a mode $e^{-pt}$ that dies in $4/p$ s, far sooner than the dominant pair's $4/(\zeta\omega_n)$. Its effect on the shape is a short time delay of about $1/p$, hence ignorable when $p\gg\zeta\omega_n$.</p></details>
+

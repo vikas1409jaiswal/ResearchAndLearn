@@ -1,0 +1,14 @@
+
+<h2>Key ideas</h2>
+<p>For unity feedback with $E(s)=R(s)/(1+L(s))$ and the final-value theorem $e_{ss}=\lim_{s\to0}sE(s)$:</p>
+<table><tr><th>type (integrators in $L$)</th><th>step</th><th>ramp</th><th>parabola</th></tr>
+<tr><td>0</td><td>$\dfrac1{1+K_p}$</td><td>$\infty$</td><td>$\infty$</td></tr>
+<tr><td>1</td><td>0</td><td>$\dfrac1{K_v}$</td><td>$\infty$</td></tr>
+<tr><td>2</td><td>0</td><td>0</td><td>$\dfrac1{K_a}$</td></tr></table>
+<p>with $K_p=\lim L$, $K_v=\lim sL$, $K_a=\lim s^2L$. The theorem only applies if the closed loop is stable.</p>
+<h3>Try this</h3><ol><li>Type 0, step input: the output settles below 1; the gap equals $1/(1+K_p)$. Increase $K$ to shrink it, but it never vanishes.</li><li>Type 1, ramp: the error settles at $1/K_v$ — a constant lag behind the ramp.</li><li>Type 1 with a parabola: the error grows without bound.</li><li>Type 2, ramp: the error goes to zero.</li></ol>
+<details><summary>Check yourself · type 1, $L=\dfrac{5}{s(s+2)}$, unit ramp: $e_{ss}$?</summary>$K_v=\lim sL=5/2=2.5$, so $e_{ss}=0.4$.</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Ramp error of a type-1 system</summary><p>$R=1/s^2$ so $e_{ss}=\lim_{s\to0}s\dfrac{1}{1+L}\dfrac1{s^2}=\lim\dfrac{1}{s+sL}=\dfrac1{K_v}$.</p></details>
+<details class="deriv"><summary>Derivation · Why integrators buy accuracy</summary><p>With an integrator, $L\to\infty$ as $s\to0$ so the loop gain at DC is infinite: any constant error would be integrated into an ever-growing control signal, so the error must go to zero (internal model principle: to track a signal the loop must contain a model of its generator).</p></details>
+

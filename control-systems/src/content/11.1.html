@@ -1,0 +1,10 @@
+
+<h2>Key ideas</h2>
+$$ S=\frac1{1+L},\quad T=\frac{L}{1+L},\quad S+T=1 $$
+<ul><li>$S$: disturbance at the plant output → output; also the sensitivity of $T$ to plant variations.</li><li>$T$: reference → output, and noise → output. $T\approx1$ is good for tracking, bad for noise.</li><li>You want $|S|$ small at low frequency (disturbance rejection) and $|T|$ small at high frequency (noise, unmodelled dynamics) — and one cannot have both at the same frequency since $S+T=1$.</li><li>$M_s=\max|S|$ is a robust-stability margin: distance from the Nyquist curve to $-1$ is at least $1/M_s$. Aim for $M_s<2$ (6 dB).</li><li><b>Waterbed:</b> by Bode's integral theorem the area of $\ln|S|$ below 0 dB equals the area above, so suppression in one band costs amplification elsewhere.</li></ul>
+<h3>Try this</h3><ol><li>Default: $|S|$ is below 0 dB at low frequency, rises to a peak near crossover and returns to 0 dB.</li><li>Raise $K$: the low-frequency rejection improves and bandwidth grows, but $M_s$ climbs. Keep going until the loop goes unstable.</li><li>Lower the sensor pole $b$ to 5: phase lag appears and the peak grows.</li><li>Choose "disturbance → output": the step response is $S$'s step response — it returns to 0 only because the loop has an integrator.</li></ol>
+<details><summary>Check yourself · $|L(j\omega)|=10$ at low frequency: roughly $|S|$ and $|T|$?</summary>$|S|\approx1/10=-20$ dB, $|T|\approx1$ (0 dB).</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · S as relative sensitivity</summary><p>$T=\dfrac{PC}{1+PC}$, so $\dfrac{dT}{T}=\dfrac{1}{1+PC}\dfrac{dP}{P}=S\dfrac{dP}{P}$. A 10 % plant change moves the closed loop by $10\%\times|S|$.</p></details>
+<details class="deriv"><summary>Derivation · $M_s$ and distance to the critical point</summary><p>$|S(j\omega)|=1/|1+L(j\omega)|$ and $|1+L|$ is the distance from $L(j\omega)$ to $-1$. So the minimum distance is $1/M_s$; with $M_s=2$ the Nyquist curve keeps at least 0.5 away, giving $GM\ge2$, $PM\ge29^\circ$.</p></details>
+
