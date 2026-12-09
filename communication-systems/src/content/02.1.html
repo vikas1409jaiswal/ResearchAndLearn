@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>$s(t)=A_c\cos(\omega_ct+\beta\sin\omega_mt)$, $\beta=\Delta f/f_m$.</li>
+<li>Spectrum: $s=A_c\sum_nJ_n(\beta)\cos[(\omega_c+n\omega_m)t]$ — infinitely many sidebands spaced $f_m$.</li>
+<li>Carson's rule: $BW\approx2(\beta+1)f_m=2(\Delta f+f_m)$.</li>
+<li>Noise advantage: wide-band FM trades bandwidth for SNR improvement ∝ $\beta^2$.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Bessel expansion</summary><p>$e^{j\beta\sin\omega_mt}$ is periodic in $t$, so it has a Fourier series with coefficients $\dfrac{1}{T}\int e^{j\beta\sin\theta-jn\theta}d\theta=J_n(\beta)$ (Bessel's integral). Multiplying by $e^{j\omega_ct}$ and taking the real part gives the sum above.</p></details>
+<h2>Try this</h2><ul><li>Set $\beta=2.4$ and watch the carrier vanish ($J_0=0$).</li><li>Compare Carson's bandwidth with the spectrum bars above 1 % at $\beta=5$.</li></ul>

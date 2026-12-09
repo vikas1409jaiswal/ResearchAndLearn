@@ -22,9 +22,12 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `ic-engines-refrigeration/` | IC Engines, Refrigeration & AC | engine performance/Willans, air refrigeration, psychrometrics |
 | `power-systems/` | Power System Analysis | transmission line ABCD/Ferranti, swing equation & equal area, power-factor correction |
 | `power-electronics/` | Power Electronics | controlled rectifier, buck/boost/buck-boost simulation, PWM inverter harmonics |
+| `electromagnetics/` | Electromagnetic Field Theory | point-charge fields, transmission-line reflection/VSWR, skin effect |
+| `communication-systems/` | Analog & Digital Communication | AM, FM Bessel spectrum, constellations & BER |
+| `microprocessors/` | Microprocessors & Microcontrollers | single-step 8-bit CPU, address decoding, timers |
 | `shared/` | shared kit: lab shell (3D + 2D), sliders with hover definitions, quiz/progress, drawing helpers | — |
 
-Planned next: electromagnetics, communication systems, microprocessors (and more labs per course).
+All planned courses are built; next: more labs per course (most have 3-4) and new topics (e.g. machine-design bolts/bearings/gears, power-systems load flow & faults, DSP).
 (`robotics-docs/` is the older static-HTML version of the robotics notes.)
 
 ## Run

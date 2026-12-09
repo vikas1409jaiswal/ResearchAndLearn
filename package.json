@@ -20,7 +20,10 @@
     "manufacturing-processes",
     "ic-engines-refrigeration",
     "power-systems",
-    "power-electronics"
+    "power-electronics",
+    "electromagnetics",
+    "communication-systems",
+    "microprocessors"
   ],
   "scripts": {
     "build:all": "node tools/build-all.cjs",

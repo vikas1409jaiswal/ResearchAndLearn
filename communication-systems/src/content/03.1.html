@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>BPSK: antipodal symbols $\pm\sqrt{E_b}$; $P_b=Q\!\left(\sqrt{2E_b/N_0}\right)$.</li>
+<li>QPSK: two BPSK streams on I and Q; same $P_b$ per bit, twice the bit rate per Hz.</li>
+<li>$M$-QAM: $\log_2M$ bits per symbol, but the minimum distance shrinks as $M$ grows. 16-QAM: $P_b\approx\tfrac34Q\!\left(\sqrt{0.8E_b/N_0}\right)$.</li>
+<li>Shannon limit: $C=B\log_2(1+\mathrm{SNR})$ sets what any scheme can achieve.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · BPSK error probability</summary><p>The detector decides by the sign of $r=\pm\sqrt{E_b}+n$ with $n\sim\mathcal N(0,N_0/2)$. An error occurs when the noise exceeds $\sqrt{E_b}$ in the wrong direction: $P_b=P(n>\sqrt{E_b})=Q\!\left(\dfrac{\sqrt{E_b}}{\sqrt{N_0/2}}\right)=Q\!\left(\sqrt{2E_b/N_0}\right)$.</p></details>
+<h2>Try this</h2><ul><li>Find the $E_b/N_0$ at which BPSK reaches BER $10^{-6}$ (about 10.5 dB).</li><li>How much more does 16-QAM need for the same BER?</li></ul>

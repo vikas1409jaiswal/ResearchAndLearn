@@ -1,0 +1,9 @@
+
+<h2>Key ideas</h2><ul>
+<li>$s(t)=A_c[1+\mu\cos\omega_mt]\cos\omega_ct$, $\mu=A_m/A_c$. Envelope detection works for $\mu\le1$.</li>
+<li>Spectrum: carrier $A_c$ plus sidebands at $f_c\pm f_m$ each of amplitude $\mu A_c/2$. Bandwidth $2f_m$.</li>
+<li>Total power $P_t=P_c\left(1+\dfrac{\mu^2}{2}\right)$; efficiency $\dfrac{\mu^2}{2+\mu^2}$ (33 % at $\mu=1$).</li>
+<li>DSB-SC removes the carrier; SSB also removes one sideband (half the bandwidth).</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Sidebands</summary><p>$A_c\mu\cos\omega_mt\cos\omega_ct=\dfrac{A_c\mu}{2}[\cos(\omega_c+\omega_m)t+\cos(\omega_c-\omega_m)t]$ by the product-to-sum identity.</p></details>
+<details class="deriv"><summary>Derivation · Power</summary><p>Carrier power $A_c^2/2$; each sideband $(\mu A_c/2)^2/2=\mu^2A_c^2/8$. Total $=\dfrac{A_c^2}{2}\left(1+\dfrac{\mu^2}{2}\right)$.</p></details>
+<h2>Try this</h2><ul><li>Increase $\mu$ above 1 — see where the envelope fails to follow the message.</li><li>Read the efficiency at $\mu=0.5$.</li></ul>

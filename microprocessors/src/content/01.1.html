@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>Registers hold working data (A, B, C here); the program counter (PC) holds the address of the next instruction.</li>
+<li>Fetch: read the instruction at PC and increment PC. Decode: identify the operation. Execute: perform it and update registers/flags.</li>
+<li>Flags record results: Z (zero), CY (carry out of 8 bits). Conditional jumps (JNZ) use them.</li>
+<li>With a jump back, a handful of instructions makes a loop — multiplication from repeated addition, summation, delays.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Sum 1…5 by looping</summary><p>$A\leftarrow0$, $B\leftarrow5$. Loop: $A\leftarrow A+B$, $B\leftarrow B-1$, jump while $B\ne0$. Values added: $5+4+3+2+1=15=\dfrac{5\cdot6}{2}$, and the Z flag set by DCR is what ends the loop.</p></details>
+<h2>Try this</h2><ul><li>Step through the loop program and watch Z; when does JNZ fall through?</li><li>Run the carry demo: why is the result 44 rather than 300?</li></ul>

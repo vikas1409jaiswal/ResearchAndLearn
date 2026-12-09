@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>8051 machine cycle $=12/f_{osc}$; the timer increments once per machine cycle.</li>
+<li>Time to overflow $=(2^n-\text{reload})\times\dfrac{12}{f_{osc}}$.</li>
+<li>Toggling a pin on overflow gives $f_{out}=\dfrac{1}{2T_{overflow}}$.</li>
+<li>Reload $=2^n-\dfrac{f_{osc}/12}{2f_{out}}$. Mode 2 (8-bit) reloads automatically; mode 1 (16-bit) must be reloaded in the ISR.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Reload value</summary><p>Half-period $=\dfrac{1}{2f_{out}}$ and one count lasts $\dfrac{12}{f_{osc}}$, so counts per half-period $N=\dfrac{f_{osc}}{12\cdot2f_{out}}$. The timer counts up and overflows at $2^n$, so start from $2^n-N$.</p></details>
+<h2>Try this</h2><ul><li>12 MHz, 1 kHz output: $N=500$, reload $=65036=\mathrm{0xFE0C}$. Check.</li><li>Ask for 50 kHz in 8-bit mode — does it fit?</li></ul>

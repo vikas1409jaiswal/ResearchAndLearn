@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>A memory of $2^n$ locations needs $n$ address lines. 8 KB $=2^{13}$ → A12–A0 go straight to the chip.</li>
+<li>The remaining high lines (A15–A13) feed a decoder (e.g. 74LS138) whose outputs are chip-select signals.</li>
+<li>Full decoding: one-to-one mapping. Partial decoding: some lines ignored, so the chip is mirrored at several addresses.</li>
+<li>Memory-mapped I/O places peripherals in the same address space; isolated I/O uses separate instructions.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Number of mirrors</summary><p>If $k$ address lines are ignored by the decoder, each chip location is reachable at $2^k$ addresses. Using only A15 for an 8 KB chip in a 64 KB space ignores A14, A13: $2^2=4$ mirrors per half.</p></details>
+<h2>Try this</h2><ul><li>Under full decoding, which address range selects RAM1? (2000–3FFF)</li><li>Switch to partial decoding and slide the address: how many places show the same chip?</li></ul>
