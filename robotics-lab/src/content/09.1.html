@@ -12,3 +12,9 @@
 $${}^{0}_{1}T=\begin{bmatrix}0&-1&0&0\\1&0&0&1\\0&0&1&0.5\\0&0&0&1\end{bmatrix}.$$
 The origin is at $(0,1,0.5)$: up 0.5 along $z_0$, then 1 along the rotated $x_1=(0,1,0)$. ✔</p>
 <details><summary>Check yourself · what does $\alpha=180^\circ$ do to $\hat z_i$ and $\hat y_i$?</summary>It flips both: $\hat z_i=-\hat z_{i-1}$ and $\hat y_i=-\hat y_{i-1}$ (when $\theta=0$). SCARA robots use this to point the last axis downward.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Multiplying the four elementary operators</summary><p>$Rot(\hat z,\theta)Trans(\hat z,d)=\begin{bmatrix}R_z(\theta)&(0,0,d)^T\\0&1\end{bmatrix}$ and $Rot(\hat x,\alpha)Trans(\hat x,a)=\begin{bmatrix}R_x(\alpha)&(a,0,0)^T\\0&1\end{bmatrix}$. Their product is $\begin{bmatrix}R_zR_x&R_z(a,0,0)^T+(0,0,d)^T\\0&1\end{bmatrix}$ with $R_zR_x=\begin{bmatrix}c\theta&-s\theta c\alpha&s\theta s\alpha\\ s\theta&c\theta c\alpha&-c\theta s\alpha\\0&s\alpha&c\alpha\end{bmatrix}$ and last column $(a c\theta,\ a s\theta,\ d)^T$ — the matrix on this page.</p></details>
+<details class="deriv"><summary>Derivation · Why four parameters are enough</summary><p>A general rigid motion needs 6 numbers. DH frames are chosen so that $\hat x_i\perp\hat z_{i-1}$ and $\hat x_i$ intersects $\hat z_{i-1}$ — two conditions that remove 2 of the 6, leaving $\theta,d,a,\alpha$.</p></details>
+<details class="deriv"><summary>Derivation · The inverse matrix in your notes</summary><p>Use $T^{-1}=\begin{bmatrix}R^T&-R^Tp\end{bmatrix}$ with $R=R_zR_x$ and $p=(a c\theta,a s\theta,d)$. $R^T$ has rows $(c\theta,s\theta,0)$, $(-s\theta c\alpha,c\theta c\alpha,s\alpha)$, $(s\theta s\alpha,-c\theta s\alpha,c\alpha)$; the last column becomes $(-a,\,-d s\alpha,\,-d c\alpha)$ — the matrix you copied from Lecture 16.</p></details>

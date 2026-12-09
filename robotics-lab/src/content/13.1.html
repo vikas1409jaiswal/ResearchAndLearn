@@ -6,3 +6,9 @@
 <li>Find a pose of the 2R arm with the largest $w$. (Answer: $\theta_2=\pm90^\circ$, the "most dexterous" pose.)</li>
 </ol>
 <details><summary>Check yourself · $L_1=L_2=1$, $\theta_1=0,\theta_2=90^\circ$. Find $J$.</summary>$s_1=0,c_1=1,s_{12}=1,c_{12}=0$: $J=\begin{bmatrix}-1&-1\\1&0\end{bmatrix}$, $\det J=1=L_1L_2s_2$ ✔.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Differentiating the planar 2R FK</summary><p>$x=L_1c_1+L_2c_{12}$, $y=L_1s_1+L_2s_{12}$. $\partial x/\partial\theta_1=-L_1s_1-L_2s_{12}$, $\partial x/\partial\theta_2=-L_2s_{12}$, $\partial y/\partial\theta_1=L_1c_1+L_2c_{12}$, $\partial y/\partial\theta_2=L_2c_{12}$. Determinant: $(-L_1s_1-L_2s_{12})L_2c_{12}+L_2s_{12}(L_1c_1+L_2c_{12})=L_1L_2(s_{12}c_1-c_{12}s_1)=L_1L_2s_2$.</p></details>
+<details class="deriv"><summary>Derivation · Geometric Jacobian columns</summary><p>Joint $i$ revolute: moving only this joint at $\dot q_i$ rotates everything beyond it with angular velocity $\hat z_{i-1}\dot q_i$ about a line through $o_{i-1}$, so the tool point has velocity $\omega\times(p-o_{i-1})=\hat z_{i-1}\times(p-o_{i-1})\,\dot q_i$. Prismatic: the tool simply translates along $\hat z_{i-1}$ at $\dot q_i$, with no rotation.</p></details>
+<details class="deriv"><summary>Derivation · $\tau=J^TF$ by virtual work</summary><p>For a small joint displacement $\delta q$ the tool moves $\delta x=J\delta q$. Work done by the joints equals work done on the tool: $\tau^T\delta q=F^T\delta x=F^TJ\delta q$ for all $\delta q$, so $\tau=J^TF$.</p></details>

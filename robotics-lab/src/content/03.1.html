@@ -12,3 +12,8 @@
 <h3>Check yourself</h3>
 <details><summary>Q1. 1000-PPR encoder on the motor, 50:1 gearbox, ×4 decoding: joint resolution?</summary>Counts per joint revolution $=1000\cdot4\cdot50=200{,}000$ → $360^\circ/200000=0.0018^\circ$ per count.</details>
 <details><summary>Q2. Why does gearing help when the load inertia is large?</summary>Reflected load inertia is $J_{load}/N^2$ — with $N=50$ the motor "sees" 2500× less inertia, making control much easier.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Reflected load inertia</summary><p>Let the gearbox have ratio $N$: $\theta_m=N\theta_j$ and $\tau_j=N\tau_m$ (ideal). The load obeys $\tau_j=J_l\ddot\theta_j$. Substitute: $N\tau_m=J_l\ddot\theta_m/N$, so</p>$$\tau_m=\frac{J_l}{N^2}\,\ddot\theta_m$$<p>The motor "feels" the load inertia divided by $N^2$.</p></details>
+<details class="deriv"><summary>Derivation · Encoder resolution</summary><p>An incremental encoder gives PPR lines per rev; reading both channels on both edges gives $4\,\text{PPR}$ counts per motor turn. One joint turn is $N$ motor turns, so counts per joint turn $=4\,\text{PPR}\,N$ and the resolution is $360^\circ/(4\,\text{PPR}\,N)$.</p></details>

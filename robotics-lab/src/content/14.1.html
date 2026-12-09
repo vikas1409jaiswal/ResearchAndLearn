@@ -5,3 +5,8 @@
 <li>Choose an end pose which makes the Cartesian line pass near the base (tiny radius): the joint speeds explode (look at the arm swinging). That is a near-singularity.</li>
 </ol>
 <details><summary>Check yourself · $q_0=0$, $q_f=90^\circ$, $t_f=2$ s, cubic. Position and speed at $t=1$ s?</summary>$\tau=0.5$: $s=3(0.25)-2(0.125)=0.5\Rightarrow45^\circ$. $\dot s=(6\tau-6\tau^2)/t_f=1.5/2$ per second $\Rightarrow\dot q=0.75\times90^\circ=67.5^\circ/s$ (the peak).</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Quintic coefficients</summary><p>Take $s(\tau)=a_3\tau^3+a_4\tau^4+a_5\tau^5$ (the lower terms vanish because $s=\dot s=\ddot s=0$ at $\tau=0$). At $\tau=1$: $s=1$, $\dot s=0$, $\ddot s=0$ give $a_3+a_4+a_5=1$, $3a_3+4a_4+5a_5=0$, $6a_3+12a_4+20a_5=0$. Solving: $a_3=10,\ a_4=-15,\ a_5=6$.</p></details>
+<details class="deriv"><summary>Derivation · Peak velocities</summary><p>Cubic: $\dot s=6\tau-6\tau^2$, maximum at $\tau=\tfrac12$: $1.5$. Quintic: $\dot s=30\tau^2(1-\tau)^2$, maximum at $\tau=\tfrac12$: $30\cdot\tfrac14\cdot\tfrac14=1.875$. In real time divide by $t_f$.</p></details>

@@ -8,6 +8,7 @@ const labs: Record<string, ComponentType> = {
   notation: lazy(() => import('./labs/NotationGen')),
   '01': lazy(() => import('./labs/L01Anatomy')),
   '02': lazy(() => import('./labs/L02Workspace')),
+  '02b': lazy(() => import('./labs/L02bWorkspaceGallery')),
   '03': lazy(() => import('./labs/L03Encoder')),
   '04': lazy(() => import('./labs/L04Frames')),
   '05': lazy(() => import('./labs/L05Transform')),

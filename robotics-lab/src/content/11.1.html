@@ -6,3 +6,8 @@
 <li>Compare the DH table printed in the output with the table in the text. Orange entries are the joint variables.</li>
 </ol>
 <details><summary>Check yourself · Articulated arm, $\theta_1=0,\ \theta_2=90^\circ,\ \theta_3=0$, $a_2=a_3=1,\ d_1=0.5$. Tool position?</summary>Straight up: $x=c_1(0+0)=0$, $y=0$, $z=0.5+1+1=2.5$.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Articulated 3R position</summary><p>${}^0_1T=Rot(\hat z,\theta_1)Trans(\hat z,d_1)Rot(\hat x,90^\circ)$. Then $\hat x_1=(c_1,s_1,0)$ and $\hat y_1=R_z(\theta_1)R_x(90^\circ)\hat y=R_z(\theta_1)\hat z=\hat z$. Links 2 and 3 move in the $(\hat x_1,\hat y_1)$ plane exactly like the planar 2R arm, so in frame 1 the tool is at $(a_2c_2+a_3c_{23},\ a_2s_2+a_3s_{23})$. Translate to the world: $x=c_1r,\ y=s_1r,\ z=d_1+a_2s_2+a_3s_{23}$ with $r=a_2c_2+a_3c_{23}$.</p></details>
+<details class="deriv"><summary>Derivation · SCARA: why $z=d_1-d_3$</summary><p>$\alpha_2=180^\circ$ rotates frame 2 about $\hat x_2$ by $180^\circ$, so $\hat z_2=-\hat z_0$. The prismatic joint 3 slides along $\hat z_2$, i.e. downward by $d_3$.</p></details>

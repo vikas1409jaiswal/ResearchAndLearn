@@ -141,3 +141,8 @@ body.open #side{transform:none}
 .bars .bar{display:grid;grid-template-columns:200px 1fr 60px;gap:10px;align-items:center;margin:8px 0;font-size:14px}
 .bars .bar small{display:block;color:var(--muted)}
 .bars .meter{height:12px;margin:0}
+
+details.deriv{border-left:4px solid var(--accent);background:var(--accent-soft)}
+details.deriv summary{color:var(--accent)}
+details.deriv[open] summary{margin-bottom:6px}
+.deriv-note{color:var(--muted);font-size:14px;margin-top:-4px}

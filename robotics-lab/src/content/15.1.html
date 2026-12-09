@@ -6,3 +6,8 @@
 <li>Increase $m_2$ (heavy payload): the sag grows, because $G$ grows.</li>
 </ol>
 <details><summary>Check yourself · why does PD alone sag?</summary>At rest, $\dot q=\ddot q=0$ so $\tau=G(q)$: the spring term $K_p(q_d-q)$ must <i>equal</i> $G$, hence the error $e=K_p^{-1}G\ne0$. Raising $K_p$ shrinks the sag; gravity compensation removes it.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Lagrange–Euler for the planar 2R</summary><p>Centre-of-mass positions: $p_1=l_{c1}(c_1,s_1)$, $p_2=(L_1c_1+l_{c2}c_{12},\ L_1s_1+l_{c2}s_{12})$. Squared speeds: $v_1^2=l_{c1}^2\dot q_1^2$, $v_2^2=L_1^2\dot q_1^2+l_{c2}^2(\dot q_1+\dot q_2)^2+2L_1l_{c2}c_2\,\dot q_1(\dot q_1+\dot q_2)$. With $K=\tfrac12m_1v_1^2+\tfrac12m_2v_2^2+\tfrac12I_1\dot q_1^2+\tfrac12I_2(\dot q_1+\dot q_2)^2=\tfrac12\dot q^TM\dot q$, collecting coefficients gives $M_{11},M_{12},M_{22}$ as on this page. Potential $P=m_1gl_{c1}s_1+m_2g(L_1s_1+l_{c2}s_{12})$ gives $G=\partial P/\partial q$. The $q_2$-dependence of $M$ (through $c_2$) produces the Coriolis/centrifugal terms with $h=m_2L_1l_{c2}s_2$.</p></details>
+<details class="deriv"><summary>Derivation · Energy conservation check</summary><p>$\frac{d}{dt}(K+P)=\dot q^T\tau$ (the power input). Without torque or friction it is zero — the property the simulator's readout verifies. It relies on $\dot M-2C$ being skew-symmetric.</p></details>

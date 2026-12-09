@@ -6,3 +6,8 @@
 </ol>
 <details><summary>Check yourself · $r=2,\ \theta=60^\circ,\ z=1$ in cylindrical. Cartesian point?</summary>$(2\cos60^\circ,\,2\sin60^\circ,\,1)=(1,\ 1.73,\ 1)$.</details>
 <details><summary>Check yourself · spherical $r=2,\ \alpha=90^\circ,\ \beta=45^\circ$?</summary>$(2\cdot1\cdot0.707,\ 2\cdot1\cdot0.707,\ 0)=(1.41,\,1.41,\,0)$ — on the equator.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Cylindrical matrix</summary><p>$Rot(\hat z,\theta)\,Trans(\hat x,r)=\begin{bmatrix}R_z&R_z(r,0,0)^T\\0&1\end{bmatrix}$ with $R_z(r,0,0)^T=(r c_\theta,\,r s_\theta,\,0)^T$. Pre-multiplying $Trans(\hat z,z)$ only adds $z$ to the third entry of the last column. Result: the matrix above.</p></details>
+<details class="deriv"><summary>Derivation · Spherical matrix</summary><p>$R_z(\beta)R_y(\alpha)=\begin{bmatrix}c_\beta c_\alpha&-s_\beta&c_\beta s_\alpha\\ s_\beta c_\alpha&c_\beta&s_\beta s_\alpha\\-s_\alpha&0&c_\alpha\end{bmatrix}$. Then $Trans(\hat z,r)$ moves along the new $\hat z$: the position is $R\,(0,0,r)^T=r\cdot(\text{third column})=(r s_\alpha c_\beta,\ r s_\alpha s_\beta,\ r c_\alpha)^T$.</p><p>Inverse: $r=\|p\|$, $\cos\alpha=z/r$, $\tan\beta=y/x$.</p></details>

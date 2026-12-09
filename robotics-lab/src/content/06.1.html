@@ -10,3 +10,8 @@
 
 <details><summary>Check yourself · what is $R_z(90^\circ)R_x(90^\circ)$ exactly?</summary>
 $R_x(90^\circ)=\begin{bmatrix}1&0&0\\0&0&-1\\0&1&0\end{bmatrix}$, $R_z(90^\circ)=\begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}$. Product $=\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$. Columns are the new axes: $\hat x_B=(0,1,0)$, $\hat y_B=(0,0,1)$, $\hat z_B=(1,0,0)$.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Fixed vs local axes: where the multiplication order comes from</summary><p>Let the body already have orientation $R_{old}$ and apply a new rotation $R_{new}$ (a matrix written in the frame you rotate about).</p><p><b>Fixed axes.</b> The new rotation acts on every vector expressed in $U$: $R_{total}=R_{new}R_{old}$ — new on the <i>left</i>.</p><p><b>Local axes.</b> The axis is $R_{old}\hat e$. A rotation about it is the conjugate $R_{old}R_{new}R_{old}^{-1}$ applied in $U$, so $R_{total}=(R_{old}R_{new}R_{old}^{-1})R_{old}=R_{old}R_{new}$ — new on the <i>right</i>.</p></details>
+<details class="deriv"><summary>Derivation · Non-commutativity, concretely</summary><p>$R_z(90^\circ)R_x(90^\circ)=\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$ but $R_x(90^\circ)R_z(90^\circ)=\begin{bmatrix}0&-1&0\\0&0&-1\\1&0&0\end{bmatrix}$ — different matrices, so different orientations.</p></details>

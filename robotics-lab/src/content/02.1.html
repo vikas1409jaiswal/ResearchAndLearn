@@ -6,3 +6,7 @@
 </ol>
 <details><summary>Check yourself · DOF of a SCARA (RRP + wrist yaw R)</summary>Four DOF: 3 translations $(x,y,z)$ plus rotation about the vertical. It cannot tilt the tool, which is fine for assembly from above.</details>
 <details><summary>Check yourself · spatial mechanism with 5 links (incl. base) and 4 R joints in a chain: $M$?</summary>$M=6(5-1)-4\cdot5=4$.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Grübler–Kutzbach count</summary><p>A free rigid body has 6 DOF, so $N-1$ moving links (the base is fixed) have $6(N-1)$ in total. A joint with $f$ degrees of freedom leaves $f$ motions free and therefore removes $6-f$ constraints. Subtract them all:</p>$$M=6(N-1)-\sum_i(6-f_i)$$<p>In the plane a body has 3 DOF and a one-DOF joint removes $3-1=2$, a two-DOF joint removes 1, giving $M=3(N-1)-2J_1-J_2$. Serial arm check: $N=n+1$ links and $n$ one-DOF joints → $M=6n-5n=n$.</p></details>

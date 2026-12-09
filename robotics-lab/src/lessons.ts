@@ -6,6 +6,7 @@ export const GROUPS: Group[] = [
   { name: 'A · Foundations', pages: [
     { id: '01', title: 'What is a robot?', sub: 'Lectures 1–4 · classification' },
     { id: '02', title: 'Joints, DOF & workspace', sub: 'Lectures 5–7 · workspace explorer' },
+    { id: '02b', title: 'Workspace gallery', sub: 'compare robot types · playground' },
     { id: '03', title: 'Actuators, sensors, grippers', sub: 'Lectures 8–10' } ] },
   { name: 'B · Kinematics (your notes)', pages: [
     { id: '04', title: 'Frames: position & orientation', sub: 'Lecture 11' },

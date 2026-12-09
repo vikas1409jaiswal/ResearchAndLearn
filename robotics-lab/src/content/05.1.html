@@ -7,3 +7,9 @@
 <details><summary>Answers</summary>
 2) $T=Trans\cdot Rot$: rotate first, $(0.8,0,0)\to(0,0.8,0)$, then shift: $(2,\,0.8,\,0)$. $T=Rot\cdot Trans$: shift first, $(2.8,0,0)$, then rotate everything about $U$’s origin: $(0,\,2.8,\,0)$.<br>
 Rule: with the operator acting on a vector, the matrix <b>nearest the vector acts first</b>.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · The matrix $Rot(\hat z,\theta)$</summary><p>Rotating by $\theta$ about $\hat z$ sends $\hat x\to(c_\theta,s_\theta,0)^T$, $\hat y\to(-s_\theta,c_\theta,0)^T$, $\hat z\to\hat z$. The images of the basis vectors are the columns of the matrix — which is the matrix on this page. The same recipe gives $Rot(\hat x)$ and $Rot(\hat y)$.</p></details>
+<details class="deriv"><summary>Derivation · Inverse of a homogeneous transform</summary><p>From ${}^U\bar Q={}^U_BR\,{}^B\bar Q+{}^U\bar Q_{Borg}$ solve for ${}^B\bar Q$ using $R^{-1}=R^T$:</p>$${}^B\bar Q={}^U_BR^T\big({}^U\bar Q-{}^U\bar Q_{Borg}\big)={}^U_BR^T\,{}^U\bar Q-{}^U_BR^T\,{}^U\bar Q_{Borg}$$<p>so the inverse has $R^T$ in the rotation block and $-R^Tp$ as the last column.</p></details>
+<details class="deriv"><summary>Derivation · Why $Trans\cdot Rot\ne Rot\cdot Trans$</summary><p>With $T_p=\left[\begin{smallmatrix}I&p\\0&1\end{smallmatrix}\right]$ and $T_R=\left[\begin{smallmatrix}R&0\\0&1\end{smallmatrix}\right]$:</p>$$T_pT_R=\begin{bmatrix}R&p\\0&1\end{bmatrix},\qquad T_RT_p=\begin{bmatrix}R&Rp\\0&1\end{bmatrix}.$$<p>They agree only if $Rp=p$ (translation along the rotation axis). Two pure translations give $\left[\begin{smallmatrix}I&p+q\\0&1\end{smallmatrix}\right]$ in either order — they commute.</p></details>

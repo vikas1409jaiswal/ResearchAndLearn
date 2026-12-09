@@ -10,3 +10,8 @@
 Rotation about $\hat z$ by $90^\circ$ turns $(1,0,0)$ into $(0,1,0)$; add the origin: ${}^{U}\bar Q=(2,\,4,\,0)^T$. (This uses the full transformation of the next lecture.)</details>
 <details><summary>Q2. Why does a frame need 6 numbers even though ${}^U_B R$ has 9 entries?</summary>
 The nine entries are not independent: columns are orthonormal (6 constraints), leaving 3 free orientation numbers + 3 for position = 6 DOF.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Why ${}^{U}_{B}R$ has the axes of $B$ as columns</summary><p>A point with coordinates ${}^B\bar Q=(q_x,q_y,q_z)^T$ in frame $B$ is $Q=q_x\hat x_B+q_y\hat y_B+q_z\hat z_B$. Write each unit axis in $U$: ${}^U\bar Q=q_x\,{}^U\hat x_B+q_y\,{}^U\hat y_B+q_z\,{}^U\hat z_B=\big[{}^U\hat x_B\ {}^U\hat y_B\ {}^U\hat z_B\big]\,{}^B\bar Q$. The bracket is ${}^U_BR$.</p></details>
+<details class="deriv"><summary>Derivation · Only 3 of the 9 entries are free</summary><p>The columns are unit vectors (3 equations $|c_i|=1$) and mutually perpendicular (3 equations $c_i\cdot c_j=0$). Nine unknowns minus six constraints leaves three independent numbers — e.g. roll, pitch, yaw.</p></details>
