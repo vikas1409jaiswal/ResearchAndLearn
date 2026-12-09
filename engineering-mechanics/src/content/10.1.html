@@ -1,0 +1,17 @@
+
+<h2>1. Principle</h2>
+<p>For a system of rigid bodies connected by smooth (ideal) joints, equilibrium requires that the total virtual work of the <em>active</em> forces is zero for every virtual displacement consistent with the constraints:</p>
+$$ \delta U=\sum F_i\,\delta s_i=0. $$
+<p>Constraint reactions and internal pin forces do no work, so they never appear. For a one-degree-of-freedom mechanism, choose a coordinate $\theta$ and write every displacement as a multiple of $\delta\theta$.</p>
+<h2>2. Scissor lift</h2>
+<p>With link length $2L$, the platform height is $h=2L\sin\theta$ and the horizontal foot separation $x=2L\cos\theta$. Then</p>
+$$ W\,\delta h=P\,|\delta x|\ \Rightarrow\ P=W\cot\theta. $$
+<h3>Try this</h3>
+<ol><li>$W=1000$ N, $\theta=40^\circ$: $P=1000\cot40^\circ=1192$ N.</li>
+<li>Lower the lift toward $15^\circ$: $P$ rises steeply (3.7 W). A flat scissor is a poor toggle.</li>
+<li>At $\theta=45^\circ$, $P=W$: the push equals the load.</li></ol>
+<details><summary>Check yourself · why does a virtual displacement ignore the pin forces?</summary>Each pin force acts on two bodies with equal and opposite displacement of its point of application, so the net work cancels.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Differentiating the kinematics</summary><p>$h=2L\sin\theta\Rightarrow\delta h=2L\cos\theta\,\delta\theta$. $x=2L\cos\theta\Rightarrow\delta x=-2L\sin\theta\,\delta\theta$. Work: $-W\delta h+P\,(-\delta x)\cdot(\pm1)=0$. Magnitudes: $W\cdot2L\cos\theta=P\cdot2L\sin\theta$, so $P=W\cot\theta$.</p></details>

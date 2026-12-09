@@ -1,0 +1,18 @@
+
+<h2>1. Free vibration</h2>
+$$ m\ddot x+c\dot x+kx=0,\quad \omega_n=\sqrt{k/m},\quad \zeta=\frac{c}{2\sqrt{km}},\quad \omega_d=\omega_n\sqrt{1-\zeta^2}. $$
+<p>For $\zeta<1$ the motion decays as $e^{-\zeta\omega_nt}\cos\omega_dt$. The logarithmic decrement is $\delta=2\pi\zeta/\sqrt{1-\zeta^2}$.</p>
+<h2>2. Forced vibration</h2>
+<p>For a harmonic force with frequency ratio $r=\omega/\omega_n$, the amplitude relative to the static deflection $F_0/k$ is</p>
+$$ M=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}. $$
+<p>At $r=1$, $M=1/2\zeta$. Peak at $r=\sqrt{1-2\zeta^2}$ for $\zeta<0.707$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $\omega_n=\sqrt{800/2}=20$ rad/s, $\zeta=12/(2\sqrt{1600})=0.15$, $M(1)=3.33$.</li>
+<li>Raise $c$ to critical, $c=2\sqrt{km}=80$: the decay no longer oscillates.</li>
+<li>Move $r$ above $\sqrt2$: $M<1$ — this is the vibration-isolation region; a softer mount is better there.</li></ol>
+<details><summary>Check yourself · what does $\zeta$ do to the resonant peak?</summary>$M(1)=1/2\zeta$: halving the damping doubles the resonant amplitude.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Natural frequency and damping ratio</summary><p>Try $x=e^{st}$: $ms^2+cs+k=0$, $s=-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$ with $\omega_n^2=k/m$ and $2\zeta\omega_n=c/m$.</p></details>
+<details class="deriv"><summary>Derivation · Steady-state amplitude</summary><p>With $m\ddot x+c\dot x+kx=F_0\cos\omega t$ and $x=X\cos(\omega t-\phi)$: $X[(k-m\omega^2)^2+(c\omega)^2]^{1/2}=F_0$. Divide by $k$ and use $r$ and $\zeta$ to get $M$ above.</p></details>

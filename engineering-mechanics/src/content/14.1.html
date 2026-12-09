@@ -1,0 +1,16 @@
+
+<h2>1. Rolling without slipping</h2>
+<p>With $I_G=mk^2$, $a=r\alpha$, $\sum F=ma$ and $\sum M_G=I_G\alpha$ along an incline of angle $\theta$:</p>
+$$ a=\frac{g\sin\theta}{1+k^2/r^2},\qquad f=ma\,\frac{k^2}{r^2}. $$
+<table><tr><th>body</th><th>$k^2/r^2$</th><th>$a/(g\sin\theta)$</th></tr>
+<tr><td>hoop</td><td>1</td><td>1/2</td></tr><tr><td>solid disc</td><td>1/2</td><td>2/3</td></tr><tr><td>solid sphere</td><td>2/5</td><td>5/7</td></tr><tr><td>sliding block (no friction)</td><td>0</td><td>1</td></tr></table>
+<p>Required friction coefficient: $\mu\ge\dfrac{k^2/r^2}{1+k^2/r^2}\tan\theta$; otherwise the body slips.</p>
+<h3>Try this</h3>
+<ol><li>Race the four bodies: sphere first, then disc, then hoop; mass and radius do not matter.</li>
+<li>At $20^\circ$ a hoop needs $\mu\ge0.5\tan20^\circ=0.18$; a sphere needs $0.286\tan20^\circ=0.10$.</li>
+<li>Reduce $\mu$ below the requirement (or steepen the slope): rolling becomes slipping and the ordering changes.</li></ol>
+<details><summary>Check yourself · energy view</summary>$mgh=\tfrac12mv^2(1+k^2/r^2)$: a larger $k/r$ puts more of the energy into spin, leaving less for translation.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Equations of motion</summary><p>Down the slope: $mg\sin\theta-f=ma$. About G: $fr=mk^2\alpha=mk^2a/r$, so $f=ma\,k^2/r^2$. Substitute: $mg\sin\theta=ma(1+k^2/r^2)$.</p></details>

@@ -1,0 +1,19 @@
+
+<h2>1. Centroid of a composite area</h2>
+$$ \bar x=\frac{\sum A_i\bar x_i}{\sum A_i},\qquad \bar y=\frac{\sum A_i\bar y_i}{\sum A_i}. $$
+<p>A hole is a piece with <em>negative</em> area. The centroid of the whole is pulled away from the hole. A symmetry axis always contains the centroid.</p>
+<h2>2. Area moment of inertia</h2>
+$$ I_x=\int y^2\,dA,\qquad I_y=\int x^2\,dA. $$
+<p>Standard results: rectangle $\bar I_x=bh^3/12$; circle $\bar I=\pi d^4/64$. About a parallel axis a distance $d$ away,</p>
+$$ I=\bar I+Ad^2 \qquad(\text{parallel-axis theorem}). $$
+<p>For a composite shape, add each piece’s $\bar I+Ad^2$ about the common axis and <em>subtract</em> the hole’s.</p>
+<h3>Try this</h3>
+<ol><li>Set the hole diameter $d=0$: the centroid is the rectangle’s own centre.</li>
+<li>Grow the hole: the centroid moves away from the hole’s side; with the hole on the centreline of the plate, the coordinate along that axis does not change.</li>
+<li>Move the hole away from the centroid: $\bar I$ about the shape’s centroid drops by the hole’s $\bar I+Ad^2$ term, which grows with distance squared.</li></ol>
+<details><summary>Check yourself · why is $\bar I_x$ for a rectangle $bh^3/12$?</summary>$\int_{-h/2}^{h/2}y^2\,b\,dy=b\,\tfrac23(h/2)^3=bh^3/12$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Centroid by moments</summary><p>The weight of an area $A$ is $\propto A$ and acts at the centroid. The moment of the whole equals the sum of the pieces’ moments: $A\bar x=\sum A_i\bar x_i$. A hole removes its moment, hence a negative $A_i$.</p></details>
+<details class="deriv"><summary>Derivation · Parallel-axis theorem</summary><p>With $y=\bar y+d$: $I=\int(\bar y+d)^2dA=\int\bar y^2dA+2d\int\bar y\,dA+d^2A$. The middle integral is zero about a centroidal axis, leaving $I=\bar I+Ad^2$.</p></details>

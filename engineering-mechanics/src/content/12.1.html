@@ -1,0 +1,16 @@
+
+<h2>1. Equations</h2>
+<p>For two bodies colliding along the line of centres, with no external impulse:</p>
+$$ m_1u_1+m_2u_2=m_1v_1+m_2v_2,\qquad e=\frac{v_2-v_1}{u_1-u_2}. $$
+<p>Solving,</p>
+$$ v_1=\frac{m_1u_1+m_2u_2-m_2e(u_1-u_2)}{m_1+m_2},\qquad v_2=\frac{m_1u_1+m_2u_2+m_1e(u_1-u_2)}{m_1+m_2}. $$
+<p>$e=1$: elastic, kinetic energy conserved. $e=0$: plastic, bodies move together. Energy lost: $\Delta T=\tfrac12\mu_r(1-e^2)(u_1-u_2)^2$ with $\mu_r=m_1m_2/(m_1+m_2)$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults ($2$ kg at $4$, $1$ kg at $-1$, $e=0.8$): $v_1=1$ m/s, $v_2=5$ m/s. Energy goes from 16.5 J to 13.5 J.</li>
+<li>Set $e=1$: the energy is unchanged; $e=0$: both leave at 2.33 m/s.</li>
+<li>Equal masses with $e=1$: they exchange velocities.</li></ol>
+<details><summary>Check yourself · a ball dropped from $h$ rebounds to $h'$</summary>Speed at the floor $\sqrt{2gh}$, leaving $e\sqrt{2gh}$, so $h'=e^2h$ and $e=\sqrt{h'/h}$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Energy lost in impact</summary><p>Use relative velocity: the kinetic energy in the centre-of-mass frame is $\tfrac12\mu_r u_{rel}^2$ before and $\tfrac12\mu_r(e\,u_{rel})^2$ after; the centre-of-mass part is unchanged. The difference is $\tfrac12\mu_r(1-e^2)u_{rel}^2$.</p></details>

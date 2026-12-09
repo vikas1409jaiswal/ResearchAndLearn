@@ -1,0 +1,18 @@
+
+<h2>1. Resultant</h2>
+<p>For coplanar forces, the resultant force is $\vec R=\sum\vec F$. To be <em>equivalent</em> it must also have the same moment about any point:</p>
+$$ R\,\bar x=\sum F_i x_i + C \quad\Rightarrow\quad \bar x=\frac{M_O}{R}. $$
+<p>That is <b>Varignon’s theorem</b>: the moment of the resultant equals the sum of the moments of the components.</p>
+<h2>2. Couples</h2>
+<p>Two equal, opposite, parallel forces form a couple of moment $C=Fd$. A couple is a <em>free vector</em>: it has the same moment about every point, so it can be moved anywhere in the body. It changes $M_O$ but never $R$.</p>
+<p>Special cases: $R=0,\ M\ne0$ → a pure couple; $R\neq0$ → a single force on the line $\bar x=M_O/R$.</p>
+<h3>Try this</h3>
+<ol><li>Defaults: $R=10-6+8=12$ kN, $M_O=10-24+56=42$ kN·m, so $\bar x=3.5$ m.</li>
+<li>Make the forces sum to zero (for instance $F_3=-4$): $\bar x\to\infty$, only a couple is left.</li>
+<li>Add a couple $C$: $R$ stays the same, the line of action slides.</li></ol>
+<details><summary>Check yourself · a 100 N force at 0.2 m and an equal opposite force at 0.5 m</summary>It is a couple of moment $100\times0.3=30$ N·m, whatever the reference point.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Why the moment condition gives $\bar x=M_O/R$</summary><p>Two systems are equivalent if the force sum and the moment about one point agree. The single force $R$ at $\bar x$ has moment $R\bar x$; the original system has $M_O=\sum F_ix_i+C$. Equate and divide by $R$.</p></details>
+<details class="deriv"><summary>Derivation · A couple has the same moment about every point</summary><p>Forces $\pm\vec F$ at positions $\vec r_1,\vec r_2$ about any origin: $\vec M=\vec r_1\times\vec F-\vec r_2\times\vec F=(\vec r_1-\vec r_2)\times\vec F$, independent of the origin.</p></details>

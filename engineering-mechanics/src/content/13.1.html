@@ -1,0 +1,16 @@
+
+<h2>1. Position, velocity, acceleration</h2>
+<p>Crank radius $r$, rod length $l$, crank angle $\theta$ from the cylinder axis:</p>
+$$ x=r\cos\theta+\sqrt{l^2-r^2\sin^2\theta}. $$
+<p>For $l\gg r$, $x\approx l+r\cos\theta-\dfrac{r^2}{2l}\sin^2\theta$, that is $r\cos\theta+\dfrac{r^2}{4l}\cos2\theta+\text{const}$. Differentiating with $\dot\theta=\omega$ constant,</p>
+$$ \dot x\approx-r\omega\Big(\sin\theta+\frac{r}{2l}\sin2\theta\Big),\qquad \ddot x\approx-r\omega^2\Big(\cos\theta+\frac rl\cos2\theta\Big). $$
+<p>Stroke $=2r$. Maximum acceleration at top dead centre $\approx r\omega^2(1+r/l)$.</p>
+<h3>Try this</h3>
+<ol><li>$r=0.1$ m, 600 rpm ($\omega=62.8$ rad/s): $r\omega=6.3$ m/s, $r\omega^2=394$ m/s².</li>
+<li>Shorten the rod: the acceleration at top dead centre rises, the curves become skewed.</li>
+<li>Double the speed: acceleration (and the inertia force) is four times as large.</li></ol>
+<details><summary>Check yourself · inertia force of a $0.5$ kg piston at TDC for the defaults</summary>$a\approx394(1+0.333)=525$ m/s², so $F\approx263$ N.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · The second harmonic</summary><p>$\sqrt{l^2-r^2\sin^2\theta}\approx l\Big(1-\dfrac{r^2\sin^2\theta}{2l^2}\Big)=l-\dfrac{r^2}{2l}\sin^2\theta=l-\dfrac{r^2}{4l}(1-\cos2\theta)$. This gives the $\cos2\theta$ term with coefficient $r^2/4l$.</p></details>

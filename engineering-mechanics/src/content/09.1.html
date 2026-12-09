@@ -1,0 +1,14 @@
+
+<h2>1. The result</h2>
+<p>A flexible belt or rope is wrapped over a fixed rough drum through an angle $\beta$ (in radians). When it is on the point of slipping,</p>
+$$ \frac{T_1}{T_2}=e^{\mu\beta}. $$
+<p>$T_1$ is the larger tension (in the direction of impending slip). The ratio does not depend on the drum radius. For a belt drive, the transmitted power is $P=(T_1-T_2)v$.</p>
+<h3>Try this</h3>
+<ol><li>One turn ($\beta=2\pi$) at $\mu=0.3$: $e^{1.885}=6.6$. A 100 N pull holds 660 N.</li>
+<li>Three turns: $e^{0.3\cdot6\pi}\approx286$. The exponent in $\beta$ makes extra turns very effective.</li>
+<li>Change the drum radius: nothing changes — the formula contains only $\mu$ and $\beta$.</li></ol>
+<details><summary>Check yourself · $\mu=0.25$, wrap $180^\circ$, holding force 50 N</summary>$e^{0.25\pi}=2.19$, so $T_1=110$ N at the point of slipping.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Derivation from an element of belt</summary><p>Take an element subtending $d\theta$. Tensions $T$ and $T+dT$; normal force $dN$; friction $\mu\,dN$. Normal to the belt: $dN=T\,d\theta$ (small angles, dropping second-order terms). Along the belt: $dT=\mu\,dN=\mu T\,d\theta$. So $dT/T=\mu\,d\theta$ and integrating from $0$ to $\beta$: $\ln(T_1/T_2)=\mu\beta$.</p></details>

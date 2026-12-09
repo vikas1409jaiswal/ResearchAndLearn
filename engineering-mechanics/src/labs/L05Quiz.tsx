@@ -13,5 +13,5 @@ const BANK: Q[] = [
   { topic: 'beam', q: 'Bending moment is maximum where the shear force…', o: ['passes through zero', 'is maximum', 'is negative', 'jumps'], a: 0, why: '$dM/dx=V$, so $M$ is stationary where $V=0$.' },
   { topic: 'beam', q: 'A uniformly distributed load makes the shear diagram…', o: ['a sloping straight line', 'a parabola', 'a constant', 'a step'], a: 0, why: '$dV/dx=-w$ is constant, so $V$ is linear and $M$ is parabolic.' },
 ]
-const TOPICS = [['statics', 'Equilibrium', '01'], ['friction', 'Friction', '02'], ['kin', 'Kinematics', '03'], ['beam', 'Beams', '04']].map(([id, name, lesson]) => ({ id, name, lesson }))
+const TOPICS = [['statics', 'Equilibrium', '01'], ['friction', 'Friction', '02'], ['kin', 'Kinematics', '03'], ['beam', 'Beams', '04'], ['resultant', 'Force systems', '07'], ['centroid', 'Centroids & inertia', '08']].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L05Quiz() { return <><Quiz course="engineering-mechanics" bank={BANK} n={8} /><h3>Your mastery</h3><ProgressPanel course="engineering-mechanics" topics={TOPICS} /></> }

@@ -14,7 +14,7 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `electrical-machines/` | Electrical Machines | transformer, DC motor, induction motor, synchronous motor, magnetic circuits, autotransformer, rotating field, synchronous generator, induction power flow, DC generator build-up, single-phase induction, stepper |
 | `analog-electronics/` | Analog Electronic Circuits | rectifier + filter, BJT bias/gain, frequency response, MOSFET, op-amp amplifiers, Zener regulator, Sallen–Key filter, differential pair, feedback, output stages, Wien oscillator, loading & cascades |
 | `signals-and-systems/` | Signals and Systems | Fourier synthesis, convolution, sampling/aliasing, DFT, time transformations, difference equations, Fourier-transform pairs, frequency response, ideal filters & windows, AM, Laplace s-plane, z-plane |
-| `engineering-mechanics/` | Engineering Mechanics (IIT Madras) | Lami equilibrium, friction/repose, projectile, beam SFD/BMD |
+| `engineering-mechanics/` | Engineering Mechanics (IIT Madras) | Lami equilibrium, friction/repose, projectile, beam SFD/BMD, resultants, centroids, belt friction, virtual work, impact, slider–crank, rolling, vibration |
 | `heat-transfer/` | Heat and Mass Transfer (IIT KGP) | composite wall, fins, transient/Biot, heat exchanger ε–NTU |
 | `theory-of-machines/` | Kinematics of Machines & Vibrations | slider-crank, four-bar/Grashof, epicyclic gears, SDOF vibration |
 | `machine-design/` | Design of Machine Elements (IIT KGP) | fatigue/Goodman, helical springs, shaft design |
