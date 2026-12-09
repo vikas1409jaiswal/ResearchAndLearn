@@ -1,0 +1,15 @@
+
+<h2>1. Barkhausen criterion</h2>
+<p>Sustained oscillation needs a loop gain $A\beta=1$ at a frequency where the loop phase is $0^\circ$ (mod 360°). The Wien network $\left(R+\tfrac1{sC}\right)\parallel\left(R\parallel\tfrac1{sC}\right)$ has $\beta(\omega_0)=\tfrac13$ at $\omega_0=1/RC$ with zero phase, so a non-inverting amplifier of gain $K=1+R_f/R_g=3$ closes the loop.</p>
+<h2>2. Start-up and amplitude</h2>
+<p>The poles of the loop satisfy $s^2+\omega_0(3-K)s+\omega_0^2=0$: for $K>3$ they are in the right half-plane and noise grows as $e^{\sigma t}$ with $\sigma=\omega_0(K-3)/2$. A nonlinear element (zener diodes, lamp, JFET) lowers the effective $K$ as amplitude rises until $K_{eff}=3$, fixing the output amplitude.</p>
+<h3>Try this</h3>
+<ol><li>$K=3.1$: slow, clean build-up.</li>
+<li>Set $K=2.8$: the signal dies away.</li>
+<li>Raise $K$ to 4: very fast start-up (but, in a real circuit, more distortion).</li></ol>
+<details><summary>Check yourself · why can't we set $K=3$ exactly?</summary>Component tolerances and temperature drift: $K$ slightly below 3 kills oscillation, slightly above makes it grow; a gain-control (limiter) loop is needed for a stable amplitude.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Wien network transfer function</summary><p>$\beta(s)=\dfrac{Z_p}{Z_p+Z_s}=\dfrac{sRC}{(sRC)^2+3sRC+1}$. At $s=j/RC$: $\beta=\dfrac{j}{-1+3j+1}=\dfrac13$.</p></details>
+<details class="deriv"><summary>Derivation · Characteristic equation</summary><p>Loop gain $K\beta(s)=1\Rightarrow(sRC)^2+3sRC+1=KsRC\Rightarrow s^2+\dfrac{3-K}{RC}s+\dfrac1{(RC)^2}=0$. The real part of the roots is $\dfrac{K-3}{2RC}$ and the imaginary part is close to $\omega_0$ when $K\approx3$.</p></details>

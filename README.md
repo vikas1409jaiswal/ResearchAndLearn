@@ -12,7 +12,7 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `thermodynamics/` | Basic Thermodynamics (IIT KGP / IISc) | ideal-gas processes, Otto/Diesel/Brayton/Carnot, Rankine, second law & lost work, refrigeration cycle, van der Waals, combustion, reheat/regeneration, phase change & quality, transient tank filling, nozzle choking, isentropic efficiency, chemical equilibrium, gas mixtures, psychrometrics, Joule–Thomson, turbojet |
 | `strength-of-materials/` | Strength of Materials (IIT KGP / IIT Madras) | Mohr circle, beam SFD/BMD/deflection, Euler buckling, tensile test, indeterminate bars, torsion, bending stress & sections, beam shear, combined loading, energy methods & impact, stress concentration |
 | `electrical-machines/` | Electrical Machines | transformer, DC motor, induction motor, synchronous motor, magnetic circuits, autotransformer, rotating field, synchronous generator, induction power flow, DC generator build-up, single-phase induction, stepper |
-| `analog-electronics/` | Analog Electronic Circuits | rectifier + filter, BJT bias/gain, frequency response |
+| `analog-electronics/` | Analog Electronic Circuits | rectifier + filter, BJT bias/gain, frequency response, MOSFET, op-amp amplifiers, Zener regulator, Sallen–Key filter, differential pair, feedback, output stages, Wien oscillator, loading & cascades |
 | `signals-and-systems/` | Signals and Systems | Fourier synthesis, convolution, sampling/aliasing |
 | `engineering-mechanics/` | Engineering Mechanics (IIT Madras) | Lami equilibrium, friction/repose, projectile, beam SFD/BMD |
 | `heat-transfer/` | Heat and Mass Transfer (IIT KGP) | composite wall, fins, transient/Biot, heat exchanger ε–NTU |

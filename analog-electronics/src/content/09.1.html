@@ -1,0 +1,16 @@
+
+<h2>1. Large-signal behaviour</h2>
+<p>With tail current $I_{EE}$: $i_{C1}=\dfrac{I_{EE}}{1+e^{-v_{id}/V_T}}$, $i_{C2}=\dfrac{I_{EE}}{1+e^{v_{id}/V_T}}$. The difference follows $\tanh(v_{id}/2V_T)$, nearly linear only for $|v_{id}|\lesssim V_T$; beyond $\pm4V_T$ the current is fully steered.</p>
+<h2>2. Small-signal</h2>
+$$ g_m=\frac{I_{EE}}{2V_T},\quad A_d=g_mR_C\ (\text{differential output}),\quad A_{cm}\approx-\frac{R_C}{2R_{EE}}\ ,\quad \text{CMRR}=\frac{|A_d|}{|A_{cm}|}. $$
+<p>With mismatch $\Delta R_C$ in the collector resistors, the common-mode input produces a differential output $A_{cm}\approx\dfrac{R_C}{2R_{EE}}\dfrac{\Delta R_C}{R_C}$, so CMRR $=\dfrac{2g_mR_{EE}}{\Delta R_C/R_C}$.</p>
+<h3>Try this</h3>
+<ol><li>Double $I_{EE}$: $g_m$ and $A_d$ double; the linear range stays at about $\pm V_T$.</li>
+<li>Raise $R_{EE}$ (better current source): CMRR rises proportionally.</li>
+<li>Set the mismatch to 0: CMRR becomes infinite in this ideal model.</li></ol>
+<details><summary>Check yourself · why use a current source for $R_{EE}$?</summary>A large incremental resistance gives large CMRR while the DC bias current stays fixed and the voltage drop is small.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Collector currents</summary><p>$i_{E1}/i_{E2}=e^{v_{id}/V_T}$ and $i_{E1}+i_{E2}=I_{EE}$, so $i_{E1}=\dfrac{I_{EE}}{1+e^{-v_{id}/V_T}}$. Difference: $i_{C1}-i_{C2}=I_{EE}\tanh\dfrac{v_{id}}{2V_T}$.</p></details>
+<details class="deriv"><summary>Derivation · Differential gain</summary><p>For small $v_{id}$: $\tanh x\approx x$, so $i_{C1}-i_{C2}\approx\dfrac{I_{EE}}{2V_T}v_{id}=g_mv_{id}$ with $g_m=\dfrac{I_{EE}/2}{V_T}$. Output $v_{C2}-v_{C1}=(i_{C1}-i_{C2})R_C=g_mR_Cv_{id}$.</p></details>

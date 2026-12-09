@@ -1,0 +1,17 @@
+
+<h2>1. Model</h2>
+<p>In breakdown the zener is a battery $V_{Z0}$ in series with a small resistance $r_z$: $V_Z=V_{Z0}+r_zI_Z$, valid for $I_Z>I_{Zk}$ (knee current).</p>
+<h2>2. Regulator</h2>
+<p>Supply $V_{in}$ — series resistor $R_S$ — zener in parallel with the load $R_L$. Output:</p>
+$$ V_o=V_{Z0}+r_zI_Z,\quad \text{line regulation}\approx\frac{r_z}{R_S+r_z}\ \text{(V/V)},\quad\text{load regulation}\approx-(R_S\parallel r_z). $$
+<p>Design: $R_S\le\dfrac{V_{in,min}-V_Z}{I_{Z,min}+I_{L,max}}$ keeps the zener on at the worst case; check the zener power $V_ZI_{Z,max}$ at $I_L=0$, $V_{in,max}$.</p>
+<h3>Try this</h3>
+<ol><li>Slide $V_{in}$ across the breakdown point: below it $V_o$ follows the divider, above it the line goes flat.</li>
+<li>Lower $R_L$ until the zener turns off and regulation is lost.</li>
+<li>Raise $r_z$: the flat part gets a visible slope.</li></ol>
+<details><summary>Check yourself · why can't a zener regulate an unlimited load current?</summary>The load current comes from $I_S$; when $I_L$ equals $I_S$ nothing is left for the zener, which drops out of breakdown.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Line regulation</summary><p>For a small change $\Delta V_{in}$ with $R_L\to\infty$: $\Delta V_o=\Delta V_{in}\dfrac{r_z}{R_S+r_z}$ (divider of $R_S$ and $r_z$). A larger $R_S$ improves the rejection.</p></details>
+<details class="deriv"><summary>Derivation · Load regulation</summary><p>A load-current change $\Delta I_L$ is absorbed by $I_Z$: $\Delta V_o=r_z\Delta I_Z=-r_z\Delta I_L\dfrac{R_S}{R_S+r_z}=-(R_S\parallel r_z)\Delta I_L$.</p></details>

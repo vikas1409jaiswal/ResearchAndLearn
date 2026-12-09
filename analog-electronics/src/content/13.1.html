@@ -1,0 +1,17 @@
+
+<h2>1. Voltage-amplifier model</h2>
+<p>Every linear amplifier can be modelled as $R_{in}$, a dependent source $A_{vo}v_i$ (the open-circuit gain) and $R_o$. With a source $v_s,R_s$ and load $R_L$:</p>
+$$ G_v=\frac{v_o}{v_s}=\frac{R_{in}}{R_{in}+R_s}\,A_{vo}\,\frac{R_L}{R_L+R_o}. $$
+<p>Ideal voltage amplifier: $R_{in}=\infty$, $R_o=0$. Similar models exist for current, transconductance and transresistance amplifiers.</p>
+<h2>2. Cascades</h2>
+<p>For two stages the overall gain is $\dfrac{R_{in1}}{R_{in1}+R_s}A_{vo1}\dfrac{R_{in2}}{R_{in2}+R_{o1}}A_{vo2}\dfrac{R_L}{R_L+R_{o2}}$. Loading between the stages is included automatically; simple multiplication of the stage gains is correct only if each gain was <em>measured with its actual load</em>.</p>
+<h3>Try this</h3>
+<ol><li>Single stage: raise $R_s$ until it equals $R_{in}$ — half the signal is lost.</li>
+<li>Lower $R_L$ to $R_o$: again half.</li>
+<li>Cascade two stages: the total is far below $A_{vo}^2$ unless $R_{in}\gg R_o$.</li></ol>
+<details><summary>Check yourself · what does a unity-gain buffer buy you?</summary>Not voltage gain but isolation: it presents a high $R_{in}$ to the source and a low $R_o$ to the load, avoiding both divider losses.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Input divider</summary><p>$v_i=v_s\dfrac{R_{in}}{R_{in}+R_s}$ — the source resistance and the amplifier's input resistance are in series across $v_s$.</p></details>
+<details class="deriv"><summary>Derivation · Output divider</summary><p>The open-circuit voltage $A_{vo}v_i$ sees $R_o$ in series with $R_L$: $v_o=A_{vo}v_i\dfrac{R_L}{R_L+R_o}$. Multiplying the two dividers and $A_{vo}$ gives $G_v$.</p></details>

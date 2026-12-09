@@ -1,0 +1,17 @@
+
+<h2>1. Classes</h2>
+<table><tr><th>class</th><th>conduction</th><th>max η</th><th>distortion</th></tr>
+<tr><td>A</td><td>360°</td><td>25 % (follower, direct load)</td><td>low</td></tr>
+<tr><td>B</td><td>180° each</td><td>$\pi/4=78.5\%$</td><td>crossover</td></tr>
+<tr><td>AB</td><td>slightly more than 180°</td><td>between</td><td>small</td></tr></table>
+<p>Class B push–pull: $\eta=\dfrac{\pi}{4}\dfrac{V_p}{V_{CC}}$ at output amplitude $V_p$. Power dissipation in the transistors is largest at $V_p=2V_{CC}/\pi$. Class AB keeps a small quiescent current by biasing the two bases about $2V_{BE}$ apart (diodes or a $V_{BE}$ multiplier).</p>
+<h3>Try this</h3>
+<ol><li>Class B, small input (below 0.7 V): the output is zero — the dead zone.</li>
+<li>Class AB: increase $V_{bias}$ to 0.7 V and see THD fall to ≈ 0.</li>
+<li>Class A at $V_p=12$ V: efficiency approaches its 25 % ceiling.</li></ol>
+<details><summary>Check yourself · why is class A so inefficient?</summary>The bias current $I_Q$ flows continuously from the supplies; the load only receives power from the signal part, at best a quarter of the supply power.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Class B efficiency</summary><p>$P_L=\dfrac{V_p^2}{2R_L}$. Each supply delivers average current $\dfrac{V_p}{\pi R_L}$, so $P_S=2V_{CC}\dfrac{V_p}{\pi R_L}$. $\eta=\dfrac{V_p^2/2R_L}{2V_{CC}V_p/\pi R_L}=\dfrac\pi4\dfrac{V_p}{V_{CC}}$.</p></details>
+<details class="deriv"><summary>Derivation · Class A efficiency</summary><p>With bias current $I_Q=V_{CC}/R_L$ from each supply, $P_S=2V_{CC}I_Q$ at all times; $P_{L,max}=\dfrac{V_{CC}^2}{2R_L}$. $\eta_{max}=\dfrac{V_{CC}^2/2R_L}{2V_{CC}^2/R_L}=25\%$.</p></details>

@@ -1,0 +1,16 @@
+
+<h2>1. Ideal op-amp rules</h2>
+<p>Infinite gain, input resistance, zero output resistance. With negative feedback: (1) $v_+=v_-$ (virtual short), (2) no current enters the inputs.</p>
+$$ \text{inverting: }\frac{v_o}{v_i}=-\frac{R_2}{R_1},\qquad \text{non-inverting: }\frac{v_o}{v_i}=1+\frac{R_2}{R_1}. $$
+<h2>2. Finite open-loop gain</h2>
+<p>With feedback fraction $\beta=\dfrac{R_1}{R_1+R_2}$: $G=\dfrac{G_{ideal}}{1+1/A\beta}$ (inverting, $G_{ideal}=-R_2/R_1$). Non-inverting: $G=\dfrac{A}{1+A\beta}$. The error is about $1/A\beta$. The output saturates at the supply rails (a few volts less than $V_{CC}$).</p>
+<h3>Try this</h3>
+<ol><li>$R_2/R_1=10$ and $A=10^5$: error $\approx0.01\%$. Lower $A$ to 100: error of about 10 %.</li>
+<li>Increase $V_p$ until the output flat-tops at the rails.</li>
+<li>Switch to non-inverting: gain is $1+R_2/R_1$, never below 1, and the output is in phase.</li></ol>
+<details><summary>Check yourself · what is the virtual ground in the inverting amplifier?</summary>Since $v_+=0$ and $v_-\approx v_+$, the inverting input node is at ground potential without being connected to ground.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Inverting gain</summary><p>Node $v_-=0$: $i_1=v_i/R_1$ flows through $R_2$ (no input current): $v_o=-i_1R_2=-\dfrac{R_2}{R_1}v_i$.</p></details>
+<details class="deriv"><summary>Derivation · Finite gain</summary><p>$v_o=-Av_-$ and $v_-=v_i\dfrac{R_2}{R_1+R_2}+v_o\dfrac{R_1}{R_1+R_2}$. Solve: $\dfrac{v_o}{v_i}=-\dfrac{R_2/R_1}{1+\dfrac{1}{A}\left(1+\dfrac{R_2}{R_1}\right)}$, and $\dfrac1\beta=1+\dfrac{R_2}{R_1}$.</p></details>

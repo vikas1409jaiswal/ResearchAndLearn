@@ -1,0 +1,15 @@
+
+<h2>1. Second-order low-pass</h2>
+$$ H(s)=\frac{K\omega_0^2}{s^2+\dfrac{\omega_0}{Q}s+\omega_0^2},\qquad \omega_0=\frac1{RC},\quad Q=\frac1{3-K}. $$
+<p>Equal $R$ and $C$; amplifier gain $K=1+R_a/R_b<3$. $Q=0.707$ gives the flat (Butterworth) response; $Q>1$ a peak near $\omega_0$ of about $Q$ in magnitude; $K=3$ gives $Q=\infty$ — oscillation. High-pass: swap R and C: $H(s)=\dfrac{Ks^2}{s^2+\frac{\omega_0}Qs+\omega_0^2}$.</p>
+<p>Roll-off $40$ dB/decade. Higher orders: cascade sections.</p>
+<h3>Try this</h3>
+<ol><li>$K=1.586$: $Q=0.707$, no peak, gain at $f_0$ is $-3$ dB relative to the DC gain.</li>
+<li>$K=2.8$: $Q=5$, a resonant peak at $f_0$ of magnitude $KQ=14$ (23 dB).</li>
+<li>Switch to high-pass: the same $f_0$ and $Q$ but the mirror response.</li></ol>
+<details><summary>Check yourself · why is $K=3$ the stability limit?</summary>The denominator becomes $s^2+\omega_0^2$, with poles on the imaginary axis; $K>3$ moves them into the right half-plane.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Transfer function of the equal-component Sallen–Key LPF</summary><p>Node analysis with the unity-feedback capacitor and amplifier gain $K$: $\dfrac{V_o}{V_i}=\dfrac{K}{s^2R^2C^2+sRC(3-K)+1}$. Compare with the standard form: $\omega_0=1/RC$, $\dfrac1Q=3-K$.</p></details>
+<details class="deriv"><summary>Derivation · Magnitude at ω₀</summary><p>$|H(j\omega_0)|=\dfrac{K}{3-K}=KQ$. So the peak grows with $Q$.</p></details>

@@ -1,0 +1,16 @@
+
+<h2>1. Closed-loop gain</h2>
+$$ A_f=\frac{A}{1+A\beta},\qquad T=A\beta\ (\text{loop gain}),\qquad 1+A\beta=\text{amount of feedback}. $$
+<p>For $A\beta\gg1$: $A_f\approx1/\beta$. Desensitivity: $\dfrac{dA_f}{A_f}=\dfrac1{1+A\beta}\dfrac{dA}{A}$.</p>
+<h2>2. Bandwidth extension</h2>
+<p>For a single-pole amplifier $A(s)=\dfrac{A_0}{1+s/\omega_p}$: $A_f(s)=\dfrac{A_0/(1+A_0\beta)}{1+s/\omega_p(1+A_0\beta)}$. The pole moves out by $1+A_0\beta$ and the gain–bandwidth product $A_0f_p$ stays constant. Feedback also reduces nonlinear distortion and noise, and changes $R_{in}$, $R_{out}$ depending on topology (series/shunt).</p>
+<h3>Try this</h3>
+<ol><li>$A_0=10^4$, $\beta=0.05$: $A_f\approx20$, bandwidth $\times500$.</li>
+<li>Apply a 20 % drop in $A$: $A_f$ changes by only about 0.04 %.</li>
+<li>Reduce $\beta$ to 0.001: more gain, less bandwidth.</li></ol>
+<details><summary>Check yourself · what happens to stability as $\beta\to1$?</summary>Maximum feedback gives the widest bandwidth but the least phase margin for a multi-pole amplifier; compensation is needed.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Closed-loop expression</summary><p>$x_o=A(x_i-\beta x_o)\Rightarrow x_o(1+A\beta)=Ax_i$, so $A_f=A/(1+A\beta)$.</p></details>
+<details class="deriv"><summary>Derivation · Sensitivity</summary><p>Differentiate: $\dfrac{dA_f}{dA}=\dfrac{1}{(1+A\beta)^2}$, hence $\dfrac{dA_f}{A_f}=\dfrac{dA}{(1+A\beta)^2}\cdot\dfrac{1+A\beta}A=\dfrac{1}{1+A\beta}\dfrac{dA}A$.</p></details>
