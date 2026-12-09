@@ -1,0 +1,17 @@
+
+<h2>1. Taylor expansion</h2>
+<p>For $\dot x=f(x,u)$ with an equilibrium $(x_0,u_0)$, $f(x_0,u_0)=0$, write $x=x_0+\delta x$, $u=u_0+\delta u$:</p>
+$$ \delta\dot x=A\,\delta x+B\,\delta u,\qquad A=\frac{\partial f}{\partial x}\Big|_0,\ B=\frac{\partial f}{\partial u}\Big|_0. $$
+<p>Pendulum $\ddot\theta+\omega_n^2\sin\theta=0$: about $\theta=0$, $\sin\theta\approx\theta$ gives a harmonic oscillator; about $\theta=\pi$ (inverted), $\sin\theta\approx-\delta\theta$ gives an <b>unstable</b> linear system. The linear model's validity is local: the error is $O(\delta^2)$.</p>
+<h2>2. What is lost</h2>
+<p>Amplitude-dependent period (the pendulum slows down: $T\approx T_0(1+\theta_0^2/16)$), limit cycles, multiple equilibria, chaos. For these, use phase-plane methods, describing functions or Lyapunov analysis.</p>
+<h3>Try this</h3>
+<ol><li>$\theta_0=10^\circ$: the curves overlap.</li>
+<li>$\theta_0=90^\circ$: the nonlinear period is visibly longer and the difference oscillates with growing amplitude.</li>
+<li>Raise damping to 0.3: both decay quickly and the discrepancy shrinks with the amplitude.</li></ol>
+<details><summary>Check yourself · why is a linearised model good for a regulator but poor for a large manoeuvre?</summary>A regulator keeps the state close to the equilibrium so the Taylor error stays small; a large manoeuvre moves far from it, where neglected higher-order terms dominate.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Linearising sin θ</summary><p>$\sin\theta=\theta-\theta^3/6+\cdots$, so the relative error is $\approx\theta^2/6$: 0.5% at 10°, 15% at 60°.</p></details>
+<details class="deriv"><summary>Derivation · Period of the nonlinear pendulum</summary><p>The exact period $T=4\sqrt{l/g}\,K(\sin\tfrac{\theta_0}{2})$ with $K$ the complete elliptic integral; expanding gives $T\approx T_0\big(1+\tfrac1{16}\theta_0^2+\tfrac{11}{3072}\theta_0^4\big)$.</p></details>

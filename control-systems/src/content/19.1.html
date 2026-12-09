@@ -1,0 +1,19 @@
+
+<h2>1. Problem</h2>
+<p>For $\dot x=Ax+Bu$ minimise $J=\int_0^\infty(x^TQx+u^TRu)\,dt$ with $Q\succeq0$, $R\succ0$. The optimal control is state feedback $u=-Kx$ with $K=R^{-1}B^TP$, where $P\succ0$ solves the algebraic Riccati equation</p>
+$$ A^TP+PA-PBR^{-1}B^TP+Q=0, \qquad J_{min}=x_0^TPx_0. $$
+<h2>2. Properties and use</h2>
+<ul><li>The closed loop is always stable (for stabilisable, detectable $(A,B,Q^{1/2})$).</li>
+<li>Guaranteed margins: at least $60^\circ$ phase margin and infinite upward gain margin (continuous time).</li>
+<li>Tuning: raise $Q$ → faster regulation, more control effort; raise $R$ → gentler. Bryson's rule: $Q_{ii}=1/(\text{max allowed }x_i)^2$, $R=1/(\text{max }u)^2$.</li>
+<li>With an observer it becomes LQG (but the guaranteed margins are lost).</li></ul>
+<h3>Try this</h3>
+<ol><li>Increase $R$ by 10: the control effort drops and the response slows.</li>
+<li>Increase $Q_1$: the position error decays faster at the cost of larger $u$.</li>
+<li>Set $a=3$ (unstable plant): LQR still returns a stable loop; read the poles.</li></ol>
+<details><summary>Check yourself · why is the cost finite only for a stabilising controller?</summary>If the closed loop were unstable, $x^TQx$ would grow without bound and the integral would diverge, so a finite minimum implies stability.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Riccati equation from Hamilton–Jacobi</summary><p>Guess the value function $V=x^TPx$. The Hamilton–Jacobi–Bellman equation $0=\min_u[x^TQx+u^TRu+2x^TP(Ax+Bu)]$ gives $u=-R^{-1}B^TPx$; substituting yields the Riccati equation.</p></details>
+<details class="deriv"><summary>Derivation · Cost with the optimal control</summary><p>Along optimal trajectories $\dfrac{d}{dt}(x^TPx)=-(x^TQx+u^TRu)$, so integrating to infinity gives $J=x_0^TPx_0$.</p></details>

@@ -1,0 +1,16 @@
+
+<h2>1. Full-order observer</h2>
+$$ \dot{\hat x}=A\hat x+Bu+L\,(y-C\hat x),\qquad e=x-\hat x\ \Rightarrow\ \dot e=(A-LC)e. $$
+<p>The error dynamics do not depend on $u$ or $x$. If $(A,C)$ is observable, $L$ can place the eigenvalues of $A-LC$ anywhere. Typical choice: observer poles 2–5× faster than the controller poles.</p>
+<h2>2. Separation principle</h2>
+<p>With the control $u=-K\hat x$ the closed-loop eigenvalues are the union of eig$(A-BK)$ and eig$(A-LC)$, so $K$ and $L$ are designed independently. Cost: the compensator transfer function has the same order as the plant, and robustness margins can be worse than with full-state feedback. Faster observers amplify sensor noise; the Kalman filter chooses $L$ optimally for known noise statistics. Reduced-order observers estimate only the unmeasured states.</p>
+<h3>Try this</h3>
+<ol><li>Start with $\omega_o=12$, $\omega_c=3$ and observe the estimate converge in about 0.5 s.</li>
+<li>Reduce $\omega_o$ below $\omega_c$: the estimate lags, the closed loop becomes poorly damped or unstable (for unstable plants).</li>
+<li>Add noise and raise $\omega_o$: the control effort becomes noisy.</li></ol>
+<details><summary>Check yourself · why can the plant be unstable and yet the observer be fine?</summary>The error equation involves only $A-LC$, not the plant's input; the observer can converge even when the plant diverges, since both receive the same $u$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Separation of eigenvalues</summary><p>In coordinates $(x,e)$: $\begin{bmatrix}\dot x\\\dot e\end{bmatrix}=\begin{bmatrix}A-BK&BK\\0&A-LC\end{bmatrix}\begin{bmatrix}x\\e\end{bmatrix}$, block triangular, so the eigenvalues are those of $A-BK$ together with those of $A-LC$.</p></details>
+<details class="deriv"><summary>Derivation · Gains for the lab plant</summary><p>With $A=\begin{bmatrix}0&1\\a_{21}&0\end{bmatrix}$, $B=[0\ 1]^T$, $C=[1\ 0]$, target polynomial $s^2+2\zeta\omega s+\omega^2$: $K=[\omega_c^2+a_{21},\ 2\zeta\omega_c]$, $L=[2\zeta\omega_o,\ \omega_o^2+a_{21}]^T$.</p></details>

@@ -1,0 +1,16 @@
+
+<h2>1. Lyapunov's direct method</h2>
+<p>If there is a scalar $V(x)>0$ for $x\ne0$ with $V(0)=0$ and $\dot V(x)<0$ along trajectories, the equilibrium is asymptotically stable. For $\dot x=Ax$ try $V=x^TPx$, $P=P^T\succ0$: $\dot V=x^T(A^TP+PA)x=-x^TQx$.</p>
+<p><b>Theorem:</b> $A$ is Hurwitz (all eigenvalues in the open left half-plane) iff for any $Q\succ0$ the Lyapunov equation $A^TP+PA=-Q$ has a unique solution $P\succ0$. In the lab the level curves $V=$ const are ellipses and every trajectory crosses them from outside to inside.</p>
+<h2>2. Why it matters</h2>
+<p>The method extends to nonlinear systems (find a suitable $V$) and underlies stability proofs for adaptive and robust control. For linear systems it is equivalent to the Routh or eigenvalue tests but gives a quantitative energy measure: $\|x(t)\|$ is bounded by $\sqrt{\lambda_{max}(P)/\lambda_{min}(P)}\|x_0\|e^{-\alpha t}$.</p>
+<h3>Try this</h3>
+<ol><li>$k=2$, $c=0.6$: stable; $V$ decreases monotonically along the spiral.</li>
+<li>Reduce $c$ towards 0: the decrease rate of $V$ slows and $P$ grows large (a nearly undamped system).</li>
+<li>Set $c<0$ or $k<0$: no positive-definite solution and the trajectory leaves.</li></ol>
+<details><summary>Check yourself · why does the choice of $Q$ not matter for the stability verdict?</summary>For a Hurwitz $A$, every $Q\succ0$ gives a valid $P\succ0$; $Q$ only reshapes the level curves (the particular Lyapunov function), not the conclusion.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Derivative of V</summary><p>$\dot V=\dot x^TPx+x^TP\dot x=x^TA^TPx+x^TPAx=x^T(A^TP+PA)x=-x^TQx<0$.</p></details>
+<details class="deriv"><summary>Derivation · Solving for P (2×2)</summary><p>With $P=\begin{bmatrix}p_1&p_2\\p_2&p_3\end{bmatrix}$ and $A=\begin{bmatrix}a&b\\c&d\end{bmatrix}$ the equation $A^TP+PA=-Q$ becomes three linear equations: $2ap_1+2cp_2=-q_{11}$, $bp_1+(a+d)p_2+cp_3=-q_{12}$, $2bp_2+2dp_3=-q_{22}$, solved by Cramer's rule.</p></details>

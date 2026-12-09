@@ -23,6 +23,18 @@ const BANK: Q[] = [
   { topic: 'extras', q: 'A type-1 unity-feedback system tracks a unit ramp with steady-state error…', o: ['1/Kv', '0', '1/(1+Kp)', 'infinity'], a: 0, why: 'One integrator: zero step error, finite ramp error.' },
   { topic: 'extras', q: 'S + T equals…', o: ['1', '0', 'L', '1/L'], a: 0, why: '/(1+L)+L/(1+L)=1$: you cannot make both small at the same frequency.' },
   { topic: 'extras', q: 'A zero-order hold adds roughly what delay?', o: ['Ts/2', 'Ts', '2Ts', 'none'], a: 0, why: 'Its phase is about −ωTs/2.' },
+  { topic: "extras", q: "Mason's gain formula uses products of…", o: ["non-touching loops","all loops","forward paths only","poles"], a: 0, why: "Only loops sharing no node appear in products in Δ." },
+  { topic: "extras", q: "The force–voltage analogy maps a spring of stiffness k to…", o: ["1/C","L","R","C"], a: 0, why: "m↔L, b↔R, k↔1/C." },
+  { topic: "extras", q: "A back-EMF in a DC motor acts as…", o: ["extra electrical damping","a delay","a pure integrator","negative inertia"], a: 0, why: "It adds K_tK_b/R_a to the friction coefficient." },
+  { topic: "extras", q: "Linearising sinθ around θ=0 gives…", o: ["θ","1","θ²","cosθ"], a: 0, why: "First term of the Taylor series." },
+  { topic: "extras", q: "Ziegler–Nichols PID (first method) sets T_i and T_d as…", o: ["2L and 0.5L","L and L","0.5L and 2L","T and L"], a: 0, why: "K_p = 1.2T/(KL), T_i = 2L, T_d = 0.5L." },
+  { topic: "state", q: "A system is completely controllable if…", o: ["rank [B AB … Aⁿ⁻¹B] = n","rank [C; CA…] = n","A is stable","B = 0"], a: 0, why: "Kalman rank test." },
+  { topic: "state", q: "A pole–zero cancellation in G(s) usually indicates a loss of…", o: ["controllability or observability","stability always","gain","bandwidth"], a: 0, why: "A hidden mode remains in the state." },
+  { topic: "state", q: "A full-order observer error obeys…", o: ["ė = (A − LC) e","ė = (A − BK) e","ė = A e + Bu","ė = 0"], a: 0, why: "Independent of the input." },
+  { topic: "state", q: "The separation principle says closed-loop poles with an observer are…", o: ["those of A−BK together with those of A−LC","only those of A−BK","only those of A−LC","their product"], a: 0, why: "Block-triangular error dynamics." },
+  { topic: "state", q: "LQR chooses K to minimise…", o: ["∫(xᵀQx + uᵀRu)dt","the settling time","the number of poles","the order"], a: 0, why: "Solution via the Riccati equation." },
+  { topic: "stability", q: "A Lyapunov function V must be positive definite and V̇ must be…", o: ["negative (definite)","positive","zero","constant"], a: 0, why: "Energy-like function that always decreases." },
+  { topic: "stability", q: "AᵀP + PA = −Q with P ≻ 0 and Q ≻ 0 proves that A is…", o: ["Hurwitz (stable)","unstable","singular","orthogonal"], a: 0, why: "All eigenvalues have negative real part." },
 ]
 const TOPICS = [['time', 'Time response', '01'], ['pid', 'PID control', '02'], ['stability', 'Routh stability', '03'], ['rootlocus', 'Root locus', '04'], ['freq', 'Frequency response', '05'], ['state', 'State space', '06'], ['extras', 'Design extras', '09']].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L07Quiz() {

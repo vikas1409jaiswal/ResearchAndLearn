@@ -1,0 +1,20 @@
+
+<h2>1. Mass–spring–damper</h2>
+<p>Newton's second law: $m\ddot x+b\dot x+kx=f(t)\Rightarrow\dfrac{X(s)}{F(s)}=\dfrac1{ms^2+bs+k}$, with $\omega_n=\sqrt{k/m}$, $\zeta=\dfrac{b}{2\sqrt{km}}$. Rotational systems: $J\ddot\theta+B\dot\theta+K\theta=T$.</p>
+<table><tr><th>mechanical</th><th>electrical (force–voltage)</th></tr>
+<tr><td>force $f$</td><td>voltage $e$</td></tr><tr><td>mass $m$</td><td>inductance $L$</td></tr>
+<tr><td>damper $b$</td><td>resistance $R$</td></tr><tr><td>spring $k$</td><td>$1/C$</td></tr><tr><td>displacement $x$</td><td>charge $q$</td></tr></table>
+<h2>2. Armature-controlled DC motor</h2>
+<p>$L_a\dfrac{di}{dt}+R_ai+K_b\omega=v$, $J\dfrac{d\omega}{dt}+B\omega=K_ti$. Therefore</p>
+$$ \frac{\Omega(s)}{V(s)}=\frac{K_t}{(L_as+R_a)(Js+B)+K_tK_b}. $$
+<p>Usually $L_a$ is small, so $\dfrac{\Omega}{V}\approx\dfrac{K_t/(R_aB+K_tK_b)}{\tau_ms+1}$ with $\tau_m=\dfrac{R_aJ}{R_aB+K_tK_b}$. The back-EMF acts as electrical damping.</p>
+<h3>Try this</h3>
+<ol><li>Mass–spring–damper: set $b=0$, the response rings forever at $\omega_n$; raise $b$ to $2\sqrt{km}$ for critical damping.</li>
+<li>Motor: increase $K_t$ and observe the faster response (higher back-EMF damping) and higher steady speed.</li>
+<li>Raise $L_a$ until the response becomes underdamped (the electrical and mechanical poles merge).</li></ol>
+<details><summary>Check yourself · why does back-EMF speed up the motor response?</summary>It makes the motor behave as if its friction were larger by $K_tK_b/R_a$, so the mechanical time constant $J/(B+K_tK_b/R_a)$ shrinks.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Motor transfer function</summary><p>Laplace transform with zero initial conditions: $(L_as+R_a)I=V-K_b\Omega$ and $(Js+B)\Omega=K_tI$. Substitute $I=(Js+B)\Omega/K_t$: $(L_as+R_a)(Js+B)\Omega/K_t=V-K_b\Omega\Rightarrow\Omega/V=\dfrac{K_t}{(L_as+R_a)(Js+B)+K_tK_b}$.</p></details>
+<details class="deriv"><summary>Derivation · Force–voltage analogy</summary><p>Series RLC: $L\ddot q+R\dot q+q/C=e$. Compare with $m\ddot x+b\dot x+kx=f$: $m\leftrightarrow L$, $b\leftrightarrow R$, $k\leftrightarrow1/C$, $x\leftrightarrow q$.</p></details>

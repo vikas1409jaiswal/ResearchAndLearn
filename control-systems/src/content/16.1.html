@@ -1,0 +1,20 @@
+
+<h2>1. First method (S-curve)</h2>
+<p>If the plant has no integrator and no complex poles, its step response is an S-curve. Draw the tangent at the inflection point: it cuts the time axis at $L$ (delay) and the final-value line at $L+T$ (so $T$ is the time constant). Then the plant is approximated by $\dfrac{Ke^{-Ls}}{Ts+1}$ and:</p>
+<table><tr><th>controller</th><th>$K_p$</th><th>$T_i$</th><th>$T_d$</th></tr>
+<tr><td>P</td><td>$\dfrac{T}{KL}$</td><td>$\infty$</td><td>0</td></tr>
+<tr><td>PI</td><td>$0.9\dfrac{T}{KL}$</td><td>$\dfrac{L}{0.3}$</td><td>0</td></tr>
+<tr><td>PID</td><td>$1.2\dfrac{T}{KL}$</td><td>$2L$</td><td>$0.5L$</td></tr></table>
+<h2>2. Second method (ultimate gain)</h2>
+<p>With only P control raise $K_p$ until the loop oscillates steadily: critical gain $K_{cr}$ and period $P_{cr}$. PID: $K_p=0.6K_{cr}$, $T_i=0.5P_{cr}$, $T_d=0.125P_{cr}$. The PID form $G_c=K_p\big(1+\dfrac1{T_is}+T_ds\big)$ then has a double zero at $s=-4/P_{cr}$.</p>
+<p>The rules target a quarter-amplitude decay; expect 10–60% overshoot. Detune afterwards (lower $K_p$, longer $T_i$) or use the modified forms (set-point weighting, 2-DOF, derivative filtering).</p>
+<h3>Try this</h3>
+<ol><li>$K=1$, $T=2$, $L=0.5$: PID gives $K_p=4.8$, $T_i=1$, $T_d=0.25$; read the overshoot.</li>
+<li>Compare P, PI and PID on the same plant: P leaves an offset, PI removes it, PID is fastest.</li>
+<li>Increase $L$ to 1.5: the loop gets worse as $L/T$ grows; gains shrink accordingly.</li></ol>
+<details><summary>Check yourself · why does the integrator time $T_i$ scale with the delay $L$?</summary>Faster integral action than the dead time would try to correct errors the plant cannot yet respond to, causing oscillation; $T_i\sim L$ keeps the integral from outrunning the process.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Where the rules come from</summary><p>They are empirical: Ziegler and Nichols tuned many lag-plus-delay processes for a quarter-amplitude decay ratio and found that $K_pKL/T\approx1$ (P), with integral time proportional to $L$, reproduces it on average. They are not derived from a model, so individual loops need detuning.</p></details>
+<details class="deriv"><summary>Derivation · PID zeros</summary><p>$G_c=K_p\dfrac{T_iT_ds^2+T_is+1}{T_is}$. With the second-method values $T_i=4T_d$ the numerator is $4T_d^2s^2+4T_ds+1=(2T_ds+1)^2$, a double zero at $s=-1/(2T_d)=-4/P_{cr}$.</p></details>

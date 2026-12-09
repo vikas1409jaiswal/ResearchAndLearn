@@ -1,0 +1,19 @@
+
+<h2>1. Definitions and tests</h2>
+<p>For $\dot x=Ax+Bu$, $y=Cx$ with $n$ states:</p>
+<table><tr><th>property</th><th>meaning</th><th>test</th></tr>
+<tr><td>controllable</td><td>some input can move the state from any $x_0$ to any $x_1$ in finite time</td><td>rank $[B\ AB\ \cdots\ A^{n-1}B]=n$</td></tr>
+<tr><td>observable</td><td>the initial state can be found from $y(t)$ and $u(t)$</td><td>rank $[C;CA;\cdots;CA^{n-1}]=n$</td></tr></table>
+<p>They are needed for arbitrary pole placement (controllability) and for state estimation (observability). A system is minimal (transfer function and state model agree) only if both hold.</p>
+<h2>2. Link to pole–zero cancellation</h2>
+<p>$G(s)=\dfrac{s+z}{(s+1)(s+2)}$ has a controllable-canonical realisation $A=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, $B=\begin{bmatrix}0\\1\end{bmatrix}$, $C=[z\ \ 1]$. Observability determinant: $(z-1)(z-2)$. At $z=1$ or $2$ the zero cancels a pole; the state still contains that mode but the output cannot see it. Such a hidden mode is harmless if stable but dangerous if unstable.</p>
+<h3>Try this</h3>
+<ol><li>$z=3$: $\det\mathcal O=2\ne0$, both modes appear in the free response.</li>
+<li>$z=1$: the mode $e^{-t}$ vanishes from $y(t)$ although the state contains it. The step response equals that of $1/(s+2)$.</li>
+<li>$z=2$: the other mode disappears.</li></ol>
+<details><summary>Check yourself · why must a minimal realisation of a second-order transfer function have no cancellation?</summary>Minimality means the number of states equals the degree of the reduced transfer function; if a pole cancels, the reduced degree is 1 and a 2-state model has an unobservable or uncontrollable state.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Controllability matrix</summary><p>$x(t)=e^{At}x_0+\int_0^te^{A(t-\tau)}Bu(\tau)d\tau$ and $e^{At}=\sum_{k<n}\alpha_k(t)A^k$ (Cayley–Hamilton), so the reachable set is spanned by $B,AB,\ldots,A^{n-1}B$.</p></details>
+<details class="deriv"><summary>Derivation · Observability determinant of the example</summary><p>$CA=[z\ 1]\begin{bmatrix}0&1\\-2&-3\end{bmatrix}=[-2\ \ z-3]$, so $\det\begin{bmatrix}z&1\\-2&z-3\end{bmatrix}=z(z-3)+2=z^2-3z+2=(z-1)(z-2)$.</p></details>

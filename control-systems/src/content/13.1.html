@@ -1,0 +1,22 @@
+
+<h2>1. Block-diagram algebra</h2>
+<table><tr><th>configuration</th><th>equivalent</th></tr>
+<tr><td>series $G_1,G_2$</td><td>$G_1G_2$</td></tr>
+<tr><td>parallel (summed)</td><td>$G_1\pm G_2$</td></tr>
+<tr><td>negative feedback $G$, $H$</td><td>$\dfrac{G}{1+GH}$</td></tr>
+<tr><td>move pickoff point past a block</td><td>add a copy of the block in the branch</td></tr>
+<tr><td>move summing point past a block</td><td>add a copy of the block in the other input</td></tr></table>
+<p>Reduce inner loops first, then outer ones.</p>
+<h2>2. Mason's gain formula</h2>
+$$ T=\frac{\sum_kP_k\Delta_k}{\Delta},\qquad \Delta=1-\sum L_i+\sum L_iL_j-\sum L_iL_jL_k+\cdots $$
+<p>$P_k$ = gain of forward path $k$; $L_i$ = loop gains; products are over <b>non-touching</b> loops; $\Delta_k$ is $\Delta$ with loops touching path $k$ removed. For the diagram in the lab, $L_1=-G_2H_1$, $L_2=-G_1G_2G_3H_2$ (they touch), so $T=\dfrac{G_1G_2G_3}{1+G_2H_1+G_1G_2G_3H_2}$.</p>
+<h3>Try this</h3>
+<ol><li>Set $H_1=H_2=0$: $T=G_1G_2G_3$, a second-order lag with DC gain $K/ab$.</li>
+<li>Raise $H_1$: only the pole of $G_2$ moves ($-a\to-(a+H_1)$).</li>
+<li>Raise $H_2$ with large $K$: the poles become complex and the overshoot appears; increase $K$ enough and it rings.</li></ol>
+<details><summary>Check yourself · when do two loops "touch"?</summary>If they share a node or a branch of the signal-flow graph. Only non-touching loops contribute the products in $\Delta$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Feedback loop formula</summary><p>$C=GE$, $E=R-HC\Rightarrow C=G(R-HC)\Rightarrow C(1+GH)=GR\Rightarrow C/R=G/(1+GH)$.</p></details>
+<details class="deriv"><summary>Derivation · Reducing the lab diagram</summary><p>Inner loop: $G_2'=\dfrac{G_2}{1+G_2H_1}=\dfrac{1}{s+a+H_1}$. Forward path $G_1G_2'G_3=\dfrac{K}{(s+a+H_1)(s+b)}$. Outer loop: $T=\dfrac{K}{(s+a+H_1)(s+b)+KH_2}$. This equals Mason's result.</p></details>
