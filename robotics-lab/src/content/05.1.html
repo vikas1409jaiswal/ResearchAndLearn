@@ -1,0 +1,9 @@
+<h3>Try this</h3>
+<ol>
+<li>With the default values, switch between "Rot then Trans" and "Trans then Rot". Same operators, different end pose.</li>
+<li>Set the translation to $(2,0,0)$ and $\theta=90^\circ$. Predict the cube centre (it starts at $(0.8,0,0)$) in each order, then check the readout.</li>
+<li>Look at the matrix: for "Rot then Trans" ($T=Trans\cdot Rot$) the right column is just the translation. For the other order it is the <i>rotated</i> translation.</li>
+</ol>
+<details><summary>Answers</summary>
+2) $T=Trans\cdot Rot$: rotate first, $(0.8,0,0)\to(0,0.8,0)$, then shift: $(2,\,0.8,\,0)$. $T=Rot\cdot Trans$: shift first, $(2.8,0,0)$, then rotate everything about $U$’s origin: $(0,\,2.8,\,0)$.<br>
+Rule: with the operator acting on a vector, the matrix <b>nearest the vector acts first</b>.</details>

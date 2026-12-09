@@ -1,0 +1,39 @@
+<span class="tag">Lectures 15–16</span><span class="tag">From your notes</span>
+<h1 class="title">Denavit–Hartenberg (DH) notation</h1>
+<p class="lede">Four numbers per joint, one $4\times4$ matrix per link. The universal bookkeeping system of serial robot arms.</p>
+
+<div class="callout"><b class="h">Your notes · Lecture 15</b>
+Link and joint parameters ⇒ length of link ($a_i$), angle of twist of link ($\alpha_i$), offset of link ($d_i$), joint angle ($\theta_i$).<br>
+Notes: for <b>revolute</b> joints $\theta_i$ is the variable, the rest 3 constant; for <b>prismatic</b> joints $d_i$ is the variable, the rest 3 constant.<br>
+Rules for coordinate assignment → after this all joints have $x,y,z$ lines for $X_iY_iZ_i$ and $X_{i-1}Y_{i-1}Z_{i-1}$.<br>
+${}^{i-1}_{i}T={}^{i-1}_{A}T\ {}^{A}_{B}T\ {}^{B}_{C}T\ {}^{C}_{i}T = ROT(\hat z,\theta_i)\,TRANS(\hat z,d_i)\,ROT(\hat x,\alpha_i)\,TRANS(\hat x,a_i)$ — i.e. $Screw_z\cdot Screw_x$ (forward direction).</div>
+
+<h2>1. The four parameters</h2>
+<table>
+<tr><th>symbol</th><th>name (your notes)</th><th>measured</th><th>variable for</th></tr>
+<tr><td>$\theta_i$</td><td>joint angle</td><td>about $\hat z_{i-1}$, from $\hat x_{i-1}$ to $\hat x_i$</td><td>revolute joint</td></tr>
+<tr><td>$d_i$</td><td>offset of link</td><td>along $\hat z_{i-1}$, from origin $i{-}1$ to the foot of the common normal</td><td>prismatic joint</td></tr>
+<tr><td>$a_i$</td><td>length of link</td><td>along $\hat x_i$, the common normal distance</td><td>—</td></tr>
+<tr><td>$\alpha_i$</td><td>twist of link</td><td>about $\hat x_i$, from $\hat z_{i-1}$ to $\hat z_i$</td><td>—</td></tr>
+</table>
+
+<h2>2. Rules for assigning frames</h2>
+<ol>
+<li>Number joints $1\dots n$, links $0\dots n$ (link 0 = fixed base).</li>
+<li>$\hat z_{i-1}$ lies along the axis of joint $i$ (rotation axis if revolute, sliding direction if prismatic).</li>
+<li>$\hat x_i$ lies along the <b>common normal</b> from $\hat z_{i-1}$ to $\hat z_i$, pointing away from $\hat z_{i-1}$. If the two axes intersect, $\hat x_i=\pm\hat z_{i-1}\times\hat z_i$; if they are parallel, choose any common normal (commonly the one making $d_i=0$).</li>
+<li>$\hat y_i=\hat z_i\times\hat x_i$ completes the right-handed frame.</li>
+<li>The tool frame is attached to the last link; choose $\hat z_n$ along the approach direction.</li>
+</ol>
+<p>Two rules this makes true: $\hat x_i\perp\hat z_{i-1}$ and $\hat x_i$ <i>intersects</i> $\hat z_{i-1}$. Exactly these two conditions are what let four parameters describe a full rigid motion that normally needs six.</p>
+
+<h2>3. The link transformation</h2>
+<p>Going from frame $i{-}1$ to frame $i$ takes four elementary moves (a "screw" about $z$, then a "screw" about $x$):</p>
+$$ {}^{i-1}_{i}T=Rot(\hat z,\theta_i)\,Trans(\hat z,d_i)\,Rot(\hat x,\alpha_i)\,Trans(\hat x,a_i)=\underbrace{Screw_z(\theta_i,d_i)}_{\text{about/along }z_{i-1}}\ \underbrace{Screw_x(\alpha_i,a_i)}_{\text{about/along }x_i} $$
+$$ {}^{i-1}_{i}T=\left[\begin{array}{ccc|c} c\theta_i & -s\theta_i c\alpha_i & s\theta_i s\alpha_i & a_i c\theta_i\\ s\theta_i & c\theta_i c\alpha_i & -c\theta_i s\alpha_i & a_i s\theta_i\\ 0 & s\alpha_i & c\alpha_i & d_i\\ \hline 0&0&0&1\end{array}\right] $$
+<p>(The order of $Rot(z)$ and $Trans(z)$ is interchangeable, as is $Rot(x)$ with $Trans(x)$ — they act on the same axis.)</p>
+
+<h3>The inverse form from your notes (Lecture 16)</h3>
+<p>Your notes write the matrix for ${}^{i}_{i-1}T$, the <i>inverse</i>:</p>
+$$ {}^{i}_{i-1}T=\left[{}^{i-1}_{i}T\right]^{-1}=\left[\begin{array}{ccc|c} c\theta_i & s\theta_i & 0 & -a_i\\ -s\theta_i c\alpha_i & c\theta_i c\alpha_i & s\alpha_i & -d_i s\alpha_i\\ s\theta_i s\alpha_i & -c\theta_i s\alpha_i & c\alpha_i & -d_i c\alpha_i\\ \hline 0&0&0&1\end{array}\right] $$
+<p>It is the rotation transposed in the $3\times3$ block, and $-R^T p$ in the last column. For forward kinematics we multiply the <i>forward</i> matrices ${}^{i-1}_{i}T$ (first one above).</p>

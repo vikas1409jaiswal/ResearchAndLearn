@@ -1,0 +1,7 @@
+<h3>Try this</h3>
+<ol>
+<li>Start $(\theta_1,\theta_2)=(-40^\circ,\,90^\circ)$, end $(70^\circ,\,60^\circ)$. In <b>joint-space</b> the tip draws a curve; switch to <b>Cartesian</b>: a straight line, but the joints do something non-uniform.</li>
+<li>Compare profiles: linear has a velocity step at the ends; quintic has smooth velocity <i>and</i> acceleration.</li>
+<li>Choose an end pose which makes the Cartesian line pass near the base (tiny radius): the joint speeds explode (look at the arm swinging). That is a near-singularity.</li>
+</ol>
+<details><summary>Check yourself · $q_0=0$, $q_f=90^\circ$, $t_f=2$ s, cubic. Position and speed at $t=1$ s?</summary>$\tau=0.5$: $s=3(0.25)-2(0.125)=0.5\Rightarrow45^\circ$. $\dot s=(6\tau-6\tau^2)/t_f=1.5/2$ per second $\Rightarrow\dot q=0.75\times90^\circ=67.5^\circ/s$ (the peak).</details>

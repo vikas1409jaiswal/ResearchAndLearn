@@ -1,0 +1,30 @@
+<span class="tag">Lecture 23 (singularity)</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Jacobian, velocity & singularity</h1>
+<p class="lede">Position kinematics relates angles to poses. The Jacobian does the same for <b>velocities</b> — and tells you when the arm loses the ability to move in some direction.</p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Written in your notation. Cross-check with the lecture on singularity checking.</div>
+
+<h2>1. Velocity kinematics</h2>
+<p>Differentiate the forward kinematics $x=f(q)$:</p>
+$$ \dot x=J(q)\,\dot q,\qquad J=\frac{\partial f}{\partial q}\ \ (\text{an }m\times n\text{ matrix}) $$
+<p>For the planar 2R arm, $x=L_1c_1+L_2c_{12},\ y=L_1s_1+L_2s_{12}$:</p>
+$$ J=\begin{bmatrix}-L_1s_1-L_2s_{12} & -L_2s_{12}\\ L_1c_1+L_2c_{12} & L_2c_{12}\end{bmatrix},\qquad \det J=L_1L_2\,s_2 $$
+
+<h2>2. Geometric Jacobian from DH frames (any arm)</h2>
+<p>With ${}^{0}\hat z_{i-1}$ and ${}^{0}p_{i-1}$ read from ${}^{0}_{i-1}T$, and $p_n$ the tool origin:</p>
+<table><tr><th>joint $i$</th><th>linear velocity column $J_{v,i}$</th><th>angular velocity column $J_{\omega,i}$</th></tr>
+<tr><td>revolute</td><td>$\hat z_{i-1}\times(p_n-p_{i-1})$</td><td>$\hat z_{i-1}$</td></tr>
+<tr><td>prismatic</td><td>$\hat z_{i-1}$</td><td>$0$</td></tr></table>
+<p>Each column answers: "if only joint $i$ moves at unit speed, how does the tool move?" The lab builds $J$ this way, so it works for every preset arm.</p>
+
+<h2>3. Singularities</h2>
+<p>$J$ loses rank when $\det J=0$ (square case). There the tool <b>cannot move in some direction</b> no matter how fast the joints turn, and the inverse $\dot q=J^{-1}\dot x$ demands infinite joint speeds.</p>
+<ul>
+<li>2R: $\det J=L_1L_2s_2=0\Rightarrow\theta_2=0$ (arm fully stretched) or $180^\circ$ (folded). At the boundary of the workspace.</li>
+<li>Articulated 3R: $a_3s_3=0$ (elbow straight/folded) or $r=a_2c_2+a_3c_{23}=0$ (wrist above the base axis).</li>
+<li>6R spherical wrist: $s_5=0$ (axes 4 and 6 align) — gimbal lock again (lesson 08).</li>
+</ul>
+<p><b>Manipulability</b> (Yoshikawa): $w=\sqrt{\det(JJ^T)}$; the image of the unit sphere of joint speeds, $\{J\dot q:\ \|\dot q\|=1\}$, is an ellipsoid. Its axes are the singular values of $J$; as $w\to0$ the ellipsoid collapses into a flat disc or line.</p>
+<h3>Statics (duality)</h3>
+$$ \tau=J^{T}F $$
+<p>Joint torques needed to push with force $F$ at the tool. At a singular pose some tool forces need zero torque — the structure carries them, which is why a straight-armed human can hold a heavy load.</p>

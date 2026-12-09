@@ -1,0 +1,8 @@
+<h3>Try this</h3>
+<ol>
+<li>Choose “fixed axes”, step to 1: only roll. Step to 2: pitch is applied about the <i>world</i> $y$. Step to 3: yaw.</li>
+<li>Switch to “local axes” with the same sliders: the final ship attitude is different (Lecture 13's non-commutativity again).</li>
+<li>Set $\beta=90^\circ$ and move $\alpha$ then $\psi$ — see the gimbal-lock warning in the readout.</li>
+</ol>
+<details><summary>Check yourself · $\alpha=0,\ \beta=0,\ \psi=90^\circ$. What are $\vec n,\vec s,\vec a$?</summary>Pure yaw. $\vec n=(0,1,0)$, $\vec s=(-1,0,0)$, $\vec a=(0,0,1)$: the ship turns left, the approach (up) axis is unchanged.</details>
+<details><summary>Check yourself · $\alpha=90^\circ$ roll only. Which way does $\hat z_B$ point?</summary>$\hat z_B=(0,-1,0)$: roll about $x$ tips $z$ toward $-y$ (right-hand rule).</details>

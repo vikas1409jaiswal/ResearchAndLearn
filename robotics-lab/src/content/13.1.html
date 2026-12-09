@@ -1,0 +1,8 @@
+<h3>Try this</h3>
+<ol>
+<li>2R: set $\theta_2=0$. The cyan ellipse collapses to a line: no velocity possible along the arm. Click "go to singularity".</li>
+<li>Give $\dot\theta_2$ some value near that pose — the yellow tip-velocity arrow is perpendicular to the arm only.</li>
+<li>3R: move $\theta_3\to0$ (elbow straight) or $\theta_2\to90^\circ,\theta_3\to-90^\circ$ (wrist over the base). Watch $w$ drop to 0.</li>
+<li>Find a pose of the 2R arm with the largest $w$. (Answer: $\theta_2=\pm90^\circ$, the "most dexterous" pose.)</li>
+</ol>
+<details><summary>Check yourself · $L_1=L_2=1$, $\theta_1=0,\theta_2=90^\circ$. Find $J$.</summary>$s_1=0,c_1=1,s_{12}=1,c_{12}=0$: $J=\begin{bmatrix}-1&-1\\1&0\end{bmatrix}$, $\det J=1=L_1L_2s_2$ ✔.</details>

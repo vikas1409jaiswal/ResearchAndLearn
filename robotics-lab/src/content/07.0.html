@@ -1,0 +1,22 @@
+<span class="tag">Lectures 13–14</span><span class="tag">From your notes</span>
+<h1 class="title">Position in cylindrical & spherical coordinates</h1>
+<p class="lede">Many arms are naturally described by $(r,\theta,z)$ or $(r,\alpha,\beta)$ rather than $(x,y,z)$. A composite of operators gives the exact pose.</p>
+
+<div class="callout"><b class="h">Your notes</b>
+Cylindrical: $[T]_{composite}=TRANS(\hat z,z)\,ROT(\hat z,\theta)\,TRANS(\hat x,r)$.<br>
+Spherical: $[T]_{composite}=ROT(\hat z,\beta)\,ROT(\hat y,\alpha)\,TRANS(\hat z,r)$.</div>
+
+<h2>1. Cylindrical</h2>
+<p>Three steps from the origin: lift by $z$ along $\hat z$, turn by $\theta$ about $\hat z$, then go out by $r$ along the (now turned) $\hat x$ axis. Because the operators are multiplied in this order, the matrix nearest the point acts first on the point <i>but</i> they are read as moving the frame along its own axes (post-multiplication):</p>
+$$ [T]=Trans(\hat z,z)\,Rot(\hat z,\theta)\,Trans(\hat x,r)= \left[\begin{array}{ccc|c} c_\theta & -s_\theta & 0 & r\,c_\theta\\ s_\theta & c_\theta & 0 & r\,s_\theta\\ 0&0&1& z\\ \hline 0&0&0&1\end{array}\right] $$
+<p>So a point $(r,\theta,z)$ is at $(x,y,z)=(r\cos\theta,\ r\sin\theta,\ z)$, and the hand frame is rotated by $\theta$ about $\hat z$.</p>
+<p><i>Inverse (Cartesian → cylindrical):</i> $r=\sqrt{x^2+y^2}$, $\theta=\mathrm{atan2}(y,x)$, $z=z$.</p>
+
+<h2>2. Spherical</h2>
+<p>Turn by $\beta$ about $\hat z$ (azimuth), tilt by $\alpha$ about the new $\hat y$ (polar angle measured from $\hat z$), then move out by $r$ along the new $\hat z$:</p>
+$$ [T]=Rot(\hat z,\beta)\,Rot(\hat y,\alpha)\,Trans(\hat z,r)= \left[\begin{array}{ccc|c} c_\alpha c_\beta & -s_\beta & s_\alpha c_\beta & r\,s_\alpha c_\beta\\ c_\alpha s_\beta & c_\beta & s_\alpha s_\beta & r\,s_\alpha s_\beta\\ -s_\alpha & 0 & c_\alpha & r\,c_\alpha\\ \hline 0&0&0&1\end{array}\right] $$
+<p>Position: $(x,y,z)=(r\sin\alpha\cos\beta,\ r\sin\alpha\sin\beta,\ r\cos\alpha)$. The approach axis $\hat z_{hand}$ always points radially outward.</p>
+<p><i>Inverse:</i> $r=\sqrt{x^2+y^2+z^2}$, $\alpha=\arccos(z/r)$, $\beta=\mathrm{atan2}(y,x)$.</p>
+
+<div class="callout own"><b class="h">Same trick, always</b>
+Whatever the coordinate system: write each motion as an operator ($Rot$ or $Trans$ about a named axis), multiply them in the order they act on the moving frame, and the last column is the position. This is the same recipe the Denavit–Hartenberg convention formalises later.</div>

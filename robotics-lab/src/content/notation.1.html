@@ -1,0 +1,17 @@
+<h2>3. Composition rules</h2>
+<ul>
+<li><b>Fixed axes</b> → pre-multiply, reverse order: $ROT_{com}=R_x(\gamma)R_y(\beta)R_z(\alpha)$ for z, then y, then x.</li>
+<li><b>Local axes</b> → post-multiply, same order.</li>
+<li>Rotations do <b>not</b> commute; translations do.</li>
+<li>$R^{-1}=R^{T}$, $\det R=1$.</li>
+</ul>
+
+<h2>4. Coordinate systems & angles</h2>
+$$ T_{cyl}=Trans(\hat z,z)\,Rot(\hat z,\theta)\,Trans(\hat x,r),\qquad T_{sph}=Rot(\hat z,\beta)\,Rot(\hat y,\alpha)\,Trans(\hat z,r) $$
+$$ R_{RPY}=Rot(\hat z,\psi)\,Rot(\hat y,\beta)\,Rot(\hat x,\alpha)\qquad\text{(fixed axes)} $$
+$$ R_{Euler}=Rot(\hat z,\alpha)\,Rot(\hat y',\beta)\,Rot(\hat x'',\psi)\qquad\text{(local axes)} $$
+
+<h2>5. Kinematics</h2>
+$$ {}^{i-1}_{i}T=Rot(\hat z,\theta_i)\,Trans(\hat z,d_i)\,Rot(\hat x,\alpha_i)\,Trans(\hat x,a_i),\qquad {}^{0}_{n}T={}^{0}_{1}T\cdots{}^{n-1}_{n}T $$
+$$ \text{2R: } x=L_1c_1+L_2c_{12},\ \ y=L_1s_1+L_2s_{12};\qquad \theta_2=\pm\arccos\frac{x^2+y^2-L_1^2-L_2^2}{2L_1L_2} $$
+$$ \dot x=J\dot q,\qquad \tau=J^TF,\qquad \tau=M\ddot q+C\dot q+G $$

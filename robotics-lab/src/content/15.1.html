@@ -1,0 +1,8 @@
+<h3>Try this</h3>
+<ol>
+<li><b>Free swing:</b> mode "free", damping 0 — the arm swings like a double pendulum; the total energy readout stays constant (chaotic motion, conserved energy).</li>
+<li>Add damping: energy decays and the arm settles hanging straight down ($q_1=-90^\circ$).</li>
+<li><b>PD without gravity comp:</b> target $q_d=(30^\circ,40^\circ)$: the arm sags and stops slightly short. Turn gravity compensation <i>on</i>: it reaches the target exactly.</li>
+<li>Increase $m_2$ (heavy payload): the sag grows, because $G$ grows.</li>
+</ol>
+<details><summary>Check yourself · why does PD alone sag?</summary>At rest, $\dot q=\ddot q=0$ so $\tau=G(q)$: the spring term $K_p(q_d-q)$ must <i>equal</i> $G$, hence the error $e=K_p^{-1}G\ne0$. Raising $K_p$ shrinks the sag; gravity compensation removes it.</details>

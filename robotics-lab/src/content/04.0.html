@@ -1,0 +1,31 @@
+<span class="tag">Lecture 11</span><span class="tag">From your notes</span>
+<h1 class="title">Frames: representing position & orientation</h1>
+<p class="lede">Everything in robot kinematics starts here: how do we describe <em>where</em> a hand is and <em>which way</em> it points?</p>
+
+<div class="callout"><b class="h">Your notes · Lecture 11 (NPTEL IIT KGP)</b>
+Questions you wrote down: how to represent position and orientation in robotics · what is a normal (n), sliding (s) and approach (a) vector for a robot hand · what is a frame (a set of 4 vectors) · what is translation of a frame (pure translation).</div>
+
+<h2>1. Position of a point</h2>
+<p>A point $Q$ is described by a $3\times1$ vector. The leading superscript tells you <em>which frame the numbers are measured in</em> (here $U$ = universal / fixed frame):</p>
+$$ {}^{U}\bar{Q} = \begin{bmatrix} q_x \\ q_y \\ q_z \end{bmatrix} \quad (3\times 1 \text{ matrix} \to \text{position}) $$
+
+<h2>2. Orientation of a frame</h2>
+<p>A body frame $B$ is attached to the object. Its orientation relative to $U$ is the $3\times3$ matrix whose columns are the unit axes of $B$ written in $U$:</p>
+$$ {}^{U}_{B}R = \begin{bmatrix} {}^{U}\hat{x}_B & {}^{U}\hat{y}_B & {}^{U}\hat{z}_B \end{bmatrix} \quad (3\times 3 \text{ matrix} \to \text{rotation}) $$
+
+<div class="callout own"><b class="h">Reading the notation</b>
+${}^{U}_{B}R$: <b>lower</b> index = the frame being described ($B$), <b>upper</b> index = the frame we describe it in ($U$). Read it as "<i>B expressed in U</i>". The same reading applies to ${}^{U}\bar Q$ — "$Q$ expressed in $U$".</div>
+
+<h2>3. The robot hand: normal, sliding, approach</h2>
+<p>For a gripper, the three columns of ${}^{U}_{B}R$ get physical names:</p>
+$$ {}^{U}_{B}R = \begin{bmatrix} n_x & s_x & a_x \\ n_y & s_y & a_y \\ n_z & s_z & a_z \end{bmatrix},\qquad \vec n=\hat x_B,\ \ \vec s=\hat y_B,\ \ \vec a=\hat z_B $$
+<ul>
+<li>$\vec a$ — <b>approach</b> vector: the direction the fingers point (toward the object).</li>
+<li>$\vec s$ — <b>sliding</b> vector: the direction along which the fingers open/close (slide).</li>
+<li>$\vec n$ — <b>normal</b> vector: $\vec n=\vec s\times\vec a$, perpendicular to both.</li>
+</ul>
+<p>A <b>frame</b> = these three orientation vectors + one position vector = <b>4 vectors</b>. That is why we will soon pack everything into a $4\times4$ matrix.</p>
+
+<h2>4. Pure translation of a frame</h2>
+<p>If frame $B$ has the <em>same orientation</em> as $U$ but its origin sits at ${}^{U}\bar Q_{Borg}$, a point whose coordinates in $B$ are ${}^{B}\bar Q$ has coordinates in $U$:</p>
+$$ {}^{U}\bar{Q} = {}^{B}\bar{Q} + {}^{U}\bar{Q}_{Borg}\qquad\text{(pure translation)} $$

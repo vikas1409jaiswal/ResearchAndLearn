@@ -1,0 +1,15 @@
+<h2>3. Classification</h2>
+<table><tr><th>by</th><th>classes</th></tr>
+<tr><td>Geometry (first 3 joints)</td><td>Cartesian PPP · cylindrical RPP · spherical RRP · SCARA · articulated RRR</td></tr>
+<tr><td>Drive</td><td>electric (servo/stepper) · hydraulic · pneumatic</td></tr>
+<tr><td>Control / path</td><td>point-to-point (PTP) · continuous path (CP)</td></tr>
+<tr><td>Structure</td><td>serial (open chain) · parallel (closed chain, e.g. Stewart platform) · hybrid</td></tr>
+<tr><td>Mobility</td><td>fixed-base arm · wheeled · legged · aerial · underwater</td></tr>
+<tr><td>Application</td><td>industrial · medical · space · service · agriculture · research</td></tr></table>
+
+<h2>4. Why kinematics first?</h2>
+<p>Before any robot can be controlled, we need to know where its hand is when we know its joint values (forward kinematics) and the reverse (inverse). That is the content of the next lessons, and your notes start exactly there: frames (04), transformations (05), rotations (06–08), Denavit–Hartenberg (09–10).</p>
+
+<h3>Check yourself</h3>
+<details><summary>Q1. A robot has 3 revolute joints with parallel axes and a gripper that only closes. Is it a good pick-and-place robot for 3D tasks?</summary>No — parallel axes confine the tool to a plane; 3D positioning needs non-parallel axes (e.g. a vertical waist joint).</details>
+<details><summary>Q2. Serial vs parallel: which is stiffer, which has the larger workspace?</summary>Parallel robots are stiffer and faster; serial arms have the larger workspace and simpler kinematics (FK easy for serial, IK easy for parallel).</details>

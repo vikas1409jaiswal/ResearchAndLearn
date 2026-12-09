@@ -1,0 +1,20 @@
+<span class="tag">Lectures 1–4</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">What is a robot?</h1>
+<p class="lede">Definitions, anatomy, classification and where robots are used. The vocabulary you need before the mathematics.</p>
+
+<div class="callout own"><b class="h">Not from your notes</b>You have not shared notes for Lectures 1–10, so I wrote this foundation block from the usual NPTEL robotics syllabus. If the lecture's order or definitions differ from what is here, trust the lecture and tell me — I'll align the page.</div>
+
+<h2>1. Definition</h2>
+<p>A <b>robot</b> is a reprogrammable, multifunctional manipulator designed to move material, parts, tools or specialised devices through variable programmed motions to perform a variety of tasks (Robot Institute of America). In practice: <b>sensors → computer/controller → actuators</b>, closing a loop with the world.</p>
+<p>Asimov's laws, as a historical landmark: (1) don't harm a human; (2) obey humans unless that conflicts with (1); (3) protect yourself unless that conflicts with (1) or (2).</p>
+
+<h2>2. Anatomy of a serial manipulator</h2>
+<table><tr><th>part</th><th>role</th></tr>
+<tr><td>Base / link 0</td><td>fixed frame $\{0\}$ or $\{U\}$ — where all coordinates start</td></tr>
+<tr><td>Links</td><td>rigid bodies between joints</td></tr>
+<tr><td>Joints</td><td>revolute (R) or prismatic (P) — give the arm its degrees of freedom</td></tr>
+<tr><td>Actuators</td><td>motors / cylinders that drive the joints (lesson 03)</td></tr>
+<tr><td>Wrist</td><td>last 2–3 joints; sets the <i>orientation</i> of the hand</td></tr>
+<tr><td>End-effector</td><td>gripper, welding torch, tool — the "hand" with frame $\{n\}$ and vectors $\vec n,\vec s,\vec a$ (lesson 04)</td></tr>
+<tr><td>Sensors</td><td>encoders, force sensors, cameras (lesson 03)</td></tr>
+<tr><td>Controller</td><td>computes trajectories and drive signals (lessons 14–15)</td></tr></table>

@@ -1,0 +1,32 @@
+<span class="tag">Lectures 5–7</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Joints, degrees of freedom & workspace</h1>
+<p class="lede">How many numbers define a robot's pose, and which poses can the hand actually reach?</p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Foundation block written from the usual syllabus. Verify against Lectures 5–7.</div>
+
+<h2>1. Joint types</h2>
+<table><tr><th>joint</th><th>symbol</th><th>DOF</th><th>motion</th></tr>
+<tr><td>Revolute</td><td>R</td><td>1</td><td>rotation about an axis (hinge)</td></tr>
+<tr><td>Prismatic</td><td>P</td><td>1</td><td>translation along an axis (slider)</td></tr>
+<tr><td>Cylindrical</td><td>C</td><td>2</td><td>rotation + translation about/along the same axis</td></tr>
+<tr><td>Universal</td><td>U</td><td>2</td><td>two intersecting rotations</td></tr>
+<tr><td>Spherical</td><td>S</td><td>3</td><td>ball-and-socket</td></tr>
+<tr><td>Screw (helical)</td><td>H</td><td>1</td><td>rotation tied to translation by a pitch</td></tr></table>
+<p>Serial industrial robots use only R and P: each such joint has one variable ($\theta_i$ or $d_i$ — see DH, lesson 09). A multi-DOF joint is modelled as several 1-DOF joints with zero-length links.</p>
+
+<h2>2. Degrees of freedom (DOF)</h2>
+<p>The DOF of a mechanism is the number of independent parameters that fix its configuration. A free rigid body in space has <b>6</b> (3 position + 3 orientation — recall lesson 04); in a plane it has <b>3</b>.</p>
+<h3>Grübler–Kutzbach formula</h3>
+$$ M=6(N-1)-\sum_{i}(6-f_i)\quad(\text{spatial}),\qquad M=3(N-1)-2J_1-J_2\quad(\text{planar}) $$
+<p>$N$ = number of links including the fixed base, $f_i$ = DOF of joint $i$ ($J_1$ one-DOF joints, $J_2$ two-DOF joints in the planar case).</p>
+<p><b>Example — serial 6R arm:</b> $N=7$ links, 6 joints with $f=1$: $M=6\cdot6-6\cdot5=6$ ✔. <b>Planar four-bar:</b> $N=4,\ J_1=4$: $M=3\cdot3-8=1$ ✔.</p>
+<div class="callout own"><b class="h">Rule of thumb</b>
+$\text{DOF}\ge6$ for arbitrary 6-D tool poses. DOF $=6$: exactly enough. DOF $>6$: <i>redundant</i> — infinitely many IK solutions (can avoid obstacles/singularities). DOF $<6$: some tool poses are unreachable (a SCARA has 4: $x,y,z,$ yaw).</div>
+
+<h2>3. Configurations & workspace</h2>
+<p>The first three joints place the wrist: the pattern of R/P joints gives five standard shapes (table in lesson 11). The <b>workspace</b> is the set of all positions the tool can reach:</p>
+<ul>
+<li><b>Reachable</b> workspace — reachable in at least one orientation.</li>
+<li><b>Dexterous</b> workspace — reachable in every orientation (always a subset).</li>
+</ul>
+<p>It depends on link lengths and joint limits: a 2R arm without limits reaches the annulus $|L_1-L_2|\le r\le L_1+L_2$.</p>

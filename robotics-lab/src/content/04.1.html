@@ -1,0 +1,12 @@
+<h3>Try this</h3>
+<ol>
+<li>Set all angles to 0 and move $Q_{Borg}$ — the green point (fixed in $B$) just shifts: pure translation.</li>
+<li>Now set the origin to 0 and change only $\alpha$. Watch the columns of ${}^{U}_{B}R$ — they are exactly the arrow directions of $B$.</li>
+<li>Find a pose where the approach vector $\vec a$ points straight down $(0,0,-1)^T$. (Hint: pitch $\beta=180^\circ$ or roll $\alpha=180^\circ$.)</li>
+</ol>
+
+<h3>Check yourself</h3>
+<details><summary>Q1. A point is $(1,0,0)^T$ in $B$. $B$ is rotated $90^\circ$ about $\hat z$ and its origin is at $(2,3,0)$. Where is the point in $U$?</summary>
+Rotation about $\hat z$ by $90^\circ$ turns $(1,0,0)$ into $(0,1,0)$; add the origin: ${}^{U}\bar Q=(2,\,4,\,0)^T$. (This uses the full transformation of the next lecture.)</details>
+<details><summary>Q2. Why does a frame need 6 numbers even though ${}^U_B R$ has 9 entries?</summary>
+The nine entries are not independent: columns are orthonormal (6 constraints), leaving 3 free orientation numbers + 3 for position = 6 DOF.</details>

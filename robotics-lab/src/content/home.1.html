@@ -1,0 +1,45 @@
+<h2>How this site is organised</h2>
+<div class="grid2">
+<a class="card" href="#/04"><b>B · Kinematics — from your notes</b><span>Lectures 11–16: frames, homogeneous transforms, rotations, RPY/Euler, DH, forward kinematics. Written with your symbols (${}^{U}_{B}R$, $Rot(\hat z,\theta)$, …).</span></a>
+<a class="card" href="#/01"><b>A · Foundations (Lectures 1–10)</b><span>Robot anatomy, joints, DOF, workspace, actuators, sensors. <i>Written by me</i> — you hadn't shared notes for these.</span></a>
+<a class="card" href="#/12"><b>C · Beyond your notes</b><span>Spatial FK, inverse kinematics, Jacobian & singularity, trajectory planning, dynamics (Lectures 17–29).</span></a>
+<a class="card" href="#/16"><b>D · DH playground</b><span>Type any DH table, build any arm, read off the matrix. Your own experiments.</span></a>
+</div>
+
+<h2>Roadmap</h2>
+<table>
+<tr><th>#</th><th>lesson</th><th>3D lab</th><th>source</th></tr>
+<tr><td>01</td><td><a href="#/01">What is a robot?</a></td><td>labelled arm anatomy</td><td>me</td></tr>
+<tr><td>02</td><td><a href="#/02">Joints, DOF & workspace</a></td><td>workspace point-cloud of 5 arm types</td><td>me</td></tr>
+<tr><td>03</td><td><a href="#/03">Actuators, sensors, grippers</a></td><td>encoder calculator</td><td>me</td></tr>
+<tr><td>04</td><td><a href="#/04">Frames: position & orientation</a></td><td>frame $B$ in $U$, $\vec n,\vec s,\vec a$</td><td><b>your notes</b> L11</td></tr>
+<tr><td>05</td><td><a href="#/05">Homogeneous transformation</a></td><td>$Trans\cdot Rot$ vs $Rot\cdot Trans$</td><td><b>your notes</b> L12</td></tr>
+<tr><td>06</td><td><a href="#/06">Rotation matrices & composition</a></td><td>order matters: fixed vs local axes</td><td><b>your notes</b> L13</td></tr>
+<tr><td>07</td><td><a href="#/07">Cylindrical & spherical</a></td><td>operator-built positions</td><td><b>your notes</b> L13–14</td></tr>
+<tr><td>08</td><td><a href="#/08">Roll-pitch-yaw & Euler</a></td><td>ship with step-by-step rotations, gimbal lock</td><td><b>your notes</b> L14</td></tr>
+<tr><td>09</td><td><a href="#/09">Denavit–Hartenberg</a></td><td>one DH link with $\theta,d,a,\alpha$</td><td><b>your notes</b> L15</td></tr>
+<tr><td>10</td><td><a href="#/10">DH table & forward kinematics</a></td><td>planar 2R with live matrix</td><td><b>your notes</b> L16</td></tr>
+<tr><td>11</td><td><a href="#/11">FK of spatial arms</a></td><td>6 preset arms + DH tables</td><td>me</td></tr>
+<tr><td>12</td><td><a href="#/12">Inverse kinematics</a></td><td>2R & 3R, all solutions</td><td>me</td></tr>
+<tr><td>13</td><td><a href="#/13">Jacobian & singularity</a></td><td>velocity arrow + manipulability ellipsoid</td><td>me</td></tr>
+<tr><td>14</td><td><a href="#/14">Trajectory planning</a></td><td>joint vs Cartesian, cubic/quintic</td><td>me</td></tr>
+<tr><td>15</td><td><a href="#/15">Robot dynamics</a></td><td>real-time 2R simulator, PD control</td><td>me</td></tr>
+<tr><td>16</td><td><a href="#/16">DH playground</a></td><td>build your own arm</td><td>sandbox</td></tr>
+</table>
+
+<h2>Using the 3D labs</h2>
+<ul>
+<li><b>Drag</b> to orbit, <b>scroll</b> to zoom, <b>shift-drag / right-drag</b> to pan. Right-handed axes, $z$ up: <span style="color:#e5484d"><b>x red</b></span>, <span style="color:#30a46c"><b>y green</b></span>, <span style="color:#3e63dd"><b>z blue</b></span>.</li>
+<li>The <b>readout under each lab</b> shows the live matrices — compare them with the formulas in the text.</li>
+<li>Every lesson has "Try this" experiments and "Check yourself" questions (click to reveal the answer).</li>
+<li>Works offline: just open <code>index.html</code>. All libraries (three.js, KaTeX) are bundled in <code>vendor/</code>.</li>
+</ul>
+
+<div class="callout"><b class="h">Honest caveat on lecture numbering</b>
+Lectures 11–16 follow <i>your</i> notes exactly. For the others I followed the standard course outline (kinematics continues through Lectures 17–20, trajectory planning 21–22, singularity 23, dynamics 24–29); NPTEL's numbering differs between uploads, so check each page's lecture tag against the video you are watching.</div>
+
+<h2>Sources</h2>
+<ul>
+<li><a href="https://nptel.ac.in/courses/112105249">NPTEL course page — Robotics (IIT Kharagpur)</a> · <a href="https://classcentral.com/course/youtube-robotics-by-prof-d-k-pratihar-47367">YouTube lecture list (Class Central)</a>.</li>
+<li>Textbooks listed for the course: D. K. Pratihar, <i>Fundamentals of Robotics</i> (Narosa, 2017); J. J. Craig, <i>Introduction to Robotics</i>; Fu, Gonzalez & Lee, <i>Robotics</i>.</li>
+</ul>

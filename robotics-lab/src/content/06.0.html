@@ -1,0 +1,26 @@
+<span class="tag">Lecture 13</span><span class="tag">From your notes</span>
+<h1 class="title">Rotation matrices: properties & composite rotation</h1>
+<p class="lede">Why order matters, why the inverse is just a transpose, and how to read a product of rotations.</p>
+
+<div class="callout"><b class="h">Your notes · Lecture 13</b>
+properties of rotation matrix · does the rotation matrix follow the commutative law? <b>No</b> · inverse of a rotation matrix = transpose of it: $ROT^{-1}(\hat x,\theta)=ROT^{T}(\hat x,\theta)$ · composite rotation matrix: $ROT_{com}=ROT(\hat x,\gamma)\cdot ROT(\hat y,\beta)\cdot ROT(\hat z,\alpha)$ — <i>reverse order</i>.</div>
+
+<h2>1. Properties</h2>
+<ul>
+<li><b>Orthonormal columns/rows:</b> each column has length 1 and the columns are mutually perpendicular: $R^TR=I$.</li>
+<li><b>Determinant $+1$</b> (proper rotation, no reflection).</li>
+<li><b>Inverse = transpose:</b> $R^{-1}=R^{T}$. For example
+$$ ROT^{-1}(\hat x,\theta)=ROT^{T}(\hat x,\theta)=ROT(\hat x,-\theta). $$</li>
+<li><b>Not commutative:</b> in general $R_1R_2\neq R_2R_1$ (see the lab).</li>
+<li>Only 3 of the 9 entries are independent (orthonormality gives 6 constraints).</li>
+</ul>
+<details><summary>Why is $R^{-1}=R^T$?</summary>
+Columns of $R$ are $\hat x_B,\hat y_B,\hat z_B$ expressed in $U$. $(R^TR)_{ij}=\hat e_i\cdot\hat e_j=\delta_{ij}$ because they are orthonormal. So $R^TR=I$, which is the definition of the inverse. Geometrically, $R^T={}^{B}_{U}R$ — the frame $U$ seen from $B$ — and undoing a rotation is the same as rotating the other way.</details>
+
+<h2>2. Composite rotation</h2>
+<p>Suppose a body is rotated first by $\alpha$ about $\hat z$, then by $\beta$ about $\hat y$, then by $\gamma$ about $\hat x$ — <b>all axes being the fixed universal axes</b>. Each new rotation is applied <em>to the left</em> of everything done so far:</p>
+$$ ROT_{com}=ROT(\hat x,\gamma)\;ROT(\hat y,\beta)\;ROT(\hat z,\alpha)\qquad\longleftarrow\text{ read right-to-left = order of motion} $$
+<div class="callout own"><b class="h">Two rules to memorise</b>
+<b>Fixed (universal) axes</b> → <i>pre-multiply</i> each new rotation (matrices appear in reverse order of motion).<br>
+<b>Moving (local) axes</b> → <i>post-multiply</i> each new rotation (matrices appear in the same order as the motion).<br>
+Same three angles, opposite multiplication order: $R_yR_x$ (fixed) vs $R_xR_y$ (local). Lecture 14 uses this for Euler angles.</div>

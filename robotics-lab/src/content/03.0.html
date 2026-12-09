@@ -1,0 +1,24 @@
+<span class="tag">Lectures 8–10</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Actuators, sensors & end-effectors</h1>
+<p class="lede">What makes a joint move, how the controller knows where it is, and what the robot holds.</p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Foundation block written from the usual syllabus. Verify against Lectures 8–10.</div>
+
+<h2>1. Actuators</h2>
+<table><tr><th></th><th>Electric (DC servo / stepper / BLDC)</th><th>Hydraulic</th><th>Pneumatic</th></tr>
+<tr><td>Power density</td><td>medium</td><td>very high</td><td>low–medium</td></tr>
+<tr><td>Precision / control</td><td>excellent</td><td>good (servo valves)</td><td>poor (compressible air)</td></tr>
+<tr><td>Cleanliness / noise</td><td>clean, quiet</td><td>leaks, noisy pump</td><td>clean, noisy exhaust</td></tr>
+<tr><td>Typical use</td><td>most robot arms</td><td>heavy loads, excavators</td><td>grippers, simple pick-and-place</td></tr></table>
+<p><b>Transmission.</b> Motors are fast and weak; joints need slow and strong. A gear ratio $N$ trades speed for torque:</p>
+$$ \tau_{joint}=N\,\tau_{motor}\,\eta,\qquad \omega_{joint}=\omega_{motor}/N,\qquad J_{reflected}=J_{load}/N^2 $$
+<p>Gears add backlash and friction; harmonic drives and cycloidal drives give high ratio with little backlash. Direct-drive removes gears but needs big motors.</p>
+
+<h2>2. Sensors</h2>
+<table><tr><th>type</th><th>measures</th><th>examples</th></tr>
+<tr><td>Proprioceptive (internal)</td><td>joint position, speed, current</td><td>incremental/absolute encoder, resolver, potentiometer, tachometer</td></tr>
+<tr><td>Exteroceptive (external)</td><td>the world</td><td>camera, LiDAR, ultrasonic, proximity, force–torque, tactile</td></tr>
+<tr><td>Inertial</td><td>acceleration, rotation rate</td><td>IMU (accelerometer + gyro)</td></tr></table>
+<p><b>Sensor properties:</b> resolution, accuracy, repeatability, range, linearity, response time.</p>
+
+<h3>Encoder calculator — experiment</h3>

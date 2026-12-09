@@ -1,0 +1,8 @@
+<h3>Try this</h3>
+<ol>
+<li>2R: drag the target to the boundary of the ring — the two elbow solutions merge into one (stretched arm). Past it the target turns red: <i>no solution</i>.</li>
+<li>Switch the elbow sign: the grey ghost swaps places with the solid arm. Same tip, different joints.</li>
+<li>3R: pick all four combinations; the readout shows the FK check error (should be $\approx 0$).</li>
+<li>Move the 3R target to $x=y=0$ (on the base axis): $\theta_1$ becomes arbitrary — a <b>singularity</b> in IK (infinitely many solutions).</li>
+</ol>
+<details><summary>Check yourself · $L_1=L_2=1$, target $(1,1)$. Find $\theta_1,\theta_2$ (+ sign).</summary>$c_2=(2-2)/2=0\Rightarrow\theta_2=90^\circ$. $\theta_1=\mathrm{atan2}(1,1)-\mathrm{atan2}(1,1)=0^\circ$. Check FK: $x=1+\cos90^\circ=1$, $y=0+1=1$ ✔.</details>

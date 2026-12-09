@@ -1,0 +1,28 @@
+<span class="tag">Lecture 14</span><span class="tag">From your notes</span>
+<h1 class="title">Roll, pitch, yaw & Euler angles</h1>
+<p class="lede">Three numbers that describe any orientation — and what happens when you apply them about fixed axes vs. the body's own axes.</p>
+
+<div class="callout"><b class="h">Your notes · Lecture 14</b>
+What is roll, pitch and yaw angles? (from a ship) — $z$ up: <b>yawing</b> about $\hat z$, $x$ forward: <b>rolling</b> about $\hat x$, $y$ sideways: <b>pitching</b> about $\hat y$.<br>
+${}^{U}_{B}R_{composite,RPY}=ROT(\hat z_U,\psi)\,ROT(\hat y_U,\beta)\,ROT(\hat x_U,\alpha)$ and the matrix with $\vec n,\vec s,\vec a$. Then <i>using Euler angles</i> (what if we rotate about the local coordinate system instead of the universal).</div>
+
+<h2>1. Roll–pitch–yaw (fixed axes)</h2>
+<table><tr><th>name</th><th>angle</th><th>axis</th><th>ship</th></tr>
+<tr><td>roll</td><td>$\alpha$</td><td>$\hat x$</td><td>tilting side to side</td></tr>
+<tr><td>pitch</td><td>$\beta$</td><td>$\hat y$</td><td>bow up / down</td></tr>
+<tr><td>yaw</td><td>$\psi$</td><td>$\hat z$</td><td>turning left / right</td></tr></table>
+<p>Rotate $\alpha$ about $\hat x_U$, then $\beta$ about $\hat y_U$, then $\psi$ about $\hat z_U$ — all <i>fixed</i> axes, so each new rotation is pre-multiplied (lecture 13):</p>
+$$ {}^{U}_{B}R_{RPY}=Rot(\hat z,\psi)\,Rot(\hat y,\beta)\,Rot(\hat x,\alpha)= \begin{bmatrix} c_\beta c_\psi & -c_\alpha s_\psi+s_\alpha s_\beta c_\psi & s_\alpha s_\psi+c_\alpha s_\beta c_\psi\\ c_\beta s_\psi & c_\alpha c_\psi+s_\alpha s_\beta s_\psi & -s_\alpha c_\psi+c_\alpha s_\beta s_\psi\\ -s_\beta & c_\beta s_\alpha & c_\alpha c_\beta \end{bmatrix} $$
+<p>The three columns are the hand vectors from Lecture 11: $\vec n=(n_x,n_y,n_z)^T$, $\vec s$, $\vec a$ — e.g. $\vec n=(c_\beta c_\psi,\ c_\beta s_\psi,\ -s_\beta)^T$.</p>
+
+<h3>Inverse problem: matrix → angles</h3>
+<p>Given a numeric ${}^{U}_{B}R=[r_{ij}]$: from the first column and last row,</p>
+$$ \beta=\mathrm{atan2}\!\left(-r_{31},\ \sqrt{r_{11}^2+r_{21}^2}\right),\quad \psi=\mathrm{atan2}\!\left(r_{21},\,r_{11}\right),\quad \alpha=\mathrm{atan2}\!\left(r_{32},\,r_{33}\right)\qquad(c_\beta\neq0) $$
+<div class="callout warn"><b class="h">Gimbal lock</b>At $\beta=\pm90^\circ$, $c_\beta=0$: $r_{11}=r_{21}=0$ and only $\alpha\mp\psi$ can be recovered — two of the three axes line up and you lose a degree of freedom. The lab shows this: at $\beta=90^\circ$, changing $\alpha$ and $\psi$ rotates the ship the <i>same</i> way (up to sign).</div>
+
+<h2>2. Euler angles (rotations about the local axes)</h2>
+<p>Now rotate about the axes of the <b>moving</b> frame instead: first $\alpha$ about $\hat z_B$, then $\beta$ about the new $\hat y_B'$, then $\psi$ about the new $\hat x_B''$. Each rotation is post-multiplied, so</p>
+$$ {}^{U}_{B}R_{Euler}=Rot(\hat z,\alpha)\,Rot(\hat y',\beta)\,Rot(\hat x'',\psi) $$
+<p>and its inverse (frame $U$ seen from $B$) is the product in reverse order with negated angles — what you wrote in the notes:</p>
+$$ {}^{B}_{U}R_{Euler}=Rot(\hat x_B,-\psi)\;Rot(\hat y_B',-\beta)\;Rot(\hat z_B,-\alpha),\qquad {}^{U}_{B}R=\left[{}^{B}_{U}R_{Euler}\right]^{-1}. $$
+<div class="callout own"><b class="h">Neat equivalence</b>Roll-pitch-yaw about fixed axes $x\to y\to z$ with angles $(\alpha,\beta,\psi)$ gives the <i>same matrix</i> as Euler rotations about local axes $z\to y\to x$ with angles $(\psi,\beta,\alpha)$. Reverse the order of the axes and swap fixed ↔ local — you get the same orientation.</div>

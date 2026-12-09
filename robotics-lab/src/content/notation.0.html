@@ -1,0 +1,25 @@
+<span class="tag">Reference</span>
+<h1 class="title">Notation cheat-sheet</h1>
+<p class="lede">Every symbol as you wrote it in your notes, plus the formulas you will reuse most.</p>
+
+<h2>1. Symbols (your convention)</h2>
+<table>
+<tr><th>symbol</th><th>meaning</th></tr>
+<tr><td>${}^{U}\bar Q$</td><td>position vector of point $Q$ expressed in frame $U$ (universal/fixed) — $3\times1$</td></tr>
+<tr><td>${}^{U}_{B}R$</td><td>orientation of frame $B$ expressed in $U$ — $3\times3$; columns $\hat x_B,\hat y_B,\hat z_B$ in $U$</td></tr>
+<tr><td>${}^{U}\bar Q_{Borg}$</td><td>origin of $B$ expressed in $U$ (translation of the frame)</td></tr>
+<tr><td>${}^{U}_{B}T$</td><td>homogeneous transform, $4\times4$: $B\to U$</td></tr>
+<tr><td>$\vec n,\ \vec s,\ \vec a$</td><td>normal, sliding, approach vectors of the hand ($=\hat x,\hat y,\hat z$ of the tool frame)</td></tr>
+<tr><td>$Rot(\hat z,\theta)$, $Trans(\hat x,q_x)$</td><td>rotation / translation operators about / along a named axis</td></tr>
+<tr><td>$c_\theta,\ s_\theta,\ c_{12}$</td><td>$\cos\theta$, $\sin\theta$, $\cos(\theta_1+\theta_2)$</td></tr>
+<tr><td>$\alpha,\ \beta,\ \psi$</td><td>roll about $\hat x$, pitch about $\hat y$, yaw about $\hat z$</td></tr>
+<tr><td>$(r,\theta,z)$</td><td>cylindrical coordinates</td></tr>
+<tr><td>$(r,\alpha,\beta)$</td><td>spherical: $\alpha$ polar (from $z$), $\beta$ azimuth</td></tr>
+<tr><td>$a_i,\ \alpha_i,\ d_i,\ \theta_i$</td><td>DH: link length, twist, offset, joint angle</td></tr>
+<tr><td>${}^{i-1}_{i}T$</td><td>DH link transform from frame $i$ to $i{-}1$</td></tr>
+</table>
+<div class="callout own"><b class="h">Axis colours in every 3D lab</b><span style="color:#e5484d"><b>red = x</b></span> · <span style="color:#30a46c"><b>green = y</b></span> · <span style="color:#3e63dd"><b>blue = z</b></span> (right-handed, $z$ up). Handwriting note: I read the yaw symbol in your notes as $\psi$.</div>
+
+<h2>2. Elementary operators</h2>
+$$ Rot(\hat x,\theta)=\begin{bmatrix}1&0&0\\0&c&-s\\0&s&c\end{bmatrix},\ \ Rot(\hat y,\theta)=\begin{bmatrix}c&0&s\\0&1&0\\-s&0&c\end{bmatrix},\ \ Rot(\hat z,\theta)=\begin{bmatrix}c&-s&0\\s&c&0\\0&0&1\end{bmatrix} $$
+$$ {}^{U}\bar Q={}^{U}_{B}R\,{}^{B}\bar Q+{}^{U}\bar Q_{Borg},\qquad {}^{U}_{B}T=\left[\begin{array}{c|c}{}^{U}_{B}R&{}^{U}\bar Q_{Borg}\\\hline 0\ 0\ 0&1\end{array}\right],\qquad T^{-1}=\left[\begin{array}{c|c}R^T&-R^Tp\\\hline 0\ 0\ 0&1\end{array}\right] $$

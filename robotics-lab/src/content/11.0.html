@@ -1,0 +1,34 @@
+<span class="tag">Lectures 17–20</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Forward kinematics of spatial arms</h1>
+<p class="lede">The same recipe as the planar arm, now with twist angles $\alpha_i\ne0$ and prismatic joints. One table per robot type.</p>
+
+<div class="callout own"><b class="h">Heads-up</b>This page and everything after it is <b>not from your notes</b> — I wrote it following the usual NPTEL (Pratihar) syllabus order and your notation. Compare with your lecture videos and tell me where the lecture differs.</div>
+
+<h2>1. The five classic arm types</h2>
+<p>Named by their first three joints (R = revolute, P = prismatic), these decide the shape of the workspace:</p>
+<table><tr><th>type</th><th>joints</th><th>workspace</th><th>example use</th></tr>
+<tr><td>Cartesian</td><td>PPP</td><td>box</td><td>gantry, 3D printer</td></tr>
+<tr><td>Cylindrical</td><td>RPP</td><td>hollow cylinder</td><td>pick-and-place on a column</td></tr>
+<tr><td>Spherical</td><td>RRP</td><td>spherical shell</td><td>Stanford arm</td></tr>
+<tr><td>SCARA</td><td>RRP (axes ∥ z)</td><td>flat annular, vertical stroke</td><td>PCB assembly</td></tr>
+<tr><td>Articulated</td><td>RRR</td><td>near-sphere</td><td>welding, painting</td></tr></table>
+
+<h2>2. Articulated 3R: full derivation</h2>
+<table><tr><th>$i$</th><th>$\theta_i$</th><th>$d_i$</th><th>$a_i$</th><th>$\alpha_i$</th></tr>
+<tr><td>1</td><td>$\theta_1$</td><td>$d_1$</td><td>0</td><td>$90^\circ$</td></tr>
+<tr><td>2</td><td>$\theta_2$</td><td>0</td><td>$a_2$</td><td>0</td></tr>
+<tr><td>3</td><td>$\theta_3$</td><td>0</td><td>$a_3$</td><td>0</td></tr></table>
+<p>The $90^\circ$ twist turns joint 2's axis horizontal, so links 2–3 move in a vertical plane that the waist $\theta_1$ spins about $\hat z$. Multiplying ${}^0_1T\,{}^1_2T\,{}^2_3T$ gives the position:</p>
+$$ x=c_1\,(a_2c_2+a_3c_{23}),\qquad y=s_1\,(a_2c_2+a_3c_{23}),\qquad z=d_1+a_2s_2+a_3s_{23} $$
+<p>and, because $\hat z_1=\hat z_2=\hat z_3$, the three joint axes after the waist are horizontal and equal to $(s_1,\,-c_1,\,0)^T$. A bare 3R arm therefore has no independent control of the tool orientation — that is what a wrist adds (section 4). Notice that $r=a_2c_2+a_3c_{23}$ is the reach in the vertical plane, which the waist $\theta_1$ spins about $\hat z$ — exactly the cylindrical idea of lesson 07.</p>
+
+<h2>3. SCARA and the 180° twist</h2>
+<table><tr><th>$i$</th><th>$\theta_i$</th><th>$d_i$</th><th>$a_i$</th><th>$\alpha_i$</th></tr>
+<tr><td>1</td><td>$\theta_1$</td><td>$d_1$</td><td>$a_1$</td><td>0</td></tr>
+<tr><td>2</td><td>$\theta_2$</td><td>0</td><td>$a_2$</td><td>$180^\circ$</td></tr>
+<tr><td>3</td><td>0</td><td>$d_3$ (var)</td><td>0</td><td>0</td></tr></table>
+$$ x=a_1c_1+a_2c_{12},\quad y=a_1s_1+a_2s_{12},\quad z=d_1-d_3 $$
+<p>$\alpha_2=180^\circ$ flips $\hat z_2$ downward, so a positive $d_3$ moves the tool <i>down</i> — hence $z=d_1-d_3$.</p>
+
+<h2>4. Why a 6R arm has a "wrist"</h2>
+<p>Six revolute joints are needed for an arbitrary pose (3 position + 3 orientation). If the last three axes intersect at one point (a <b>spherical wrist</b>), the wrist centre depends only on the first three joints — this splits inverse kinematics into two easy problems (lesson 12).</p>

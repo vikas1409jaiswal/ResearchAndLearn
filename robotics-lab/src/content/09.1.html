@@ -1,0 +1,14 @@
+<h3>Try this</h3>
+<ol>
+<li>Vary only $\theta$: frame $i$ spins about the blue $\hat z_{i-1}$ axis (revolute joint).</li>
+<li>Vary only $d$: frame $i$ slides along $\hat z_{i-1}$ (prismatic joint).</li>
+<li>Vary only $a$: frame $i$ slides along its own $\hat x_i$ axis.</li>
+<li>Vary only $\alpha$: $\hat z_i$ tilts about $\hat x_i$. At $\alpha=90^\circ$ the next joint axis is perpendicular to the previous one (typical shoulder/elbow).</li>
+<li>Check: the last column of the matrix is always $(a c\theta,\ a s\theta,\ d)$ — the "walk" $d$ up, $a$ out.</li>
+</ol>
+
+<h3>Worked example: one link</h3>
+<p>$\theta=90^\circ,\ d=0.5,\ a=1,\ \alpha=0$. Then $c\theta=0,\ s\theta=1$, so
+$${}^{0}_{1}T=\begin{bmatrix}0&-1&0&0\\1&0&0&1\\0&0&1&0.5\\0&0&0&1\end{bmatrix}.$$
+The origin is at $(0,1,0.5)$: up 0.5 along $z_0$, then 1 along the rotated $x_1=(0,1,0)$. ✔</p>
+<details><summary>Check yourself · what does $\alpha=180^\circ$ do to $\hat z_i$ and $\hat y_i$?</summary>It flips both: $\hat z_i=-\hat z_{i-1}$ and $\hat y_i=-\hat y_{i-1}$ (when $\theta=0$). SCARA robots use this to point the last axis downward.</details>

@@ -1,0 +1,29 @@
+export interface Page { id: string; title: string; sub?: string }
+export interface Group { name: string; pages: Page[] }
+
+export const GROUPS: Group[] = [
+  { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }, { id: 'notation', title: 'Notation cheat-sheet', sub: 'your symbols in one place' }] },
+  { name: 'A · Foundations', pages: [
+    { id: '01', title: 'What is a robot?', sub: 'Lectures 1–4 · classification' },
+    { id: '02', title: 'Joints, DOF & workspace', sub: 'Lectures 5–7 · workspace explorer' },
+    { id: '03', title: 'Actuators, sensors, grippers', sub: 'Lectures 8–10' } ] },
+  { name: 'B · Kinematics (your notes)', pages: [
+    { id: '04', title: 'Frames: position & orientation', sub: 'Lecture 11' },
+    { id: '05', title: 'Homogeneous transformation', sub: 'Lecture 12' },
+    { id: '06', title: 'Rotation matrices & composition', sub: 'Lecture 13' },
+    { id: '07', title: 'Cylindrical & spherical', sub: 'Lectures 13–14' },
+    { id: '08', title: 'Roll-pitch-yaw & Euler', sub: 'Lecture 14' },
+    { id: '09', title: 'Denavit–Hartenberg', sub: 'Lecture 15' },
+    { id: '10', title: 'DH table & forward kinematics', sub: 'Lecture 16' } ] },
+  { name: 'C · Beyond your notes', pages: [
+    { id: '11', title: 'FK of spatial arms', sub: 'Lectures 17–20' },
+    { id: '12', title: 'Inverse kinematics', sub: 'Lectures 17–20' },
+    { id: '13', title: 'Jacobian & singularity', sub: 'Lecture 23' },
+    { id: '14', title: 'Trajectory planning', sub: 'Lectures 21–22' },
+    { id: '15', title: 'Robot dynamics', sub: 'Lectures 24–29' } ] },
+  { name: 'D · Experiment', pages: [{ id: '16', title: 'DH playground', sub: 'build any arm' }] },
+]
+export const FLAT: Page[] = GROUPS.flatMap((g) => g.pages)
+
+const raw = import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<string, string>
+export const content = (id: string, part: 0 | 1): string => raw[`./content/${id}.${part}.html`] ?? ''

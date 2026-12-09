@@ -1,0 +1,38 @@
+<span class="tag">Lectures 17–20</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Inverse kinematics</h1>
+<p class="lede">Forward kinematics asks "where is the hand?". Inverse kinematics (IK) asks the question you actually care about: <b>"which joint angles put the hand there?"</b></p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Written by me in your notation; check against the lectures. IK is where robotics gets hard: there may be <b>0, 1, several or infinitely many</b> solutions.</div>
+
+<h2>1. The problem</h2>
+$$ \text{FK: } q\mapsto {}^{0}_{n}T(q)\qquad\text{IK: given } {}^{0}_{n}T_{desired},\ \text{find } q \text{ with } {}^{0}_{n}T(q)={}^{0}_{n}T_{desired}. $$
+<ul>
+<li><b>Existence</b> — the target must lie inside the workspace.</li>
+<li><b>Multiplicity</b> — e.g. an elbow-up and an elbow-down solution reach the same point.</li>
+<li><b>Methods</b> — <i>closed-form</i> (geometric or algebraic, fast, needs special geometry) or <i>numerical</i> (iterate with the Jacobian, general; lesson 13).</li>
+</ul>
+
+<h2>2. Planar 2R — the model example</h2>
+<p>Target $(x,y)$. The law of cosines on the triangle (base, elbow, tip) gives the elbow angle; the shoulder angle is the direction to the target minus an offset:</p>
+$$ c_2=\frac{x^2+y^2-L_1^2-L_2^2}{2L_1L_2},\qquad \theta_2=\pm\arccos c_2 $$
+$$ \theta_1=\mathrm{atan2}(y,x)-\mathrm{atan2}\big(L_2 s_2,\ L_1+L_2c_2\big) $$
+<ul>
+<li>$|c_2|>1$ ⇒ target out of reach (outside $|L_1-L_2|\le r\le L_1+L_2$).</li>
+<li>$+$ sign: one elbow configuration, $-$ sign: the mirror one.</li>
+<li>Use <code>atan2</code>, not <code>atan</code>: it knows the quadrant.</li>
+</ul>
+<details><summary>Derivation from the FK equations</summary>
+From $x=L_1c_1+L_2c_{12},\ y=L_1s_1+L_2s_{12}$: square and add: $x^2+y^2=L_1^2+L_2^2+2L_1L_2c_2$, which is $c_2$ above. Write $x=(L_1+L_2c_2)c_1-(L_2s_2)s_1$, $y=(L_2s_2)c_1+(L_1+L_2c_2)s_1$ — this is a rotation of the vector $(L_1+L_2c_2,\ L_2s_2)$ by $\theta_1$, so $\mathrm{atan2}(y,x)=\theta_1+\mathrm{atan2}(L_2s_2,L_1+L_2c_2)$.</details>
+
+<h2>3. Articulated 3R (position only)</h2>
+<p>Use the FK result $x=c_1r,\ y=s_1r,\ z=d_1+s$ with $r=a_2c_2+a_3c_{23}$, $s=a_2s_2+a_3s_{23}$ — a planar 2R problem in the $(r,\,z-d_1)$ plane:</p>
+$$ \theta_1=\mathrm{atan2}(y,x)\ \ (\text{or }+180^\circ\text{ with }r\to-r),\qquad c_3=\frac{r^2+(z-d_1)^2-a_2^2-a_3^2}{2a_2a_3} $$
+$$ \theta_3=\pm\arccos c_3,\qquad \theta_2=\mathrm{atan2}(z-d_1,\ r)-\mathrm{atan2}(a_3s_3,\ a_2+a_3c_3) $$
+<p>Four solutions: <b>front/back</b> (shoulder) × <b>up/down</b> (elbow).</p>
+
+<h2>4. 6R with spherical wrist: decoupling</h2>
+<ol>
+<li>Wrist centre: $\ p_{wc}=p_{tool}-d_6\,\vec a$ (back up along the approach vector).</li>
+<li>Solve $\theta_1,\theta_2,\theta_3$ from $p_{wc}$ as above (3R problem).</li>
+<li>Compute ${}^{0}_{3}R$, then ${}^{3}_{6}R={}^{0}_{3}R^{T}\,{}^{0}_{6}R_{desired}$ and read $\theta_4,\theta_5,\theta_6$ from it (an Euler-angle extraction, lesson 08). Up to 8 solutions in total.</li>
+</ol>

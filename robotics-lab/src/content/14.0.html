@@ -1,0 +1,30 @@
+<span class="tag">Lectures 21–22</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Trajectory planning</h1>
+<p class="lede">A <b>path</b> is a curve in space; a <b>trajectory</b> is a path <i>with timing</i>. We choose smooth functions of time so the motors and the structure are not jerked.</p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Written in your notation; verify against Lectures 21–22.</div>
+
+<h2>1. Two ways to plan</h2>
+<table><tr><th></th><th>Joint space</th><th>Cartesian (task) space</th></tr>
+<tr><td>Interpolate</td><td>joint angles $q(t)$</td><td>tool pose $x(t)$, then IK at every step</td></tr>
+<tr><td>Tool path</td><td>generally curved, not predictable</td><td>exactly what you specified (e.g. a straight line)</td></tr>
+<tr><td>Cost</td><td>cheap, no IK needed while moving</td><td>IK each sample; can hit singularities / joint limits</td></tr>
+<tr><td>Use</td><td>free moves (pick-and-place transit)</td><td>welding, cutting, gluing</td></tr></table>
+
+<h2>2. Polynomial time-scaling</h2>
+<p>Move from $q_0$ to $q_f$ in time $t_f$. Write $q(t)=q_0+(q_f-q_0)\,s(\tau)$ with $\tau=t/t_f\in[0,1]$.</p>
+<table><tr><th>profile</th><th>$s(\tau)$</th><th>boundary conditions met</th></tr>
+<tr><td>linear</td><td>$\tau$</td><td>positions only — velocity jumps at both ends (infinite acceleration)</td></tr>
+<tr><td>cubic</td><td>$3\tau^2-2\tau^3$</td><td>$s,\dot s$: start/end at rest ($\dot s(0)=\dot s(1)=0$)</td></tr>
+<tr><td>quintic</td><td>$10\tau^3-15\tau^4+6\tau^5$</td><td>$s,\dot s,\ddot s$: rest <i>and</i> zero acceleration at both ends</td></tr></table>
+<details><summary>Derivation of the cubic</summary>
+$q(t)=a_0+a_1t+a_2t^2+a_3t^3$ with $q(0)=q_0,\ \dot q(0)=0,\ q(t_f)=q_f,\ \dot q(t_f)=0$ gives $a_0=q_0,\ a_1=0,\ a_2=\frac{3(q_f-q_0)}{t_f^2},\ a_3=-\frac{2(q_f-q_0)}{t_f^3}$.</details>
+<p>Peak velocity of the cubic is $1.5\,\Delta q/t_f$ at mid-time; for the quintic it is $1.875\,\Delta q/t_f$. Peak acceleration scales with $\Delta q/t_f^2$ — <b>halving the time quadruples the torque you need</b>.</p>
+
+<h2>3. Other practical ingredients</h2>
+<ul>
+<li><b>Via points:</b> chain segments and match velocity at the joins (cubic splines).</li>
+<li><b>Linear segment with parabolic blends (LSPB / trapezoidal velocity):</b> constant cruise speed, constant acceleration at ends — standard in industrial controllers.</li>
+<li><b>Cartesian lines</b> interpolate position linearly and orientation with a rotation interpolation (e.g. a fixed-axis rotation); never interpolate Euler angles linearly near gimbal lock.</li>
+<li>Check <b>singularities</b> (lesson 13) and <b>joint limits</b> along the whole path, not just at the endpoints.</li>
+</ul>

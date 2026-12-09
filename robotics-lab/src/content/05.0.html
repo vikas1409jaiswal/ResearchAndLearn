@@ -1,0 +1,42 @@
+<span class="tag">Lecture 12</span><span class="tag">From your notes</span>
+<h1 class="title">Transformation & the homogeneous matrix</h1>
+<p class="lede">Rotation and translation fused into one $4\times4$ matrix, so a whole chain of moves becomes a single matrix product.</p>
+
+<div class="callout"><b class="h">Your notes · Lecture 12</b>
+what is rotation of a frame (pure rotation) · what is transformation · matrix formation · why we put $[0\ 0\ 0\ 1]$ in the last row · what is the homogeneous transformation matrix · translation operators commute · rotational operator $Rot(\hat z,\theta)$ · <i>try to find $Rot(\hat y,\theta)$ and $Rot(\hat x,\theta)$</i>.</div>
+
+<h2>1. Rotation, then transformation</h2>
+<p><b>Pure rotation</b> of a frame (same origin):</p>
+$$ {}^{U}\bar{Q} = {}^{U}_{B}R\ {}^{B}\bar{Q} $$
+<p><b>Transformation</b> = rotation + translation of the origin:</p>
+$$ {}^{U}\bar{Q} = {}^{U}_{B}R\ {}^{B}\bar{Q} + {}^{U}\bar{Q}_{Borg} \;\Longrightarrow\; {}^{U}\bar Q = {}^{U}_{B}T\ {}^{B}\bar Q $$
+
+<h2>2. Matrix formation</h2>
+<p>Append a "1" to each position vector (a <i>homogeneous</i> vector) and stack:</p>
+$$ \begin{bmatrix} {}^{U}\bar Q\,(3\times1) \\ 1 \end{bmatrix} = \left[\begin{array}{c|c} {}^{U}_{B}R\,(3\times3) & {}^{U}\bar Q_{Borg}\,(3\times1) \\ \hline 0\ \ 0\ \ 0 & 1 \end{array}\right] \begin{bmatrix} {}^{B}\bar Q\,(3\times1) \\ 1 \end{bmatrix} $$
+<p>Multiply the top block row: ${}^U_B R\,{}^B\bar Q + {}^U\bar Q_{Borg}\cdot 1$ — exactly the transformation equation. The bottom row gives $1=1$.</p>
+
+<h3>Why $[0\ 0\ 0\ 1]$ in the last row?</h3>
+<ol>
+<li><b>Square matrix</b> — a $3\times4$ matrix cannot be inverted or multiplied with another; $4\times4$ can, so transformations chain: ${}^{U}_{C}T={}^{U}_{B}T\,{}^{B}_{C}T$.</li>
+<li><b>The "1" carries the translation</b> — it lets the origin column be multiplied by 1 and added.</li>
+<li><b>Last row is otherwise free</b> — in graphics $[p_x\ p_y\ p_z]$ gives perspective and the last entry gives scaling. For rigid bodies we need neither, so it stays $[0\ 0\ 0\ 1]$.</li>
+</ol>
+
+<h2>3. The homogeneous transformation matrix</h2>
+$$ [T]=\begin{bmatrix} r_{11} & r_{12} & r_{13} & q_x \\ r_{21} & r_{22} & r_{23} & q_y \\ r_{31} & r_{32} & r_{33} & q_z \\ 0&0&0&1 \end{bmatrix} $$
+<p>Its inverse is cheap (no general $4\times 4$ inversion needed):</p>
+$$ {}^{B}_{U}T=\left[{}^{U}_{B}T\right]^{-1}=\left[\begin{array}{c|c} {}^{U}_{B}R^{T} & -{}^{U}_{B}R^{T}\,{}^{U}\bar Q_{Borg}\\ \hline 0\ 0\ 0 & 1\end{array}\right] $$
+
+<h2>4. Operators</h2>
+<h3>Translation operator</h3>
+$$ Trans(\hat x,q_x)\,Trans(\hat y,q_y)=Trans(\hat y,q_y)\,Trans(\hat x,q_x)\quad\text{(yes, they commute)}$$
+$$ Trans(q_x,q_y,q_z)=\begin{bmatrix}1&0&0&q_x\\0&1&0&q_y\\0&0&1&q_z\\0&0&0&1\end{bmatrix} $$
+<h3>Rotational operator</h3>
+$$ Rot(\hat z,\theta)=\begin{bmatrix}\cos\theta&-\sin\theta&0&0\\ \sin\theta&\cos\theta&0&0\\ 0&0&1&0\\0&0&0&1\end{bmatrix} $$
+
+<details><summary>Your exercise: find $Rot(\hat y,\theta)$ and $Rot(\hat x,\theta)$</summary>
+$$Rot(\hat x,\theta)=\begin{bmatrix}1&0&0&0\\0&c_\theta&-s_\theta&0\\0&s_\theta&c_\theta&0\\0&0&0&1\end{bmatrix},\qquad Rot(\hat y,\theta)=\begin{bmatrix}c_\theta&0&s_\theta&0\\0&1&0&0\\-s_\theta&0&c_\theta&0\\0&0&0&1\end{bmatrix}$$
+Pattern: the row and column of the rotation axis are $[0\ \dots1\dots0]$; the remaining $2\times2$ block is the usual rotation. The <b>sign flip</b> on $Rot(\hat y)$ is because $y$ sits "in the middle" of the cyclic order $x\to y\to z\to x$ — the rotation $z\to x$ is the positive one.</details>
+
+<div class="callout warn"><b class="h">Careful</b>Translations commute with each other, <b>rotations do not</b>, and a rotation and a translation do not commute either: $Trans\cdot Rot\neq Rot\cdot Trans$. Try it below.</div>

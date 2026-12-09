@@ -1,0 +1,34 @@
+<span class="tag">Lectures 24–29</span><span class="tag">Written from the standard syllabus</span>
+<h1 class="title">Robot dynamics</h1>
+<p class="lede">Kinematics ignores forces. Dynamics connects <b>joint torques</b> to <b>motion</b> — the equations a controller or simulator actually needs.</p>
+
+<div class="callout own"><b class="h">Not from your notes</b>Written in your notation. The NPTEL course derives these with the Lagrange–Euler method; I show the same for the planar 2R arm.</div>
+
+<h2>1. The equation of motion</h2>
+$$ \tau=M(q)\,\ddot q+C(q,\dot q)\,\dot q+G(q)\ \ \big(+\ \text{friction}\big) $$
+<table><tr><th>term</th><th>meaning</th></tr>
+<tr><td>$M(q)$</td><td>inertia matrix — symmetric, positive definite, depends on the pose (arm extended ⇒ more inertia)</td></tr>
+<tr><td>$C\dot q$</td><td>Coriolis & centrifugal torques — velocity-squared and cross terms</td></tr>
+<tr><td>$G(q)$</td><td>gravity torque</td></tr></table>
+<p><b>Inverse dynamics:</b> given $q,\dot q,\ddot q$ → torques (used for feed-forward / computed-torque control). <b>Forward dynamics:</b> given torques → accelerations $\ddot q=M^{-1}(\tau-C\dot q-G)$ → integrate (simulation, as in the lab).</p>
+
+<h2>2. Lagrange–Euler method</h2>
+<p>Lagrangian $\mathcal L=K-P$ (kinetic minus potential energy). For each joint:</p>
+$$ \tau_i=\frac{d}{dt}\frac{\partial\mathcal L}{\partial\dot q_i}-\frac{\partial\mathcal L}{\partial q_i} $$
+<h3>Planar 2R in a vertical plane</h3>
+<p>Masses $m_1,m_2$, centre-of-mass distances $l_{c1},l_{c2}$, link inertias $I_1,I_2$ about their centres, $q$ measured from the horizontal:</p>
+$$ M_{11}=m_1l_{c1}^2+I_1+m_2\big(L_1^2+l_{c2}^2+2L_1l_{c2}c_2\big)+I_2,\quad M_{12}=m_2\big(l_{c2}^2+L_1l_{c2}c_2\big)+I_2,\quad M_{22}=m_2l_{c2}^2+I_2 $$
+$$ h=m_2L_1l_{c2}\,s_2,\qquad C\dot q=\begin{bmatrix}-h\,(2\dot q_1\dot q_2+\dot q_2^{\,2})\\ h\,\dot q_1^{\,2}\end{bmatrix} $$
+$$ G=\begin{bmatrix}(m_1l_{c1}+m_2L_1)\,g\,c_1+m_2l_{c2}\,g\,c_{12}\\ m_2l_{c2}\,g\,c_{12}\end{bmatrix} $$
+<p>Energy: $K=\tfrac12\dot q^TM\dot q$, $\ P=m_1gl_{c1}s_1+m_2g(L_1s_1+l_{c2}s_{12})$. Without friction or torque, $K+P$ is conserved — a good test of any simulator.</p>
+<details><summary>Where the Coriolis term comes from</summary>$M$ depends on $q_2$ through $c_2$. Differentiating $M\dot q$ in time produces $\dot M\dot q$ with terms $\propto\dot q_2\,\dot q_j\,s_2$, and the $-\partial K/\partial q$ part adds the rest. Regrouping gives the $h$-terms above: $\dot q_1\dot q_2$ is the Coriolis, $\dot q_i^2$ the centrifugal.</details>
+
+<h2>3. Alternative: Newton–Euler</h2>
+<p>A recursive method: propagate velocities/accelerations <i>outward</i> from the base to the tool using the DH frames (lesson 09 matrices), then propagate forces/torques <i>inward</i>. Cost $O(n)$, ideal for real-time control. It gives the same equation as Lagrange–Euler, which is $O(n^4)$ when written in closed form but gives insight into the structure.</p>
+
+<h2>4. Control preview</h2>
+<ul>
+<li><b>PD control</b> $\tau=K_p(q_d-q)-K_d\dot q$ — simple, but gravity causes steady-state error.</li>
+<li><b>PD + gravity compensation</b> $\tau=K_p(q_d-q)-K_d\dot q+G(q)$ — settles exactly at $q_d$.</li>
+<li><b>Computed torque</b> $\tau=M(q)\big(\ddot q_d+K_v\dot e+K_pe\big)+C\dot q+G$ — cancels the nonlinearity, leaving a linear error equation $\ddot e+K_v\dot e+K_pe=0$.</li>
+</ul>

@@ -1,0 +1,12 @@
+<h3>Try this</h3>
+<ol>
+<li>Set $a=90^\circ,\ b=90^\circ$. The two cubes end in <b>different</b> orientations — non-commutativity, made visible. Note which face points where.</li>
+<li>Set $a=0$ (or $b=0$): the cubes agree — a single rotation has no ordering problem.</li>
+<li>Rotations about the <i>same</i> axis do commute: ${R}_z(a)R_z(b)=R_z(a+b)$. Verify with the $2\times2$ block: it is the angle-addition formulas for sine and cosine.</li>
+</ol>
+
+<h3>Worked example</h3>
+<p>Rotate a point $P=(0,1,0)^T$ by $90^\circ$ about $\hat x$ and then $90^\circ$ about $\hat z$ (fixed axes). First: $R_x(90^\circ)P=(0,0,1)^T$. Then $R_z(90^\circ)(0,0,1)^T=(0,0,1)^T$. So the result is $(0,0,1)$. In the reverse order: $R_z(90^\circ)P=(-1,0,0)^T$; then $R_x(90^\circ)(-1,0,0)^T=(-1,0,0)^T$ — a different point.</p>
+
+<details><summary>Check yourself · what is $R_z(90^\circ)R_x(90^\circ)$ exactly?</summary>
+$R_x(90^\circ)=\begin{bmatrix}1&0&0\\0&0&-1\\0&1&0\end{bmatrix}$, $R_z(90^\circ)=\begin{bmatrix}0&-1&0\\1&0&0\\0&0&1\end{bmatrix}$. Product $=\begin{bmatrix}0&0&1\\1&0&0\\0&1&0\end{bmatrix}$. Columns are the new axes: $\hat x_B=(0,1,0)$, $\hat y_B=(0,0,1)$, $\hat z_B=(1,0,0)$.</details>
