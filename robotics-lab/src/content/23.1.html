@@ -1,0 +1,17 @@
+<h3>Try this</h3>
+<ol>
+<li><b>Axis–angle mode:</b> set the axis to $\hat z$ (elevation $90^\circ$) and watch the cube spin like $ROT(\hat z,\theta)$. Tilt the axis: the dashed line is fixed in space — nothing on it moves.</li>
+<li>Sweep $\theta$ from $0$ to $360^\circ$. The quaternion's $w=\cos(\theta/2)$ goes $1\to0\to-1$, yet the cube returns home. That is the double cover.</li>
+<li><b>Slerp mode:</b> goal roll $150^\circ$, pitch $60^\circ$, yaw $20^\circ$; drag $t$. The green cube turns steadily about <i>one</i> axis (the axis shown in the readout). The blue cube, driven by linearly interpolating the three Euler angles, tumbles along a longer path and does not have constant angular speed.</li>
+<li>Set pitch to $90^\circ$ (gimbal lock for RPY) and compare behaviour near $t=1$.</li>
+</ol>
+<details><summary>Check yourself · what rotation does $q=(0,0,0,1)$ represent?</summary>$w=\cos(\theta/2)=0\Rightarrow\theta=180^\circ$; vector part $(0,0,1)=\hat n\sin 90^\circ\Rightarrow\hat n=\hat z$. So a half-turn about $z$: $\operatorname{diag}(-1,-1,1)$.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Rodrigues' formula</summary><p>Split a vector $v$ into a part along the axis and a part perpendicular: $v=v_\parallel+v_\perp$, with $v_\parallel=\hat n(\hat n\cdot v)$. The parallel part is unchanged. The perpendicular part rotates in the plane spanned by $v_\perp$ and $\hat n\times v$ (same length, perpendicular):</p>
+$$ v'=v_\parallel+\cos\theta\,v_\perp+\sin\theta\,(\hat n\times v)=\hat n(\hat n\cdot v)+\cos\theta\,(v-\hat n(\hat n\cdot v))+\sin\theta\,[\hat n]_\times v.$$
+<p>Collecting terms in front of $v$: $R=\cos\theta\,I+(1-\cos\theta)\hat n\hat n^T+\sin\theta[\hat n]_\times$.</p></details>
+<details class="deriv"><summary>Derivation · Slerp</summary><p>Between unit quaternions $q_0,q_1$ with angle $\Omega=\arccos(q_0\cdot q_1)$ on the 4-D unit sphere, the shortest arc at constant speed is the great-circle interpolation</p>
+$$ \operatorname{slerp}(q_0,q_1,t)=\frac{\sin((1-t)\Omega)}{\sin\Omega}q_0+\frac{\sin(t\Omega)}{\sin\Omega}q_1.$$
+<p>At $t=0,1$ it returns $q_0,q_1$; the weights make the result unit-length for every $t$. If $q_0\cdot q_1<0$ flip $q_1\to-q_1$ first (same rotation) to take the short way round. Linear interpolation of Euler angles has no such geometric meaning, which is why it wobbles.</p></details>

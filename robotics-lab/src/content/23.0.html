@@ -1,0 +1,17 @@
+<span class="tag">Textbook extra</span><span class="tag">Craig §2.8 · Spong §2.5 · Siciliano §2.5</span>
+<h1 class="title">Axis–angle & quaternions</h1>
+<p class="lede">Euler/RPY angles need three numbers and have a singularity (gimbal lock). Every 3-D rotation is also <b>one turn about one axis</b> — and that view gives a clean four-number representation, the unit quaternion, that interpolates smoothly.</p>
+
+<h2>1. Euler's theorem: axis and angle</h2>
+<p>Any rotation $R$ equals a single rotation by $\theta$ about a unit axis $\hat n$ (Euler's rotation theorem). Rodrigues' formula builds the matrix:</p>
+$$ R(\hat n,\theta)=I\cos\theta+(1-\cos\theta)\,\hat n\hat n^{T}+\sin\theta\,[\hat n]_\times,\qquad [\hat n]_\times=\begin{bmatrix}0&-n_z&n_y\\n_z&0&-n_x\\-n_y&n_x&0\end{bmatrix} $$
+<p>Going back: $\cos\theta=\tfrac12(\operatorname{tr}R-1)$, and $\hat n$ is the eigenvector of $R$ with eigenvalue $1$ (the axis does not move).</p>
+
+<h2>2. Unit quaternion</h2>
+$$ q=\Big(\underbrace{\cos\tfrac\theta2}_{w},\ \hat n\sin\tfrac\theta2\Big),\qquad w^2+x^2+y^2+z^2=1 $$
+<ul>
+<li><b>4 numbers, 1 constraint</b> = 3 degrees of freedom, with <b>no singularity</b>.</li>
+<li><b>Double cover:</b> $q$ and $-q$ are the same rotation ($\theta$ and $\theta-360^\circ$).</li>
+<li><b>Composition:</b> $R_2R_1\leftrightarrow q_2\otimes q_1$ — 16 multiplications instead of 27, and re-normalising a quaternion is easier than re-orthogonalising a matrix.</li>
+</ul>
+<div class="callout own"><b class="h">Not from your notes</b>Your lectures use roll-pitch-yaw and $R=ROT(\hat z,\psi)ROT(\hat y,\beta)ROT(\hat x,\alpha)$. Axis–angle and quaternions are what real controllers and graphics libraries use internally — useful when you interpolate orientation.</div>

@@ -1,0 +1,13 @@
+<span class="tag">Textbook extra</span><span class="tag">Siciliano Ch. 3.5–3.7 · Spong §4.11 · Craig §8.8</span>
+<h1 class="title">Redundancy & the null space</h1>
+<p class="lede">A planar 3R arm has three joints but a point tip only needs two coordinates. The extra joint gives a whole family of arm shapes for one tip position — the <b>self-motion manifold</b> — which can be used to dodge obstacles.</p>
+
+<h2>1. Pseudo-inverse solution</h2>
+<p>With $J$ of size $m\times n$, $n>m$, the minimum-norm joint velocity achieving $\dot x$ is</p>
+$$ \dot q=J^{+}\dot x,\qquad J^{+}=J^{T}(JJ^{T})^{-1}. $$
+<h2>2. Null-space term</h2>
+<p>Any $\dot q_0$ projected by $N=I-J^{+}J$ produces <b>no tip motion</b>: $J N=0$. So add a secondary goal:</p>
+$$ \dot q=J^{+}\dot x+(I-J^{+}J)\,k\,\nabla H(q) $$
+<p>where $H$ is something to maximise (distance from an obstacle, distance from joint limits, manipulability). The tip task has priority; the secondary goal gets whatever freedom is left.</p>
+<p>Near singularities $JJ^T$ is almost non-invertible, so use the damped form $J^T(JJ^T+\lambda^2I)^{-1}$.</p>
+<div class="callout own"><b class="h">Not from your notes</b>Redundancy is a standard topic after IK and the Jacobian (your lectures 17–23).</div>

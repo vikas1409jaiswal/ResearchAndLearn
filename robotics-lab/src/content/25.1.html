@@ -1,0 +1,14 @@
+<h3>Try this</h3>
+<ol>
+<li>Choose <b>no 2nd task</b>, move the target slowly: the arm finds <i>some</i> posture — the shortest joint move.</li>
+<li>Choose <b>avoid obstacle</b> and drag the obstacle toward the elbow. The elbow bends away while the tip (cyan trail) still reaches the green target.</li>
+<li>Raise the null-space gain $k$. Too high makes the elbow jitter because the tip loop and the secondary loop fight.</li>
+<li>Press <b>Orbit target</b>: the tip follows an ellipse, and the arm reshapes continually around the obstacle.</li>
+<li>Choose <b>preferred posture</b>: the arm leans toward a fixed shape without disturbing the tip.</li>
+</ol>
+<details><summary>Check yourself · how big is the null space of a 7-joint arm doing a 6-D pose task?</summary>$n-\operatorname{rank}J=7-6=1$: one-dimensional self-motion, the "elbow swivel" of a human-like arm.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · $J^{+}$ is the minimum-norm solution</summary><p>Minimise $\tfrac12\|\dot q\|^2$ subject to $J\dot q=\dot x$. Lagrangian $\tfrac12\dot q^T\dot q+\lambda^T(\dot x-J\dot q)$; stationarity gives $\dot q=J^T\lambda$. Substituting in the constraint, $JJ^T\lambda=\dot x$, so $\lambda=(JJ^T)^{-1}\dot x$ and $\dot q=J^T(JJ^T)^{-1}\dot x$.</p></details>
+<details class="deriv"><summary>Derivation · $N=I-J^{+}J$ projects onto the null space</summary><p>$JN=J-JJ^T(JJ^T)^{-1}J=J-J=0$, so $N z$ never moves the tip. Also $N^2=N$ and $N^T=N$: an orthogonal projector.</p></details>

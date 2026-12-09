@@ -1,0 +1,15 @@
+<span class="tag">Textbook extra</span><span class="tag">Siciliano Ch. 10 · Spong Ch. 11 · Pratihar (robot vision)</span>
+<h1 class="title">Camera model & robot vision</h1>
+<p class="lede">A robot sees through a camera. The pinhole model is just a homogeneous transformation (lesson 05) followed by a perspective division — it tells you which pixel a 3-D point lands on.</p>
+
+<h2>1. Extrinsics then intrinsics</h2>
+<p>Express the world point in the camera frame with the pose you already know how to compute, $P_c=R\,P_w+t$, then project:</p>
+$$ u=f\,\frac{X_c}{Z_c}+c_x,\qquad v=f\,\frac{Y_c}{Z_c}+c_y\qquad\Leftrightarrow\qquad Z_c\begin{bmatrix}u\\v\\1\end{bmatrix}=\underbrace{\begin{bmatrix}f&0&c_x\\0&f&c_y\\0&0&1\end{bmatrix}}_{K}\,[R\,|\,t]\begin{bmatrix}X_w\\Y_w\\Z_w\\1\end{bmatrix} $$
+<ul>
+<li>$f$ in pixels $= f_{mm}/\text{pixel pitch}$; bigger $f$ → narrower field of view $2\arctan(\tfrac{W}{2f})$.</li>
+<li>$(c_x,c_y)$ = principal point, usually the image centre.</li>
+<li>Division by $Z_c$ is why far things look small and parallel lines meet at a vanishing point.</li>
+</ul>
+<h2>2. Why it matters for robots</h2>
+<p><b>Eye-in-hand</b> cameras ride on the end-effector (their pose is the FK of the arm times a fixed hand–eye transform); <b>eye-to-hand</b> cameras watch from the side. Calibration finds $K$ and the hand–eye transform; visual servoing drives the Jacobian of this projection to zero image error.</p>
+<div class="callout own"><b class="h">Not from your notes</b>Pratihar's course closes with robot vision; this page covers only the geometry (not image processing).</div>

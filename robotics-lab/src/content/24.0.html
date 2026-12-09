@@ -1,0 +1,13 @@
+<span class="tag">Textbook extra</span><span class="tag">Craig Ch. 5 · Spong §4.10 · Siciliano §3.8</span>
+<h1 class="title">Statics: the Jacobian transpose</h1>
+<p class="lede">The Jacobian maps joint <i>speeds</i> to tip velocity. By energy conservation the same matrix, transposed, maps tip <i>force</i> to joint <i>torques</i>.</p>
+
+<h2>1. Principle of virtual work</h2>
+<p>A tip force $F$ moving through a tiny displacement $\delta x=J\,\delta q$ does work $F^T\delta x$. Motor torques do $\tau^T\delta q$. In static equilibrium the works are equal for any $\delta q$:</p>
+$$ \tau^T\delta q=F^TJ\,\delta q\ \ \forall\delta q\quad\Longrightarrow\quad \boxed{\tau=J^{T}(q)\,F} $$
+<p>For the planar 2R arm: $\tau_1=-F_x(L_1s_1+L_2s_{12})+F_y(L_1c_1+L_2c_{12})$ and $\tau_2=-F_xL_2s_{12}+F_yL_2c_{12}$ — "force × perpendicular distance" to each joint.</p>
+
+<h2>2. Velocity ellipse and force ellipse</h2>
+<p>The unit-joint-speed circle $\|\dot q\|\le1$ maps to an ellipse of tip velocities with semi-axes $\sigma_i$ (singular values of $J$). The unit-torque set maps to a force ellipse with semi-axes $1/\sigma_i$ — <b>same axes, inverted lengths</b>. The direction in which the tip moves fastest is the direction in which it pushes weakest, and vice-versa.</p>
+$$ \dot x=J\dot q\ \ (\text{velocity}),\qquad F=J^{-T}\tau\ \ (\text{force}),\qquad w=\sigma_1\sigma_2=|\det J|. $$
+<div class="callout own"><b class="h">Not from your notes</b>Statics follows the Jacobian lesson (13). Cross-check the sign conventions with Craig Ch. 5.</div>

@@ -29,6 +29,11 @@ const labs: Record<string, ComponentType> = {
   '20': lazy(() => import('./labs/L20Singularity')),
   '21': lazy(() => import('./labs/L21RotationPredictor')),
   '22': lazy(() => import('./labs/L22Quiz')),
+  '23': lazy(() => import('./labs/L23Quaternions')),
+  '24': lazy(() => import('./labs/L24Statics')),
+  '25': lazy(() => import('./labs/L25Redundancy')),
+  '26': lazy(() => import('./labs/L26PathPlanning')),
+  '27': lazy(() => import('./labs/L27Camera')),
   progress: lazy(() => import('./labs/Progress')),
 }
 

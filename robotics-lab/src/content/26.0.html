@@ -1,0 +1,11 @@
+<span class="tag">Textbook extra</span><span class="tag">Siciliano Ch. 12 · Spong Ch. 7 · Pratihar (motion planning)</span>
+<h1 class="title">Path planning around obstacles</h1>
+<p class="lede">Trajectory planning (lesson 14) assumed a free space. Motion planning asks: how do I get from start to goal <i>without hitting anything</i>? Two classic answers: a local, reactive one (potential fields) and a global, systematic one (graph search such as A*).</p>
+
+<h2>1. Artificial potential field (Khatib)</h2>
+<p>Treat the goal as an attractive well and every obstacle as a repulsive hill; move down the combined gradient:</p>
+$$ U=\underbrace{\tfrac12k_a\|q-q_g\|^2}_{\text{attraction}}+\underbrace{\tfrac12k_r\Big(\tfrac1\rho-\tfrac1{\rho_0}\Big)^2}_{\rho\le\rho_0,\ \text{repulsion}},\qquad F=-\nabla U $$
+<p>$\rho$ = distance to the obstacle, $\rho_0$ = influence radius. Cheap and reactive — but gradient descent can stop in a <b>local minimum</b> where attraction and repulsion cancel.</p>
+<h2>2. Grid search: A*</h2>
+<p>Discretise the space, inflate obstacles by the robot radius, and expand nodes in order of $f(n)=g(n)+h(n)$: cost so far plus an optimistic estimate to go. With an admissible $h$ (straight-line distance) A* is <b>complete and optimal on the grid</b>; the price is memory and a known map.</p>
+<div class="callout own"><b class="h">Not from your notes</b>Added from the standard motion-planning chapters; arms plan in joint space ("configuration space") but the idea is the same.</div>

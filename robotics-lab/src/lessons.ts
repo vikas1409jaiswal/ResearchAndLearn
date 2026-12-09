@@ -22,6 +22,12 @@ export const GROUPS: Group[] = [
     { id: '13', title: 'Jacobian & singularity', sub: 'Lecture 23' },
     { id: '14', title: 'Trajectory planning', sub: 'Lectures 21–22' },
     { id: '15', title: 'Robot dynamics', sub: 'Lectures 24–29' } ] },
+  { name: 'C2 · Textbook extras (Craig · Spong · Siciliano)', pages: [
+    { id: '23', title: 'Axis–angle & quaternions', sub: 'slerp vs Euler interpolation · 3D' },
+    { id: '24', title: 'Statics & force ellipse', sub: 'τ = Jᵀ F · 2D' },
+    { id: '25', title: 'Redundancy & null space', sub: 'pseudo-inverse, obstacle avoidance · 2D' },
+    { id: '26', title: 'Path planning', sub: 'potential field vs A* · 2D' },
+    { id: '27', title: 'Camera & vision', sub: 'pinhole projection · 3D' } ] },
   { name: 'D · Experiment', pages: [{ id: '16', title: 'DH playground', sub: 'build any arm' }] },
   { name: 'E · Challenges (test yourself)', pages: [
     { id: '17', title: 'Pose Match', sub: 'frames & roll-pitch-yaw' },

@@ -1,0 +1,13 @@
+<h3>Try this</h3>
+<ol>
+<li>Orbit the camera with <b>cam azimuth</b>: the cube's image rotates and its edges converge differently — the 3-D frustum (pink) shows exactly what the sensor sees.</li>
+<li>Increase $f$ from 150 to 1500 px: the field of view narrows and the cube fills the frame. At the same time increase $d$ to keep it the same size: the cube looks flatter — telephoto compression.</li>
+<li>Use <b>pan</b>/<b>tilt</b> to aim away from the cube until corners leave the image (points with $Z_c\le0$ are behind the camera and cannot be seen).</li>
+<li>Read the corner's pixel coordinates and depth in the readout and verify $u=f\,X_c/Z_c+c_x$ by hand for one coordinate.</li>
+</ol>
+<details><summary>Check yourself · a 10&nbsp;cm cube at 1&nbsp;m, $f=800$ px: how many pixels wide?</summary>$800\times0.1/1=80$ px. At 2&nbsp;m it would be 40 px: image size is inversely proportional to depth.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · The pinhole equations from similar triangles</summary><p>The pinhole at the origin, image plane at $Z=f$ in front. A ray from the point $(X,Y,Z)$ through the origin meets the plane at $(x,y,f)$ with $x/f=X/Z$ and $y/f=Y/Z$, hence $x=fX/Z$ and $y=fY/Z$. Add the principal point offset to convert metres to pixel coordinates.</p></details>
+<details class="deriv"><summary>Derivation · Look-at camera basis used in the lab</summary><p>Forward $\hat f=(t-c)/\|t-c\|$, right $\hat r=\hat f\times\hat z_{up}$ (normalised), up $\hat u=\hat r\times\hat f$. Then $X_c=\hat r\cdot(P-c)$, $Y_c=\hat u\cdot(P-c)$, $Z_c=\hat f\cdot(P-c)$: $R$ has rows $\hat r,\hat u,\hat f$ and $t=-Rc$.</p></details>

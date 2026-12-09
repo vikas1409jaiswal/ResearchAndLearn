@@ -1,0 +1,13 @@
+<h3>Try this</h3>
+<ol>
+<li><b>A*, scattered obstacles:</b> the pale blue cells show which nodes were expanded; the green line is the shortest path. Increase the robot margin and watch the path keep its distance.</li>
+<li>Switch to <b>potential field</b>: a smooth, curved path, much faster to compute, but not shortest.</li>
+<li>Reduce $k_{rep}$ until the path clips an obstacle; raise it until it refuses to pass between two obstacles.</li>
+<li>Choose <b>U-trap</b>: the field sinks into the cup and stops (orange path, "trapped"). Switch back to A* — it goes around the outside.</li>
+</ol>
+<details><summary>Check yourself · why does A* with $h=0$ get slower?</summary>With $h=0$ it becomes Dijkstra: it expands in all directions equally. The heuristic is what focuses the search toward the goal; admissible $h$ keeps the path optimal.</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Repulsive force</summary><p>$F_{rep}=-\nabla U_{rep}=k_r\Big(\tfrac1\rho-\tfrac1{\rho_0}\Big)\tfrac1{\rho^2}\,\hat n$ where $\hat n$ points away from the obstacle (from $\partial U/\partial\rho$ via the chain rule). It grows without bound as $\rho\to0$, and is zero at $\rho=\rho_0$ so the field is continuous.</p></details>
+<details class="deriv"><summary>Derivation · Why admissible $h$ gives optimal A*</summary><p>If $h(n)\le h^*(n)$ (never overestimates the true cost to go), then when the goal is popped with $f=g$, every other open node has $f\ge g_{goal}$, and so cannot lead to a cheaper path. Hence the first path found is optimal.</p></details>

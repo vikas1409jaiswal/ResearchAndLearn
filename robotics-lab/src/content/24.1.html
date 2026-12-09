@@ -1,0 +1,13 @@
+<h3>Try this</h3>
+<ol>
+<li>Default pose, force pointing down ($-90^\circ$): this is a payload. Read the shoulder and elbow torques. Which joint works harder?</li>
+<li>Drag $\theta_2\to0$ (arm straight and extended). With the force along the arm, $\tau$ drops to about zero for both joints: the structure carries the load, not the motors. The orange force ellipse becomes a needle along the arm.</li>
+<li>Fold the arm ($\theta_2$ near $\pm150^\circ$): the ellipses become fat and round — a good, isotropic posture for general-purpose work.</li>
+<li>Rotate the force direction through $360^\circ$ and watch $\tau_1,\tau_2$ change sign.</li>
+</ol>
+<details><summary>Check yourself · what torque holds 20&nbsp;N hanging from a fully-stretched 2R arm lying horizontally?</summary>Perpendicular distances are $L_1+L_2$ and $L_2$, so $\tau_1=20(L_1+L_2)=36$ N·m and $\tau_2=20L_2=16$ N·m (with $L_1=1,L_2=0.8$).</details>
+
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Force ellipse from the velocity ellipse</summary><p>Singular value decomposition $J=U\Sigma V^T$. Unit torque: $\|\tau\|=1$ with $F=J^{-T}\tau=U\Sigma^{-1}V^T\tau$, so the image is an ellipse with axes $u_i$ and lengths $1/\sigma_i$. The velocity ellipse has the same $u_i$ but lengths $\sigma_i$. Hence long ↔ short.</p></details>
+<details class="deriv"><summary>Derivation · Power balance check</summary><p>$\tau^T\dot q=F^TJ\dot q=F^T\dot x$: mechanical power at the joints equals power at the tip, so the transpose relation is the only linear map consistent with energy conservation (ignoring friction and gravity of the links).</p></details>
