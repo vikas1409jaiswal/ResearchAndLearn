@@ -1,0 +1,14 @@
+
+<h2>Key ideas</h2>
+$$ \Big(P+\frac{a}{v^2}\Big)(v-b)=RT\quad\Longrightarrow\quad P_r=\frac{8T_r}{3v_r-1}-\frac{3}{v_r^2} $$
+<ul><li>$a/v^2$ accounts for molecular attraction (reduces pressure); $b$ for finite molecular volume.</li>
+<li>Critical point: $\Big(\dfrac{\partial P}{\partial v}\Big)_T=\Big(\dfrac{\partial^2P}{\partial v^2}\Big)_T=0$ gives $v_c=3b$, $T_c=\dfrac{8a}{27Rb}$, $P_c=\dfrac{a}{27b^2}$ and $Z_c=\dfrac{P_cv_c}{RT_c}=\dfrac38$ (experimentally about 0.27).</li>
+<li>For $T<T_c$ the cubic gives an S-shaped isotherm. Part of it ($\partial P/\partial v>0$) is mechanically unstable; the real isotherm is the horizontal line fixed by the <b>Maxwell equal-area rule</b>.</li>
+<li>Compressibility $Z=Pv/RT$: below 1 where attraction dominates (moderate pressure), above 1 at very high pressure.</li>
+<li>The law of corresponding states: all fluids behave nearly the same in reduced variables.</li></ul>
+<h3>Try this</h3><ol><li>$T_r=0.9$: the isotherm has a loop. The green Maxwell line cuts it; slide $v_r$ across the plateau and read the quality.</li><li>Raise $T_r\to1$: the plateau shrinks to a point (critical).</li><li>$T_r=1.2$: no phase change at all — supercritical fluid.</li><li>At $T_r\approx1$, large $v_r$: $Z\to1$ (ideal gas).</li></ol>
+<details><summary>Check yourself · why does the vdW isotherm below $T_c$ show a loop?</summary>The model is a single analytic equation; it cannot represent two coexisting phases. Between the local minimum and maximum $\partial P/\partial v>0$ — a compression that lowers pressure, thermodynamically unstable. Nature splits into liquid and vapour instead.</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Critical constants</summary><p>$P=\dfrac{RT}{v-b}-\dfrac{a}{v^2}$. $\partial P/\partial v=-\dfrac{RT}{(v-b)^2}+\dfrac{2a}{v^3}=0$ and $\partial^2P/\partial v^2=\dfrac{2RT}{(v-b)^3}-\dfrac{6a}{v^4}=0$. Dividing: $\dfrac{v-b}{2}=\dfrac{v}{3}\cdot\dfrac{1}{1}\Rightarrow v_c=3b$. Back-substitute: $T_c=\dfrac{8a}{27Rb}$, $P_c=\dfrac{a}{27b^2}$.</p></details>
+<details class="deriv"><summary>Derivation · Maxwell construction</summary><p>At equilibrium the Gibbs energies of liquid and vapour are equal. Along the isotherm $dg=v\,dP$, so $\int_l^g v\,dP=0$. Integrating by parts, this is the statement that the areas enclosed above and below the horizontal line $P=P_{sat}$ are equal: $\int_{v_l}^{v_g}(P-P_{sat})\,dv=0$.</p></details>
+

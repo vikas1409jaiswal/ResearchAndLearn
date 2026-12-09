@@ -1,0 +1,12 @@
+
+<h2>Key ideas</h2>
+<ul><li>Efficiency rises when the average temperature of heat addition rises or heat rejection falls. Higher boiler pressure helps but wets the exhaust.</li>
+<li><b>Reheat:</b> after partial expansion (HP turbine) the steam goes back to the boiler and is heated to $T_t$ again, then expands to the condenser pressure. It keeps the exhaust dry ($x\ge0.88$) and modestly raises $\eta$ — also raises net work per kg.</li>
+<li><b>Regeneration (open feed-water heater):</b> a fraction $y$ of steam is bled at pressure $p_m$ and mixes with the feed-water, heating it to saturation. Energy balance on the heater: $y\,h_2+(1-y)h_6=h_7\Rightarrow y=\dfrac{h_7-h_6}{h_2-h_6}$.</li>
+<li>Net work: $w_{net}=(h_1-h_2)+(1-y)(h_3-h_4)-(1-y)w_{p1}-w_{p2}$; heat in: $q_{in}=(h_1-h_8)+(1-y)(h_3-h_2)$.</li></ul>
+<h3>Try this</h3><ol><li>Reheat and regen both off: plain Rankine efficiency (grey bar).</li><li>Switch only reheat on: $\eta$ rises slightly, exit quality moves toward 1.</li><li>Switch only regen on: $\eta$ rises more clearly, and $y$ appears.</li><li>Both on: the best combination. Change $p_m$: the efficiency has a broad optimum around 15–25 % of $p_b$.</li><li>Lower $\eta_t$ to 0.75 and see the dry-steam benefit of reheat.</li></ol>
+<details><summary>Check yourself · $h_2=2900$, $h_6=200$, $h_7=600$: bleed fraction?</summary>$y=(600-200)/(2900-200)=0.148$.</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Why regeneration helps</summary><p>Without it, heat is added to the compressed liquid starting at the low condenser-side temperature. Bleeding steam does the low-temperature heating of the liquid using steam that would otherwise reject heat in the condenser, so all remaining external heat is added at higher temperatures — the cycle approaches Carnot's.</p></details>
+<details class="deriv"><summary>Derivation · Mixing chamber energy balance</summary><p>Open FWH, adiabatic, mixing: in: $y\,h_2+(1-y)h_6$; out: $1\cdot h_7$ (saturated liquid at $p_m$). Hence $y(h_2-h_6)=h_7-h_6$.</p></details>
+

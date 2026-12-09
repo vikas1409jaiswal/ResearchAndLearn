@@ -1,0 +1,13 @@
+
+<h2>Key ideas</h2>
+<ul><li>Clausius: $\oint\dfrac{\delta Q}{T}\le0$; entropy $dS=\dfrac{\delta Q_{rev}}T$ is a property and for an isolated system $\Delta S=S_{gen}\ge0$.</li>
+<li>Entropy balance for a closed system: $\Delta S=\displaystyle\int\dfrac{\delta Q}{T_b}+S_{gen}$, with $S_{gen}=0$ reversible, $>0$ irreversible, $<0$ impossible.</li>
+<li>Heat transfer across a finite $\Delta T$ is irreversible. For bodies of heat capacity $C=mc$: $T_f=\dfrac{C_AT_A+C_BT_B}{C_A+C_B}$, $\ \Delta S_A=C_A\ln\dfrac{T_f}{T_A}$, $\Delta S_B=C_B\ln\dfrac{T_f}{T_B}$.</li>
+<li>Gouy–Stodola: lost work (exergy destroyed) $W_{lost}=T_0S_{gen}$ where $T_0$ is the environment temperature.</li>
+<li>A reversible engine between the bodies would finish at $T_{f,rev}=T_A^{C_A/(C_A+C_B)}T_B^{C_B/(C_A+C_B)}$ (the weighted geometric mean) and deliver $W_{max}=C_A(T_A-T_{f,rev})+C_B(T_B-T_{f,rev})$.</li></ul>
+<h3>Try this</h3><ol><li>Default (2 kg at 600 K, 3 kg at 300 K): note $S_{gen}>0$ and that $\Delta S_A<0$ but $\Delta S_B$ is larger.</li><li>Bring $T_A$ down toward $T_B$: all quantities shrink to zero.</li><li>Raise $T_0$: lost work grows, the energy is unchanged but its <i>quality</i> falls.</li><li>Compare $T_f$ with $T_{f,rev}$: the reversible route sends more heat out as work, so the bodies end up colder.</li></ol>
+<details><summary>Check yourself · why can't $S_{gen}$ be negative?</summary>If it were, a process could reduce the entropy of an isolated system — e.g. heat flowing spontaneously from cold to hot, a Clausius violation. $S_{gen}\ge0$ is the second law's quantitative form.</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Entropy generated in the two-body equalisation</summary><p>Treat the pair as isolated: $\Delta S=S_{gen}$. Each body is an incompressible solid: $\Delta S_i=\int C_i\,dT/T=C_i\ln(T_f/T_i)$. Sum: $S_{gen}=C_A\ln\dfrac{T_f}{T_A}+C_B\ln\dfrac{T_f}{T_B}$. By Jensen's inequality (the arithmetic mean $\ge$ the geometric mean) this is non-negative, zero only when $T_A=T_B$.</p></details>
+<details class="deriv"><summary>Derivation · Reversible final temperature</summary><p>Set $\Delta S_{total}=0$ with a Carnot engine between the bodies: $C_A\ln(T_{f}/T_A)+C_B\ln(T_{f}/T_B)=0\Rightarrow\ln T_f=\dfrac{C_A\ln T_A+C_B\ln T_B}{C_A+C_B}$. The energy balance then gives the work: $W=Q_A-Q_B$.</p></details>
+

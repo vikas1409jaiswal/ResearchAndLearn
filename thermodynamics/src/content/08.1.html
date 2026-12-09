@@ -1,0 +1,13 @@
+
+<h2>Key ideas</h2>
+<ul><li>Stoichiometric reaction: $C_aH_b+(a+\tfrac b4)(O_2+3.76N_2)\to aCO_2+\tfrac b2H_2O+3.76(a+\tfrac b4)N_2$.</li>
+<li>Air–fuel ratio (mass) $AFR=\dfrac{4.76\,(a+b/4)\cdot28.97}{M_{fuel}}$ at $\phi=1$ (about 17.2 for methane, 15.1 for octane). Equivalence ratio $\phi=AFR_{st}/AFR$; excess air $=\tfrac1\phi-1$.</li>
+<li><b>Adiabatic flame temperature:</b> with no heat loss or work, $H_{reactants}=H_{products}$: $\displaystyle\sum_{reac}n_i\bar h_i=\sum_{prod}n_e\bar h_e(T_{ad})$ — equivalent to LHV $+$ preheat $=\sum n_e\int_{298}^{T_{ad}}\bar c_{p,e}\,dT$.</li>
+<li>Leaner mixtures have more inert gas to heat, hence lower $T_{ad}$; the maximum occurs near $\phi\approx1.05$ in practice (here only lean shown).</li>
+<li>Above about 2000 K CO₂ and H₂O dissociate (absorbing energy), so real flames are 100–300 K below the values shown.</li></ul>
+<h3>Try this</h3><ol><li>Methane at $\phi=1$: $T_{ad}\approx2300$ K (no dissociation). Real: about 2230 K.</li><li>Lean to $\phi=0.3$: $T_{ad}\approx1000$ K — the range of gas-turbine combustors after dilution.</li><li>Switch to hydrogen: the product is water only (no CO₂ bar) and the flame is hotter.</li><li>Preheat the air to 700 K: $T_{ad}$ rises by about 300 K.</li></ol>
+<details><summary>Check yourself · propane stoichiometric AFR?</summary>$a=3,b=8$: $O_2=5$ kmol, air $=23.8$ kmol $=689$ kg; fuel $44.1$ kg; AFR $=15.6$.</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Adiabatic flame temperature equation</summary><p>First law for the steady-flow combustor with $Q=W=0$ and negligible kinetic/potential energy: $\sum n_r(\bar h_f^\circ+\Delta\bar h)_r=\sum n_p(\bar h_f^\circ+\Delta\bar h)_p$. Moving formation enthalpies together gives $-\Delta H_{comb}=LHV$ (kJ/kmol fuel) $=\sum n_p\Delta\bar h_p-\sum n_r\Delta\bar h_r$, solved iteratively for $T_{ad}$ with $\Delta\bar h=\int_{298}^{T}\bar c_p\,dT$.</p></details>
+<details class="deriv"><summary>Derivation · Air–fuel ratio</summary><p>Per kmol fuel the stoichiometric $O_2$ is $a+b/4$; each kmol $O_2$ comes with $3.76$ kmol $N_2$, i.e. 4.76 kmol air of mass $4.76\times28.97$ kg per kmol of O_2. Hence $AFR=\dfrac{4.76(a+b/4)(28.97)}{M_f}$; for CH₄: $\dfrac{4.76\cdot2\cdot28.97}{16.04}=17.2$.</p></details>
+

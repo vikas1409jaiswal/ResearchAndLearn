@@ -1,0 +1,12 @@
+
+<h2>Key ideas</h2>
+<ol><li><b>1→2 compression</b> of saturated/superheated vapour (work $w=h_2-h_1$).</li><li><b>2→3 condensation</b> at $P_c$ rejecting $q_H=h_2-h_3$.</li><li><b>3→4 throttling</b>: $h_4=h_3$ (irreversible, no work), liquid flashes into a cold mixture.</li><li><b>4→1 evaporation</b> absorbing $q_L=h_1-h_4$ — the useful cooling.</li></ol>
+$$ COP=\frac{q_L}{w}=\frac{h_1-h_4}{h_2-h_1},\qquad COP_{Carnot}=\frac{T_e}{T_c-T_e} $$
+<ul><li>The cycle is plotted on a P–h diagram because three of four processes are straight lines (two isobars and the vertical-in-h throttling line).</li><li>Raising the condenser temperature or lowering the evaporator temperature increases the pressure ratio, the work and so reduces COP.</li><li>Subcooling increases $q_L$; superheating protects the compressor.</li></ul>
+<div class="callout own"><b class="h">Property model</b>R-134a properties here come from a three-point saturation fit and simple enthalpy relations — good to about 5 %. Use real tables for design work.</div>
+<h3>Try this</h3><ol><li>Default $T_e=-10$, $T_c=40$ °C: COP is about 4–5 — roughly 60–70 % of Carnot's.</li><li>Drop $T_e$ to $-30$ °C (freezer): pressure ratio grows and COP falls sharply.</li><li>Lower $T_c$ from 40 to 30 °C (better condenser): COP rises noticeably.</li><li>Add subcooling: $x_4$ falls (less flash gas) and $q_L$ rises.</li><li>Drop $\eta_c$ to 0.6: point 2 shifts right, work rises, COP drops.</li></ol>
+<details><summary>Check yourself · $h_1=250$, $h_2=280$, $h_4=100$ kJ/kg: COP?</summary>$q_L=150$, $w=30$, COP $=5$.</details>
+<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<details class="deriv"><summary>Derivation · Why throttling is isenthalpic</summary><p>Steady-flow energy equation across an adiabatic valve with negligible work and kinetic-energy change: $h_3+\tfrac12V_3^2=h_4+\tfrac12V_4^2\Rightarrow h_3\approx h_4$. Entropy increases ($S_{gen}>0$), which is why an expansion valve wastes work compared with an expander.</p></details>
+<details class="deriv"><summary>Derivation · Carnot limit on COP</summary><p>A reversible refrigerator between $T_e$ and $T_c$ has $q_L/T_e=q_H/T_c$ and $w=q_H-q_L$, so $COP=\dfrac{q_L}{q_H-q_L}=\dfrac{T_e}{T_c-T_e}$. Real cycles fall short because of finite-$\Delta T$ heat exchange, throttling and compressor losses.</p></details>
+
