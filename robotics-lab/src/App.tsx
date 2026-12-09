@@ -37,6 +37,14 @@ const labs: Record<string, ComponentType> = {
   '28': lazy(() => import('./labs/L28MobileRobot')),
   '29': lazy(() => import('./labs/L29JointServo')),
   '30': lazy(() => import('./labs/L30InverseDynamics')),
+  '31': lazy(() => import('./labs/L31ViaPoints')),
+  '32': lazy(() => import('./labs/L32WristIK')),
+  '33': lazy(() => import('./labs/L33GearRatio')),
+  '34': lazy(() => import('./labs/L34ComputedTorque')),
+  '35': lazy(() => import('./labs/L35ForceControl')),
+  '36': lazy(() => import('./labs/L36VelocityProp')),
+  '37': lazy(() => import('./labs/L37MassMatrix')),
+  '38': lazy(() => import('./labs/L38Program')),
   progress: lazy(() => import('./labs/Progress')),
 }
 

@@ -1,0 +1,19 @@
+
+<h2>1. Cubic segment recap</h2>
+<p>One joint, one segment of duration $T$, start/end positions $\theta_0,\theta_f$ and velocities $\dot\theta_0,\dot\theta_f$:</p>
+$$ \theta(t)=a_0+a_1t+a_2t^2+a_3t^3,\quad a_0=\theta_0,\ a_1=\dot\theta_0,\ a_2=\tfrac{3(\theta_f-\theta_0)}{T^2}-\tfrac{2\dot\theta_0+\dot\theta_f}{T},\ a_3=-\tfrac{2(\theta_f-\theta_0)}{T^3}+\tfrac{\dot\theta_0+\dot\theta_f}{T^2}. $$
+<h2>2. Choosing via-point velocities</h2>
+<table><tr><th>strategy</th><th>rule</th><th>result</th></tr>
+<tr><td>stop at each via</td><td>$\dot\theta=0$</td><td>simple; robot stops and starts: slow and jerky</td></tr>
+<tr><td>heuristic</td><td>$\dot\theta_i=\tfrac12(m_i+m_{i+1})$ with slopes $m$; $0$ if slopes change sign</td><td>smooth in velocity; acceleration jumps</td></tr>
+<tr><td>C² spline</td><td>continuous $\dot\theta$ <i>and</i> $\ddot\theta$ at vias</td><td>smoothest; one linear system</td></tr></table>
+<h3>Try this</h3>
+<ol><li>Set via 1 = 40°, via 2 = 10°, goal = 60° and compare peak acceleration for the three modes.</li>
+<li>Make the via points monotonic (e.g. 20°, 40°, 60°): the heuristic then gives a constant slope through the vias.</li>
+<li>Halve $T$: velocities double and accelerations quadruple.</li></ol>
+<details><summary>Check yourself · why does the heuristic set zero velocity when the slope changes sign?</summary>At a local maximum or minimum the joint must reverse direction, so its velocity there has to be zero; any other value would overshoot the via point.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · C² spline condition</summary><p>Requiring equal acceleration on both sides of via point $i$ (segments of equal time $T$) gives $\dot\theta_{i-1}+4\dot\theta_i+\dot\theta_{i+1}=\tfrac{3}{T}(\theta_{i+1}-\theta_{i-1})$. With the end velocities fixed, this tridiagonal system determines the interior velocities; for two interior vias it is a $2\times2$ solve.</p></details>
+<details class="deriv"><summary>Derivation · Cubic coefficients</summary><p>Impose $\theta(0)=\theta_0$, $\dot\theta(0)=\dot\theta_0$, $\theta(T)=\theta_f$, $\dot\theta(T)=\dot\theta_f$ on $\theta=a_0+a_1t+a_2t^2+a_3t^3$ and solve the four linear equations to obtain the coefficients above.</p></details>

@@ -1,0 +1,17 @@
+
+<h2>1. Algebraic solution</h2>
+<p>Desired pose $(x,y,\phi)$ with $\phi=\theta_1+\theta_2+\theta_3$. The wrist point is</p>
+$$ x_w=x-l_3\cos\phi,\qquad y_w=y-l_3\sin\phi. $$
+<p>Then the usual 2R solution applies:</p>
+$$ \cos\theta_2=\frac{x_w^2+y_w^2-l_1^2-l_2^2}{2l_1l_2},\quad \theta_1=\operatorname{atan2}(y_w,x_w)-\operatorname{atan2}(l_2\sin\theta_2,\ l_1+l_2\cos\theta_2),\quad \theta_3=\phi-\theta_1-\theta_2. $$
+<h2>2. Solvability</h2>
+<p>A solution exists only if $|\cos\theta_2|\le1$, i.e. the wrist point lies in the annulus $|l_1-l_2|\le r_w\le l_1+l_2$. Two solutions (elbow up/down) exist inside it. Craig's PUMA-style 6-DOF arms use the same idea: three wrist axes meeting at a point (Pieper's condition) let you solve <i>position</i> with the first three joints and <i>orientation</i> with the last three.</p>
+<h3>Try this</h3>
+<ol><li>Rotate $\phi$ with the tip fixed: the wrist point moves on a circle around the tip; at some angles it leaves the reachable annulus.</li>
+<li>Toggle elbow up/down: both reach the same pose (purple ghost).</li></ol>
+<details><summary>Check yourself · why can a reachable tip point still have no solution?</summary>Because the orientation constraint moves the wrist point to a place links 1–2 cannot reach.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Law of cosines for $\theta_2$</summary><p>The wrist point is at distance $r_w^2=x_w^2+y_w^2$ from the base. The triangle with sides $l_1,l_2,r_w$ gives $r_w^2=l_1^2+l_2^2+2l_1l_2\cos\theta_2$ (note $\theta_2$ is the relative joint angle). Solve for $\cos\theta_2$; the sign of $\theta_2$ picks the elbow.</p></details>
+<details class="deriv"><summary>Derivation · Why $\theta_1$ has two atan2 terms</summary><p>The wrist direction is $\operatorname{atan2}(y_w,x_w)=\theta_1+\beta$ where $\beta=\operatorname{atan2}(l_2\sin\theta_2,\ l_1+l_2\cos\theta_2)$ is the angle of the second link's chord seen from link 1. Subtract $\beta$.</p></details>

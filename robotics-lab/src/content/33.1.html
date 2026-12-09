@@ -1,0 +1,16 @@
+
+<h2>1. Reflection through a gear train</h2>
+<p>Motor turns $n$ times per load turn: $\theta_m=n\theta_L$, $\tau_L=n\tau_m$. The motor shaft therefore sees the load inertia as</p>
+$$ J_{eff}=J_m+\frac{J_L}{n^2},\qquad \alpha_L=\frac{\alpha_m}{n}=\frac{n\,\tau_m}{n^2J_m+J_L}. $$
+<h2>2. Optimal ratio</h2>
+<p>$\alpha_L$ is maximal when $n^2J_m=J_L$, i.e. $n_{opt}=\sqrt{J_L/J_m}$ — load inertia reflected to the motor equals the rotor inertia. Higher $n$ lowers the top load speed ($\omega_m/n$) and makes the joint less back-drivable; lower $n$ leaves torque unused. Direct-drive ($n=1$) needs a big motor, which is why most arms use $n\approx50\text{–}200$ with harmonic or cycloidal reducers.</p>
+<h3>Try this</h3>
+<ol><li>Set $J_L=0.5$, $J_m=2\times10^{-4}$: the optimum is $n\approx50$ and the orange marker sits at the peak when $n=50$.</li>
+<li>Double the load inertia: the optimum moves by $\sqrt2$ and the peak acceleration falls by $\sqrt2$.</li>
+<li>At $n=200$ check the reflected load inertia: it is far below $J_m$, so the rotor dominates the dynamics and varying payloads matter little.</li></ol>
+<details><summary>Check yourself · why do robots like high gear ratios for control?</summary>Reflected load inertia (and its configuration dependence) is divided by $n^2$, so the motor inertia dominates and each joint behaves almost independently with nearly constant inertia — which justifies the independent-joint PID of lesson 29.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Optimal ratio</summary><p>Maximise $f(n)=\dfrac{n\tau_m}{n^2J_m+J_L}$. $f'(n)=0\Rightarrow (n^2J_m+J_L)-2n^2J_m=0\Rightarrow n^2=J_L/J_m$. The peak is $\alpha_{L,max}=\dfrac{\tau_m}{2\sqrt{J_mJ_L}}$.</p></details>
+<details class="deriv"><summary>Derivation · Energy check of $J_L/n^2$</summary><p>Kinetic energy of the load: $\tfrac12J_L\omega_L^2=\tfrac12J_L(\omega_m/n)^2=\tfrac12(J_L/n^2)\omega_m^2$, so the motor sees an equivalent inertia $J_L/n^2$.</p></details>

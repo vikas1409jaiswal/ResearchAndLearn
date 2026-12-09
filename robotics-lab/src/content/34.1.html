@@ -1,0 +1,16 @@
+
+<h2>1. The control law</h2>
+<p>Dynamics $\tau=M(q)\ddot q+V(q,\dot q)+G(q)$. Choose</p>
+$$ \tau=\hat M(q)\,\big[\ddot q_d+K_v\dot e+K_p e\big]+\hat V+\hat G,\qquad e=q_d-q. $$
+<p>With a perfect model, $\ddot e+K_v\dot e+K_pe=0$: decoupled, linear, and tuned directly: $K_p=\omega_n^2,\ K_v=2\omega_n$ for critical damping.</p>
+<h2>2. Model error</h2>
+<p>If $\hat M\ne M$ etc., the residual $\ddot e+K_v\dot e+K_pe=\hat M^{-1}\big[(M-\hat M)\ddot q+(V-\hat V)+(G-\hat G)\big]$ drives the error. That is why gain and model accuracy trade off, and why robust/adaptive variants exist.</p>
+<h3>Try this</h3>
+<ol><li>Computed torque, no error: the tracking error stays near zero.</li>
+<li>Add 3 kg of unmodelled payload: errors appear during the motion and a steady offset at the end.</li>
+<li>Raise $\omega_n$ to shrink the offset (higher gain rejects model error), then compare with independent PD with its fixed gains.</li></ol>
+<details><summary>Check yourself · why is computed torque called feedback linearisation?</summary>The inner model cancels the nonlinear terms, so the remaining closed loop from the new input $a$ to $\ddot q$ is the linear double integrator $\ddot q=a$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Error dynamics</summary><p>Plant: $M\ddot q=\tau-V-G$. Substitute the control with $\hat M=M,\hat V=V,\hat G=G$: $M\ddot q=M[\ddot q_d+K_v\dot e+K_pe]$. As $M$ is invertible, $\ddot q_d-\ddot q+K_v\dot e+K_pe=0$, i.e. $\ddot e+K_v\dot e+K_pe=0$.</p></details>

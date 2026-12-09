@@ -1,0 +1,19 @@
+
+<h2>1. Elements of a robot program</h2>
+<table><tr><th>statement</th><th>meaning</th></tr>
+<tr><td>MOVE to frame</td><td>joint or Cartesian motion; speed/time given</td></tr>
+<tr><td>approach / depart frames</td><td>offsets along the tool axis before and after contact; avoid collisions</td></tr>
+<tr><td>GRASP / RELEASE</td><td>gripper commands with a short wait</td></tr>
+<tr><td>sensing / conditions</td><td>IF, WHILE on inputs; guarded moves stop on force or switch</td></tr></table>
+<p>Frames are defined relative to the workpiece (e.g. $^{\text{station}}T_{\text{part}}$), so moving the fixture only needs one re-teach — the transform algebra of lessons 4–6.</p>
+<h2>2. Off-line programming</h2>
+<p>Off-line systems simulate the cell, check reachability and collisions and estimate cycle time before the real robot is touched. Here the green dashed path is the planned path; the "target outside workspace" warning is a reachability check.</p>
+<h3>Try this</h3>
+<ol><li>Reduce the approach clearance from 0.4 to 0.1 m: cycle time shrinks, but less collision margin.</li>
+<li>Increase $x_{pick}$ to 1.7: the arm cannot reach — the check fails.</li>
+<li>Reduce the segment time $T$ and watch picks/hour; real limits come from joint speed and torque (lessons 29–30, 33).</li></ol>
+<details><summary>Check yourself · why use an approach point above the part rather than moving straight to it?</summary>It guarantees the final motion is a straight, slow descent along the tool axis, avoiding collisions with the part, fixtures and neighbouring objects.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Cycle time</summary><p>$T_{cycle}=\sum_i t_i$ over motion and gripper segments. Free moves are limited by joint speed/acceleration limits; contact moves are slowed deliberately. Throughput $=3600/(T_{cycle}+T_{wait})$ picks per hour.</p></details>

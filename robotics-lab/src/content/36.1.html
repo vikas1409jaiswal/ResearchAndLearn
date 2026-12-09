@@ -1,0 +1,16 @@
+
+<h2>1. Outward iteration</h2>
+<p>Craig computes link velocities from the base outward:</p>
+$$ {}^{i+1}\omega_{i+1}={}^{i+1}_{i}R\,{}^{i}\omega_i+\dot\theta_{i+1}\,{}^{i+1}\hat Z,\qquad {}^{i+1}v_{i+1}={}^{i+1}_{i}R\big({}^{i}v_i+{}^{i}\omega_i\times{}^{i}P_{i+1}\big). $$
+<p>For a planar arm all rotation axes are parallel, so this collapses to $\omega_{i}=\sum_{k\le i}\dot\theta_k$ and $v_{tip}=\sum_i\dot\theta_i\,\hat z\times(p_{tip}-p_i)$.</p>
+<h2>2. Why it matters</h2>
+<p>Reading the coefficients of $\dot\theta_i$ in $v_{tip}$ gives the columns of the Jacobian. The same machinery in reverse (inward iteration of forces and moments) gives $\tau=J^TF$ (lesson 24) and the Newton–Euler dynamics.</p>
+<h3>Try this</h3>
+<ol><li>Set only $\dot\theta_1\neq0$: every joint velocity is perpendicular to the line from the base, magnitude $\omega r$.</li>
+<li>Set $\dot\theta_2=-\dot\theta_1$ and $\dot\theta_3=0$: link 2 translates without rotating (an angular rate of zero).</li>
+<li>Compare $v_{tip}$ and $J\dot\theta$ in the readout: they are equal.</li></ol>
+<details><summary>Check yourself · what is $\omega_2$ if $\dot\theta_1=40°/s$ and $\dot\theta_2=-40°/s$?</summary>Zero: angular velocities of consecutive planar links simply add, so link 2 does not rotate in the base frame.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Rigid-body velocity</summary><p>For a point $P$ at $r$ from a body origin moving with $v_0$ and rotating with $\omega$: $v_P=v_0+\omega\times r$. Applied to each link, with $\omega_i$ built up by adding joint rates, this yields the recursion above.</p></details>

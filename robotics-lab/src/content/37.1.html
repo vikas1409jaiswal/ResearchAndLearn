@@ -1,0 +1,17 @@
+
+<h2>1. The equation of motion</h2>
+$$ \tau=M(q)\ddot q+V(q,\dot q)+G(q) $$
+<p>For the planar 2R arm with point masses $m_1,m_2$ at the link ends:</p>
+$$ M=\begin{bmatrix}m_2l_2^2+2m_2l_1l_2c_2+(m_1+m_2)l_1^2 & m_2l_2^2+m_2l_1l_2c_2\\ m_2l_2^2+m_2l_1l_2c_2 & m_2l_2^2\end{bmatrix},\quad V=\begin{bmatrix}-m_2l_1l_2s_2(2\dot\theta_1\dot\theta_2+\dot\theta_2^2)\\ m_2l_1l_2s_2\dot\theta_1^2\end{bmatrix}. $$
+<p>$G=\big[m_2l_2g\,c_{12}+(m_1+m_2)l_1g\,c_1,\ m_2l_2g\,c_{12}\big]^T$. $M$ is symmetric positive-definite and depends only on $\theta_2$; $V$ holds centripetal ($\dot\theta_i^2$) and Coriolis ($\dot\theta_1\dot\theta_2$) terms.</p>
+<h2>2. Newton–Euler vs Lagrange</h2>
+<p>Newton–Euler is a recursive, numerically efficient algorithm (outward velocities/accelerations, inward forces); Lagrange gives the closed-form structure above, handy for analysis and control. Both give the same equations.</p>
+<h3>Try this</h3>
+<ol><li>Sweep $\theta_2$: $M_{11}$ is largest at $\theta_2=0$ (arm stretched) and smallest at $180^\circ$.</li>
+<li>Look at $\kappa(M)$, the condition number: large values mean the joints respond very differently to the same torque.</li>
+<li>Gravity plot: $G_1$ is zero when the arm's centre of mass is directly above/below the base; $G_2$ vanishes when link 2 is vertical.</li></ol>
+<details><summary>Check yourself · why is $M_{12}\ne0$ important?</summary>It means a torque on joint 2 accelerates joint 1 too (and vice-versa): the joints are dynamically coupled, which independent-joint control must treat as a disturbance.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Lagrangian for the 2R arm</summary><p>Kinetic energy $K=\tfrac12(m_1+m_2)l_1^2\dot\theta_1^2+\tfrac12m_2\big[l_2^2(\dot\theta_1+\dot\theta_2)^2+2l_1l_2c_2\dot\theta_1(\dot\theta_1+\dot\theta_2)\big]$, potential $U=(m_1+m_2)gl_1s_1+m_2gl_2s_{12}$. Applying $\tau_i=\tfrac{d}{dt}\tfrac{\partial L}{\partial\dot\theta_i}-\tfrac{\partial L}{\partial\theta_i}$ with $L=K-U$ and collecting terms yields $M,V,G$ above.</p></details>

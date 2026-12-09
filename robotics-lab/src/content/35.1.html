@@ -1,0 +1,19 @@
+
+<h2>1. Position control vs force control</h2>
+<p>Against a stiff wall (stiffness $k_e$), a position error $\delta x$ gives a force $k_e\delta x$: a 1 mm error on a $10^5$ N/m surface is 100 N. So contact tasks use either explicit force feedback or deliberate <b>compliance</b>.</p>
+<table><tr><th></th><th>force feedback</th><th>stiffness control</th></tr>
+<tr><td>law</td><td>$u=F_d+k_f(F_d-F_e)$</td><td>$u=k_p(x_d-x)-k_d\dot x$</td></tr>
+<tr><td>force accuracy</td><td>exact, any surface</td><td>$F=\dfrac{k_pk_e}{k_p+k_e}x_d$ depends on $k_e$</td></tr>
+<tr><td>risk</td><td>bounce/instability on stiff walls, delay</td><td>none, but imprecise force</td></tr></table>
+<h2>2. Hybrid position/force control</h2>
+<p>Craig's hybrid scheme splits the task frame into directions: a diagonal selection matrix $S$ picks which axes are <i>position</i>-controlled ($S_{ii}=1$) and which are <i>force</i>-controlled ($S_{ii}=0$ → use $I-S$). Example: wiping a table — position-control $x,y$ along the surface, force-control $z$ into it. Each subsystem is then a simple 1-D loop like the one in this lab.</p>
+<h3>Try this</h3>
+<ol><li>Force mode, $k_e=2\times10^4$, delay 0: force settles at $F_d$.</li>
+<li>Raise $k_e$ to $10^5$ and set delay 3 ms: more bounce and, with enough delay, instability. Lower $k_f$ or raise $k_d$ to recover.</li>
+<li>Switch to stiffness control and vary $k_e$: the final force changes even though $F_d$ does not.</li></ol>
+<details><summary>Check yourself · why does sensor delay hurt more on stiff walls?</summary>The loop gain of the force loop grows with $k_e$, so the same delay costs more phase margin at the higher crossover frequency; a soft wall (or a soft sensor) is naturally stable.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Steady force with force feedback</summary><p>At rest $\ddot x=\dot x=0$ so $u=F_e$: $F_d+k_f(F_d-F_e)=F_e\Rightarrow F_e=F_d$ for any $k_f\ge0$ and any $k_e$ (assuming the loop is stable).</p></details>
+<details class="deriv"><summary>Derivation · Stiffness-control force</summary><p>Controller spring $k_p$ in series with the environment spring $k_e$: $k_p(x_d-x)=k_ex\Rightarrow x=\dfrac{k_p}{k_p+k_e}x_d$ and $F=k_ex=\dfrac{k_pk_e}{k_p+k_e}x_d$.</p></details>
