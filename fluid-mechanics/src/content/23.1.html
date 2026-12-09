@@ -1,0 +1,18 @@
+
+<h2>1. The two components</h2>
+<table><tr><th>component</th><th>rule</th></tr>
+<tr><td>horizontal $F_H$</td><td>force on the vertical <i>projection</i> of the surface: $\rho gh_{cg}A_{proj}$, acting at the centre of pressure</td></tr>
+<tr><td>vertical $F_V$</td><td>weight of the liquid <i>above</i> the surface up to the free surface (or the equivalent for liquid below)</td></tr></table>
+<p>The resultant is $F=\sqrt{F_H^2+F_V^2}$. For a circular arc every pressure force acts along the radius, so the resultant passes through the centre of the circle — this fixes its line of action.</p>
+<h2>2. The quarter-circle gate in this lab</h2>
+$$ F_H=\rho gw\Big(HR+\frac{R^2}{2}\Big),\qquad F_V=\rho gw\Big(RH+\frac{\pi R^2}{4}\Big). $$
+<h3>Try this</h3>
+<ol><li>$H=0$ (surface at the centre level): $F_H=\rho gwR^2/2$, $F_V=\rho gw\pi R^2/4$; the angle is $\tan^{-1}(\pi/2)\approx57.5^\circ$.</li>
+<li>Raise $H$: the angle flattens towards 45° as the head dominates both components.</li>
+<li>Double $R$ with fixed $H$ and compare the force growth.</li></ol>
+<details><summary>Check yourself · why does $F_V$ include a rectangle $RH$ and a quarter-disc $\pi R^2/4$?</summary>The water above the arc is the part below the level of O (the region between the arc and the horizontal through O: area $\pi R^2/4$) plus the rectangular slab between O's level and the free surface (area $RH$).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Why the resultant passes through O</summary><p>Pressure acts normal to the surface; on a circular arc the normal is radial. Each elementary force therefore has zero moment about O, so the resultant has zero moment about O and passes through it.</p></details>
+<details class="deriv"><summary>Derivation · Horizontal component</summary><p>$F_H=\int\rho g(H-y)\,w\,dy$ over $y\in[-R,0]$ $=\rho gw\Big[HR+\dfrac{R^2}{2}\Big]$, equal to the pressure force on the vertical projection.</p></details>

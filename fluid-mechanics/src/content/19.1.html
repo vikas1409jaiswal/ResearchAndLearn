@@ -1,0 +1,17 @@
+
+<h2>1. Rules for pipe systems</h2>
+<table><tr><th>arrangement</th><th>flow</th><th>head loss</th></tr>
+<tr><td>series</td><td>same $Q$</td><td>$h_f=\sum h_{fi}$</td></tr>
+<tr><td>parallel</td><td>$Q=\sum Q_i$</td><td>same $h_f$ in all branches</td></tr></table>
+<p>Head loss: $h_f=f\dfrac{L}{D}\dfrac{V^2}{2g}$ with $f$ from the Moody chart or Swamee–Jain, $f=0.25\big/\big[\log_{10}\big(\tfrac{\varepsilon/D}{3.7}+\tfrac{5.74}{Re^{0.9}}\big)\big]^2$, and minor losses $K\,V^2/2g$.</p>
+<h2>2. Solving</h2>
+<p>Guess $h_f$, compute each $Q_i$, adjust until $\sum Q_i=Q$ (done numerically here). For fully rough flow $f$ is constant, so $Q_i\propto\sqrt{D_i^5/L_i}$.</p>
+<h3>Try this</h3>
+<ol><li>Equal pipes: the flow splits 50/50.</li>
+<li>Double $D_2$ with equal lengths: pipe 2 carries about $2^{2.5}\approx5.7\times$ pipe 1 (rough-flow estimate).</li>
+<li>Double $L_1$: $Q_1$ drops by about $1/\sqrt2$.</li></ol>
+<details><summary>Check yourself · why is the head loss the same in each branch?</summary>Both branches start and end at the same two junctions, and the pressure (and elevation) at a junction is single-valued, so each branch drops by the same head.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Flow split in fully rough flow</summary><p>$h_f=\dfrac{8fLQ^2}{\pi^2gD^5}\Rightarrow Q=\sqrt{\dfrac{\pi^2gh_fD^5}{8fL}}\propto\sqrt{D^5/L}$ for constant $f$. The branch ratio is $\dfrac{Q_1}{Q_2}=\sqrt{\dfrac{D_1^5L_2}{D_2^5L_1}}$.</p></details>

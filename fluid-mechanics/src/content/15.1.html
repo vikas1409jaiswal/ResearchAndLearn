@@ -1,0 +1,16 @@
+
+<h2>1. The solution</h2>
+<p>Steady, fully developed, incompressible flow between a fixed plate ($y=0$) and a plate at $y=h$ moving at $U$, with a constant pressure gradient $dp/dx$:</p>
+$$ u(y)=\frac{U}{h}y+\frac{G}{2\mu}\,y(h-y),\qquad G=-\frac{dp}{dx}. $$
+$$ \tau(y)=\mu\frac{du}{dy},\qquad q=\int_0^hu\,dy=\frac{Uh}{2}+\frac{Gh^3}{12\mu}. $$
+<p>$U=0$: parabolic Poiseuille profile, $u_{max}=Gh^2/(8\mu)$ at mid-gap. $G=0$: linear Couette flow. The equation is linear, so they superpose. For a circular pipe the same idea gives the Hagen–Poiseuille result $u=\dfrac{G}{4\mu}(R^2-r^2)$, $Q=\dfrac{\pi GR^4}{8\mu}$.</p>
+<h3>Try this</h3>
+<ol><li>$U=0$, $G=200$ Pa/m: check $u_{max}=Gh^2/8\mu$ against the readout.</li>
+<li>$G=0$, $U=1$: straight-line profile and constant shear stress.</li>
+<li>$U=1$ with $G$ negative (pressure rising downstream): the profile can reverse near the fixed wall.</li></ol>
+<details><summary>Check yourself · why is the exact solution possible here?</summary>With $v=w=0$ and $\partial/\partial x=0$ the convective term $\vec V\cdot\nabla\vec V$ vanishes identically, leaving a linear equation.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Reduction of Navier–Stokes</summary><p>Parallel flow $u=u(y)$, $v=w=0$: continuity holds automatically; the $x$-momentum equation becomes $0=-\dfrac{dp}{dx}+\mu\dfrac{d^2u}{dy^2}$, and the $y$-momentum equation shows $p$ depends on $x$ only. Integrate twice: $u=\dfrac{1}{2\mu}\dfrac{dp}{dx}y^2+c_1y+c_2$.</p></details>
+<details class="deriv"><summary>Derivation · Boundary conditions</summary><p>No-slip: $u(0)=0\Rightarrow c_2=0$; $u(h)=U\Rightarrow c_1=\dfrac{U}{h}-\dfrac{h}{2\mu}\dfrac{dp}{dx}$. Substituting gives the profile above.</p></details>

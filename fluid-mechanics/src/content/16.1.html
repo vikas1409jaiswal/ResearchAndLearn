@@ -1,0 +1,19 @@
+
+<h2>1. Stream function</h2>
+<p>In 2-D incompressible flow, $u=\partial\psi/\partial y$, $v=-\partial\psi/\partial x$ automatically satisfy continuity, and $\psi=$ const are streamlines; the difference in $\psi$ between two streamlines is the volume flow between them. Irrotational flow also has $\vec V=\nabla\phi$ and $\nabla^2\psi=\nabla^2\phi=0$.</p>
+<table><tr><th>element</th><th>$\psi$</th><th>velocity</th></tr>
+<tr><td>uniform</td><td>$Uy$</td><td>$u=U$</td></tr>
+<tr><td>source $m$</td><td>$\dfrac{m}{2\pi}\theta$</td><td>$v_r=\dfrac{m}{2\pi r}$</td></tr>
+<tr><td>vortex $\Gamma$</td><td>$-\dfrac{\Gamma}{2\pi}\ln r$</td><td>$v_\theta=\dfrac{\Gamma}{2\pi r}$</td></tr></table>
+<h2>2. Two classic bodies</h2>
+<p><b>Half-body:</b> uniform + source: stagnation point at $x=-m/(2\pi U)$, body asymptotes to a width $m/U$. <b>Rankine oval:</b> uniform + source + sink at $\mp a$: closed body of half-length $L=a\sqrt{1+\dfrac{m}{\pi Ua}}$.</p>
+<h3>Try this</h3>
+<ol><li>Switch between oval and half-body; the orange (source) fluid is trapped inside the oval but escapes to $+\infty$ for the half-body.</li>
+<li>Increase $m$: the body fattens and the stagnation point moves upstream.</li>
+<li>Check $L/a=\sqrt{1+m/(\pi Ua)}$ against the readout.</li></ol>
+<details><summary>Check yourself · why can any streamline be replaced by a wall?</summary>No fluid crosses a streamline, so a solid boundary along it leaves the outer flow unchanged (inviscid, so slip is allowed).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Stagnation points of the oval</summary><p>On the axis, $u=U+\dfrac{m}{2\pi}\Big[\dfrac{1}{x+a}-\dfrac{1}{x-a}\Big]=U-\dfrac{m}{2\pi}\dfrac{2a}{x^2-a^2}\cdot(-1)$. Setting $u=0$ gives $x^2-a^2=\dfrac{ma}{\pi U}$, so $x=\pm a\sqrt{1+\dfrac{m}{\pi Ua}}$.</p></details>
+<details class="deriv"><summary>Derivation · Why $psi$ gives streamlines</summary><p>Along $\psi=$ const, $d\psi=\psi_xdx+\psi_ydy=-v\,dx+u\,dy=0\Rightarrow dy/dx=v/u$, the slope of the velocity vector.</p></details>

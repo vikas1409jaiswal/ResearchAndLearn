@@ -5,7 +5,7 @@ One course per folder in this repo, each paired with one well-regarded English t
 | # | Course (folder) | NPTEL reference | Best book (author) |
 |---|---|---|---|
 | 1 | Robotics (`robotics-lab/`) | IIT Kharagpur, Prof. D. K. Pratihar | ✅ *Introduction to Robotics: Mechanics and Control* — John J. Craig |
-| 2 | Fluid Mechanics (`fluid-mechanics/`) | IIT Kharagpur | *Fluid Mechanics* — Frank M. White |
+| 2 | Fluid Mechanics (`fluid-mechanics/`) | IIT Kharagpur | ✅ *Fluid Mechanics* — Frank M. White |
 | 3 | Basic Electrical Circuits (`basic-electrical-circuits/`) | IIT Madras | *Fundamentals of Electric Circuits* — Charles K. Alexander & Matthew N. O. Sadiku |
 | 4 | Digital Circuits and Systems (`digital-electronics/`) | IIT Madras | *Digital Design* — M. Morris Mano |
 | 5 | Control Engineering (`control-systems/`) | IIT Madras | *Modern Control Engineering* — Katsuhiko Ogata |

@@ -1,0 +1,20 @@
+
+<h2>1. Buckingham Pi theorem</h2>
+<p>If a problem has $n$ variables built from $j$ independent dimensions (usually $M,L,T$), it can be written with $n-j$ dimensionless groups $\Pi_1=f(\Pi_2,\dots)$. Example: drag $F$ on a body depends on $\rho,V,L,\mu$ ($n=5$, $j=3$) so $\dfrac{F}{\rho V^2L^2}=f(Re)$.</p>
+<table><tr><th>number</th><th>ratio</th><th>matters when</th></tr>
+<tr><td>Reynolds $\dfrac{\rho VL}{\mu}$</td><td>inertia / viscous</td><td>drag, pipe flow, boundary layers</td></tr>
+<tr><td>Froude $\dfrac{V}{\sqrt{gL}}$</td><td>inertia / gravity</td><td>free surface: ships, spillways</td></tr>
+<tr><td>Mach $\dfrac{V}{a}$</td><td>flow / sound speed</td><td>compressible flow</td></tr>
+<tr><td>Weber $\dfrac{\rho V^2L}{\sigma}$</td><td>inertia / surface tension</td><td>drops, bubbles</td></tr></table>
+<h2>2. Similarity</h2>
+<p>Geometric similarity plus equal values of every relevant $\Pi$ means the model and prototype have the same dimensionless force: $\dfrac{F_m}{\rho_mV_m^2L_m^2}=\dfrac{F_p}{\rho_pV_p^2L_p^2}$. When two groups cannot both be matched (Re and Fr for a ship) one is matched and the other corrected for.</p>
+<h3>Try this</h3>
+<ol><li>Set $\lambda=0.04$ with water: Froude matching needs $V_m=0.2V_p$, Reynolds matching $25V_p$ — impossible.</li>
+<li>Lower the viscosity ratio to see what fluid <i>would</i> allow Reynolds matching at a Froude-matched speed ($\nu_r=\lambda^{3/2}$).</li>
+<li>Check that the force scale is $\lambda^3$ and the power scale $\lambda^{3.5}$ under Froude similarity.</li></ol>
+<details><summary>Check yourself · why are ship models tested at Froude similarity?</summary>Wave-making resistance is controlled by gravity (Fr); viscous (skin-friction) drag, controlled by Re, can be computed separately and added after scaling.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Pi groups for drag</summary><p>Variables $F,\rho,V,L,\mu$; dimensions $M,L,T$ so $5-3=2$ groups. Choose repeating variables $\rho,V,L$: $\Pi_1=F\rho^aV^bL^c$ requires $a=-1,b=-2,c=-2$, giving $F/(\rho V^2L^2)$; $\Pi_2=\mu\rho^aV^bL^c$ gives $\mu/(\rho VL)=1/Re$.</p></details>
+<details class="deriv"><summary>Derivation · Froude scaling of speed, force, power</summary><p>$V_m/V_p=\sqrt{L_m/L_p}=\sqrt\lambda$. Same fluid: $F\propto\rho V^2L^2\Rightarrow F_m/F_p=\lambda\cdot\lambda^2=\lambda^3$. Power $=FV\Rightarrow\lambda^3\cdot\lambda^{1/2}=\lambda^{3.5}$.</p></details>

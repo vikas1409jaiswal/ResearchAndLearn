@@ -1,0 +1,20 @@
+
+<h2>1. Euler turbomachine equation</h2>
+<p>Angular momentum balance on the impeller gives the shaft torque $T=\rho Q(r_2V_{\theta2}-r_1V_{\theta1})$ and power $P=\omega T$, so the ideal head is</p>
+$$ H=\frac{u_2V_{\theta2}-u_1V_{\theta1}}{g},\qquad u=\omega r. $$
+<p>With no inlet swirl ($V_{\theta1}=0$) and blade angle $\beta_2$ from the tangent: $V_{\theta2}=u_2-\dfrac{V_{r2}}{\tan\beta_2}$, $V_{r2}=\dfrac{Q}{2\pi r_2b_2}$, so $H=\dfrac{u_2^2}{g}-\dfrac{u_2Q}{2\pi r_2b_2g\tan\beta_2}$ — linear in $Q$.</p>
+<h2>2. Blade shape</h2>
+<table><tr><th>blades</th><th>$\beta_2$</th><th>ideal $H$–$Q$</th></tr>
+<tr><td>backward-curved</td><td>&lt; 90°</td><td>falling, stable, efficient</td></tr>
+<tr><td>radial</td><td>90°</td><td>flat</td></tr>
+<tr><td>forward-curved</td><td>&gt; 90°</td><td>rising; large exit velocity, prone to instability</td></tr></table>
+<h3>Try this</h3>
+<ol><li>$N=1450$ rpm, $r_2=0.15$ m: $u_2\approx22.8$ m/s so the shut-off head is about $u_2^2/g\approx53$ m.</li>
+<li>Rotate $\beta_2$ through 90° and watch $V_{\theta2}$ pass through $u_2$ at $Q$ where the relative velocity is radial.</li>
+<li>Double the speed at the same $Q$: head roughly quadruples (an affinity law).</li></ol>
+<details><summary>Check yourself · why are real pumps' heads lower than Euler's?</summary>Slip (the fluid does not follow the blades perfectly), friction and shock losses, and the conversion of exit kinetic energy into pressure are all imperfect.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Angular momentum on a control volume</summary><p>For steady flow, torque on the fluid $=\dot m(r_2V_{\theta2}-r_1V_{\theta1})$. Torque on the fluid from the impeller is $T$; power $P=\omega T=\dot m(u_2V_{\theta2}-u_1V_{\theta1})$. Equating $P=\rho gQH$ gives $H$.</p></details>
+<details class="deriv"><summary>Derivation · Velocity triangle</summary><p>At the exit the absolute velocity is the vector sum of the blade velocity $u_2$ (tangential) and the relative velocity $W_2$ (along the blade, at $\beta_2$): $V_{\theta2}=u_2-W_2\cos\beta_2$ and $V_{r2}=W_2\sin\beta_2$.</p></details>

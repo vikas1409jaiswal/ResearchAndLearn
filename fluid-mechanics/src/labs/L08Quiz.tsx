@@ -20,8 +20,16 @@ const BANK: Q[] = [
   { topic: 'pipe', q: 'Flow in a circular pipe is laminar for Reynolds number below about…', o: ['2300', '100', '10 000', '1 000 000'], a: 0, why: '$Re=\\rho vD/\\mu$; critical value ≈ 2300.' },
   { topic: 'pipe', q: 'Friction factor in laminar pipe flow:', o: ['$f=64/Re$', '$f=0.316\\,Re^{-1/4}$', '$f$ = constant', '$f=Re/64$'], a: 0, why: 'From the Hagen–Poiseuille solution.' },
   { topic: 'pipe', q: 'Doubling the speed in fully rough turbulent flow multiplies the head loss by about…', o: ['4', '2', '8', '16'], a: 0, why: '$h_f=f\\frac LD\\frac{v^2}{2g}$ with $f$ nearly constant.' },
+  { topic: 'similarity', q: "Ship models are tested with the same <b>Froude number</b> as the prototype because…", o: ["wave resistance is gravity-controlled","Reynolds number is irrelevant to ships","water is the only usable fluid","Mach number must match"], a: 0, why: "Free-surface wave making depends on Fr; skin friction is corrected separately." },
+  { topic: 'similarity', q: "If a drag force depends on $\\rho,V,L,\\mu$ (5 variables, 3 dimensions), the number of Pi groups is…", o: ["2","3","5","8"], a: 0, why: "$n-j=5-3=2$." },
+  { topic: 'turbo', q: "In the Euler pump equation the ideal head is…", o: ["$u_2V_{\\theta2}/g$ (no inlet swirl)","$V_2^2/2g$","$p_2/\\rho g$","$\\omega r_2/g$"], a: 0, why: "Angular-momentum balance: $H=(u_2V_{\\theta2}-u_1V_{\\theta1})/g$." },
+  { topic: 'turbo', q: "Doubling a pump speed (affinity laws) multiplies the head by…", o: ["4","2","8","1"], a: 0, why: "$H\\propto N^2$, $Q\\propto N$, $P\\propto N^3$." },
+  { topic: 'pipe', q: "Two pipes in parallel have the same…", o: ["head loss","flow rate","velocity","diameter"], a: 0, why: "Both span the same two junctions; flows add." },
+  { topic: 'kinematics', q: "The stream function $\\psi$ satisfies automatically…", o: ["continuity (incompressible)","momentum","energy","irrotationality"], a: 0, why: "$u=\\psi_y$, $v=-\\psi_x$ give $\\nabla\\cdot\\vec V=0$." },
+  { topic: 'properties', q: "Capillary rise in a tube is proportional to…", o: ["$1/d$","$d$","$d^2$","independent of d"], a: 0, why: "$h=4\\sigma\\cos\\theta/(\\rho g d)$." },
+  { topic: 'statics', q: "The resultant hydrostatic force on a circular arc passes through…", o: ["the centre of the circle","the centroid of the arc","the free surface","the lowest point"], a: 0, why: "Pressure forces are normal to the arc, i.e. radial." },
 ]
-const TOPICS = [['properties', 'Fluid properties', '01'], ['statics', 'Statics & buoyancy', '02'], ['kinematics', 'Flow kinematics', '04'], ['bernoulli', 'Bernoulli & energy', '05'], ['momentum', 'Momentum', '06'], ['pipe', 'Pipe flow', '07']].map(([id, name, lesson]) => ({ id, name, lesson }))
+const TOPICS = [['properties', 'Fluid properties', '01'], ['statics', 'Statics & buoyancy', '02'], ['kinematics', 'Flow kinematics', '04'], ['bernoulli', 'Bernoulli & energy', '05'], ['momentum', 'Momentum', '06'], ['pipe', 'Pipe flow', '07'], ['similarity', 'Similarity', '14'], ['turbo', 'Turbomachinery', '17']].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L08Quiz() {
   return <><Quiz course="fluid-mechanics" bank={BANK} n={8} /><h3>Your mastery</h3><ProgressPanel course="fluid-mechanics" topics={TOPICS} /></>
 }

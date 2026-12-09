@@ -1,0 +1,20 @@
+
+<h2>1. Operating point</h2>
+<p>System head $H_s=H_{st}+KQ^2$ (static lift plus friction $\propto Q^2$). The pump delivers $H_p(Q)$. They intersect at the operating point; efficiency and power follow: $P=\dfrac{\rho gQH}{\eta}$.</p>
+<h2>2. Affinity laws</h2>
+$$ \frac{Q_2}{Q_1}=\frac{N_2}{N_1},\qquad \frac{H_2}{H_1}=\Big(\frac{N_2}{N_1}\Big)^2,\qquad \frac{P_2}{P_1}=\Big(\frac{N_2}{N_1}\Big)^3. $$
+<h2>3. Combinations</h2>
+<table><tr><th>arrangement</th><th>combined curve</th></tr>
+<tr><td>parallel (same head)</td><td>add flows at each $H$</td></tr>
+<tr><td>series (same flow)</td><td>add heads at each $Q$</td></tr></table>
+<p>Also: cavitation limits suction; the available NPSH must exceed the pump's required NPSH.</p>
+<h3>Try this</h3>
+<ol><li>One pump, speed ratio 1: note $Q_{op}$ and $H_{op}$. Lower speed to 0.8 and verify $Q$ falls by about 20% only if the system is all friction ($H_{st}=0$).</li>
+<li>Large $H_{st}$: a speed drop can make the pump unable to lift at all.</li>
+<li>Compare parallel vs series pumps for low-$K$ and high-$K$ systems.</li></ol>
+<details><summary>Check yourself · why does a second parallel pump not double the flow?</summary>The system curve rises with $Q$, so the intersection moves up the curve: both pumps then operate at a higher head and each delivers less than it would alone.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Affinity laws</summary><p>Geometric and dynamic similarity means $\dfrac{Q}{ND^3}$, $\dfrac{gH}{N^2D^2}$ and $\dfrac{P}{\rho N^3D^5}$ are constant for the same pump at different speeds. Fix $D$ and the scalings follow.</p></details>
+<details class="deriv"><summary>Derivation · Operating point of the quadratic model</summary><p>$H_0(1-Q^2/Q_{max}^2)=H_{st}+KQ^2\Rightarrow Q=\sqrt{\dfrac{H_0-H_{st}}{H_0/Q_{max}^2+K}}$ (speed ratio 1).</p></details>
