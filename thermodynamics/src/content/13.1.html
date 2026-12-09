@@ -1,0 +1,16 @@
+
+<h2>1. The coefficient</h2>
+$$ \mu_{JT}=\Big(\frac{\partial T}{\partial p}\Big)_h=\frac1{c_p}\Big[T\Big(\frac{\partial v}{\partial T}\Big)_p-v\Big]. $$
+<p>For an ideal gas $v=RT/p$ so $\mu_{JT}=0$: no change. For a real gas the sign depends on the state; $\mu_{JT}=0$ on the <b>inversion curve</b>.</p>
+<h2>2. van der Waals gas</h2>
+<p>With reduced variables $p_r=\dfrac{8T_r}{3v_r-1}-\dfrac3{v_r^2}$ the inversion locus is $T_r=\dfrac{27}4\Big(1-\dfrac1{3v_r}\Big)^2$. As $v_r\to\infty$ the maximum inversion temperature is $6.75\,T_c$ (experimental: about 5 $T_c$; N₂ 621 K, H₂ 205 K, He 40 K).</p>
+<h3>Try this</h3>
+<ol><li>Start at $T_r=2$, $p_r=4$ and throttle to $p_r=0.2$: the gas cools by a fraction of $T_c$.</li>
+<li>Move inlet to $T_r=6$: it moves outside the curve and the gas heats up.</li>
+<li>Lowering the outlet pressure while staying inside the inversion curve always cools.</li></ol>
+<details><summary>Check yourself · what makes a Linde liquefier work?</summary>Cool compressed air via throttling (inside the inversion curve), use the cold gas to pre-cool the incoming stream (counter-flow exchanger), repeat until liquid forms.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Joule–Thomson coefficient</summary><p>$dh=T\,ds+v\,dp$ and $ds=\dfrac{c_p}TdT-\Big(\dfrac{\partial v}{\partial T}\Big)_pdp$, so $dh=c_p\,dT+\Big[v-T\Big(\dfrac{\partial v}{\partial T}\Big)_p\Big]dp$. Setting $dh=0$ gives $\mu_{JT}$.</p></details>
+<details class="deriv"><summary>Derivation · Inversion curve of van der Waals</summary><p>$\mu_{JT}=0\Leftrightarrow T(\partial v/\partial T)_p=v$. For the vdW equation this condition (after eliminating $p$) reduces to $T=\dfrac{2a}{Rb}\Big(1-\dfrac bv\Big)^2$, which in reduced units is $6.75(1-1/3v_r)^2$; pair it with the vdW equation of state to get the curve in the $(p_r,T_r)$ plane.</p></details>

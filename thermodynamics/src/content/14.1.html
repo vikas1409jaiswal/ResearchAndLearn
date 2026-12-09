@@ -1,0 +1,16 @@
+
+<h2>1. Key quantities</h2>
+$$ \phi=\frac{p_v}{p_g(T)},\qquad \omega=\frac{m_v}{m_a}=0.622\frac{p_v}{p-p_v},\qquad h=1.006\,T+\omega(2501+1.86\,T)\ \text{kJ/kg dry air}. $$
+<p><b>Dew point</b> is $T_{sat}(p_v)$: the temperature at which cooling at constant $\omega$ first causes condensation. The <b>wet-bulb</b> temperature is measured with a wetted thermometer and is close to the adiabatic saturation temperature.</p>
+<h2>2. Cooling and dehumidifying</h2>
+<p>Steady flow through a coil: mass of water $\dot m_w=\dot m_a(\omega_1-\omega_2)$, and $\dot Q=\dot m_a[(h_1-h_2)-(\omega_1-\omega_2)h_f]$. If the coil temperature is above the dew point, no water condenses ($\omega$ stays constant).</p>
+<h3>Try this</h3>
+<ol><li>30 °C, 50 %: the dew point is about 18.5 °C.</li>
+<li>Set the coil to 25 °C (above the dew point): no condensate.</li>
+<li>Set it to 12 °C: air leaves saturated; the removed moisture appears as condensate and the coil also removes latent heat.</li></ol>
+<details><summary>Check yourself · why is the dew point lower than the wet-bulb?</summary>Wet-bulb includes evaporative cooling and heat transfer; the dew point only depends on $p_v$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Humidity ratio</summary><p>$m_v=p_vV/(R_vT)$, $m_a=p_aV/(R_aT)$, so $\omega=\dfrac{R_a}{R_v}\dfrac{p_v}{p_a}=0.622\dfrac{p_v}{p-p_v}$ since $R_a/R_v=18.02/28.97$.</p></details>
+<details class="deriv"><summary>Derivation · Adiabatic saturation</summary><p>Air passes over water in an insulated channel until saturated. Energy: $h_1+(\omega_2-\omega_1)h_f=h_2$. Solving for $T_2$ gives the adiabatic-saturation (wet-bulb) temperature.</p></details>

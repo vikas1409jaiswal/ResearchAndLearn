@@ -1,0 +1,16 @@
+
+<h2>1. Definitions</h2>
+$$ \eta_t=\frac{w_{actual}}{w_s}=\frac{h_1-h_2}{h_1-h_{2s}},\qquad \eta_c=\frac{w_s}{w_{actual}}=\frac{h_{2s}-h_1}{h_2-h_1},\qquad\eta_{nozzle}=\frac{V_2^2/2}{(V_2^2/2)_s}. $$
+<p>For an ideal gas with constant $c_p$: $T_{2s}=T_1\,(p_2/p_1)^{(\gamma-1)/\gamma}$ and $T_2=T_1\mp\eta_{(t)}(T_1-T_{2s})$.</p>
+<h2>2. Entropy generation</h2>
+<p>The actual exit state lies on the same isobar but to the right of 2s: $s_2-s_1=c_p\ln(T_2/T_{2s})>0$. For an adiabatic machine this equals $s_{gen}$.</p>
+<h3>Try this</h3>
+<ol><li>Turbine, $T_1=1000$ K, $r_p=6$: ideal $T_{2s}=599$ K; with $\eta=0.85$, $T_2=659$ K.</li>
+<li>Switch to compressor: raising the efficiency lowers both the work and the exit temperature.</li>
+<li>Set $\eta=1$: $s_{gen}=0$ and the red and green lines coincide.</li></ol>
+<details><summary>Check yourself · why is the compressor efficiency defined upside down?</summary>A compressor <em>uses</em> work, so the ideal is the smallest work; putting the ideal in the numerator keeps $\eta\le1$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Isentropic temperature relation</summary><p>Ideal gas, $ds=c_p\,dT/T-R\,dp/p=0$ gives $\ln(T_2/T_1)=(R/c_p)\ln(p_2/p_1)$, and $R/c_p=(\gamma-1)/\gamma$.</p></details>
+<details class="deriv"><summary>Derivation · Entropy production in a real machine</summary><p>Adiabatic, steady: $s_{gen}=s_2-s_1=c_p\ln(T_2/T_1)-R\ln(p_2/p_1)$. Since $s_{2s}=s_1$, subtract to get $s_2-s_{2s}=c_p\ln(T_2/T_{2s})$ at the same pressure.</p></details>

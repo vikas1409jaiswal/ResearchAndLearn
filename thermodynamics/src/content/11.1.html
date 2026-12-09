@@ -1,0 +1,21 @@
+
+<h2>1. Isentropic nozzle relations</h2>
+$$ \frac{T_0}{T}=1+\frac{\gamma-1}2M^2,\quad\frac{p_0}p=\Big(\frac{T_0}T\Big)^{\gamma/(\gamma-1)},\quad \frac A{A^*}=\frac1M\Big[\frac{2}{\gamma+1}\Big(1+\frac{\gamma-1}2M^2\Big)\Big]^{\frac{\gamma+1}{2(\gamma-1)}}. $$
+<p>$dA/A=(M^2-1)\,dV/V$: for $M<1$ a converging duct speeds the flow up; for $M>1$ a diverging duct does. The throat is the only place $M=1$ can occur.</p>
+<h2>2. Operating regimes</h2>
+<table><tr><th>back pressure $p_b/p_0$</th><th>flow</th></tr>
+<tr><td>$>p_a$ (first critical)</td><td>subsonic throughout, mass flow depends on $p_b$</td></tr>
+<tr><td>between $p_a$ and $p_c$</td><td>throat choked; normal shock in the diffuser</td></tr>
+<tr><td>$=p_c$</td><td>design: smooth supersonic exit</td></tr>
+<tr><td>$<p_c$</td><td>under-expanded; expansion waves outside the exit</td></tr></table>
+<p>Choked mass flow $\dot m_{max}=A^*p_0\sqrt{\dfrac{\gamma}{RT_0}}\Big(\dfrac2{\gamma+1}\Big)^{\frac{\gamma+1}{2(\gamma-1)}}$.</p>
+<h3>Try this</h3>
+<ol><li>Start with $p_b/p_0=1$ and lower it: the mass-flow ratio rises until it reaches 1 (choked).</li>
+<li>Lowering $p_b$ below $p_a$ no longer changes the mass flow.</li>
+<li>Increase the area ratio: the design pressure $p_c$ falls and the exit Mach number rises.</li></ol>
+<details><summary>Check yourself · critical pressure ratio for air?</summary>$p^*/p_0=(2/(\gamma+1))^{\gamma/(\gamma-1)}=0.528$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Area–velocity relation</summary><p>Mass conservation $\rho AV=$ const gives $\dfrac{d\rho}\rho+\dfrac{dA}A+\dfrac{dV}V=0$. Momentum (Euler) $dp=-\rho V\,dV$, and $dp=a^2d\rho$ gives $\dfrac{d\rho}\rho=-M^2\dfrac{dV}V$. Substituting: $\dfrac{dA}A=(M^2-1)\dfrac{dV}V$.</p></details>
+<details class="deriv"><summary>Derivation · Critical pressure ratio</summary><p>Set $M=1$ in $p_0/p=(1+\frac{\gamma-1}2M^2)^{\gamma/(\gamma-1)}$: $p^*/p_0=\big(\frac2{\gamma+1}\big)^{\gamma/(\gamma-1)}$.</p></details>

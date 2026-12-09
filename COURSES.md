@@ -9,7 +9,7 @@ One course per folder in this repo, each paired with one well-regarded English t
 | 3 | Basic Electrical Circuits (`basic-electrical-circuits/`) | IIT Madras | ✅ *Fundamentals of Electric Circuits* — Charles K. Alexander & Matthew N. O. Sadiku |
 | 4 | Digital Circuits and Systems (`digital-electronics/`) | IIT Madras | ✅ *Digital Design* — M. Morris Mano |
 | 5 | Control Engineering (`control-systems/`) | IIT Madras | ✅ *Modern Control Engineering* — Katsuhiko Ogata |
-| 6 | Basic Thermodynamics (`thermodynamics/`) | IIT KGP / IISc | *Fundamentals of Engineering Thermodynamics* — Moran & Shapiro |
+| 6 | Basic Thermodynamics (`thermodynamics/`) | IIT KGP / IISc | ✅ *Fundamentals of Engineering Thermodynamics* — Moran & Shapiro |
 | 7 | Strength of Materials (`strength-of-materials/`) | IIT KGP / IIT Madras | *Mechanics of Materials* — Ferdinand P. Beer & E. Russell Johnston Jr. |
 | 8 | Electrical Machines (`electrical-machines/`) | NPTEL | *Electric Machinery Fundamentals* — Stephen J. Chapman |
 | 9 | Analog Electronic Circuits (`analog-electronics/`) | NPTEL | *Microelectronic Circuits* — Adel S. Sedra & Kenneth C. Smith |

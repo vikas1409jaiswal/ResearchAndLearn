@@ -1,0 +1,18 @@
+
+<h2>1. Governing equations</h2>
+$$ \frac{dm_{cv}}{dt}=\sum\dot m_i-\sum\dot m_e,\qquad \frac{dU_{cv}}{dt}=\dot Q-\dot W+\sum\dot m_i\Big(h_i+\tfrac{V_i^2}{2}+gz_i\Big)-\sum\dot m_e(\cdots) $$
+<p>With one inlet, no outlet, no heat and no work, integrating gives the <b>uniform-state</b> result $m_2u_2-m_1u_1=(m_2-m_1)h_{in}$.</p>
+<h2>2. Ideal-gas, rigid tank</h2>
+<p>With $m=pV/RT$, $u=c_vT$, $h=c_pT_{in}$:</p>
+$$ T_2=\frac{p_2}{\dfrac{p_1}{T_1}+\dfrac{c_v}{c_pT_{in}}(p_2-p_1)} $$
+<p>For an initially empty tank $p_1=0$: $T_2=\dfrac{c_p}{c_v}T_{in}=\gamma T_{in}$ — the gas is hotter than the supply.</p>
+<h3>Try this</h3>
+<ol><li>Set $p_1=0.001$ MPa: $T_2\approx1.4\times300=420$ K regardless of $p_2$.</li>
+<li>Raise $p_1$: the final temperature approaches $T_{in}$ as the tank is already mostly full.</li>
+<li>Watch the "after cooling" pressure: gas cooled back to $T_0$ ends below $p_2$.</li></ol>
+<details><summary>Check yourself · where does the extra energy come from?</summary>Flow work: each kg pushed in carries $h=u+pv$; the $pv$ part is work done on the gas already in the tank and is converted to internal energy.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Uniform-state energy balance</summary><p>Mass: $m_2-m_1=m_{in}$. Energy: $\Delta U=m_{in}h_{in}$ (adiabatic, no work). So $m_2u_2=m_1u_1+(m_2-m_1)h_{in}$.</p></details>
+<details class="deriv"><summary>Derivation · Solving for T2</summary><p>Replace $m=pV/RT$: $\dfrac{p_2V}{RT_2}c_vT_2=\dfrac{p_1V}{RT_1}c_vT_1+\Big(\dfrac{p_2V}{RT_2}-\dfrac{p_1V}{RT_1}\Big)c_pT_{in}$. The $c_v$ terms give $c_v(p_2-p_1)V/R$. Solve for $p_2/T_2$ to get the formula above.</p></details>

@@ -1,0 +1,18 @@
+
+<h2>1. Stations and processes</h2>
+<ul><li>0→2 inlet: ram compression, $T_{02}=T_0(1+\frac{\gamma-1}2M_0^2)$.</li>
+<li>2→3 compressor: $T_{03}=T_{02}r_c^{(\gamma-1)/\gamma}$.</li>
+<li>3→4 combustor at constant pressure to $T_4$.</li>
+<li>4→5 turbine: only drives the compressor, $T_{05}=T_4-(T_{03}-T_{02})$.</li>
+<li>5→e nozzle expands to ambient $p_0$.</li></ul>
+$$ V_e=\sqrt{2c_pT_{05}\Big[1-\Big(\frac{p_0}{p_{05}}\Big)^{(\gamma-1)/\gamma}\Big]},\quad \frac F{\dot m}=V_e-V_0,\quad \eta_p=\frac{2V_0}{V_e+V_0},\quad \text{TSFC}=\frac{\dot m_f}{F}. $$
+<h3>Try this</h3>
+<ol><li>At $M_0=0$ (static) all thrust comes from $V_e$.</li>
+<li>Increase $T_4$: thrust rises but fuel economy gets worse.</li>
+<li>Raise $r_c$: TSFC falls, but net thrust per kg peaks near a moderate value and then falls as less energy is left for the nozzle.</li></ol>
+<details><summary>Check yourself · why does a turbofan save fuel?</summary>A large bypass mass flow is accelerated slightly: same thrust with lower $V_e$ gives higher $\eta_p$.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Thrust and propulsive efficiency</summary><p>Momentum balance: $F=\dot m(V_e-V_0)$ (fuel mass neglected, nozzle fully expanded). Useful power $FV_0$; kinetic-energy gain rate $\tfrac12\dot m(V_e^2-V_0^2)$. Ratio: $\eta_p=\dfrac{(V_e-V_0)V_0}{\tfrac12(V_e^2-V_0^2)}=\dfrac{2V_0}{V_e+V_0}$.</p></details>
+<details class="deriv"><summary>Derivation · Turbine work balance</summary><p>Turbine output equals compressor input: $c_p(T_4-T_{05})=c_p(T_{03}-T_{02})$, so $T_{05}=T_4-(T_{03}-T_{02})$. The pressure ratio across the turbine follows from the isentropic relation.</p></details>

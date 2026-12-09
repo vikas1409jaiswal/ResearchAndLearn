@@ -1,0 +1,17 @@
+
+<h2>1. Composition and laws</h2>
+<p>Mole fraction $y_i=n_i/n$; mass fraction $mf_i=m_i/m$. Dalton's law: $p=\sum p_i$ with $p_i=y_ip$. Amagat's law: partial volumes add, $V_i=y_iV$. Both are exact for ideal gases.</p>
+$$ M=\sum y_iM_i,\qquad R_m=\frac{R_u}{M},\qquad c_{p}=\sum mf_ic_{p,i},\qquad \bar c_p=\sum y_i\bar c_{p,i}. $$
+<h2>2. Mixing</h2>
+<p>Mixing different gases at constant $T$ and total $p$ conserves $H$ and $U$ for ideal gases but generates entropy:</p>
+$$ \Delta S_{mix}=-R_u\sum y_i\ln y_i\quad\text{(per mole)}. $$
+<h3>Try this</h3>
+<ol><li>O₂/N₂ at $y=0.21$ gives $M=28.9$ kg/kmol, the molar mass of air.</li>
+<li>Move $y$ to 0.5: $\Delta S_{mix}$ reaches its maximum $R\ln2=5.76$ J/mol·K.</li>
+<li>Pick H₂ with N₂: the mass fractions differ strongly from the mole fractions.</li></ol>
+<details><summary>Check yourself · does mixing two samples of the same gas generate entropy?</summary>No. The formula assumes the gases are distinguishable; removing a partition between identical gases changes nothing (Gibbs paradox).</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Mixing entropy</summary><p>Each gas expands from $p$ to $p_i=y_ip$ at constant $T$: $\Delta s_i=-R\ln(p_i/p)=-R\ln y_i$ per mole. Weighted by $y_i$: $\Delta S_{mix}=-R\sum y_i\ln y_i$.</p></details>
+<details class="deriv"><summary>Derivation · Mixture gas constant</summary><p>$pV=nR_uT=\sum n_iR_uT$ so a mixture acts like one gas with $M=m/n=\sum y_iM_i$ and $R_m=R_u/M$.</p></details>

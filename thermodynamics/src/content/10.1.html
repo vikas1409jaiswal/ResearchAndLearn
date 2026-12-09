@@ -1,0 +1,17 @@
+
+<h2>1. The heating curve</h2>
+<p>At fixed pressure the state moves through three regions: <b>compressed (sub-cooled) liquid</b>, <b>saturated mixture</b> (liquid + vapour at $T_{sat}(p)$) and <b>superheated vapour</b>. Inside the dome $T$ and $p$ are <em>not independent</em>; you need a second property, usually the quality</p>
+$$ x=\frac{m_g}{m_f+m_g},\qquad v=v_f+x\,v_{fg},\quad h=h_f+x\,h_{fg},\quad s=s_f+x\,s_{fg}. $$
+<p>$x$ is defined only inside the dome. For a given $h$: $x=(h-h_f)/h_{fg}$.</p>
+<h2>2. Why the plateau shrinks with pressure</h2>
+<p>$h_{fg}$ falls as $p$ rises and is zero at the critical point (22.06 MPa, 374 °C for water). Above it there is no distinct liquid or vapour.</p>
+<h3>Try this</h3>
+<ol><li>At 0.1 MPa slide $h$: the plateau lies at about 100 °C and is wide ($h_{fg}\approx2258$ kJ/kg).</li>
+<li>Raise the pressure to 10 MPa: $T_{sat}\approx311$ °C, and the plateau is much narrower.</li>
+<li>Stay inside the dome and watch $x$ and $v$ move together: nearly all the volume is the vapour.</li></ol>
+<details><summary>Check yourself · why is $v\approx x\,v_g$ at low quality?</summary>$v_f\approx0.001$ m³/kg while $v_g$ at 0.1 MPa is about 1.7 m³/kg: the liquid volume is negligible.</details>
+<h2>Derivations</h2>
+<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+
+<details class="deriv"><summary>Derivation · Mixture property relation</summary><p>Extensive volume: $V=V_f+V_g=m_fv_f+m_gv_g$. Divide by $m$: $v=(1-x)v_f+xv_g=v_f+x(v_g-v_f)=v_f+xv_{fg}$. The same argument holds for $u,h,s$.</p></details>
+<details class="deriv"><summary>Derivation · Clapeyron: why Tsat rises with p</summary><p>From the Maxwell relation $(\partial p/\partial T)_v=(\partial s/\partial v)_T$, the saturation curve obeys $\dfrac{dp}{dT}=\dfrac{s_{fg}}{v_{fg}}=\dfrac{h_{fg}}{T\,v_{fg}}$, which is positive: higher pressure needs higher temperature to boil.</p></details>
