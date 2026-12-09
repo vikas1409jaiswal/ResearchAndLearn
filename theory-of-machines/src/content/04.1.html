@@ -1,0 +1,9 @@
+
+<h2>Key ideas</h2><ul>
+<li>$m\ddot x+c\dot x+kx=F(t)$. Natural frequency $\omega_n=\sqrt{k/m}$, damping ratio $\zeta=\dfrac{c}{2\sqrt{km}}$.</li>
+<li>Underdamped ($\zeta<1$): $x=Xe^{-\zeta\omega_nt}\cos(\omega_dt-\phi)$ with $\omega_d=\omega_n\sqrt{1-\zeta^2}$. Logarithmic decrement $\delta=\dfrac{2\pi\zeta}{\sqrt{1-\zeta^2}}$.</li>
+<li>Forced: $\dfrac{X}{\delta_{st}}=\dfrac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$ with $r=\omega/\omega_n$. Peak near $r=1$, equal to $1/2\zeta$ at resonance.</li>
+<li>Isolation needs $r>\sqrt2$: below that, a mount amplifies the force it should reduce.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Free response</summary><p>Try $x=e^{st}$: $ms^2+cs+k=0\Rightarrow s=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}$. For $\zeta<1$ the roots are complex, giving a decaying sinusoid at $\omega_d$. For $\zeta=1$ a repeated root gives $(A+Bt)e^{-\omega_nt}$; for $\zeta>1$ two real decaying exponentials.</p></details>
+<details class="deriv"><summary>Derivation · Magnification factor</summary><p>Steady state for $F=F_0\cos\omega t$: $x=X\cos(\omega t-\phi)$. Substituting, $X\sqrt{(k-m\omega^2)^2+(c\omega)^2}=F_0$, so $\dfrac{X}{F_0/k}=\dfrac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$.</p></details>
+<h2>Try this</h2><ul><li>Set $c=0$: the response never decays. Raise $c$ to $c_c=2\sqrt{km}$ and watch the oscillation vanish.</li><li>Drag $r$ to 1 for light vs heavy damping; read the peak.</li></ul>

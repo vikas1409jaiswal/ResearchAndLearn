@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>$q=\varepsilon\,C_{min}(T_{h,i}-T_{c,i})$, $C=\dot m c_p$.</li>
+<li>$NTU=\dfrac{UA}{C_{min}}$, $C_r=\dfrac{C_{min}}{C_{max}}$.</li>
+<li>Parallel: $\varepsilon=\dfrac{1-e^{-NTU(1+C_r)}}{1+C_r}$. Counter: $\varepsilon=\dfrac{1-e^{-NTU(1-C_r)}}{1-C_re^{-NTU(1-C_r)}}$ ($=\tfrac{NTU}{1+NTU}$ if $C_r=1$).</li>
+<li>Same duty with LMTD: $q=UA\,\Delta T_{lm}$, $\Delta T_{lm}=\dfrac{\Delta T_1-\Delta T_2}{\ln(\Delta T_1/\Delta T_2)}$.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Parallel-flow effectiveness</summary><p>With $\Delta=T_h-T_c$: $dT_h=-dq/C_h$, $dT_c=+dq/C_c$ so $d\Delta=-dq\,(1/C_h+1/C_c)$ and $dq=U\Delta\,dA$. Integrating, $\ln(\Delta_{out}/\Delta_{in})=-UA(1/C_h+1/C_c)$. With $C_h=C_{min}$ this is $-NTU(1+C_r)$; rearranging for $\varepsilon=(T_{h,i}-T_{h,o})/(T_{h,i}-T_{c,i})$ gives the formula above.</p></details>
+<h2>Try this</h2><ul><li>At $C_r=1$ compare the two flow arrangements at NTU = 2.</li><li>Find the NTU needed for $\varepsilon=0.8$ in each type.</li></ul>

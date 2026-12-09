@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>Taylor: $VT^n=C$; $n\approx0.1$–$0.15$ (HSS), $0.2$–$0.4$ (carbide), $0.4$–$0.6$ (ceramic).</li>
+<li>Machining time per piece $T_m=\dfrac{\pi DL}{1000fV}$ (turning).</li>
+<li>Cost per piece $=C_mT_h+C_mT_m+\dfrac{T_m}{T}(C_mT_c+C_t)$.</li>
+<li>Min cost: $T_{opt}=\left(\dfrac1n-1\right)\left(T_c+\dfrac{C_t}{C_m}\right)$. Max production: $T_{opt}=\left(\dfrac1n-1\right)T_c$.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Optimum tool life for minimum cost</summary><p>With $T_m\propto1/V$ and $T=(C/V)^{1/n}$: cost $=a+\dfrac{k}{V}+\dfrac{k}{V}\dfrac{V^{1/n}}{C^{1/n}}(C_mT_c+C_t)$. Differentiating and setting to zero: $-\dfrac{k}{V^2}+\dfrac{k(\tfrac1n-1)V^{1/n-2}}{C^{1/n}}(C_mT_c+C_t)=0\Rightarrow T=\left(\tfrac1n-1\right)\left(T_c+\tfrac{C_t}{C_m}\right)$.</p></details>
+<h2>Try this</h2><ul><li>Make tools very cheap ($C_t\to20$): the cost and production speeds converge.</li><li>Increase $n$ to 0.4 and see why carbide tolerates higher speeds.</li></ul>

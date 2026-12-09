@@ -14,9 +14,15 @@ Interactive B.Tech notes with playgrounds, worked derivations (collapsed by defa
 | `electrical-machines/` | Electrical Machines | transformer, DC motor, induction motor |
 | `analog-electronics/` | Analog Electronic Circuits | rectifier + filter, BJT bias/gain, frequency response |
 | `signals-and-systems/` | Signals and Systems | Fourier synthesis, convolution, sampling/aliasing |
+| `engineering-mechanics/` | Engineering Mechanics (IIT Madras) | Lami equilibrium, friction/repose, projectile, beam SFD/BMD |
+| `heat-transfer/` | Heat and Mass Transfer (IIT KGP) | composite wall, fins, transient/Biot, heat exchanger ε–NTU |
+| `theory-of-machines/` | Kinematics of Machines & Vibrations | slider-crank, four-bar/Grashof, epicyclic gears, SDOF vibration |
+| `machine-design/` | Design of Machine Elements (IIT KGP) | fatigue/Goodman, helical springs, shaft design |
+| `manufacturing-processes/` | Manufacturing Processes | Merchant cutting, Taylor tool life/economics, casting solidification |
+| `ic-engines-refrigeration/` | IC Engines, Refrigeration & AC | engine performance/Willans, air refrigeration, psychrometrics |
 | `shared/` | shared kit: lab shell (3D + 2D), sliders with hover definitions, quiz/progress, drawing helpers | — |
 
-Planned next: thermodynamics, heat transfer, control systems, analog electronics, electrical machines, signals & systems, engineering mechanics, strength of materials, theory of machines, machine design, power systems.
+Planned next: power systems, power electronics, electromagnetics, communication systems, microprocessors (and more labs per course).
 (`robotics-docs/` is the older static-HTML version of the robotics notes.)
 
 ## Run

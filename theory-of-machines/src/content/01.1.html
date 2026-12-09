@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>Crank radius $r$, rod length $l$, $n=l/r$. Piston position $x=r\cos\theta+\sqrt{l^2-r^2\sin^2\theta}$ from the crank axis.</li>
+<li>Stroke $=2r$. Approximately $x\approx l+r-r\left(1-\cos\theta+\dfrac{\sin^2\theta}{2n}\right)$.</li>
+<li>Velocity $v\approx-r\omega\left(\sin\theta+\dfrac{\sin2\theta}{2n}\right)$, acceleration $a\approx-r\omega^2\left(\cos\theta+\dfrac{\cos2\theta}{n}\right)$.</li>
+<li>At TDC $a_{max}=r\omega^2(1+1/n)$, at BDC $r\omega^2(1-1/n)$. Inertia force $=ma$ grows with $\omega^2$.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Piston acceleration</summary><p>Rod angle $\varphi$ satisfies $l\sin\varphi=r\sin\theta$, so $\sin\varphi=\sin\theta/n$ and $\cos\varphi=\sqrt{1-\sin^2\theta/n^2}\approx1-\dfrac{\sin^2\theta}{2n^2}$. Then $x=r\cos\theta+l\cos\varphi\approx r\cos\theta+l-\dfrac{r\sin^2\theta}{2n}$. Using $\sin^2\theta=(1-\cos2\theta)/2$, $x\approx \text{const}+r\cos\theta+\dfrac{r\cos2\theta}{4n}$. Differentiating twice with $\dot\theta=\omega$: $a=-r\omega^2\left(\cos\theta+\dfrac{\cos2\theta}{n}\right)$.</p></details>
+<h2>Try this</h2><ul><li>Pause at $0^\circ$ and $180^\circ$ and compare the accelerations.</li><li>Make $l=0.1$, $r=0.08$ (n≈1.25): how distorted is the piston curve?</li></ul>

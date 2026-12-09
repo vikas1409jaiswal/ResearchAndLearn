@@ -1,0 +1,8 @@
+
+<h2>Key ideas</h2><ul>
+<li>A stress cycle has mean $\sigma_m=\tfrac{\sigma_{max}+\sigma_{min}}2$ and amplitude $\sigma_a=\tfrac{\sigma_{max}-\sigma_{min}}2$.</li>
+<li>Endurance limit $S_e$ (steels): about $0.5S_{ut}$ for polished specimens, then reduced by surface, size, load and reliability factors.</li>
+<li>Goodman: $\dfrac{\sigma_a}{S_e}+\dfrac{\sigma_m}{S_{ut}}=\dfrac1n$. Gerber: $\dfrac{n\sigma_a}{S_e}+\Big(\dfrac{n\sigma_m}{S_{ut}}\Big)^2=1$. Soderberg uses $S_y$ instead of $S_{ut}$.</li>
+<li>Notches raise local stress by $K_t$; fatigue uses $K_f=1+q(K_t-1)$ with notch sensitivity $q\le1$.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Goodman line</summary><p>The line joins $(\sigma_m,\sigma_a)=(0,S_e)$ (pure alternating) to $(S_{ut},0)$ (pure static): $\dfrac{\sigma_a}{S_e}+\dfrac{\sigma_m}{S_{ut}}=1$ at failure. Scaling both stresses by the safety factor $n$ and setting the point on the line: $\dfrac{n\sigma_a}{S_e}+\dfrac{n\sigma_m}{S_{ut}}=1\Rightarrow n=\Big(\dfrac{\sigma_a}{S_e}+\dfrac{\sigma_m}{S_{ut}}\Big)^{-1}$.</p></details>
+<h2>Try this</h2><ul><li>Set $\sigma_m=0$: $n=S_e/\sigma_a$. Check it.</li><li>Fix $\sigma_a=100$ and raise $\sigma_m$. At what mean stress does Goodman say failure?</li></ul>

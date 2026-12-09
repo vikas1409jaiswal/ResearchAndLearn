@@ -1,0 +1,9 @@
+
+<h2>Key ideas</h2><ul>
+<li>Fin equation: $\dfrac{d^2\theta}{dx^2}=m^2\theta$ with $\theta=T-T_\infty$ and $m=\sqrt{\dfrac{hP}{kA_c}}$.</li>
+<li>Insulated tip: $\dfrac{\theta}{\theta_b}=\dfrac{\cosh m(L-x)}{\cosh mL}$, $q_f=\sqrt{hPkA_c}\,\theta_b\tanh mL$.</li>
+<li>Efficiency $\eta_f=\dfrac{\tanh mL}{mL}$: it falls as $mL$ grows. Beyond $mL\approx3$ a longer fin adds almost nothing.</li>
+<li>Fins pay off when $h$ is low (air, gases), not for boiling water.</li></ul>
+<h2>Derivations</h2><details class="deriv"><summary>Derivation · Fin equation</summary><p>Energy balance on a slice $dx$: conduction in minus conduction out equals convection from the side: $kA_c\,\theta''\,dx=hP\,\theta\,dx$, so $\theta''=m^2\theta$ with $m^2=hP/(kA_c)$.</p></details>
+<details class="deriv"><summary>Derivation · Insulated-tip solution</summary><p>General solution $\theta=C_1\cosh m(L-x)+C_2\sinh m(L-x)$. Tip: $\theta'(L)=0\Rightarrow C_2=0$. Base: $\theta(0)=\theta_b\Rightarrow C_1=\theta_b/\cosh mL$. Heat entering the base $q=-kA_c\theta'(0)=kA_cm\theta_b\tanh mL=\sqrt{hPkA_c}\,\theta_b\tanh mL$.</p></details>
+<h2>Try this</h2><ul><li>Steel vs copper at the same size: compare efficiency and tip temperature.</li><li>Increase $L$ from 5 to 20 cm in aluminium. How much did $q_f$ really rise?</li></ul>

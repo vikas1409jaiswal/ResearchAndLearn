@@ -15,7 +15,10 @@
     "signals-and-systems",
     "engineering-mechanics",
     "heat-transfer",
-    "theory-of-machines"
+    "theory-of-machines",
+    "machine-design",
+    "manufacturing-processes",
+    "ic-engines-refrigeration"
   ],
   "scripts": {
     "build:all": "node tools/build-all.cjs",
