@@ -2,32 +2,39 @@ import { lazy, type Group } from '@shared/CourseApp'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
   {
-    name: 'A · Static fields',
-    pages: [{ id: '01', title: '01 · Point charges', sub: 'field, potential, dipole' }],
-  },
-  {
-    name: 'B · Waves',
+    name: 'A · Electrostatics',
     pages: [
-      { id: '02', title: '02 · Transmission line', sub: 'reflection, VSWR' },
-      { id: '03', title: '03 · Skin effect', sub: 'wave in a conductor' },
+      { id: '01', title: 'Point charges', sub: 'field, potential, dipole' },
+      { id: '05', title: 'Gauss’s law', sub: 'charged sphere' },
+      { id: '06', title: 'Layered dielectrics', sub: 'capacitance, boundary' },
+      { id: '07', title: 'Laplace’s equation', sub: 'relaxation on a grid' },
     ],
   },
   {
-    name: 'C · Textbook extras (Hayt & Buck)',
+    name: 'B · Magnetostatics and induction',
     pages: [
-      { id: '05', title: '05 · Gauss’s law', sub: 'charged sphere' },
-      { id: '06', title: '06 · Layered dielectrics', sub: 'capacitance, boundary' },
-      { id: '07', title: '07 · Laplace’s equation', sub: 'relaxation on a grid' },
-      { id: '08', title: '08 · Biot–Savart', sub: 'loop, Helmholtz pair' },
-      { id: '09', title: '09 · Magnetic circuit', sub: 'air gap' },
-      { id: '10', title: '10 · Faraday’s law', sub: 'rotating coil' },
-      { id: '11', title: '11 · Plane waves', sub: 'lossy media' },
-      { id: '12', title: '12 · Reflection', sub: 'Fresnel, Brewster' },
-      { id: '13', title: '13 · Waveguide', sub: 'cutoff, velocities' },
-      { id: '14', title: '14 · Antennas', sub: 'dipole, Friis' },
+      { id: '08', title: 'Biot–Savart', sub: 'loop, Helmholtz pair' },
+      { id: '09', title: 'Magnetic circuit', sub: 'air gap' },
+      { id: '10', title: 'Faraday’s law', sub: 'rotating coil' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '27 questions · progress' }] },
+  {
+    name: 'C · Waves',
+    pages: [
+      { id: '11', title: 'Plane waves', sub: 'lossy media' },
+      { id: '03', title: 'Skin effect', sub: 'wave in a conductor' },
+      { id: '12', title: 'Reflection', sub: 'Fresnel, Brewster' },
+    ],
+  },
+  {
+    name: 'D · Guided waves and radiation',
+    pages: [
+      { id: '02', title: 'Transmission line', sub: 'reflection, VSWR' },
+      { id: '13', title: 'Waveguide', sub: 'cutoff, velocities' },
+      { id: '14', title: 'Antennas', sub: 'dipole, Friis' },
+    ],
+  },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '27 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'electromagnetics',

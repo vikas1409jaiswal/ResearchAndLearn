@@ -217,11 +217,11 @@ const BANK: Q[] = [
 ]
 const TOPICS = [
   ['field', 'Static fields', '01'],
-  ['tline', 'Transmission lines', '02'],
-  ['skin', 'Skin effect', '03'],
   ['stat', 'Static fields', '05'],
   ['mag', 'Magnetic fields', '08'],
   ['wave', 'Waves', '11'],
+  ['skin', 'Skin effect', '03'],
+  ['tline', 'Transmission lines', '02'],
   ['guide', 'Guides & antennas', '13'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() {

@@ -25,6 +25,8 @@ export interface Preset {
   rows: JointRow[]
   q0: number[] // slider units
   desc: string
+  /** Id of the page that treats this arm */
+  lesson?: string
 }
 export type PresetKey =
   'planar2R' | 'cartesian' | 'cylindrical' | 'spherical' | 'scara' | 'articulated' | 'arm6'
@@ -36,7 +38,8 @@ export const PRESETS: Record<PresetKey, Preset> = {
     cfg: 'RR',
     rows: [R(0, 1.6, 0), R(0, 1.2, 0)],
     q0: [40, 60],
-    desc: 'Two parallel revolute joints — the textbook example of lesson 10.',
+    desc: 'Two parallel revolute joints — the textbook example.',
+    lesson: '10',
   },
   cartesian: {
     title: 'Cartesian (PPP / gantry)',

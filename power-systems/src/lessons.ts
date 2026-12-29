@@ -2,33 +2,33 @@ import { lazy, type Group } from '@shared/CourseApp'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
   {
-    name: 'A · Transmission',
+    name: 'A · Components',
     pages: [
-      { id: '01', title: '01 · Transmission line', sub: 'ABCD, regulation, Ferranti' },
-      { id: '03', title: '03 · Power-factor correction', sub: 'power triangle, capacitors' },
+      { id: '06', title: 'Per-unit system', sub: 'change of base' },
+      { id: '12', title: 'Transformer', sub: 'efficiency, regulation' },
+      { id: '01', title: 'Transmission line', sub: 'ABCD, regulation, Ferranti' },
+      { id: '13', title: 'SIL & compensation', sub: 'power transfer limit' },
+      { id: '03', title: 'Power-factor correction', sub: 'power triangle, capacitors' },
     ],
   },
   {
-    name: 'B · Stability',
+    name: 'B · Steady-state operation',
     pages: [
-      { id: '02', title: '02 · Transient stability', sub: 'swing equation, equal area' },
-      { id: '05', title: '05 · Short-circuit faults', sub: 'fault level, per-unit' },
+      { id: '09', title: 'PV curve', sub: 'voltage collapse' },
+      { id: '10', title: 'Economic dispatch', sub: 'equal incremental cost' },
+      { id: '11', title: 'Load–frequency control', sub: 'droop, inertia' },
     ],
   },
   {
-    name: 'C · Textbook extras (Glover et al.)',
+    name: 'C · Faults and stability',
     pages: [
-      { id: '06', title: '06 · Per-unit system', sub: 'change of base' },
-      { id: '07', title: '07 · Symmetrical components', sub: 'Fortescue' },
-      { id: '08', title: '08 · Unsymmetrical faults', sub: 'sequence networks' },
-      { id: '09', title: '09 · PV curve', sub: 'voltage collapse' },
-      { id: '10', title: '10 · Economic dispatch', sub: 'equal incremental cost' },
-      { id: '11', title: '11 · Load–frequency control', sub: 'droop, inertia' },
-      { id: '12', title: '12 · Transformer', sub: 'efficiency, regulation' },
-      { id: '13', title: '13 · SIL & compensation', sub: 'power transfer limit' },
+      { id: '05', title: 'Short-circuit faults', sub: 'fault level, per-unit' },
+      { id: '07', title: 'Symmetrical components', sub: 'Fortescue' },
+      { id: '08', title: 'Unsymmetrical faults', sub: 'sequence networks' },
+      { id: '02', title: 'Transient stability', sub: 'swing equation, equal area' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '26 questions · progress' }] },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '26 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'power-systems',

@@ -209,10 +209,10 @@ const BANK: Q[] = [
   },
 ]
 const TOPICS = [
-  ['fatigue', 'Fatigue', '01'],
-  ['spring', 'Springs', '02'],
-  ['shaft', 'Shafts', '03'],
   ['fail', 'Failure & concentration', '06'],
+  ['fatigue', 'Fatigue', '01'],
+  ['shaft', 'Shafts', '03'],
+  ['spring', 'Springs', '02'],
   ['elem', 'Bearings, gears, welds', '08'],
   ['trans', 'Clutches, belts, columns', '11'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))

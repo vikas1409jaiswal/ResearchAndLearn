@@ -227,11 +227,11 @@ const BANK: Q[] = [
 ]
 const TOPICS = [
   ['am', 'AM', '01'],
-  ['fm', 'FM', '02'],
-  ['dig', 'Digital modulation', '03'],
-  ['samp', 'Sampling & PCM', '05'],
   ['analog', 'Analogue noise', '07'],
+  ['fm', 'FM', '02'],
+  ['samp', 'Sampling & PCM', '05'],
   ['pulse', 'Pulses & capacity', '09'],
+  ['dig', 'Digital modulation', '03'],
   ['code', 'Coding & spreading', '12'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() {

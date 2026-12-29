@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Btn, Note, Slider } from '@shared/components/Controls'
 import { Lab } from '@shared/components/Lab'
+import { LessonLink } from '@shared/components/LessonLink'
 import { Arm, Path, Pt } from '../components/three'
 import { R2D, fkChain, num, pos, qFromUI, type Vec3 } from '../lib/math'
 import { ik3R } from '../lib/ik'
@@ -93,8 +94,9 @@ export default function L18IkChallenge() {
           <Btn onClick={show}>Show solution</Btn>
           <Btn onClick={next}>New target</Btn>
           <Note>
-            Think first: θ₁ points the arm at the target's direction, then θ₂ and θ₃ decide reach and height
-            (lesson 12).
+            Think first: θ₁ points the arm at the target's direction, then θ₂ and θ₃ decide reach and height (
+            <LessonLink id="12" />
+            ).
           </Note>
         </>
       }

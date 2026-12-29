@@ -3,8 +3,6 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import { join } from 'node:path'
 import { mock, test } from 'node:test'
-import { runInNewContext } from 'node:vm'
-import { parseSync } from 'vite'
 import tools from '../../tools/catalogue.cjs'
 import {
   type Catalogue,
@@ -15,6 +13,7 @@ import {
   problems,
 } from '../support/catalogue.ts'
 import { list, read } from '../support/courses.ts'
+import { groupsIn } from '../support/groups.ts'
 import { inTempRepo, runNode } from '../support/run.ts'
 
 const branches = ['Mechanical', 'Electrical', 'Electronics', 'Computer Science']
@@ -298,18 +297,13 @@ test('the home page has the live courses of each branch: at least 12, 10, 8 and 
 /** Number of lessons of a course, from its page list as JavaScript sees it. */
 function lessonsOf(course: string): number {
   const code = read(`${course}/src/lessons.ts`)
-  const { program } = parseSync('lessons.ts', code)
-  const init = program.body
-    .flatMap((node) => (node.type === 'ExportNamedDeclaration' ? [node.declaration] : []))
-    .flatMap((node) => (node?.type === 'VariableDeclaration' ? node.declarations : []))
-    .find(({ id }) => id.type === 'Identifier' && id.name === 'groups')?.init
-  assert.ok(init, `${course}: no groups`)
-  const groups: { pages: { id: string }[] }[] = runInNewContext(`(${code.slice(init.start, init.end)})`)
   // The quiz is the page whose lab is a quiz; a course that is being built has none yet
   const quiz = [...code.matchAll(/'(\w+)': lazy\(\(\) => import\('\.\/labs\/\w*Quiz'\)\)/g)].map((m) => m[1])
   assert.ok(quiz.length <= 1, `${course}: ${quiz.length} quizzes`)
   const others = ['home', 'progress', ...quiz]
-  return groups.flatMap((group) => group.pages).filter((page) => !others.includes(page.id)).length
+  return groupsIn(code)
+    .flatMap((group) => group.pages)
+    .filter((page) => !others.includes(page.id)).length
 }
 
 test('the count on a card is the number of lessons', () => {

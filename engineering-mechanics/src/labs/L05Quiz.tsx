@@ -96,12 +96,12 @@ const BANK: Q[] = [
   },
 ]
 const TOPICS = [
-  ['statics', 'Equilibrium', '01'],
-  ['friction', 'Friction', '02'],
-  ['kin', 'Kinematics', '03'],
-  ['beam', 'Beams', '04'],
   ['resultant', 'Force systems', '07'],
+  ['statics', 'Equilibrium', '01'],
+  ['beam', 'Beams', '04'],
+  ['friction', 'Friction', '02'],
   ['centroid', 'Centroids & inertia', '08'],
+  ['kin', 'Kinematics', '03'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L05Quiz() {
   return (

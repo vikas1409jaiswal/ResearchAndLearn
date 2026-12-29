@@ -2,32 +2,39 @@ import { lazy, type Group } from '@shared/CourseApp'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
   {
-    name: 'A · Mechanisms',
+    name: 'A · Kinematics',
     pages: [
-      { id: '01', title: '01 · Slider-crank', sub: 'piston kinematics' },
-      { id: '02', title: '02 · Four-bar linkage', sub: 'Grashof, coupler curve' },
-      { id: '03', title: '03 · Epicyclic gear trains', sub: 'planetary speed ratios' },
-      { id: '06', title: '06 · Cam and follower', sub: 'SHM profile, acceleration' },
+      { id: '02', title: 'Four-bar linkage', sub: 'Grashof, coupler curve' },
+      { id: '01', title: 'Slider-crank', sub: 'piston kinematics' },
+      { id: '08', title: 'Four-bar velocity', sub: 'ω ratio, transmission angle' },
     ],
   },
   {
-    name: 'B · Vibration',
-    pages: [{ id: '04', title: '04 · Single-DOF vibration', sub: 'damping, resonance' }],
-  },
-  {
-    name: 'C · Textbook extras (Shigley & Uicker)',
+    name: 'B · Cams and gears',
     pages: [
-      { id: '07', title: '07 · Involute gears', sub: 'contact ratio, undercut' },
-      { id: '08', title: '08 · Four-bar velocity', sub: 'ω ratio, transmission angle' },
-      { id: '09', title: '09 · Cam motion programs', sub: 'SHM, cycloidal, parabolic' },
-      { id: '10', title: '10 · Flywheel', sub: 'speed fluctuation' },
-      { id: '11', title: '11 · Balancing', sub: 'rotating masses' },
-      { id: '12', title: '12 · Governors', sub: 'Watt, Porter' },
-      { id: '13', title: '13 · Gyroscopic couple', sub: 'C = Iωωp' },
-      { id: '14', title: '14 · Vibration isolation', sub: 'transmissibility' },
+      { id: '06', title: 'Cam and follower', sub: 'SHM profile, acceleration' },
+      { id: '09', title: 'Cam motion programs', sub: 'SHM, cycloidal, parabolic' },
+      { id: '07', title: 'Involute gears', sub: 'contact ratio, undercut' },
+      { id: '03', title: 'Epicyclic gear trains', sub: 'planetary speed ratios' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '05', title: 'Concept quiz', sub: '25 questions · progress' }] },
+  {
+    name: 'C · Dynamics of machines',
+    pages: [
+      { id: '10', title: 'Flywheel', sub: 'speed fluctuation' },
+      { id: '11', title: 'Balancing', sub: 'rotating masses' },
+      { id: '12', title: 'Governors', sub: 'Watt, Porter' },
+      { id: '13', title: 'Gyroscopic couple', sub: 'C = Iωωp' },
+    ],
+  },
+  {
+    name: 'D · Vibration',
+    pages: [
+      { id: '04', title: 'Single-DOF vibration', sub: 'damping, resonance' },
+      { id: '14', title: 'Vibration isolation', sub: 'transmissibility' },
+    ],
+  },
+  { name: 'Test yourself', pages: [{ id: '05', title: 'Concept quiz', sub: '25 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'theory-of-machines',

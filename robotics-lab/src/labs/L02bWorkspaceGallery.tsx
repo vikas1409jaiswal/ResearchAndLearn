@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Btn, Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab } from '@shared/components/Lab'
+import { PresetNote } from '../components/PresetNote'
 import { Arm, Cloud } from '../components/three'
 import { fkChain, num, pos, qFromUI, type JointRow } from '../lib/math'
 import { PRESETS, type PresetKey } from '../lib/presets'
@@ -145,7 +146,7 @@ export default function L02bWorkspaceGallery() {
                 onChange={(x) => setU((s) => s.map((y, j) => (j === i ? x : y)))}
               />
             ))}
-            <Note>{P.desc}</Note>
+            <PresetNote preset={P} />
           </>
         }
       >

@@ -4,30 +4,35 @@ export const groups: Group[] = [
   {
     name: 'A · Conduction',
     pages: [
-      { id: '01', title: '01 · Composite wall', sub: 'thermal resistances' },
-      { id: '02', title: '02 · Fins', sub: 'extended surfaces, efficiency' },
-      { id: '03', title: '03 · Transient cooling', sub: 'Biot number, lumped model' },
-      { id: '06', title: '06 · Radiation & shields', sub: 'Stefan–Boltzmann, shields' },
+      { id: '01', title: 'Composite wall', sub: 'thermal resistances' },
+      { id: '07', title: 'Radial conduction', sub: 'critical radius' },
+      { id: '08', title: 'Internal generation', sub: 'wall and rod' },
+      { id: '02', title: 'Fins', sub: 'extended surfaces, efficiency' },
+      { id: '03', title: 'Transient cooling', sub: 'Biot number, lumped model' },
+      { id: '13', title: 'Semi-infinite solid', sub: 'erf, diffusion' },
     ],
   },
   {
-    name: 'B · Exchangers',
-    pages: [{ id: '04', title: '04 · Heat exchangers', sub: 'counter vs parallel, ε–NTU' }],
-  },
-  {
-    name: 'C · Textbook extras (Incropera)',
+    name: 'B · Convection',
     pages: [
-      { id: '07', title: '07 · Radial conduction', sub: 'critical radius' },
-      { id: '08', title: '08 · Internal generation', sub: 'wall and rod' },
-      { id: '09', title: '09 · Boundary layer', sub: 'flat plate, h(x)' },
-      { id: '10', title: '10 · Internal flow', sub: 'mean temperature' },
-      { id: '11', title: '11 · Natural convection', sub: 'Rayleigh number' },
-      { id: '12', title: '12 · View factors', sub: 'radiation exchange' },
-      { id: '13', title: '13 · Semi-infinite solid', sub: 'erf, diffusion' },
-      { id: '14', title: '14 · Boiling curve', sub: 'critical heat flux' },
+      { id: '09', title: 'Boundary layer', sub: 'flat plate, h(x)' },
+      { id: '10', title: 'Internal flow', sub: 'mean temperature' },
+      { id: '11', title: 'Natural convection', sub: 'Rayleigh number' },
+      { id: '14', title: 'Boiling curve', sub: 'critical heat flux' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '05', title: 'Concept quiz', sub: '26 questions · progress' }] },
+  {
+    name: 'C · Radiation',
+    pages: [
+      { id: '12', title: 'View factors', sub: 'radiation exchange' },
+      { id: '06', title: 'Radiation & shields', sub: 'Stefan–Boltzmann, shields' },
+    ],
+  },
+  {
+    name: 'D · Exchangers and mass transfer',
+    pages: [{ id: '04', title: 'Heat exchangers', sub: 'counter vs parallel, ε–NTU' }],
+  },
+  { name: 'Test yourself', pages: [{ id: '05', title: 'Concept quiz', sub: '26 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'heat-transfer',

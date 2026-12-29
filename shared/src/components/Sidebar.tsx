@@ -1,10 +1,11 @@
 import { NavLink } from 'react-router-dom'
 import { courseFacts } from '../catalogue'
-import { pagePath, type CourseConfig } from '../course'
+import { lessonNumbers, numberedTitle, pagePath, type CourseConfig } from '../course'
 
 /** Course menu. On a small screen it is shown only while `open`. */
 export function Sidebar({ cfg, open, close }: { cfg: CourseConfig; open: boolean; close: () => void }) {
   const { title, subtitle } = courseFacts(cfg.slug)
+  const numbers = lessonNumbers(cfg.groups)
   return (
     <nav id="side" className={open ? 'open' : ''}>
       <h1>{title}</h1>
@@ -23,8 +24,7 @@ export function Sidebar({ cfg, open, close }: { cfg: CourseConfig; open: boolean
               onClick={close}
               className={({ isActive }) => (isActive ? 'cur' : '')}
             >
-              {cfg.numbered && p.id.length === 2 && `${p.id} · `}
-              {p.title}
+              {numberedTitle(p, numbers)}
               {p.sub && <small>{p.sub}</small>}
             </NavLink>
           ))}

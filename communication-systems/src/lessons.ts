@@ -2,31 +2,38 @@ import { lazy, type Group } from '@shared/CourseApp'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
   {
-    name: 'A · Analog',
+    name: 'A · Analog modulation',
     pages: [
-      { id: '01', title: '01 · Amplitude modulation', sub: 'envelope, sidebands' },
-      { id: '02', title: '02 · Frequency modulation', sub: 'Bessel spectrum, Carson' },
+      { id: '01', title: 'Amplitude modulation', sub: 'envelope, sidebands' },
+      { id: '07', title: 'Coherent detection', sub: 'phase and frequency error' },
+      { id: '02', title: 'Frequency modulation', sub: 'Bessel spectrum, Carson' },
+      { id: '08', title: 'Noise performance', sub: 'DSB, AM, FM threshold' },
     ],
   },
   {
-    name: 'B · Digital',
-    pages: [{ id: '03', title: '03 · Digital modulation', sub: 'constellations, BER' }],
-  },
-  {
-    name: 'C · Textbook extras (Haykin)',
+    name: 'B · Pulse and baseband transmission',
     pages: [
-      { id: '05', title: '05 · Sampling', sub: 'Nyquist, aliasing' },
-      { id: '06', title: '06 · PCM', sub: 'quantisation noise' },
-      { id: '07', title: '07 · Coherent detection', sub: 'phase and frequency error' },
-      { id: '08', title: '08 · Noise performance', sub: 'DSB, AM, FM threshold' },
-      { id: '09', title: '09 · Raised cosine', sub: 'zero ISI' },
-      { id: '10', title: '10 · Shannon capacity', sub: 'power–bandwidth' },
-      { id: '11', title: '11 · Entropy & BSC', sub: 'information' },
-      { id: '12', title: '12 · Hamming codes', sub: 'coding gain' },
-      { id: '13', title: '13 · Spread spectrum', sub: 'processing gain' },
+      { id: '05', title: 'Sampling', sub: 'Nyquist, aliasing' },
+      { id: '06', title: 'PCM', sub: 'quantisation noise' },
+      { id: '09', title: 'Raised cosine', sub: 'zero ISI' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '27 questions · progress' }] },
+  {
+    name: 'C · Digital passband transmission',
+    pages: [
+      { id: '03', title: 'Digital modulation', sub: 'constellations, BER' },
+      { id: '13', title: 'Spread spectrum', sub: 'processing gain' },
+    ],
+  },
+  {
+    name: 'D · Information and coding',
+    pages: [
+      { id: '11', title: 'Entropy & BSC', sub: 'information' },
+      { id: '10', title: 'Shannon capacity', sub: 'power–bandwidth' },
+      { id: '12', title: 'Hamming codes', sub: 'coding gain' },
+    ],
+  },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '27 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'communication-systems',

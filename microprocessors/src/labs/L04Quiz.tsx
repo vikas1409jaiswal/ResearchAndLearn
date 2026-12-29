@@ -196,11 +196,11 @@ const BANK: Q[] = [
 ]
 const TOPICS = [
   ['cpu', 'CPU basics', '01'],
-  ['mem', 'Memory interfacing', '02'],
-  ['timer', 'Timers', '03'],
   ['alu', 'ALU & timing', '05'],
   ['sys', 'Stack & interrupts', '07'],
+  ['mem', 'Memory interfacing', '02'],
   ['io', 'Peripherals', '09'],
+  ['timer', 'Timers', '03'],
   ['xfer', 'Serial, DMA, BCD', '11'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() {

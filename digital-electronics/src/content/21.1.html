@@ -7,7 +7,7 @@
 <tr><td>JK, T flip-flops</td><td>at the edge</td><td>JK: 00 hold, 01 reset, 10 set, 11 toggle; T: toggle when T=1</td></tr></table>
 <p>Characteristic equations: $Q^+=D$; $Q^+=JQ'+K'Q$; $Q^+=T\oplus Q$.</p>
 <h2>2. Why edge triggering</h2>
-<p>A level-sensitive latch inside a feedback loop (like a counter) races: with $J=K=1$ the output toggles repeatedly while CLK is high, as many times as the propagation delay allows. Master–slave and edge-triggered flip-flops open their input only for an instant so each clock gives exactly one transition. Timing parameters: setup, hold, clock-to-Q (lesson 12).</p>
+<p>A level-sensitive latch inside a feedback loop (like a counter) races: with $J=K=1$ the output toggles repeatedly while CLK is high, as many times as the propagation delay allows. Master–slave and edge-triggered flip-flops open their input only for an instant so each clock gives exactly one transition. Timing parameters: setup, hold, clock-to-Q ({{lesson:12}}).</p>
 <h3>Try this</h3>
 <ol><li>D latch: count how many times Q changes during one clock-high phase when the data period is short.</li>
 <li>D flip-flop: Q only changes at rising edges, holding the sampled D in between.</li>

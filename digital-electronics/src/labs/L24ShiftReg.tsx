@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { LabShell } from '@shared/components/Lab'
+import { LessonLink } from '@shared/components/LessonLink'
 import { Btn, Choice, Note } from '@shared/components/Controls'
 
 type Mode = 'hold' | 'right' | 'left' | 'load'
@@ -100,7 +101,7 @@ export default function L24ShiftReg() {
             Each stage has a 4-to-1 multiplexer in front of its D flip-flop selecting hold, the left
             neighbour, the right neighbour or the parallel input. Shifting right divides an unsigned number by
             2 (the serial input fills the MSB); shifting left multiplies by 2. Rotating, serial-to-parallel
-            conversion and the multiplier datapath of the next lesson all use this register.
+            conversion and the multiplier datapath of <LessonLink id="26" /> all use this register.
           </Note>
         </>
       }

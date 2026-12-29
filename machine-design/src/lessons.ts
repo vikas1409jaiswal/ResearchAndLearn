@@ -2,34 +2,34 @@ import { lazy, type Group } from '@shared/CourseApp'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
   {
-    name: 'A · Strength & failure',
+    name: 'A · Strength and failure',
     pages: [
-      { id: '01', title: '01 · Fatigue & Goodman', sub: 'mean + alternating stress' },
-      { id: '03', title: '03 · Shaft design', sub: 'bending + torsion' },
+      { id: '06', title: 'Failure theories', sub: 'von Mises, Tresca' },
+      { id: '07', title: 'Stress concentration', sub: 'Kt, q, Kf' },
+      { id: '01', title: 'Fatigue & Goodman', sub: 'mean + alternating stress' },
+      { id: '03', title: 'Shaft design', sub: 'bending + torsion' },
+      { id: '14', title: 'Column buckling', sub: 'Euler, Johnson' },
     ],
   },
   {
-    name: 'B · Elements',
+    name: 'B · Joints',
     pages: [
-      { id: '02', title: '02 · Helical springs', sub: 'Wahl factor, stiffness' },
-      { id: '05', title: '05 · Bolted joints', sub: 'preload, joint constant' },
+      { id: '05', title: 'Bolted joints', sub: 'preload, joint constant' },
+      { id: '10', title: 'Welded joints', sub: 'eccentric loading' },
     ],
   },
   {
-    name: 'C · Textbook extras (Budynas & Nisbett)',
+    name: 'C · Machine elements',
     pages: [
-      { id: '06', title: '06 · Failure theories', sub: 'von Mises, Tresca' },
-      { id: '07', title: '07 · Stress concentration', sub: 'Kt, q, Kf' },
-      { id: '08', title: '08 · Rolling bearings', sub: 'L10 life' },
-      { id: '09', title: '09 · Gear bending stress', sub: 'Lewis equation' },
-      { id: '10', title: '10 · Welded joints', sub: 'eccentric loading' },
-      { id: '11', title: '11 · Clutches', sub: 'wear vs pressure' },
-      { id: '12', title: '12 · Belt drives', sub: 'optimum speed' },
-      { id: '13', title: '13 · Journal bearings', sub: 'Petroff friction' },
-      { id: '14', title: '14 · Column buckling', sub: 'Euler, Johnson' },
+      { id: '02', title: 'Helical springs', sub: 'Wahl factor, stiffness' },
+      { id: '08', title: 'Rolling bearings', sub: 'L10 life' },
+      { id: '13', title: 'Journal bearings', sub: 'Petroff friction' },
+      { id: '09', title: 'Gear bending stress', sub: 'Lewis equation' },
+      { id: '11', title: 'Clutches', sub: 'wear vs pressure' },
+      { id: '12', title: 'Belt drives', sub: 'optimum speed' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '26 questions · progress' }] },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '26 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'machine-design',

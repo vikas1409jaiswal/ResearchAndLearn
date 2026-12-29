@@ -33,6 +33,9 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
 ## Conventions
 - A course title is written only in `catalogue.json`; pages use `{{title}}`. After changing one, run
   `npm run catalogue`.
+- A page id is a permanent name, not a number. Numbers come from the order in `lessons.ts`: never type one. Refer to
+  a lesson as `{{lesson:07}}` (or `{{Lesson:07}}`) in text and `<LessonLink id="07" />` in a lab; `{{roadmap}}` is
+  the list of lessons.
 - A course imports no other course; `shared/` imports no course.
 - Components are `PascalCase`; other code is `camelCase.ts`.
 - Each slider has a name and a definition for its symbol. Derivations go in `<details class="deriv">`.

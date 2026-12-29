@@ -209,14 +209,14 @@ const BANK: Q[] = [
   },
 ]
 const TOPICS = [
-  ['engine', 'IC engines', '01'],
-  ['air', 'Air refrigeration', '02'],
-  ['psy', 'Psychrometrics', '03'],
   ['cycle', 'Cycles & mixtures', '06'],
+  ['engine', 'IC engines', '01'],
   ['flow', 'Gas exchange', '07'],
   ['comb', 'Combustion & knock', '08'],
   ['emis', 'Emissions & heat', '10'],
   ['perf', 'Friction & boost', '12'],
+  ['air', 'Air refrigeration', '02'],
+  ['psy', 'Psychrometrics', '03'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() {
   return (

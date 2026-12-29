@@ -174,11 +174,11 @@ const BANK: Q[] = [
   },
 ]
 const TOPICS = [
+  ['mag', 'Magnetic circuits & autotransformers', '06'],
   ['tx', 'Transformers', '01'],
   ['dc', 'DC machines', '02'],
-  ['ind', 'Induction motors', '03'],
-  ['mag', 'Magnetic circuits & autotransformers', '06'],
   ['ac', 'AC machine fundamentals', '08'],
+  ['ind', 'Induction motors', '03'],
   ['gen', 'Generators & special motors', '09'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() {

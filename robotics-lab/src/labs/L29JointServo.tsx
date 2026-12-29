@@ -1,6 +1,7 @@
 import { useMemo } from 'react'
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
+import { LessonLink } from '@shared/components/LessonLink'
 import { useVals } from '@shared/vals'
 import { num } from '../lib/math'
 import { C, plotBox, text } from '@shared/draw'
@@ -214,7 +215,8 @@ export default function L29JointServo() {
           <Note>
             Start with K_i=0: the joint stops short (steady-state error from gravity). Add K_i to remove it,
             then K_d to tame the overshoot. Or use gravity feed-forward (the same idea as gravity compensation
-            in lesson 15).
+            in <LessonLink id="15" />
+            ).
           </Note>
         </>
       }

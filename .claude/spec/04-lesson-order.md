@@ -7,20 +7,31 @@ Lessons follow the history of the repository, not the subject. 20 of 21 courses 
 that mixes topics from the whole course: in Fluid Mechanics, surface tension comes after compressible nozzles; in
 Engineering Mechanics, resultants come after projectiles. Numbers are typed into titles, so they skip and
 disagree with page ids: in Signals & Systems, page `12` is titled "07". This spec reorders all existing pages and
-makes numbering automatic. No lesson text is rewritten, so it is a quick, visible improvement.
+makes numbering automatic. Lesson explanations are not rewritten; only references and the overview pages change.
 
 ## Depends on
 02, 03.
 
 ## Requirements
 1. Each course has the groups and page order below. Every existing page appears exactly once.
-2. The number shown is the position in the course. Titles in `lessons.ts` hold no number.
+2. The number shown is the position in the course. Titles in `lessons.ts` hold no number. The overview, the quiz
+   and "Progress & skills" have none, so the last number equals the lesson count on the home page.
 3. A page id is a permanent name for its address, files and quiz link. No id changes and no file is renamed, so
    bookmarks and saved scores keep working.
-4. The road map on each overview page is built from `lessons.ts` and can no longer drift from it.
-5. References such as "lesson 08" in the text (35 today) become links by id that show the current number.
+4. The road map on each overview page is built from `lessons.ts` and can no longer drift from it. It shows the
+   groups, and each page's number, title and subtitle. The hand-written remarks in the old lists, and the "3D lab"
+   and "source" columns of Robotics, go away.
+5. References such as "lesson 08" become links by id that show the current number: 35 in the text and 5 more in
+   other forms ("lessons 14–15", "frames (04)"), 7 in the labs and
+   2 that the Robotics progress page builds. "The next lesson" in Digital Electronics `24` means `26` and becomes a
+   link too.
 6. "Previous" and "Next" follow the new order. The quiz comes last.
-7. Quiz topics are listed in the same order as the lessons.
+7. Quiz topics are listed in the same order as the lessons. In Strength of Materials the topic "Torsion" links to
+   beam bending (`02`) today; it links to torsion of shafts (`08`).
+8. "How this course is organised" on an overview page agrees with the new order. Ten outlines contradict it:
+   Engineering Mechanics, Strength of Materials, Theory of Machines, Machine Design, Manufacturing Processes, Electromagnetic Fields,
+   Digital Electronics, Signals & Systems, Heat Transfer and Power Systems. Statements that existing topics "can be added later" are corrected.
+   The four cards on the Robotics overview, which describe the old groups, are replaced by the road map.
 
 ## New order
 
@@ -120,7 +131,7 @@ makes numbering automatic. No lesson text is rewritten, so it is a quick, visibl
 | D · Motion planning | 21. Trajectory planning (`14`)<br>22. Via points & splines (`31`)<br>23. Path planning (`26`) |
 | E · Dynamics and control | 24. Robot dynamics (`15`)<br>25. Mass matrix, Coriolis, gravity (`37`)<br>26. Inverse dynamics (`30`)<br>27. Gear reduction & reflected inertia (`33`)<br>28. Joint servo control (`29`)<br>29. Computed-torque control (`34`)<br>30. Force control & compliance (`35`) |
 | F · Perception and mobile robots | 31. Camera & vision (`27`)<br>32. Mobile robots (`28`)<br>33. Programming pick-and-place (`38`) |
-| G · Challenges | 34. DH playground (`16`)<br>35. Pose Match (`17`)<br>36. IK Challenge (`18`)<br>37. DH Detective (`19`)<br>38. Singularity Hunter (`20`)<br>39. Rotation Predictor (`21`)<br>40. Progress & skills (`progress`) |
+| G · Challenges | 34. DH playground (`16`)<br>35. Pose Match (`17`)<br>36. IK Challenge (`18`)<br>37. DH Detective (`19`)<br>38. Singularity Hunter (`20`)<br>39. Rotation Predictor (`21`)<br>Progress & skills (`progress`) |
 | Test yourself | Concept quiz (`22`) |
 
 ### Basic Electrical Circuits (`basic-electrical-circuits/`)
@@ -233,21 +244,32 @@ makes numbering automatic. No lesson text is rewritten, so it is a quick, visibl
 | Test yourself | Concept quiz (`04`) |
 
 ## Files to change or create
-- `*/src/lessons.ts`, `*/src/content/home.0.html`, content files that mention a lesson number
-- `shared/src/CourseApp.tsx`, `shared/src/components/Prose.tsx`, `shared/src/quiz.tsx`, quiz labs
-- `tools/content-lib.cjs`, `tests/project/structure.test.ts`
+- `*/src/lessons.ts`, `*/src/content/home.0.html`, `robotics-lab/src/content/home.1.html`, content files that
+  mention a lesson number
+- `shared/src/course.ts` (its `numbered` option goes away), `shared/src/components/` (`Shell.tsx`, `Sidebar.tsx`,
+  `Lesson.tsx`), `shared/src/styles.css`
+- Quiz labs, the labs that mention a lesson number, `robotics-lab/src/labs/Progress.tsx`,
+  `robotics-lab/src/lib/presets.ts` and `progress.ts`
+- `tools/content-lib.cjs`, `tools/new-course.cjs`, `tests/project/`, `tests/support/`
+- `CLAUDE.md` (how to refer to a lesson), `.claude/spec/README.md` (status)
 
 ## New dependencies
 None.
 
 ## Rules
-The course specs insert new lessons into this order; they do not change it.
+- The course specs insert new lessons into this order; they do not change it.
+- A reference to an id that does not exist fails a test.
 
 ## Out of scope
-New lessons, new text and new labs.
+New lessons, new labs, and changes to lesson explanations. The "Textbook extra" labels above lesson titles stay until
+the course specs reach those lessons.
 
 ## Definition of done
-- [ ] A test compares the pages before and after: the same ids in every course, none lost, none added
-- [ ] A test fails on a number typed into a title, on a "Textbook extras" group, and on a plain "lesson NN"
-- [ ] Every old address opens the same lesson as before
-- [ ] Number, road map and Previous/Next agree on every page
+- [x] A comparison with `main` shows the same 349 pages and 21 overviews: none lost, none added
+- [x] A test keeps today's ids and their order. It allows new pages between them, which the course specs will add
+- [x] A test fails on a number typed into a title, on a "Textbook extras" group, and on a plain "lesson NN"
+- [x] Every old address opens the same lesson as before
+- [x] Number, road map and Previous/Next agree on every page
+- [x] The last number of each course equals its lesson count on the home page
+- [x] Every lesson reference opens the lesson it meant before
+- [x] A quiz score saved with the old build is still shown

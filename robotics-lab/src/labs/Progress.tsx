@@ -1,3 +1,4 @@
+import { LessonLink } from '@shared/components/LessonLink'
 import { mastery, resetProgress, TOPICS, useProgress } from '../lib/progress'
 
 const level = (m: number) => (m >= 85 ? 'Strong' : m >= 60 ? 'Getting there' : 'Needs work')
@@ -49,13 +50,13 @@ export default function Progress() {
       <ul>
         {weak && (weak.m ?? 100) < 85 && (
           <li>
-            Weakest topic: <b>{weak.name}</b> ({weak.m}%) — re-read{' '}
-            <a href={`#/${weak.lesson}`}>lesson {weak.lesson}</a>, then retry a challenge.
+            Weakest topic: <b>{weak.name}</b> ({weak.m}%) — re-read <LessonLink id={weak.lesson} />, then
+            retry a challenge.
           </li>
         )}
         {untried.slice(0, 3).map((r) => (
           <li key={r.id}>
-            Not tried yet: <b>{r.name}</b> — <a href={`#/${r.lesson}`}>lesson {r.lesson}</a>.
+            Not tried yet: <b>{r.name}</b> — <LessonLink id={r.lesson} />.
           </li>
         ))}
         {overall !== null && overall >= 85 && untried.length === 0 && (

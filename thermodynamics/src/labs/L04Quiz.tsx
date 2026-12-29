@@ -197,12 +197,12 @@ const BANK: Q[] = [
   },
 ]
 const TOPICS = [
+  ['props', 'Properties & moist air', '10'],
   ['law1', 'First law', '01'],
+  ['cv', 'Control-volume devices', '11'],
   ['law2', 'Second law & entropy', '02'],
   ['cycles', 'Gas power cycles', '02'],
   ['steam', 'Steam cycles', '03'],
-  ['props', 'Properties & moist air', '10'],
-  ['cv', 'Control-volume devices', '11'],
   ['more', 'Real gases, mixtures, jets', '13'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() {

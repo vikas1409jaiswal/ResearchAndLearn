@@ -20,7 +20,7 @@
 <tr><td>3</td><td>$\theta_3$</td><td>0</td><td>$a_3$</td><td>0</td></tr></table>
 <p>The $90^\circ$ twist turns joint 2's axis horizontal, so links 2–3 move in a vertical plane that the waist $\theta_1$ spins about $\hat z$. Multiplying ${}^0_1T\,{}^1_2T\,{}^2_3T$ gives the position:</p>
 $$ x=c_1\,(a_2c_2+a_3c_{23}),\qquad y=s_1\,(a_2c_2+a_3c_{23}),\qquad z=d_1+a_2s_2+a_3s_{23} $$
-<p>and, because $\hat z_1=\hat z_2=\hat z_3$, the three joint axes after the waist are horizontal and equal to $(s_1,\,-c_1,\,0)^T$. A bare 3R arm therefore has no independent control of the tool orientation — that is what a wrist adds (section 4). Notice that $r=a_2c_2+a_3c_{23}$ is the reach in the vertical plane, which the waist $\theta_1$ spins about $\hat z$ — exactly the cylindrical idea of lesson 07.</p>
+<p>and, because $\hat z_1=\hat z_2=\hat z_3$, the three joint axes after the waist are horizontal and equal to $(s_1,\,-c_1,\,0)^T$. A bare 3R arm therefore has no independent control of the tool orientation — that is what a wrist adds (section 4). Notice that $r=a_2c_2+a_3c_{23}$ is the reach in the vertical plane, which the waist $\theta_1$ spins about $\hat z$ — exactly the cylindrical idea of {{lesson:07}}.</p>
 
 <h2>3. SCARA and the 180° twist</h2>
 <table><tr><th>$i$</th><th>$\theta_i$</th><th>$d_i$</th><th>$a_i$</th><th>$\alpha_i$</th></tr>
@@ -31,4 +31,4 @@ $$ x=a_1c_1+a_2c_{12},\quad y=a_1s_1+a_2s_{12},\quad z=d_1-d_3 $$
 <p>$\alpha_2=180^\circ$ flips $\hat z_2$ downward, so a positive $d_3$ moves the tool <i>down</i> — hence $z=d_1-d_3$.</p>
 
 <h2>4. Why a 6R arm has a "wrist"</h2>
-<p>Six revolute joints are needed for an arbitrary pose (3 position + 3 orientation). If the last three axes intersect at one point (a <b>spherical wrist</b>), the wrist centre depends only on the first three joints — this splits inverse kinematics into two easy problems (lesson 12).</p>
+<p>Six revolute joints are needed for an arbitrary pose (3 position + 3 orientation). If the last three axes intersect at one point (a <b>spherical wrist</b>), the wrist centre depends only on the first three joints — this splits inverse kinematics into two easy problems ({{lesson:12}}).</p>

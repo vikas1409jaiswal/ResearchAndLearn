@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Btn, Note } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
+import { LessonLink } from '@shared/components/LessonLink'
 import { arrow, C, text } from '@shared/draw'
 
 // Mealy detector for the overlapping sequence "101": states S0 (none), S1 ("1"), S2 ("10")
@@ -121,8 +122,9 @@ export default function L06Fsm() {
             1 of the next match: feed 1 0 1 0 1 and get two detections.
           </Note>
           <Note>
-            Implementation: 3 states need 2 flip-flops; next-state and output logic are found with K-maps
-            (lesson 06).
+            Implementation: 3 states need 2 flip-flops; next-state and output logic are found with K-maps (
+            <LessonLink id="06" />
+            ).
           </Note>
         </>
       }

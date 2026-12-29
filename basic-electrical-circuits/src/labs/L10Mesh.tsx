@@ -1,5 +1,6 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
+import { LessonLink } from '@shared/components/LessonLink'
 import { C, arrow, text } from '@shared/draw'
 import { comp } from '@shared/circuit'
 import { fmt, useVals } from '@shared/vals'
@@ -107,8 +108,8 @@ export default function L10Mesh() {
           <Note>
             Mesh analysis writes one KVL equation per loop; a resistor shared by two meshes contributes its
             resistance to the diagonal (self) and the negative of it off the diagonal (mutual). Compare with
-            nodal analysis (lesson 02): meshes need as many equations as independent loops, nodes as many as
-            independent nodes − 1.
+            nodal analysis (<LessonLink id="02" />
+            ): meshes need as many equations as independent loops, nodes as many as independent nodes − 1.
           </Note>
         </>
       }

@@ -1,7 +1,8 @@
 import { Suspense, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { fillTitle } from '../catalogue'
-import { pagePath, type CourseConfig } from '../course'
+import { lessonNumbers, numberedTitle, pagePath, type CourseConfig } from '../course'
+import { fillLessons } from '../courseText'
 import { Prose } from './Prose'
 
 /** One page: text, lab, more text, and links to the pages before and after it. */
@@ -19,7 +20,9 @@ export function Lesson({ cfg }: { cfg: CourseConfig }) {
       </main>
     )
   const Lab = cfg.labs[id]
-  const text = (part: 0 | 1) => fillTitle(cfg.content[`./content/${id}.${part}.html`] ?? '', cfg.slug)
+  const text = (part: 0 | 1) =>
+    fillLessons(fillTitle(cfg.content[`./content/${id}.${part}.html`] ?? '', cfg.slug), cfg.groups)
+  const numbers = lessonNumbers(cfg.groups)
   const prev = pages[i - 1],
     next = pages[i + 1]
   return (
@@ -41,7 +44,7 @@ export function Lesson({ cfg }: { cfg: CourseConfig }) {
         {prev ? (
           <Link to={pagePath(prev.id)}>
             <small>← Previous</small>
-            {prev.title}
+            {numberedTitle(prev, numbers)}
           </Link>
         ) : (
           <span />
@@ -49,7 +52,7 @@ export function Lesson({ cfg }: { cfg: CourseConfig }) {
         {next ? (
           <Link to={pagePath(next.id)}>
             <small>Next →</small>
-            {next.title}
+            {numberedTitle(next, numbers)}
           </Link>
         ) : (
           <span />

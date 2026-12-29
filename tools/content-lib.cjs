@@ -7,9 +7,9 @@ module.exports = (dir) => {
   return {
     R: String.raw,
     D: (t, b) => `<details class="deriv"><summary>Derivation · ${t}</summary>${b}</details>`,
-    home: (tag, title, lede, note, roadmap, eq) => {
+    home: (tag, title, lede, note, eq) => {
       P['home.0'] =
-        `<span class="tag">${tag}</span>\n<h1 class="title">${title}</h1>\n<p class="lede">${lede}</p>\n<div class="callout own"><b class="h">How this course is organised</b>${note}</div>\n<h2>Roadmap</h2>\n<ol>${roadmap.map(([id, t, s]) => `<li><a href="#/${id}">${t}</a> — ${s}</li>`).join('')}</ol>\n${eq ? `<h2>Core equations</h2>\n${eq}\n` : ''}`
+        `<span class="tag">${tag}</span>\n<h1 class="title">${title}</h1>\n<p class="lede">${lede}</p>\n<div class="callout own"><b class="h">How this course is organised</b>${note}</div>\n<h2>Roadmap</h2>\n{{roadmap}}\n${eq ? `<h2>Core equations</h2>\n${eq}\n` : ''}`
     },
     page: (id, tag, title, lede, body) => {
       P[id + '.0'] =

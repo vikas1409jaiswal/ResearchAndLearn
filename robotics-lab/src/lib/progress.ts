@@ -2,6 +2,7 @@ import { useMemo, useSyncExternalStore } from 'react'
 
 export type Topic = 'frames' | 'rotations' | 'rpy' | 'dh' | 'fk' | 'ik' | 'jacobian' | 'concepts'
 export const TOPICS: { id: Topic; name: string; lesson: string; blurb: string }[] = [
+  { id: 'concepts', name: 'Core concepts', lesson: '01', blurb: 'definitions & formulas' },
   { id: 'frames', name: 'Frames & poses', lesson: '04', blurb: 'position + orientation of a frame' },
   { id: 'rotations', name: 'Rotation composition', lesson: '06', blurb: 'order, fixed vs local axes' },
   { id: 'rpy', name: 'Roll-pitch-yaw', lesson: '08', blurb: 'α, β, ψ and gimbal lock' },
@@ -9,7 +10,6 @@ export const TOPICS: { id: Topic; name: string; lesson: string; blurb: string }[
   { id: 'fk', name: 'Forward kinematics', lesson: '10', blurb: 'joints → hand pose' },
   { id: 'ik', name: 'Inverse kinematics', lesson: '12', blurb: 'hand pose → joints' },
   { id: 'jacobian', name: 'Jacobian & singularity', lesson: '13', blurb: 'velocity, lost directions' },
-  { id: 'concepts', name: 'Core concepts', lesson: '01', blurb: 'definitions & formulas' },
 ]
 
 const KEY = 'rlab.progress.v1'

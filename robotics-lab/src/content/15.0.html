@@ -24,7 +24,7 @@ $$ G=\begin{bmatrix}(m_1l_{c1}+m_2L_1)\,g\,c_1+m_2l_{c2}\,g\,c_{12}\\ m_2l_{c2}\
 <details><summary>Where the Coriolis term comes from</summary>$M$ depends on $q_2$ through $c_2$. Differentiating $M\dot q$ in time produces $\dot M\dot q$ with terms $\propto\dot q_2\,\dot q_j\,s_2$, and the $-\partial K/\partial q$ part adds the rest. Regrouping gives the $h$-terms above: $\dot q_1\dot q_2$ is the Coriolis, $\dot q_i^2$ the centrifugal.</details>
 
 <h2>3. Alternative: Newton–Euler</h2>
-<p>A recursive method: propagate velocities/accelerations <i>outward</i> from the base to the tool using the DH frames (lesson 09 matrices), then propagate forces/torques <i>inward</i>. Cost $O(n)$, ideal for real-time control. It gives the same equation as Lagrange–Euler, which is $O(n^4)$ when written in closed form but gives insight into the structure.</p>
+<p>A recursive method: propagate velocities/accelerations <i>outward</i> from the base to the tool using the DH frames ({{lesson:09}} matrices), then propagate forces/torques <i>inward</i>. Cost $O(n)$, ideal for real-time control. It gives the same equation as Lagrange–Euler, which is $O(n^4)$ when written in closed form but gives insight into the structure.</p>
 
 <h2>4. Control preview</h2>
 <ul>

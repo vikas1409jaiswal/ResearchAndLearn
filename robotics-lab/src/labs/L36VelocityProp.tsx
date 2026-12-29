@@ -1,5 +1,6 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
+import { LessonLink } from '@shared/components/LessonLink'
 import { useVals } from '@shared/vals'
 import { D2R, num } from '../lib/math'
 import { C, arrow, text } from '@shared/draw'
@@ -132,7 +133,7 @@ export default function L36VelocityProp() {
           <Note>
             Each link adds its own joint rate to the angular velocity of the one before it, and the linear
             velocity of the next joint is the previous one plus ω × (link vector). The tip result always
-            equals J θ̇ from lesson 13 — two routes to the same Jacobian.
+            equals J θ̇ from <LessonLink id="13" /> — two routes to the same Jacobian.
           </Note>
         </>
       }

@@ -1,32 +1,34 @@
 import { lazy, type Group } from '@shared/CourseApp'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
+  { name: 'A · Devices', pages: [{ id: '09', title: 'Switch losses', sub: 'thermal design' }] },
   {
-    name: 'A · AC → DC',
-    pages: [{ id: '01', title: '01 · Controlled rectifier', sub: 'firing angle, R–L load' }],
-  },
-  {
-    name: 'B · DC → DC / DC → AC',
+    name: 'B · AC to DC',
     pages: [
-      { id: '02', title: '02 · DC–DC converters', sub: 'buck, boost, buck-boost' },
-      { id: '03', title: '03 · PWM inverter', sub: 'modulation, harmonics' },
+      { id: '05', title: 'Diode bridge filter', sub: 'ripple, current pulses' },
+      { id: '01', title: 'Controlled rectifier', sub: 'firing angle, R–L load' },
+      { id: '06', title: '3-phase rectifier', sub: 'overlap, inversion' },
+      { id: '12', title: 'Boost PFC', sub: 'unity power factor' },
     ],
   },
   {
-    name: 'C · Textbook extras (Mohan et al.)',
+    name: 'C · DC to DC',
     pages: [
-      { id: '05', title: '05 · Diode bridge filter', sub: 'ripple, current pulses' },
-      { id: '06', title: '06 · 3-phase rectifier', sub: 'overlap, inversion' },
-      { id: '07', title: '07 · DCM buck', sub: 'CCM vs DCM' },
-      { id: '08', title: '08 · Flyback & forward', sub: 'isolated converters' },
-      { id: '09', title: '09 · Switch losses', sub: 'thermal design' },
-      { id: '10', title: '10 · Resonant converter', sub: 'frequency control' },
-      { id: '11', title: '11 · 3-phase inverter', sub: 'ma, 3rd harmonic' },
-      { id: '12', title: '12 · Boost PFC', sub: 'unity power factor' },
-      { id: '13', title: '13 · DC motor drive', sub: 'chopper' },
+      { id: '02', title: 'DC–DC converters', sub: 'buck, boost, buck-boost' },
+      { id: '07', title: 'DCM buck', sub: 'CCM vs DCM' },
+      { id: '08', title: 'Flyback & forward', sub: 'isolated converters' },
+      { id: '10', title: 'Resonant converter', sub: 'frequency control' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '26 questions · progress' }] },
+  {
+    name: 'D · DC to AC and drives',
+    pages: [
+      { id: '03', title: 'PWM inverter', sub: 'modulation, harmonics' },
+      { id: '11', title: '3-phase inverter', sub: 'ma, 3rd harmonic' },
+      { id: '13', title: 'DC motor drive', sub: 'chopper' },
+    ],
+  },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '26 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'power-electronics',

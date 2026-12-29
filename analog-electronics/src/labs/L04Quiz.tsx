@@ -181,8 +181,8 @@ const TOPICS = [
   ['diode', 'Diodes & rectifiers', '01'],
   ['bjt', 'BJT amplifiers', '02'],
   ['freq', 'Frequency response', '03'],
-  ['opamp', 'Op-amps & feedback', '06'],
   ['diff', 'Differential, output stages, oscillators', '09'],
+  ['opamp', 'Op-amps & feedback', '06'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() {
   return (
