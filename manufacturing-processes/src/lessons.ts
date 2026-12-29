@@ -2,30 +2,37 @@ import { lazy, type Group } from '@shared/CourseApp'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
   {
-    name: 'A · Machining',
+    name: 'A · Casting and moulding',
     pages: [
-      { id: '01', title: '01 · Metal cutting', sub: "Merchant's force circle" },
-      { id: '02', title: '02 · Tool life & economics', sub: 'Taylor, optimum speed' },
+      { id: '03', title: 'Solidification', sub: "Chvorinov's rule, risers" },
+      { id: '10', title: 'Injection moulding', sub: 'cooling time' },
     ],
   },
   {
-    name: 'B · Casting',
-    pages: [{ id: '03', title: '03 · Solidification', sub: "Chvorinov's rule, risers" }],
-  },
-  {
-    name: 'C · Textbook extras (Groover)',
+    name: 'B · Metal forming',
     pages: [
-      { id: '05', title: '05 · Deep drawing', sub: 'DR, punch force' },
-      { id: '06', title: '06 · Flat rolling', sub: 'draft, force' },
-      { id: '07', title: '07 · Wire drawing', sub: 'draw stress' },
-      { id: '08', title: '08 · Forging', sub: 'friction hill' },
-      { id: '09', title: '09 · Weld heat input', sub: 'HAZ' },
-      { id: '10', title: '10 · Injection moulding', sub: 'cooling time' },
-      { id: '11', title: '11 · Milling', sub: 'feed, MRR, power' },
-      { id: '12', title: '12 · Process capability', sub: 'Cp, Cpk' },
+      { id: '08', title: 'Forging', sub: 'friction hill' },
+      { id: '06', title: 'Flat rolling', sub: 'draft, force' },
+      { id: '07', title: 'Wire drawing', sub: 'draw stress' },
+      { id: '05', title: 'Deep drawing', sub: 'DR, punch force' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '25 questions · progress' }] },
+  {
+    name: 'C · Machining',
+    pages: [
+      { id: '01', title: 'Metal cutting', sub: "Merchant's force circle" },
+      { id: '02', title: 'Tool life & economics', sub: 'Taylor, optimum speed' },
+      { id: '11', title: 'Milling', sub: 'feed, MRR, power' },
+    ],
+  },
+  {
+    name: 'D · Joining, additive and quality',
+    pages: [
+      { id: '09', title: 'Weld heat input', sub: 'HAZ' },
+      { id: '12', title: 'Process capability', sub: 'Cp, Cpk' },
+    ],
+  },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '25 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'manufacturing-processes',

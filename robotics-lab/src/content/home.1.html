@@ -1,39 +1,5 @@
-<h2>How this site is organised</h2>
-<div class="grid2">
-<a class="card" href="#/04"><b>B · Kinematics — from your notes</b><span>Lectures 11–16: frames, homogeneous transforms, rotations, RPY/Euler, DH, forward kinematics. Written with your symbols (${}^{U}_{B}R$, $Rot(\hat z,\theta)$, …).</span></a>
-<a class="card" href="#/01"><b>A · Foundations (Lectures 1–10)</b><span>Robot anatomy, joints, DOF, workspace, actuators, sensors. <i>Written by me</i> — you hadn't shared notes for these.</span></a>
-<a class="card" href="#/12"><b>C · Beyond your notes</b><span>Spatial FK, inverse kinematics, Jacobian & singularity, trajectory planning, dynamics (Lectures 17–29).</span></a>
-<a class="card" href="#/16"><b>D · DH playground</b><span>Type any DH table, build any arm, read off the matrix. Your own experiments.</span></a>
-</div>
-
 <h2>Roadmap</h2>
-<table>
-<tr><th>#</th><th>lesson</th><th>3D lab</th><th>source</th></tr>
-<tr><td>01</td><td><a href="#/01">What is a robot?</a></td><td>labelled arm anatomy</td><td>me</td></tr>
-<tr><td>02</td><td><a href="#/02">Joints, DOF & workspace</a></td><td>workspace point-cloud of 5 arm types</td><td>me</td></tr>
-<tr><td>03</td><td><a href="#/03">Actuators, sensors, grippers</a></td><td>encoder calculator</td><td>me</td></tr>
-<tr><td>04</td><td><a href="#/04">Frames: position & orientation</a></td><td>frame $B$ in $U$, $\vec n,\vec s,\vec a$</td><td><b>your notes</b> L11</td></tr>
-<tr><td>05</td><td><a href="#/05">Homogeneous transformation</a></td><td>$Trans\cdot Rot$ vs $Rot\cdot Trans$</td><td><b>your notes</b> L12</td></tr>
-<tr><td>06</td><td><a href="#/06">Rotation matrices & composition</a></td><td>order matters: fixed vs local axes</td><td><b>your notes</b> L13</td></tr>
-<tr><td>07</td><td><a href="#/07">Cylindrical & spherical</a></td><td>operator-built positions</td><td><b>your notes</b> L13–14</td></tr>
-<tr><td>08</td><td><a href="#/08">Roll-pitch-yaw & Euler</a></td><td>ship with step-by-step rotations, gimbal lock</td><td><b>your notes</b> L14</td></tr>
-<tr><td>09</td><td><a href="#/09">Denavit–Hartenberg</a></td><td>one DH link with $\theta,d,a,\alpha$</td><td><b>your notes</b> L15</td></tr>
-<tr><td>10</td><td><a href="#/10">DH table & forward kinematics</a></td><td>planar 2R with live matrix</td><td><b>your notes</b> L16</td></tr>
-<tr><td>11</td><td><a href="#/11">FK of spatial arms</a></td><td>6 preset arms + DH tables</td><td>me</td></tr>
-<tr><td>12</td><td><a href="#/12">Inverse kinematics</a></td><td>2R & 3R, all solutions</td><td>me</td></tr>
-<tr><td>13</td><td><a href="#/13">Jacobian & singularity</a></td><td>velocity arrow + manipulability ellipsoid</td><td>me</td></tr>
-<tr><td>14</td><td><a href="#/14">Trajectory planning</a></td><td>joint vs Cartesian, cubic/quintic</td><td>me</td></tr>
-<tr><td>15</td><td><a href="#/15">Robot dynamics</a></td><td>real-time 2R simulator, PD control</td><td>me</td></tr>
-<tr><td>16</td><td><a href="#/16">DH playground</a></td><td>build your own arm</td><td>sandbox</td></tr>
-<tr><td>32</td><td><a href="#/32">Closed-form IK with orientation</a></td><td>3R wrist-point IK (2D)</td><td>Craig</td></tr>
-<tr><td>36</td><td><a href="#/36">Velocity propagation</a></td><td>link velocities = Jθ̇ (2D)</td><td>Craig</td></tr>
-<tr><td>37</td><td><a href="#/37">Mass matrix, Coriolis, gravity</a></td><td>M(q), G(q) plots (2D)</td><td>Craig</td></tr>
-<tr><td>31</td><td><a href="#/31">Via points & splines</a></td><td>cubic / C² paths (2D)</td><td>Craig</td></tr>
-<tr><td>33</td><td><a href="#/33">Gear reduction & reflected inertia</a></td><td>optimal ratio (2D)</td><td>Craig</td></tr>
-<tr><td>34</td><td><a href="#/34">Computed-torque control</a></td><td>model error, payload (2D)</td><td>Craig</td></tr>
-<tr><td>35</td><td><a href="#/35">Force control & compliance</a></td><td>stiff wall, delay (2D)</td><td>Craig</td></tr>
-<tr><td>38</td><td><a href="#/38">Programming pick-and-place</a></td><td>cycle time (2D)</td><td>Craig</td></tr>
-</table>
+{{roadmap}}
 
 <h2>Using the 3D labs</h2>
 <ul>

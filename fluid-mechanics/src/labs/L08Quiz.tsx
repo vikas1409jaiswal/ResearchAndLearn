@@ -227,8 +227,8 @@ const TOPICS = [
   ['kinematics', 'Flow kinematics', '04'],
   ['bernoulli', 'Bernoulli & energy', '05'],
   ['momentum', 'Momentum', '06'],
-  ['pipe', 'Pipe flow', '07'],
   ['similarity', 'Similarity', '14'],
+  ['pipe', 'Pipe flow', '07'],
   ['turbo', 'Turbomachinery', '17'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L08Quiz() {

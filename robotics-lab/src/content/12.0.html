@@ -9,7 +9,7 @@ $$ \text{FK: } q\mapsto {}^{0}_{n}T(q)\qquad\text{IK: given } {}^{0}_{n}T_{desir
 <ul>
 <li><b>Existence</b> — the target must lie inside the workspace.</li>
 <li><b>Multiplicity</b> — e.g. an elbow-up and an elbow-down solution reach the same point.</li>
-<li><b>Methods</b> — <i>closed-form</i> (geometric or algebraic, fast, needs special geometry) or <i>numerical</i> (iterate with the Jacobian, general; lesson 13).</li>
+<li><b>Methods</b> — <i>closed-form</i> (geometric or algebraic, fast, needs special geometry) or <i>numerical</i> (iterate with the Jacobian, general; {{lesson:13}}).</li>
 </ul>
 
 <h2>2. Planar 2R — the model example</h2>
@@ -34,5 +34,5 @@ $$ \theta_3=\pm\arccos c_3,\qquad \theta_2=\mathrm{atan2}(z-d_1,\ r)-\mathrm{ata
 <ol>
 <li>Wrist centre: $\ p_{wc}=p_{tool}-d_6\,\vec a$ (back up along the approach vector).</li>
 <li>Solve $\theta_1,\theta_2,\theta_3$ from $p_{wc}$ as above (3R problem).</li>
-<li>Compute ${}^{0}_{3}R$, then ${}^{3}_{6}R={}^{0}_{3}R^{T}\,{}^{0}_{6}R_{desired}$ and read $\theta_4,\theta_5,\theta_6$ from it (an Euler-angle extraction, lesson 08). Up to 8 solutions in total.</li>
+<li>Compute ${}^{0}_{3}R$, then ${}^{3}_{6}R={}^{0}_{3}R^{T}\,{}^{0}_{6}R_{desired}$ and read $\theta_4,\theta_5,\theta_6$ from it (an Euler-angle extraction, {{lesson:08}}). Up to 8 solutions in total.</li>
 </ol>

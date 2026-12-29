@@ -2,31 +2,33 @@ import { lazy, type Group } from '@shared/CourseApp'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
   {
-    name: 'A · Static',
-    pages: [{ id: '01', title: '01 · Transformer', sub: 'regulation, efficiency, phasors' }],
-  },
-  {
-    name: 'B · Rotating',
+    name: 'A · Magnetics and transformers',
     pages: [
-      { id: '02', title: '02 · DC motor', sub: 'speed–torque, control' },
-      { id: '03', title: '03 · Induction motor', sub: 'torque–slip, stalling' },
-      { id: '05', title: '05 · Synchronous motor', sub: 'V-curve, power factor' },
+      { id: '06', title: 'Magnetic circuits', sub: 'mmf, reluctance, saturation' },
+      { id: '01', title: 'Transformer', sub: 'regulation, efficiency, phasors' },
+      { id: '07', title: 'Autotransformer', sub: 'a/(a−1) advantage' },
     ],
   },
   {
-    name: 'C · Textbook extras (Chapman)',
+    name: 'B · DC machines',
     pages: [
-      { id: '06', title: '06 · Magnetic circuits', sub: 'mmf, reluctance, saturation' },
-      { id: '07', title: '07 · Autotransformer', sub: 'a/(a−1) advantage' },
-      { id: '08', title: '08 · Rotating magnetic field', sub: 'three-phase stator, n_s' },
-      { id: '09', title: '09 · Synchronous generator', sub: 'phasors, regulation' },
-      { id: '10', title: '10 · Induction power flow', sub: 'P_AG, losses, efficiency' },
-      { id: '11', title: '11 · DC generator build-up', sub: 'critical field resistance' },
-      { id: '12', title: '12 · Single-phase induction', sub: 'double revolving field' },
-      { id: '13', title: '13 · Stepper motor', sub: 'step angle, ringing' },
+      { id: '11', title: 'DC generator build-up', sub: 'critical field resistance' },
+      { id: '02', title: 'DC motor', sub: 'speed–torque, control' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '24 questions · progress' }] },
+  {
+    name: 'C · AC machines',
+    pages: [
+      { id: '08', title: 'Rotating magnetic field', sub: 'three-phase stator, n_s' },
+      { id: '03', title: 'Induction motor', sub: 'torque–slip, stalling' },
+      { id: '10', title: 'Induction power flow', sub: 'P_AG, losses, efficiency' },
+      { id: '12', title: 'Single-phase induction', sub: 'double revolving field' },
+      { id: '09', title: 'Synchronous generator', sub: 'phasors, regulation' },
+      { id: '05', title: 'Synchronous motor', sub: 'V-curve, power factor' },
+      { id: '13', title: 'Stepper motor', sub: 'step angle, ringing' },
+    ],
+  },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '24 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'electrical-machines',

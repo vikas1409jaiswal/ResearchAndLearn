@@ -4,31 +4,33 @@ export const groups: Group[] = [
   {
     name: 'A · Statics',
     pages: [
-      { id: '01', title: '01 · Equilibrium of a particle', sub: "Lami's theorem" },
-      { id: '02', title: '02 · Friction', sub: 'angle of repose, slip' },
-      { id: '04', title: '04 · Beams', sub: 'reactions, shear, moment' },
-      { id: '06', title: '06 · Truss analysis', sub: 'method of joints' },
+      { id: '07', title: 'Resultant of forces', sub: 'Varignon, couples' },
+      { id: '01', title: 'Equilibrium of a particle', sub: "Lami's theorem" },
+      { id: '06', title: 'Truss analysis', sub: 'method of joints' },
+      { id: '04', title: 'Beams', sub: 'reactions, shear, moment' },
+      { id: '02', title: 'Friction', sub: 'angle of repose, slip' },
+      { id: '09', title: 'Belt friction', sub: 'T₁/T₂ = e^(μβ)' },
+      { id: '08', title: 'Centroid & inertia', sub: 'composite areas, holes' },
+      { id: '10', title: 'Virtual work', sub: 'scissor lift' },
     ],
   },
   {
-    name: 'B · Dynamics',
-    pages: [{ id: '03', title: '03 · Projectile motion', sub: 'range, height, gravity' }],
-  },
-  {
-    name: 'C · Textbook extras (Meriam & Kraige)',
+    name: 'B · Particle dynamics',
     pages: [
-      { id: '07', title: '07 · Resultant of forces', sub: 'Varignon, couples' },
-      { id: '08', title: '08 · Centroid & inertia', sub: 'composite areas, holes' },
-      { id: '09', title: '09 · Belt friction', sub: 'T₁/T₂ = e^(μβ)' },
-      { id: '10', title: '10 · Virtual work', sub: 'scissor lift' },
-      { id: '11', title: '11 · Curvilinear motion', sub: 'normal–tangential' },
-      { id: '12', title: '12 · Impact & restitution', sub: 'momentum, energy loss' },
-      { id: '13', title: '13 · Slider–crank', sub: 'rigid-body kinematics' },
-      { id: '14', title: '14 · Rolling vs sliding', sub: 'plane kinetics' },
-      { id: '15', title: '15 · Vibration', sub: 'free, forced, resonance' },
+      { id: '03', title: 'Projectile motion', sub: 'range, height, gravity' },
+      { id: '11', title: 'Curvilinear motion', sub: 'normal–tangential' },
+      { id: '12', title: 'Impact & restitution', sub: 'momentum, energy loss' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '05', title: 'Concept quiz', sub: '26 questions · progress' }] },
+  {
+    name: 'C · Rigid-body dynamics',
+    pages: [
+      { id: '13', title: 'Slider–crank', sub: 'rigid-body kinematics' },
+      { id: '14', title: 'Rolling vs sliding', sub: 'plane kinetics' },
+      { id: '15', title: 'Vibration', sub: 'free, forced, resonance' },
+    ],
+  },
+  { name: 'Test yourself', pages: [{ id: '05', title: 'Concept quiz', sub: '26 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'engineering-mechanics',

@@ -1,7 +1,23 @@
 // Rules of the repository (CLAUDE.md)
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { courses, list, pageIds, read } from '../support/courses.ts'
+import { courses, filesIn, list, pageIds, read } from '../support/courses.ts'
+
+/** Links to a page of the course that does not exist. */
+const brokenLinks = (files: { path: string; code: string }[], ids: string[]): string[] =>
+  files.flatMap(({ path, code }) =>
+    [...code.matchAll(/href="#\/([^"]*)"/g)]
+      .filter((m) => m[1] && !ids.includes(m[1]))
+      .map((m) => `${path} -> ${m[1]}`),
+  )
+
+/** Pages with neither a content file nor a lab: their address would open nothing. */
+const emptyPages = (ids: string[], contentFiles: string[], lessons: string): string[] =>
+  ids.filter(
+    (id) =>
+      !contentFiles.some((file) => file === `${id}.0.html` || file === `${id}.1.html`) &&
+      !new RegExp(`^ {4}'?${id}'?: lazy\\(`, 'm').test(lessons),
+  )
 
 for (const course of courses) {
   test(`${course}: has what the app needs`, () => {
@@ -22,12 +38,18 @@ for (const course of courses) {
   })
 
   test(`${course}: links between pages lead somewhere`, () => {
-    const ids = pageIds(course)
-    const broken = list(`${course}/src/content`).flatMap((file) =>
-      [...read(`${course}/src/content/${file}`).matchAll(/href="#\/([^"]*)"/g)]
-        .filter((m) => m[1] && !ids.includes(m[1]))
-        .map((m) => `${file} -> ${m[1]}`),
-    )
-    assert.deepEqual(broken, [])
+    assert.deepEqual(brokenLinks(filesIn(course, /\.(html|tsx)$/), pageIds(course)), [])
+  })
+
+  test(`${course}: every page has text or a lab`, () => {
+    const files = list(`${course}/src/content`)
+    assert.deepEqual(emptyPages(pageIds(course), files, read(`${course}/src/lessons.ts`)), [])
   })
 }
+
+test('the checks report a broken link and an empty page', () => {
+  const code = '<a href="#/">Home</a> <a href="#/01">A</a> <a href="#/09">B</a>'
+  assert.deepEqual(brokenLinks([{ path: 'a.html', code }], ['home', '01']), ['a.html -> 09'])
+  const lessons = "  labs: {\n    '02': lazy(() => import('./labs/L02')),\n  }"
+  assert.deepEqual(emptyPages(['01', '02', '03'], ['01.0.html'], lessons), ['03'])
+})

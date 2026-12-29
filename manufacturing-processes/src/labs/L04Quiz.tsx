@@ -202,12 +202,12 @@ const BANK: Q[] = [
   },
 ]
 const TOPICS = [
-  ['cutting', 'Metal cutting', '01'],
-  ['life', 'Tool life', '02'],
   ['casting', 'Casting', '03'],
   ['form', 'Forming', '05'],
-  ['join', 'Welding & moulding', '09'],
+  ['cutting', 'Metal cutting', '01'],
+  ['life', 'Tool life', '02'],
   ['mach', 'Milling & quality', '11'],
+  ['join', 'Welding & moulding', '09'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() {
   return (

@@ -2,31 +2,33 @@ import { lazy, type Group } from '@shared/CourseApp'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
   {
-    name: 'A · IC engines',
-    pages: [{ id: '01', title: '01 · Engine performance', sub: 'IP, BP, FP, Willans line' }],
-  },
-  {
-    name: 'B · Refrigeration & AC',
+    name: 'A · Engine fundamentals',
     pages: [
-      { id: '02', title: '02 · Air refrigeration', sub: 'reversed Brayton, COP' },
-      { id: '03', title: '03 · Psychrometrics', sub: 'dew point, cooling coil' },
+      { id: '06', title: 'Engine cycles', sub: 'Otto, Diesel, dual' },
+      { id: '05', title: 'Fuel–air mixtures', sub: 'stoichiometry, products' },
+      { id: '01', title: 'Engine performance', sub: 'IP, BP, FP, Willans line' },
+      { id: '07', title: 'Gas exchange', sub: 'volumetric efficiency' },
+      { id: '13', title: 'Turbocharging', sub: 'boost, intercooler' },
     ],
   },
   {
-    name: 'C · Textbook extras (Heywood)',
+    name: 'B · Combustion and losses',
     pages: [
-      { id: '05', title: '05 · Fuel–air mixtures', sub: 'stoichiometry, products' },
-      { id: '06', title: '06 · Engine cycles', sub: 'Otto, Diesel, dual' },
-      { id: '07', title: '07 · Gas exchange', sub: 'volumetric efficiency' },
-      { id: '08', title: '08 · SI combustion', sub: 'pressure trace, MBT' },
-      { id: '09', title: '09 · Knock', sub: 'Livengood–Wu' },
-      { id: '10', title: '10 · Emissions', sub: 'Zeldovich NO, catalyst' },
-      { id: '11', title: '11 · Heat transfer', sub: 'Woschni' },
-      { id: '12', title: '12 · Friction', sub: 'fmep, ηm' },
-      { id: '13', title: '13 · Turbocharging', sub: 'boost, intercooler' },
+      { id: '08', title: 'SI combustion', sub: 'pressure trace, MBT' },
+      { id: '09', title: 'Knock', sub: 'Livengood–Wu' },
+      { id: '10', title: 'Emissions', sub: 'Zeldovich NO, catalyst' },
+      { id: '11', title: 'Heat transfer', sub: 'Woschni' },
+      { id: '12', title: 'Friction', sub: 'fmep, ηm' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '26 questions · progress' }] },
+  {
+    name: 'C · Refrigeration and air conditioning',
+    pages: [
+      { id: '02', title: 'Air refrigeration', sub: 'reversed Brayton, COP' },
+      { id: '03', title: 'Psychrometrics', sub: 'dew point, cooling coil' },
+    ],
+  },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '26 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'ic-engines-refrigeration',

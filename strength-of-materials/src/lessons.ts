@@ -2,31 +2,33 @@ import { lazy, type Group } from '@shared/CourseApp'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
   {
-    name: 'A · Stress',
-    pages: [{ id: '01', title: "01 · Mohr's circle", sub: 'plane stress transformation' }],
-  },
-  {
-    name: 'B · Members',
+    name: 'A · Stress and strain',
     pages: [
-      { id: '02', title: '02 · Beam bending', sub: 'SFD, BMD, deflection' },
-      { id: '03', title: '03 · Column buckling', sub: 'Euler, end conditions' },
-      { id: '05', title: '05 · Pressure vessels', sub: 'thin-wall, Lamé' },
+      { id: '06', title: 'Tensile test', sub: 'σ–ε curve, yield, toughness' },
+      { id: '01', title: "Mohr's circle", sub: 'plane stress transformation' },
+      { id: '07', title: 'Indeterminate bars', sub: 'compatibility, thermal stress' },
     ],
   },
   {
-    name: 'C · Textbook extras (Beer & Johnston)',
+    name: 'B · Torsion and bending',
     pages: [
-      { id: '06', title: '06 · Tensile test', sub: 'σ–ε curve, yield, toughness' },
-      { id: '07', title: '07 · Indeterminate bars', sub: 'compatibility, thermal stress' },
-      { id: '08', title: '08 · Torsion of shafts', sub: 'τ = Tc/J, twist, power' },
-      { id: '09', title: '09 · Bending stress & sections', sub: 'σ = My/I, plastic moment' },
-      { id: '10', title: '10 · Shear in beams', sub: 'τ = VQ/Ib' },
-      { id: '11', title: '11 · Combined loading', sub: 'Mohr, Tresca, von Mises' },
-      { id: '12', title: '12 · Energy methods & impact', sub: 'Castigliano, falling weight' },
-      { id: '13', title: '13 · Stress concentration', sub: 'hole in a plate, K_t' },
+      { id: '08', title: 'Torsion of shafts', sub: 'τ = Tc/J, twist, power' },
+      { id: '09', title: 'Bending stress & sections', sub: 'σ = My/I, plastic moment' },
+      { id: '10', title: 'Shear in beams', sub: 'τ = VQ/Ib' },
+      { id: '02', title: 'Beam bending', sub: 'SFD, BMD, deflection' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '24 questions · progress' }] },
+  {
+    name: 'C · Failure and energy',
+    pages: [
+      { id: '11', title: 'Combined loading', sub: 'Mohr, Tresca, von Mises' },
+      { id: '05', title: 'Pressure vessels', sub: 'thin-wall, Lamé' },
+      { id: '13', title: 'Stress concentration', sub: 'hole in a plate, K_t' },
+      { id: '12', title: 'Energy methods & impact', sub: 'Castigliano, falling weight' },
+      { id: '03', title: 'Column buckling', sub: 'Euler, end conditions' },
+    ],
+  },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '24 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'strength-of-materials',

@@ -38,6 +38,8 @@ h1.title{font-size:32px;line-height:1.2;margin:0 0 6px}
 h2{margin:40px 0 8px;font-size:23px;border-top:1px solid var(--line);padding-top:22px}
 h3{margin:26px 0 6px;font-size:18px}
 p{margin:10px 0}
+.roadmap{margin:6px 0}
+.roadmap .plain{list-style:none}
 code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
 pre{background:var(--code);padding:12px;border-radius:8px;overflow:auto}
 table{border-collapse:collapse;margin:12px 0;font-size:14.5px}

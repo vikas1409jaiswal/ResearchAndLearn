@@ -207,9 +207,9 @@ const TOPICS = [
   ['cond', 'Conduction', '01'],
   ['fin', 'Fins', '02'],
   ['trans', 'Transient', '03'],
-  ['hx', 'Heat exchangers', '04'],
   ['conv', 'Convection', '09'],
   ['rad', 'Radiation & boiling', '12'],
+  ['hx', 'Heat exchangers', '04'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L05Quiz() {
   return (

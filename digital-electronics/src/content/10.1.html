@@ -1,6 +1,6 @@
 
 <h2>Concept</h2>
-<p>In the ripple-carry adder of lesson 09 each full adder must wait for the carry from its right-hand neighbour, so the worst-case delay is proportional to the word length $n$. The carry <i>is</i> a Boolean function of the inputs though, and any Boolean function can be evaluated in two gate levels if we are willing to pay for the gates.</p>
+<p>In the ripple-carry adder of {{lesson:09}} each full adder must wait for the carry from its right-hand neighbour, so the worst-case delay is proportional to the word length $n$. The carry <i>is</i> a Boolean function of the inputs though, and any Boolean function can be evaluated in two gate levels if we are willing to pay for the gates.</p>
 <p>The trick is to split each bit's job into two signals: <b>generate</b> ($g_i=a_ib_i$ — this bit makes a carry on its own) and <b>propagate</b> ($p_i=a_i\oplus b_i$ — this bit passes a carry on). Carries then depend only on the $g$'s, $p$'s and $c_0$, all of which are available after one gate delay.</p>
 <h2>Key ideas</h2><ul>
 <li>$c_{i+1}=g_i+p_ic_i$ and the sum $s_i=p_i\oplus c_i$.</li>

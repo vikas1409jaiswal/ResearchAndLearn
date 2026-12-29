@@ -183,10 +183,10 @@ const BANK: Q[] = [
   },
 ]
 const TOPICS = [
-  ['fourier', 'Fourier series', '01'],
-  ['conv', 'Convolution & LTI', '02'],
-  ['sampling', 'Sampling', '03'],
   ['basic', 'Transforms & system analysis', '06'],
+  ['conv', 'Convolution & LTI', '02'],
+  ['fourier', 'Fourier series', '01'],
+  ['sampling', 'Sampling', '03'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() {
   return (

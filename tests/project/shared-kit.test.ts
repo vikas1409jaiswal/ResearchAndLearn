@@ -5,17 +5,12 @@ import { join, posix } from 'node:path'
 import { test } from 'node:test'
 import { parseSync } from 'vite'
 import { gloss } from '../../robotics-lab/src/lib/glossary.ts'
-import { at, courses, list, read } from '../support/courses.ts'
+import { at, courses, filesIn, list, read } from '../support/courses.ts'
 import { inTempRepo, runNode } from '../support/run.ts'
 
 /** Path and text of every TypeScript file of the courses and of shared/, with LF line endings. */
 const sources = [...courses, 'shared'].flatMap((folder) =>
-  readdirSync(at(`${folder}/src`), { recursive: true, encoding: 'utf8' })
-    .filter((file) => /\.tsx?$/.test(file))
-    .map((file) => {
-      const path = `${folder}/src/${file.replaceAll('\\', '/')}`
-      return { folder, path, code: read(path).replaceAll('\r\n', '\n') }
-    }),
+  filesIn(folder, /\.tsx?$/).map((file) => ({ folder, ...file })),
 )
 const libFiles = sources.filter(({ path }) => /^[^/]+\/src\/lib\//.test(path))
 

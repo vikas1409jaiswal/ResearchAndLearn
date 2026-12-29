@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react'
 
 export interface Page {
+  /** Permanent name of the page: its address, files and quiz link. Not its number. */
   id: string
   title: string
   sub?: string
@@ -17,7 +18,16 @@ export interface CourseConfig {
   labs: Record<string, ComponentType>
   /** import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) */
   content: Record<string, string>
-  /** Show two-character page ids as lesson numbers in the menu */
-  numbered?: boolean
 }
+/** Page id -> its number, the position in the course. The overview, quiz and progress pages have none. */
+export function lessonNumbers(groups: Group[]): Map<string, number> {
+  const lessons = groups
+    .flatMap((g) => g.pages)
+    .filter(({ id, title }) => id !== 'home' && id !== 'progress' && title.toLowerCase() !== 'concept quiz')
+  return new Map(lessons.map(({ id }, i) => [id, i + 1]))
+}
+/** Title of a page with its number, if it has one: "7 · Fins". */
+export const numberedTitle = ({ id, title }: Page, numbers: Map<string, number>): string =>
+  numbers.has(id) ? `${numbers.get(id)} · ${title}` : title
+
 export const pagePath = (id: string): string => (id === 'home' ? '/' : `/${id}`)

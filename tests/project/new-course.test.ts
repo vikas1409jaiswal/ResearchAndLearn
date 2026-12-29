@@ -3,6 +3,7 @@ import assert from 'node:assert/strict'
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { test } from 'node:test'
+import contentLib from '../../tools/content-lib.cjs'
 import { catalogue, liveSlugs, parseCatalogue } from '../support/catalogue.ts'
 import { inTempRepo, oxlint, prettier, runNode } from '../support/run.ts'
 
@@ -16,6 +17,7 @@ function checkCourse(root: string, slug: string, title: string) {
   assert.match(readIn(root, `${slug}/src/lessons.ts`), new RegExp(`^ {2}slug: '${slug}',$`, 'm'))
   assert.match(readIn(root, `${slug}/index.html`), /<title>\{\{title\}\}<\/title>/)
   assert.match(readIn(root, `${slug}/src/content/home.0.html`), /<h1 class="title">\{\{title\}\}<\/h1>/)
+  assert.ok(readIn(root, `${slug}/src/content/home.0.html`).includes('{{roadmap}}'), `${slug}: road map`)
   assert.equal(workspacesIn(root).filter((name) => name === slug).length, 1, `${slug}: workspaces`)
   const cell = title.replaceAll('|', '&#124;')
   assert.ok(readIn(root, 'README.md').includes(`\n| \`${slug}/\` | ${cell} |`), `${slug}: README.md`)
@@ -91,6 +93,20 @@ test('new course: a new one in each branch joins the end of its order, its text 
       root,
       added.map(([slug]) => slug),
     )
+  })
+})
+
+test('content-lib: the overview it writes has the automatic road map and no list', () => {
+  inTempRepo((root) => {
+    const made = newCourse(root, 'test-course', 'Test Course')
+    assert.equal(made.status, 0, made.output)
+    const { home, flush } = contentLib(join(root, 'test-course'))
+    home('Tag', '{{title}}', 'Lede', 'Note', '$$a=b$$')
+    flush()
+    const html = readIn(root, 'test-course/src/content/home.0.html')
+    assert.equal(html.split('{{roadmap}}').length, 2)
+    assert.ok(html.includes('$$a=b$$'))
+    assert.doesNotMatch(html, /<[ou]l\b/)
   })
 })
 

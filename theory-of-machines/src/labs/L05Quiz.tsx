@@ -182,13 +182,13 @@ const BANK: Q[] = [
   },
 ]
 const TOPICS = [
-  ['slider', 'Slider-crank', '01'],
   ['fourbar', 'Four-bar linkage', '02'],
-  ['gear', 'Gear trains', '03'],
-  ['vib', 'Vibration', '04'],
-  ['involute', 'Involute gears', '07'],
+  ['slider', 'Slider-crank', '01'],
   ['cam', 'Cams', '09'],
+  ['involute', 'Involute gears', '07'],
+  ['gear', 'Gear trains', '03'],
   ['dyn', 'Flywheel, balancing, governors', '10'],
+  ['vib', 'Vibration', '04'],
   ['iso', 'Gyro & isolation', '14'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L05Quiz() {

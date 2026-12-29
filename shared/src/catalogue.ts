@@ -1,4 +1,5 @@
 import data from '../../catalogue.json'
+import { escapeHtml } from './courseText'
 
 export interface CourseFacts {
   title: string
@@ -13,8 +14,6 @@ export function courseFacts(slug: string): CourseFacts {
   return facts
 }
 
-const ENTITIES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;' }
-
 /** `html` with `{{title}}` replaced by the title of the course. */
 export const fillTitle = (html: string, slug: string): string =>
-  html.replaceAll('{{title}}', () => courseFacts(slug).title.replace(/[&<>]/g, (c) => ENTITIES[c]))
+  html.replaceAll('{{title}}', () => escapeHtml(courseFacts(slug).title))

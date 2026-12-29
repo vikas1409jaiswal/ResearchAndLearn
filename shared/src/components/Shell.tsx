@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { HashRouter, Route, Routes } from 'react-router-dom'
 import type { CourseConfig } from '../course'
 import { Lesson } from './Lesson'
+import { GroupsContext } from './LessonLink'
 import { Sidebar } from './Sidebar'
 
 /** Menu button, course menu and the current page. */
@@ -24,10 +25,12 @@ export function Shell({ cfg }: { cfg: CourseConfig }) {
         ☰ Menu
       </button>
       <Sidebar cfg={cfg} open={open} close={() => setOpen(false)} />
-      <Routes>
-        <Route path="/" element={<Lesson cfg={cfg} />} />
-        <Route path="/:id" element={<Lesson cfg={cfg} />} />
-      </Routes>
+      <GroupsContext.Provider value={cfg.groups}>
+        <Routes>
+          <Route path="/" element={<Lesson cfg={cfg} />} />
+          <Route path="/:id" element={<Lesson cfg={cfg} />} />
+        </Routes>
+      </GroupsContext.Provider>
     </HashRouter>
   )
 }

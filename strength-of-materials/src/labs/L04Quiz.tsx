@@ -175,14 +175,14 @@ const BANK: Q[] = [
   },
 ]
 const TOPICS = [
-  ['stress', 'Stress & Mohr circle', '01'],
-  ['beam', 'Beams', '02'],
-  ['column', 'Columns', '03'],
-  ['torsion', 'Torsion', '02'],
   ['axial', 'Axial & thermal', '06'],
+  ['stress', 'Stress & Mohr circle', '01'],
+  ['torsion', 'Torsion', '08'],
   ['tors', 'Torsion of shafts', '08'],
   ['bend', 'Bending & shear', '09'],
+  ['beam', 'Beams', '02'],
   ['comb', 'Combined, energy, concentration', '11'],
+  ['column', 'Columns', '03'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() {
   return (

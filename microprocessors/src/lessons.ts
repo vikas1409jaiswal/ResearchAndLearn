@@ -1,29 +1,34 @@
 import { lazy, type Group } from '@shared/CourseApp'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
-  { name: 'A · Processor', pages: [{ id: '01', title: '01 · A tiny CPU', sub: 'fetch, decode, execute' }] },
   {
-    name: 'B · System',
+    name: 'A · The processor',
     pages: [
-      { id: '02', title: '02 · Address decoding', sub: 'memory map, mirrors' },
-      { id: '03', title: '03 · Timers', sub: 'reload value, square wave' },
+      { id: '01', title: 'A tiny CPU', sub: 'fetch, decode, execute' },
+      { id: '05', title: 'ALU flags', sub: 'ADD, SUB, S Z AC P CY' },
+      { id: '13', title: 'BCD & DAA', sub: 'decimal adjust' },
+      { id: '07', title: 'The stack', sub: 'CALL, PUSH, SP' },
+      { id: '06', title: 'T-states & delays', sub: 'nested loops' },
     ],
   },
   {
-    name: 'C · Textbook extras (Gaonkar)',
+    name: 'B · Memory and I/O',
     pages: [
-      { id: '05', title: '05 · ALU flags', sub: 'ADD, SUB, S Z AC P CY' },
-      { id: '06', title: '06 · T-states & delays', sub: 'nested loops' },
-      { id: '07', title: '07 · The stack', sub: 'CALL, PUSH, SP' },
-      { id: '08', title: '08 · Interrupts', sub: 'vectors, priorities' },
-      { id: '09', title: '09 · 8255 PPI', sub: 'control word' },
-      { id: '10', title: '10 · A/D conversion', sub: 'SAR, quantisation' },
-      { id: '11', title: '11 · Serial I/O', sub: 'async frame' },
-      { id: '12', title: '12 · DMA', sub: 'block transfer' },
-      { id: '13', title: '13 · BCD & DAA', sub: 'decimal adjust' },
+      { id: '02', title: 'Address decoding', sub: 'memory map, mirrors' },
+      { id: '08', title: 'Interrupts', sub: 'vectors, priorities' },
+      { id: '09', title: '8255 PPI', sub: 'control word' },
+      { id: '12', title: 'DMA', sub: 'block transfer' },
     ],
   },
-  { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '27 questions · progress' }] },
+  {
+    name: 'C · Peripherals',
+    pages: [
+      { id: '03', title: 'Timers', sub: 'reload value, square wave' },
+      { id: '10', title: 'A/D conversion', sub: 'SAR, quantisation' },
+      { id: '11', title: 'Serial I/O', sub: 'async frame' },
+    ],
+  },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '27 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'microprocessors',

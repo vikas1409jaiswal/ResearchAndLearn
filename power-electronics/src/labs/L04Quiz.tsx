@@ -209,11 +209,11 @@ const BANK: Q[] = [
   },
 ]
 const TOPICS = [
+  ['rect2', 'Rectifiers', '05'],
   ['rect', 'Controlled rectifiers', '01'],
   ['dcdc', 'DC–DC converters', '02'],
-  ['inv', 'Inverters', '03'],
-  ['rect2', 'Rectifiers', '05'],
   ['smps', 'SMPS & losses', '07'],
+  ['inv', 'Inverters', '03'],
   ['conv', 'Inverters & PFC', '11'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L04Quiz() {

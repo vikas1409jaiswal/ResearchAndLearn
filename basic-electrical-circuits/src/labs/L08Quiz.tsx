@@ -237,10 +237,10 @@ const BANK: Q[] = [
 const TOPICS = [
   ['basics', 'Ohm, KVL, KCL', '01'],
   ['analysis', 'Nodal & Thevenin', '03'],
+  ['opamp', 'Op-amps', '07'],
   ['transient', 'RC / RL transients', '04'],
   ['rlc', 'RLC response', '05'],
   ['ac', 'AC & phasors', '06'],
-  ['opamp', 'Op-amps', '07'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L08Quiz() {
   return (

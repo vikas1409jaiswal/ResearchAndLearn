@@ -287,12 +287,12 @@ const BANK: Q[] = [
 ]
 const TOPICS = [
   ['time', 'Time response', '01'],
-  ['pid', 'PID control', '02'],
   ['stability', 'Routh stability', '03'],
   ['rootlocus', 'Root locus', '04'],
   ['freq', 'Frequency response', '05'],
-  ['state', 'State space', '06'],
   ['extras', 'Design extras', '09'],
+  ['pid', 'PID control', '02'],
+  ['state', 'State space', '06'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 export default function L07Quiz() {
   return (

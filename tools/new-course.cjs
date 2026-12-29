@@ -103,7 +103,7 @@ w(
 )
 w(
   'src/content/home.0.html',
-  `<span class="tag">Course</span>\n<h1 class="title">{{title}}</h1>\n<p class="lede">TODO</p>\n`,
+  `<span class="tag">Course</span>\n<h1 class="title">{{title}}</h1>\n<p class="lede">TODO</p>\n<h2>Roadmap</h2>\n{{roadmap}}\n`,
 )
 fs.mkdirSync(path.join(dir, 'src/labs'), { recursive: true })
 

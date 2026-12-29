@@ -1,5 +1,6 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
+import { LessonLink } from '@shared/components/LessonLink'
 import { C, plotBox, text } from '@shared/draw'
 import { fmt, useVals } from '@shared/vals'
 
@@ -150,7 +151,8 @@ export default function L21Manning() {
           <Note>
             Normal depth y_n is where friction balances gravity. Compare it with critical depth y_c: y_n &gt;
             y_c is a mild slope (subcritical), y_n &lt; y_c is steep (supercritical) — and a change of slope
-            between them is where a hydraulic jump forms (lesson 13).
+            between them is where a hydraulic jump forms (<LessonLink id="13" />
+            ).
           </Note>
         </>
       }

@@ -1,5 +1,6 @@
-import { Choice, Note, Slider } from '@shared/components/Controls'
+import { Choice, Slider } from '@shared/components/Controls'
 import { Lab } from '@shared/components/Lab'
+import { PresetNote } from '../components/PresetNote'
 import { Arm } from '../components/three'
 import { usePresetArm } from '../lib/hooks'
 import { T4tex, fkChain, qFromUI } from '../lib/math'
@@ -34,7 +35,7 @@ export default function L11Spatial() {
               onChange={(x) => setOne(i, x)}
             />
           ))}
-          <Note>{P.desc}</Note>
+          <PresetNote preset={P} />
         </>
       }
     >

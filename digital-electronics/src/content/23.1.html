@@ -2,7 +2,7 @@
 <h2>1. Ripple counter</h2>
 <p>Each flip-flop toggles ($T=1$) and is clocked by the previous stage's output, so stage $i$ changes $(i+1)t_{pd}$ after the clock edge. An $n$-bit counter needs $t_{settle}=n\,t_{pd}$ before its outputs form a valid count, so $f_{max}\approx1/(n\,t_{pd})$. It uses no extra gates but shows transient (glitch) states between counts; decoding them needs strobing.</p>
 <h2>2. Synchronous counter</h2>
-<p>All flip-flops share the clock. Stage $i$ toggles when all lower bits are 1: $T_i=Q_0Q_1\cdots Q_{i-1}$. The limit is $t_{pd}+t_{AND}+t_{su}$, almost independent of $n$ (a few more AND levels for large $n$; look-ahead carry as in lesson 10). Variants: up/down, BCD (reset at 1001), mod-$N$ using synchronous clear or load.</p>
+<p>All flip-flops share the clock. Stage $i$ toggles when all lower bits are 1: $T_i=Q_0Q_1\cdots Q_{i-1}$. The limit is $t_{pd}+t_{AND}+t_{su}$, almost independent of $n$ (a few more AND levels for large $n$; look-ahead carry as in {{lesson:10}}). Variants: up/down, BCD (reset at 1001), mod-$N$ using synchronous clear or load.</p>
 <h3>Try this</h3>
 <ol><li>$n=4$, start at 7: read the intermediate states shown after the falling edge (0110, 0100, 0000, 1000).</li>
 <li>Increase $n$ to 8 at the same $t_{pd}$ and see the settling time grow.</li>
