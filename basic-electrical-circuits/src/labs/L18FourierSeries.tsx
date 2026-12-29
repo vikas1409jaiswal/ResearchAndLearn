@@ -1,7 +1,7 @@
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 /** Returns harmonic amplitude c_n (peak), term function and exact rms / dc for a waveform of peak A and period 2π. */
 function series(kind: string, A: number) {

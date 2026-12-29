@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L08Centroid() {
   const [v, set] = useVals({ d: 60, hx: 140, hy: 40 })

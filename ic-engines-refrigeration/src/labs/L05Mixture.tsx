@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L05Mixture() {
   const [v, set] = useVals({ y: 1.87, phi: 0.9 })
@@ -53,6 +52,7 @@ export default function L05Mixture() {
             k="y"
             label={'y'}
             name="fuel H/C ratio (CHy)"
+            def="Hydrogen atoms per carbon atom in the fuel. It is about 1.87 for gasoline and 4 for methane."
             min={0}
             max={4}
             step={0.05}
@@ -64,6 +64,7 @@ export default function L05Mixture() {
             k="phi"
             label={'\\phi'}
             name="equivalence ratio"
+            def="Actual fuel–air ratio divided by the stoichiometric one. Below 1 the mixture is lean, above 1 it is rich."
             min={0.5}
             max={1.5}
             step={0.01}

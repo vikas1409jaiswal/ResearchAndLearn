@@ -33,7 +33,6 @@ w(
       private: true,
       version: '0.0.0',
       type: 'module',
-      scripts: { dev: 'vite', build: 'tsc --noEmit -p . && vite build', check: 'tsc --noEmit -p .' },
       dependencies: {
         '@react-three/drei': '^10.7.9',
         '@react-three/fiber': '^9.8.2',
@@ -61,10 +60,6 @@ w(
 w(
   'index.html',
   `<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8" />\n    <link rel="icon" href="data:,">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <title>${title}</title>\n  </head>\n  <body>\n    <div id="root"></div>\n    <script type="module" src="./src/main.tsx"></script>\n  </body>\n</html>\n`,
-)
-w(
-  'vite.config.ts',
-  `import react from '@vitejs/plugin-react'\nimport { fileURLToPath } from 'node:url'\nimport { defineConfig } from 'vite'\n\nexport default defineConfig({\n  base: './',\n  plugins: [react()],\n  resolve: { alias: { '@shared': fileURLToPath(new URL('../shared/src', import.meta.url)) } },\n  server: { fs: { allow: ['..'] } },\n})\n`,
 )
 w(
   'tsconfig.json',

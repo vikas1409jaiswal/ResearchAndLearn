@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L13Petroff() {
   const [v, set] = useVals({ mu: 20, N: 30, P: 1, rc: 1000, D: 50 })
@@ -39,18 +38,31 @@ export default function L13Petroff() {
             k="mu"
             label={'\\mu'}
             name="oil viscosity"
+            def="Dynamic viscosity of the oil at its working temperature. Friction is proportional to it."
             min={5}
             max={100}
             step={1}
             unit=" mPa·s"
           />
-          <Sl v={v} set={set} k="N" label={'N'} name="speed" min={5} max={60} step={1} unit=" rev/s" />
+          <Sl
+            v={v}
+            set={set}
+            k="N"
+            label={'N'}
+            name="speed"
+            def="Rotational speed of the journal, in revolutions per second."
+            min={5}
+            max={60}
+            step={1}
+            unit=" rev/s"
+          />
           <Sl
             v={v}
             set={set}
             k="P"
             label={'P'}
             name="bearing pressure"
+            def="Radial load divided by the projected area, which is the journal length times its diameter."
             min={0.1}
             max={5}
             step={0.1}
@@ -62,6 +74,7 @@ export default function L13Petroff() {
             k="rc"
             label={'r/c'}
             name="radius ÷ clearance"
+            def="Journal radius divided by the radial clearance. A tighter bearing has a larger ratio and more friction."
             min={500}
             max={2000}
             step={50}
@@ -73,6 +86,7 @@ export default function L13Petroff() {
             k="D"
             label={'D'}
             name="journal diameter"
+            def="Diameter of the journal. The bearing length is taken equal to it."
             min={20}
             max={100}
             step={5}

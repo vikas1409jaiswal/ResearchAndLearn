@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L08Faults() {
   const [v, set] = useVals({ X1: 0.2, X2: 0.2, X0: 0.6, Xf: 0 })
@@ -49,6 +48,7 @@ export default function L08Faults() {
             k="X1"
             label={'X_1'}
             name="positive-sequence reactance"
+            def="Reactance up to the fault for balanced currents in normal phase order. It alone limits a bolted three-phase fault."
             min={0.05}
             max={0.5}
             step={0.01}
@@ -60,6 +60,7 @@ export default function L08Faults() {
             k="X2"
             label={'X_2'}
             name="negative-sequence reactance"
+            def="Reactance up to the fault for balanced currents in reverse phase order. It matters only in unsymmetrical faults."
             min={0.05}
             max={0.5}
             step={0.01}
@@ -71,6 +72,7 @@ export default function L08Faults() {
             k="X0"
             label={'X_0'}
             name="zero-sequence reactance"
+            def="Reactance for equal, in-phase currents in all three phases. It depends on earthing and matters only in earth faults."
             min={0.05}
             max={1.5}
             step={0.01}
@@ -82,6 +84,7 @@ export default function L08Faults() {
             k="Xf"
             label={'X_f'}
             name="fault impedance"
+            def="Impedance in the fault itself, taken here as a reactance. Zero is a direct, bolted fault."
             min={0}
             max={0.3}
             step={0.01}

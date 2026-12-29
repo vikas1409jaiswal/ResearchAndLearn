@@ -1,14 +1,6 @@
-export interface Page {
-  id: string
-  title: string
-  sub?: string
-}
-export interface Group {
-  name: string
-  pages: Page[]
-}
+import { lazy, type Group } from '@shared/CourseApp'
 
-export const GROUPS: Group[] = [
+export const groups: Group[] = [
   {
     name: 'Start',
     pages: [
@@ -82,10 +74,58 @@ export const GROUPS: Group[] = [
     ],
   },
 ]
-export const FLAT: Page[] = GROUPS.flatMap((g) => g.pages)
-
-const raw = import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<
-  string,
-  string
->
-export const content = (id: string, part: 0 | 1): string => raw[`./content/${id}.${part}.html`] ?? ''
+export const cfg = {
+  title: 'Robotics Lab Notes',
+  subtitle: 'NPTEL · IIT Kharagpur · Robotics',
+  branch: 'Mechanical',
+  numbered: true,
+  groups,
+  labs: {
+    home: lazy(() => import('./labs/Hero')),
+    notation: lazy(() => import('./labs/NotationGen')),
+    '01': lazy(() => import('./labs/L01Anatomy')),
+    '02': lazy(() => import('./labs/L02Workspace')),
+    '02b': lazy(() => import('./labs/L02bWorkspaceGallery')),
+    '03': lazy(() => import('./labs/L03Encoder')),
+    '04': lazy(() => import('./labs/L04Frames')),
+    '05': lazy(() => import('./labs/L05Transform')),
+    '06': lazy(() => import('./labs/L06Rotations')),
+    '07': lazy(() => import('./labs/L07CylSph')),
+    '08': lazy(() => import('./labs/L08Rpy')),
+    '09': lazy(() => import('./labs/L09Dh')),
+    '10': lazy(() => import('./labs/L10Fk')),
+    '11': lazy(() => import('./labs/L11Spatial')),
+    '12': lazy(() => import('./labs/L12Ik')),
+    '13': lazy(() => import('./labs/L13Jacobian')),
+    '14': lazy(() => import('./labs/L14Trajectory')),
+    '15': lazy(() => import('./labs/L15Dynamics')),
+    '16': lazy(() => import('./labs/L16Playground')),
+    '17': lazy(() => import('./labs/L17PoseMatch')),
+    '18': lazy(() => import('./labs/L18IkChallenge')),
+    '19': lazy(() => import('./labs/L19DhDetective')),
+    '20': lazy(() => import('./labs/L20Singularity')),
+    '21': lazy(() => import('./labs/L21RotationPredictor')),
+    '22': lazy(() => import('./labs/L22Quiz')),
+    '23': lazy(() => import('./labs/L23Quaternions')),
+    '24': lazy(() => import('./labs/L24Statics')),
+    '25': lazy(() => import('./labs/L25Redundancy')),
+    '26': lazy(() => import('./labs/L26PathPlanning')),
+    '27': lazy(() => import('./labs/L27Camera')),
+    '28': lazy(() => import('./labs/L28MobileRobot')),
+    '29': lazy(() => import('./labs/L29JointServo')),
+    '30': lazy(() => import('./labs/L30InverseDynamics')),
+    '31': lazy(() => import('./labs/L31ViaPoints')),
+    '32': lazy(() => import('./labs/L32WristIK')),
+    '33': lazy(() => import('./labs/L33GearRatio')),
+    '34': lazy(() => import('./labs/L34ComputedTorque')),
+    '35': lazy(() => import('./labs/L35ForceControl')),
+    '36': lazy(() => import('./labs/L36VelocityProp')),
+    '37': lazy(() => import('./labs/L37MassMatrix')),
+    '38': lazy(() => import('./labs/L38Program')),
+    progress: lazy(() => import('./labs/Progress')),
+  } as Record<string, React.ComponentType>,
+  content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<
+    string,
+    string
+  >,
+}

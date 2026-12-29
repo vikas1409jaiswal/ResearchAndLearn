@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L07Coherent() {
   const [v, set] = useVals({ phi: 30, df: 0 })
@@ -43,13 +42,25 @@ export default function L07Coherent() {
       readout={`y(t)=\\tfrac12m(t)\\cos(2\\pi\\Delta f\\,t+\\phi)\\quad \\text{amplitude}\\propto\\cos\\phi=${fmt(Math.cos(ph), 3)}\\quad \\text{power change}=${fmt(snr, 2)}\\ \\text{dB}\\quad \\text{SSB: quadrature term }\\tfrac12\\hat m\\sin\\phi`}
       controls={
         <>
-          <Sl v={v} set={set} k="phi" label={'\\phi'} name="phase error" min={0} max={90} step={1} unit="°" />
+          <Sl
+            v={v}
+            set={set}
+            k="phi"
+            label={'\\phi'}
+            name="phase error"
+            def="Angle between the receiver's local carrier and the incoming carrier. The output amplitude falls as its cosine and vanishes at 90°."
+            min={0}
+            max={90}
+            step={1}
+            unit="°"
+          />
           <Sl
             v={v}
             set={set}
             k="df"
             label={'\\Delta f'}
             name="frequency error"
+            def="Difference in frequency between the local and the incoming carrier. The output is multiplied by a cosine of this frequency, so it fades out twice in each of its cycles."
             min={0}
             max={20}
             step={0.5}

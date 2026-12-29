@@ -1,4 +1,6 @@
 import { useState, type MouseEvent, type ReactNode } from 'react'
+import { Tex } from './Tex'
+
 export interface Gloss {
   name: string
   def: string
@@ -8,8 +10,6 @@ let glossFn: (label: string) => Gloss | undefined = () => undefined
 export const setGlossary = (f: (label: string) => Gloss | undefined) => {
   glossFn = f
 }
-import { Tex } from './Tex'
-
 interface SliderProps {
   label: string // TeX
   value: number
@@ -18,11 +18,21 @@ interface SliderProps {
   step?: number
   unit?: string
   onChange: (v: number) => void
-  name?: string // short name shown next to the symbol
-  def?: string // hover definition (defaults come from lib/glossary.ts)
 }
-export function Slider({ label, value, min, max, step = 1, unit = '°', onChange, name, def }: SliderProps) {
-  const g: Gloss | undefined = name || def ? { name: name ?? '', def: def ?? '' } : glossFn(label)
+/** name is shown next to the symbol and def on hover. Leave out both to take them from the course glossary. */
+type SliderText = { name: string; def: string } | { name?: undefined; def?: undefined }
+export function Slider({
+  label,
+  value,
+  min,
+  max,
+  step = 1,
+  unit = '°',
+  onChange,
+  name,
+  def,
+}: SliderProps & SliderText) {
+  const g: Gloss | undefined = name ? { name, def } : glossFn(label)
   const [tip, setTip] = useState<{ x: number; y: number } | null>(null)
   const show = (e: MouseEvent<HTMLDivElement>) => {
     const r = e.currentTarget.getBoundingClientRect()
@@ -53,6 +63,27 @@ export function Slider({ label, value, min, max, step = 1, unit = '°', onChange
       )}
     </div>
   )
+}
+/** Slider for one value of useVals: <Sl v={v} set={set} k="a" … />. It has no unit unless one is given. */
+export function Sl<K extends string>({
+  v,
+  set,
+  k,
+  unit = '',
+  ...rest
+}: {
+  v: Record<K, number>
+  set: (k: K, x: number) => void
+  k: K
+  label: string
+  name: string
+  def: string
+  min: number
+  max: number
+  step: number
+  unit?: string
+}) {
+  return <Slider {...rest} unit={unit} value={v[k]} onChange={(x) => set(k, x)} />
 }
 export function Btn({ children, on, onClick }: { children: ReactNode; on?: boolean; onClick: () => void }) {
   return (

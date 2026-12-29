@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L12Hamming() {
   const [v, set] = useVals({ m: 3, eb: 7 })
@@ -80,6 +79,7 @@ export default function L12Hamming() {
             k="m"
             label={'m'}
             name="parity bits (n = 2^m − 1)"
+            def="Number of check bits in each block. The block has 2^m − 1 bits, and one error in it can be corrected."
             min={3}
             max={6}
             step={1}
@@ -91,6 +91,7 @@ export default function L12Hamming() {
             k="eb"
             label={'E_b/N_0'}
             name="operating Eb/N0"
+            def="Received energy per data bit divided by the noise power spectral density. The two bit-error rates are read at this value."
             min={0}
             max={12}
             step={0.5}

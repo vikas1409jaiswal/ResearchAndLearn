@@ -1,18 +1,18 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { type Cx, abs, add, par } from '../lib/cx'
-import { fmt, lin, useVals } from '../lib/vals'
+import { type Cx, cabs, cadd, cpar } from '@shared/numeric'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** Single-phase induction motor by the double-revolving-field theory (referred to the stator, per unit scale). */
 export default function L12SinglePhase() {
   const [v, set] = useVals({ R1: 2, X1: 2.5, R2: 4, X2: 2.5, Xm: 60 })
   const V = 230
   const T = (s: number) => {
-    const Zf = par([0, v.Xm / 2], [v.R2 / (2 * s), v.X2 / 2]),
-      Zb = par([0, v.Xm / 2], [v.R2 / (2 * (2 - s)), v.X2 / 2])
-    const Zin: Cx = add([v.R1, v.X1], add(Zf, Zb)),
-      I = V / abs(Zin),
+    const Zf = cpar([0, v.Xm / 2], [v.R2 / (2 * s), v.X2 / 2]),
+      Zb = cpar([0, v.Xm / 2], [v.R2 / (2 * (2 - s)), v.X2 / 2])
+    const Zin: Cx = cadd([v.R1, v.X1], cadd(Zf, Zb)),
+      I = V / cabs(Zin),
       ws = (2 * Math.PI * 1500) / 60
     return { f: (I * I * Zf[0]) / ws, b: (I * I * Zb[0]) / ws }
   }

@@ -2,7 +2,7 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
 import { comp } from '@shared/circuit'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L20TwoPort() {
   const [v, set] = useVals({ Ra: 10, Rb: 20, Rc: 15, Rs: 10, RL: 50 })

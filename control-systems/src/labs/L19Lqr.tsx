@@ -3,7 +3,7 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { rk4 } from '@shared/numeric'
 import { C, plotBox } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L19Lqr() {
   const [v, set] = useVals({ a: 1, q1: 10, q2: 1, r: 1 })

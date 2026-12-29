@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl } from '../lib/ui'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L14Dipole() {
   const [v, set] = useVals({ L: 0.5, Pt: 10, R: 1000, Gr: 2.15, f: 900 })
@@ -82,6 +81,7 @@ export default function L14Dipole() {
             k="L"
             label={'L/\\lambda'}
             name="dipole length in wavelengths"
+            def="Total length of the antenna divided by the wavelength. A half-wave dipole is 0.5; beyond about 1.25 the pattern splits into several lobes."
             min={0.1}
             max={2}
             step={0.05}
@@ -93,24 +93,48 @@ export default function L14Dipole() {
             k="Pt"
             label={'P_t'}
             name="transmitted power"
+            def="Power fed to the transmitting antenna, which is taken as lossless."
             min={0.1}
             max={100}
             step={0.1}
             unit=" W"
           />
-          <Sl v={v} set={set} k="R" label={'R'} name="distance" min={10} max={10000} step={10} unit=" m" />
+          <Sl
+            v={v}
+            set={set}
+            k="R"
+            label={'R'}
+            name="distance"
+            def="Distance between the transmitting and receiving antennas. Received power falls with its square."
+            min={10}
+            max={10000}
+            step={10}
+            unit=" m"
+          />
           <Sl
             v={v}
             set={set}
             k="Gr"
             label={'G_r'}
             name="receive-antenna gain"
+            def="Gain of the receiving antenna compared with an isotropic one. A half-wave dipole has 2.15 dBi."
             min={0}
             max={30}
             step={1}
             unit=" dBi"
           />
-          <Sl v={v} set={set} k="f" label={'f'} name="frequency" min={100} max={3000} step={50} unit=" MHz" />
+          <Sl
+            v={v}
+            set={set}
+            k="f"
+            label={'f'}
+            name="frequency"
+            def="Frequency of the radio link. For fixed antenna gains, the received power falls as frequency rises."
+            min={100}
+            max={3000}
+            step={50}
+            unit=" MHz"
+          />
           <Note>
             {
               'A thin centre-fed dipole of length L has the far-field pattern F(θ) shown. The short dipole (L much less than λ) has a sin θ pattern and a directivity of 1.5 (1.76 dBi); the half-wave dipole, 1.64 (2.15 dBi); a full-wave dipole is more directive but its feed impedance is very high; beyond 1.25 λ the pattern splits into side lobes. Directivity D = 4π/∫(F²/Fm²) dΩ is found numerically. The Friis equation Pr = Pt Gt Gr (λ/4πR)² gives the received power in free space: it falls with the square of distance and, for fixed antenna gains, with the square of frequency. Lossless antennas, matched polarisation.'

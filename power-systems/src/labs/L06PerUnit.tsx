@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L06PerUnit() {
   const [v, set] = useVals({ Zold: 0.2, So: 100, Vo: 13.8, Sn: 50, Vn: 13.2 })
@@ -40,6 +39,7 @@ export default function L06PerUnit() {
             k="Zold"
             label={'Z_{pu,old}'}
             name="impedance on old base"
+            def="Per-unit impedance given on the equipment's own ratings, as on a nameplate."
             min={0.05}
             max={0.5}
             step={0.01}
@@ -51,6 +51,7 @@ export default function L06PerUnit() {
             k="So"
             label={'S_{old}'}
             name="old base MVA"
+            def="Power base on which the given value was calculated, usually the rating of the equipment."
             min={10}
             max={500}
             step={10}
@@ -62,6 +63,7 @@ export default function L06PerUnit() {
             k="Vo"
             label={'V_{old}'}
             name="old base voltage"
+            def="Voltage base on which the given value was calculated."
             min={10}
             max={30}
             step={0.1}
@@ -73,6 +75,7 @@ export default function L06PerUnit() {
             k="Sn"
             label={'S_{new}'}
             name="new base MVA"
+            def="Power base chosen for the whole system. The new per-unit impedance is proportional to it."
             min={10}
             max={500}
             step={10}
@@ -84,6 +87,7 @@ export default function L06PerUnit() {
             k="Vn"
             label={'V_{new}'}
             name="new base voltage"
+            def="Voltage base chosen for this part of the system. The new per-unit impedance falls with its square."
             min={10}
             max={30}
             step={0.1}

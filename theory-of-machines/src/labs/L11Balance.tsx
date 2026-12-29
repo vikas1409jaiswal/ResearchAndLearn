@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text, arrow } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
-import { Sl } from '../lib/ui'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L11Balance() {
   const [v, set] = useVals({ m1: 100, m2: 80, a2: 90, m3: 60, a3: 210 })
@@ -68,6 +67,7 @@ export default function L11Balance() {
             k="m1"
             label={'m_1r_1'}
             name="mass 1 (at 0°)"
+            def="Mass times radius of the first weight. It lies at 0°, from which the other angles are measured."
             min={10}
             max={200}
             step={5}
@@ -79,6 +79,7 @@ export default function L11Balance() {
             k="m2"
             label={'m_2r_2'}
             name="mass 2"
+            def="Mass times radius of the second weight."
             min={10}
             max={200}
             step={5}
@@ -90,6 +91,7 @@ export default function L11Balance() {
             k="a2"
             label={'\\theta_2'}
             name="angle of mass 2"
+            def="Direction of the second weight, measured from the first."
             min={0}
             max={360}
             step={5}
@@ -101,6 +103,7 @@ export default function L11Balance() {
             k="m3"
             label={'m_3r_3'}
             name="mass 3"
+            def="Mass times radius of the third weight."
             min={10}
             max={200}
             step={5}
@@ -112,6 +115,7 @@ export default function L11Balance() {
             k="a3"
             label={'\\theta_3'}
             name="angle of mass 3"
+            def="Direction of the third weight, measured from the first."
             min={0}
             max={360}
             step={5}

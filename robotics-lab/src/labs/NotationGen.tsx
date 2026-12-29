@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Choice, Slider } from '../components/Controls'
-import { Tex } from '../components/Tex'
+import { Choice, Slider } from '@shared/components/Controls'
+import { Tex } from '@shared/components/Tex'
 import { D2R, R3tex, rot, type Axis } from '../lib/math'
 
 export default function NotationGen() {

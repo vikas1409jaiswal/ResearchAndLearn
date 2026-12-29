@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L05Gauss() {
   const [v, set] = useVals({ a: 0.1, rho: 10, rp: 0.15 })
@@ -40,6 +39,7 @@ export default function L05Gauss() {
             k="a"
             label={'a'}
             name="sphere radius"
+            def="Radius of the charged sphere. The field grows linearly up to this radius and falls as 1/r² beyond it."
             min={0.02}
             max={0.3}
             step={0.01}
@@ -51,6 +51,7 @@ export default function L05Gauss() {
             k="rho"
             label={'\\rho_v'}
             name="charge density"
+            def="Charge per unit volume, the same everywhere inside the sphere."
             min={1}
             max={100}
             step={1}
@@ -62,6 +63,7 @@ export default function L05Gauss() {
             k="rp"
             label={'r'}
             name="probe radius"
+            def="Distance from the centre of the sphere to the point where the field and potential are read."
             min={0.01}
             max={0.9}
             step={0.01}

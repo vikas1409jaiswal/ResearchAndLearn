@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 type Cls = 'A' | 'B' | 'AB'
 export default function L11OutputStage() {

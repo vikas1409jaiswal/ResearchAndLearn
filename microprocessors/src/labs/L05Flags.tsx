@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { useVals } from '../lib/vals'
-import { Sl } from '../lib/ui'
+import { useVals } from '@shared/vals'
 
 export default function L05Flags() {
   const [v, set] = useVals({ a: 200, b: 100, op: 0 })
@@ -60,9 +59,42 @@ export default function L05Flags() {
       readout={`A=\\text{${hx(v.a)}H},\\ B=\\text{${hx(v.b)}H}\\ \\Rightarrow\\ \\text{result}=\\text{${hx(res)}H}\\quad S=${s},\\ Z=${z},\\ AC=${ac},\\ P=${p},\\ CY=${cy}`}
       controls={
         <>
-          <Sl v={v} set={set} k="a" label={'A'} name="accumulator" min={0} max={255} step={1} unit="" />
-          <Sl v={v} set={set} k="b" label={'B'} name="second operand" min={0} max={255} step={1} unit="" />
-          <Sl v={v} set={set} k="op" label={'op'} name="0 = ADD, 1 = SUB" min={0} max={1} step={1} unit="" />
+          <Sl
+            v={v}
+            set={set}
+            k="a"
+            label={'A'}
+            name="accumulator"
+            def="Value in register A before the operation, from 0 to 255. The result replaces it."
+            min={0}
+            max={255}
+            step={1}
+            unit=""
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="b"
+            label={'B'}
+            name="second operand"
+            def="Value that is added to the accumulator or subtracted from it, from 0 to 255."
+            min={0}
+            max={255}
+            step={1}
+            unit=""
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="op"
+            label={'op'}
+            name="0 = ADD, 1 = SUB"
+            def="Operation done by the ALU. In a subtraction, CY shows the borrow."
+            min={0}
+            max={1}
+            step={1}
+            unit=""
+          />
           <Note>
             {
               'The 8085 ALU updates five flags after most arithmetic and logic operations. S copies bit 7 of the result (negative in two’s complement), Z = 1 for a zero result, P = 1 for even parity, CY is the carry out of bit 7 (for subtraction it is the borrow, set when A < B) and AC is the carry out of bit 3, used by DAA for BCD adjustment. In this 8085, subtraction is done as A + (complement of B) + 1, so AC is set when there is no borrow from bit 4. Try 200 + 100 (carry, result 2CH), 100 − 100 (zero), and 5 − 10 (borrow, result FBH).'

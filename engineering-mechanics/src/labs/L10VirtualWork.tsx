@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { arrow, C, plotBox, text } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** Scissor lift (one X): links of length 2L pinned at their centres; foot slides horizontally. Platform load W; push P at the sliding foot. */
 export default function L10VirtualWork() {

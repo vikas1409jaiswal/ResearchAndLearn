@@ -1,7 +1,7 @@
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { useVals } from '../lib/vals'
+import { useVals } from '@shared/vals'
 
 export default function L21Latch() {
   const [v, set] = useVals({ kind: 'dlatch', dper: 7, tpd: 0.4 })

@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L09Thermal() {
   const [v, set] = useVals({ Vd: 400, I: 10, D: 0.5, Rds: 100, ts: 50, f: 100, th: 2, Ta: 40 })
@@ -47,19 +46,43 @@ export default function L09Thermal() {
             k="Vd"
             label={'V_d'}
             name="blocking voltage"
+            def="Voltage across the transistor when it is off. Switching loss is proportional to it."
             min={50}
             max={600}
             step={10}
             unit=" V"
           />
-          <Sl v={v} set={set} k="I" label={'I'} name="switched current" min={1} max={50} step={1} unit=" A" />
-          <Sl v={v} set={set} k="D" label={'D'} name="duty ratio" min={0.1} max={0.9} step={0.05} unit="" />
+          <Sl
+            v={v}
+            set={set}
+            k="I"
+            label={'I'}
+            name="switched current"
+            def="Current through the transistor when it is on. Conduction loss grows with its square."
+            min={1}
+            max={50}
+            step={1}
+            unit=" A"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="D"
+            label={'D'}
+            name="duty ratio"
+            def="Fraction of each period for which the transistor conducts."
+            min={0.1}
+            max={0.9}
+            step={0.05}
+            unit=""
+          />
           <Sl
             v={v}
             set={set}
             k="Rds"
             label={'R_{ds(on)}'}
             name="on-state resistance"
+            def="Resistance between drain and source when the MOSFET is fully on."
             min={10}
             max={500}
             step={10}
@@ -71,6 +94,7 @@ export default function L09Thermal() {
             k="ts"
             label={'t_{sw}'}
             name="rise + fall time"
+            def="Total time per period in which voltage and current overlap, at turn-on and turn-off."
             min={10}
             max={200}
             step={5}
@@ -82,6 +106,7 @@ export default function L09Thermal() {
             k="f"
             label={'f_s'}
             name="switching frequency"
+            def="Switching periods each second. Switching loss is proportional to it; conduction loss does not change."
             min={10}
             max={500}
             step={10}
@@ -93,6 +118,7 @@ export default function L09Thermal() {
             k="th"
             label={'\\theta_{ja}'}
             name="total thermal resistance"
+            def="Temperature rise of the junction above ambient for each watt of loss. A better heat sink lowers it."
             min={0.5}
             max={5}
             step={0.1}
@@ -104,6 +130,7 @@ export default function L09Thermal() {
             k="Ta"
             label={'T_a'}
             name="ambient temperature"
+            def="Temperature of the air around the heat sink. The junction temperature starts from here."
             min={20}
             max={70}
             step={5}

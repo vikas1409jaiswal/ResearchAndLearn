@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L10Capacity() {
   const [v, set] = useVals({ B: 100, snr: 20 })
@@ -45,13 +44,25 @@ export default function L10Capacity() {
       readout={`C=B\\log_2(1+\\text{SNR})=${fmt(Cap, 1)}\\ \\text{kbit/s}\\quad \\dfrac CB=${fmt(eta, 2)}\\ \\text{bit/s/Hz}\\quad \\dfrac{E_b}{N_0}\\Big|_{min}=\\dfrac{2^{C/B}-1}{C/B}=${fmt(ebnow, 2)}\\ \\text{dB}\\quad \\lim_{B\\to\\infty}=\\ln2=-1.59\\ \\text{dB}`}
       controls={
         <>
-          <Sl v={v} set={set} k="B" label={'B'} name="bandwidth" min={1} max={1000} step={1} unit=" kHz" />
+          <Sl
+            v={v}
+            set={set}
+            k="B"
+            label={'B'}
+            name="bandwidth"
+            def="Width of the frequency band the channel passes. At a fixed SNR, capacity is proportional to it."
+            min={1}
+            max={1000}
+            step={1}
+            unit=" kHz"
+          />
           <Sl
             v={v}
             set={set}
             k="snr"
             label={'SNR'}
             name="signal-to-noise ratio"
+            def="Signal power divided by noise power in the channel band. At high SNR, each extra 3 dB adds only about 1 bit/s per hertz."
             min={-5}
             max={40}
             step={1}

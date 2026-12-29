@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react'
-import { Btn, Choice, Note, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
-import { Plot } from '../components/Plot'
+import { Btn, Choice, Note, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
+import { Plot } from '@shared/components/Plot'
 import { Arm } from '../components/three'
-import { useRaf, useVals } from '../lib/hooks'
+import { useRaf, useVals } from '@shared/vals'
 import { D2R, R2D, num, rot, type JointRow } from '../lib/math'
 
 const g = 9.81,

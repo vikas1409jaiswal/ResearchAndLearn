@@ -3,7 +3,7 @@ import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
 import { SEC_OPTS, makeSection, type SecType } from '../lib/section'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L10BeamShear() {
   const [type, setType] = useState<SecType>('ibeam')

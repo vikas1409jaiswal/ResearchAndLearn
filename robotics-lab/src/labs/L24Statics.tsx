@@ -1,6 +1,6 @@
-import { Lab2D } from '../components/Lab'
-import { Choice, Note, Slider } from '../components/Controls'
-import { useVals } from '../lib/hooks'
+import { Lab2D } from '@shared/components/Lab'
+import { Choice, Note, Slider } from '@shared/components/Controls'
+import { useVals } from '@shared/vals'
 import { D2R, num } from '../lib/math'
 import { C, arrow, text } from '@shared/draw'
 

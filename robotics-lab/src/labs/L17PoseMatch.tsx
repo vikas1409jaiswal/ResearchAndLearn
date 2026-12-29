@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Btn, Choice, Note, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Btn, Choice, Note, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Axes, Box, Frame, Pt } from '../components/three'
-import { useVals } from '../lib/hooks'
+import { useVals } from '@shared/vals'
 import { D2R, mul, num, rpy, trans, type Mat4, type Vec3 } from '../lib/math'
 import { record } from '../lib/progress'
 

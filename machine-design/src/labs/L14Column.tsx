@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L14Column() {
   const [v, set] = useVals({ Sy: 350, E: 207, C: 1, sl: 100 })
@@ -49,18 +48,31 @@ export default function L14Column() {
             k="Sy"
             label={'S_y'}
             name="yield strength"
+            def="Stress at which the material yields in compression. It limits short columns but not slender ones."
             min={200}
             max={800}
             step={10}
             unit=" MPa"
           />
-          <Sl v={v} set={set} k="E" label={'E'} name="modulus" min={70} max={210} step={5} unit=" GPa" />
+          <Sl
+            v={v}
+            set={set}
+            k="E"
+            label={'E'}
+            name="modulus"
+            def="Young's modulus, the stiffness of the material. Slender columns buckle at a stress proportional to it."
+            min={70}
+            max={210}
+            step={5}
+            unit=" GPa"
+          />
           <Sl
             v={v}
             set={set}
             k="C"
             label={'C'}
             name="end-condition constant"
+            def="Effect of the end supports: 1 for both ends pinned, 4 for both fixed, 0.25 for one fixed and one free."
             min={0.25}
             max={4}
             step={0.25}
@@ -72,6 +84,7 @@ export default function L14Column() {
             k="sl"
             label={'l/k'}
             name="slenderness ratio"
+            def="Column length divided by the radius of gyration of its cross-section. A slender column has a large value."
             min={10}
             max={250}
             step={5}

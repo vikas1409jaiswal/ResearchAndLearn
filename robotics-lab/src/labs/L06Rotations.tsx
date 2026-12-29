@@ -1,7 +1,7 @@
-import { Note, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Note, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Axes, Box, Frame } from '../components/three'
-import { useVals } from '../lib/hooks'
+import { useVals } from '@shared/vals'
 import { D2R, R3tex, mul, rot } from '../lib/math'
 
 export default function L06Rotations() {

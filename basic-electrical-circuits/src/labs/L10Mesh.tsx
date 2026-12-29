@@ -2,7 +2,7 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, arrow, text } from '@shared/draw'
 import { comp } from '@shared/circuit'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L10Mesh() {
   const [v, set] = useVals({ V1: 12, V2: 6, R1: 2, R2: 3, R3: 4 })

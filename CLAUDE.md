@@ -31,7 +31,6 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
 - A course imports no other course; `shared/` imports no course.
 - Components are `PascalCase`; other code is `camelCase.ts`.
 - Each slider has a name and a definition for its symbol. Derivations go in `<details class="deriv">`.
-- `robotics-lab/` has its own app shell and components; the other courses use `shared/`.
 
 ## Rules
 - One feature = one spec = one branch. Spec and plan are reviewed before code.

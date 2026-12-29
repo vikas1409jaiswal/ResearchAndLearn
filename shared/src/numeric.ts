@@ -7,6 +7,10 @@ export const cdiv = (a: Cx, b: Cx): Cx => {
   const d = b[0] * b[0] + b[1] * b[1] || 1e-30
   return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]
 }
+/** Two impedances in parallel. */
+export const cpar = (a: Cx, b: Cx): Cx => cdiv(cmul(a, b), cadd(a, b))
+/** Complex number from its magnitude and angle (radians). */
+export const cpolar = (m: number, th: number): Cx => [m * Math.cos(th), m * Math.sin(th)]
 export const cabs = (a: Cx) => Math.hypot(a[0], a[1])
 export const carg = (a: Cx) => Math.atan2(a[1], a[0])
 

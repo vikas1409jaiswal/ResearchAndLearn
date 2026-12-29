@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { LabShell } from '@shared/components/Lab'
 import { Choice, Note } from '@shared/components/Controls'
 import { impTerm, qm, type Imp } from '../lib/qm'
-import { useVals } from '../lib/vals'
+import { useVals } from '@shared/vals'
 
 interface Fn {
   n: number

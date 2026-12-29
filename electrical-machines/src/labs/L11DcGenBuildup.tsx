@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** Self-excited (shunt) DC generator: magnetisation curve E(If) at 1200 rpm and the field-resistance line V = Rf If. */
 const E0 = (i: number, n: number) => (n / 1200) * (6 + (240 * i) / (0.45 + i))

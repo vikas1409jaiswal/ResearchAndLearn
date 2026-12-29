@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L05DiodeFilter() {
   const [v, set] = useVals({ Vm: 325, C: 1000, R: 100 })
@@ -77,6 +76,7 @@ export default function L05DiodeFilter() {
             k="Vm"
             label={'V_m'}
             name="supply peak voltage"
+            def="Peak of the ac supply. The capacitor charges almost to this value."
             min={100}
             max={400}
             step={5}
@@ -88,6 +88,7 @@ export default function L05DiodeFilter() {
             k="C"
             label={'C'}
             name="filter capacitor"
+            def="Capacitance across the load. A larger one reduces the ripple but makes the current pulses narrower and taller."
             min={100}
             max={4700}
             step={100}
@@ -99,6 +100,7 @@ export default function L05DiodeFilter() {
             k="R"
             label={'R'}
             name="load resistance"
+            def="Resistance of the dc load. A lower one draws more current and discharges the capacitor further."
             min={20}
             max={500}
             step={10}

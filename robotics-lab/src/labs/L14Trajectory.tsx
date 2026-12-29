@@ -1,9 +1,9 @@
 import { useMemo, useState } from 'react'
-import { Btn, Choice, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
-import { Plot } from '../components/Plot'
+import { Btn, Choice, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
+import { Plot } from '@shared/components/Plot'
 import { Arm, Path } from '../components/three'
-import { useRaf, useVals } from '../lib/hooks'
+import { useRaf, useVals } from '@shared/vals'
 import { D2R, num, type Vec3 } from '../lib/math'
 import { PRESETS } from '../lib/presets'
 

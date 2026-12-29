@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { LabShell } from '@shared/components/Lab'
 import { Choice, Note } from '@shared/components/Controls'
 import { qm, sop } from '../lib/qm'
-import { useVals } from '../lib/vals'
+import { useVals } from '@shared/vals'
 
 const SEQ: Record<string, number[]> = {
   gray: [0, 1, 3, 2, 6, 7, 5, 4],

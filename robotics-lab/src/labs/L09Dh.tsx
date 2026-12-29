@@ -1,7 +1,7 @@
-import { Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { arcPoints, Axes, Frame, Path, Seg } from '../components/three'
-import { useVals } from '../lib/hooks'
+import { useVals } from '@shared/vals'
 import { D2R, T4tex, col, dh, inv, mul, mulN, pos, rot, transAx, pt, type Vec3 } from '../lib/math'
 
 export default function L09Dh() {

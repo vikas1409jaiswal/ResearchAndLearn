@@ -1,5 +1,5 @@
-import { Choice, Note, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Choice, Note, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Arm } from '../components/three'
 import { usePresetArm } from '../lib/hooks'
 import { T4tex, fkChain, qFromUI } from '../lib/math'

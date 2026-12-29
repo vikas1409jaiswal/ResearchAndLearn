@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L07StressConc() {
   const [v, set] = useVals({ dw: 0.3, w: 50, Sut: 690 })
@@ -41,18 +40,31 @@ export default function L07StressConc() {
             k="dw"
             label={'d/w'}
             name="hole diameter ÷ plate width"
+            def="Size of the hole compared with the plate. As it grows, the stress concentration on the net section falls."
             min={0.05}
             max={0.7}
             step={0.01}
             unit=""
           />
-          <Sl v={v} set={set} k="w" label={'w'} name="plate width" min={20} max={100} step={5} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="w"
+            label={'w'}
+            name="plate width"
+            def="Full width of the plate. With the diameter ratio it gives the hole size, on which notch sensitivity depends."
+            min={20}
+            max={100}
+            step={5}
+            unit=" mm"
+          />
           <Sl
             v={v}
             set={set}
             k="Sut"
             label={'S_{ut}'}
             name="tensile strength"
+            def="Highest stress the steel carries in a tension test. Stronger steels are more sensitive to notches."
             min={300}
             max={1200}
             step={20}

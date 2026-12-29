@@ -1,7 +1,7 @@
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L16Filters() {
   const [v, set] = useVals({ type: 'bp', R: 50, L: 10, C: 10 }) // mH, µF

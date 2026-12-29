@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L07Involute() {
   const [v, set] = useVals({ N1: 20, N2: 40, phi: 20, m: 2 })
@@ -47,20 +46,54 @@ export default function L07Involute() {
       readout={`C=\\dfrac{m(N_1+N_2)}2=${fmt(Cd, 1)}\\ \\text{mm}\\quad r_b=r\\cos\\phi=${fmt(rb1, 2)}\\ \\text{mm}\\quad CR=\\dfrac{\\sqrt{r_{a1}^2-r_{b1}^2}+\\sqrt{r_{a2}^2-r_{b2}^2}-C\\sin\\phi}{\\pi m\\cos\\phi}=${fmt(cr, 2)}\\quad N_{min}=\\dfrac2{\\sin^2\\phi}=${fmt(Nmin, 1)}`}
       controls={
         <>
-          <Sl v={v} set={set} k="N1" label={'N_1'} name="pinion teeth" min={8} max={60} step={1} unit="" />
-          <Sl v={v} set={set} k="N2" label={'N_2'} name="gear teeth" min={20} max={120} step={1} unit="" />
+          <Sl
+            v={v}
+            set={set}
+            k="N1"
+            label={'N_1'}
+            name="pinion teeth"
+            def="Teeth on the driving gear, normally the smaller one. Below the minimum number, the teeth are undercut at the root."
+            min={8}
+            max={60}
+            step={1}
+            unit=""
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="N2"
+            label={'N_2'}
+            name="gear teeth"
+            def="Teeth on the driven gear. Divided by the pinion teeth it gives the speed ratio."
+            min={20}
+            max={120}
+            step={1}
+            unit=""
+          />
           <Sl
             v={v}
             set={set}
             k="phi"
             label={'\\phi'}
             name="pressure angle"
+            def="Angle between the line of action and the common tangent of the pitch circles. The usual value is 20°."
             min={14}
             max={26}
             step={0.5}
             unit="°"
           />
-          <Sl v={v} set={set} k="m" label={'m'} name="module" min={1} max={6} step={0.5} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="m"
+            label={'m'}
+            name="module"
+            def="Pitch diameter divided by the number of teeth. Two gears mesh only if it is the same for both."
+            min={1}
+            max={6}
+            step={0.5}
+            unit=" mm"
+          />
           <Note>
             {
               'The involute tooth keeps a constant velocity ratio even if the centre distance drifts, because the base circles fix the ratio. The contact ratio CR is the average number of tooth pairs in contact: it must stay above about 1.2 or the drive hammers. Larger pressure angle lowers CR but allows fewer teeth before undercutting (N_min = 2/sin²φ for a full-depth rack: 17 teeth at 20°). Try a pinion with fewer teeth than N_min: the readout shows the undercut limit.'

@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L09Lewis() {
   const [v, set] = useVals({ P: 5, n: 1000, m: 3, N: 24, F: 30 })
@@ -61,6 +60,7 @@ export default function L09Lewis() {
             k="P"
             label={'P'}
             name="transmitted power"
+            def="Power carried by the gear pair. At a given speed the tooth force is proportional to it."
             min={1}
             max={50}
             step={1}
@@ -72,14 +72,48 @@ export default function L09Lewis() {
             k="n"
             label={'n'}
             name="gear speed"
+            def="Speed of the gear. At the same power, a faster gear has a smaller tooth force but a larger dynamic factor."
             min={100}
             max={3000}
             step={50}
             unit=" rpm"
           />
-          <Sl v={v} set={set} k="m" label={'m'} name="module" min={1} max={8} step={0.5} unit=" mm" />
-          <Sl v={v} set={set} k="N" label={'N'} name="number of teeth" min={12} max={100} step={1} unit="" />
-          <Sl v={v} set={set} k="F" label={'F'} name="face width" min={10} max={80} step={1} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="m"
+            label={'m'}
+            name="module"
+            def="Pitch diameter divided by the number of teeth. A larger module means thicker, stronger teeth."
+            min={1}
+            max={8}
+            step={0.5}
+            unit=" mm"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="N"
+            label={'N'}
+            name="number of teeth"
+            def="Teeth on the gear. More teeth give a larger diameter, a smaller tooth force and a better form factor."
+            min={12}
+            max={100}
+            step={1}
+            unit=""
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="F"
+            label={'F'}
+            name="face width"
+            def="Length of the tooth along the gear axis. Bending stress is inversely proportional to it."
+            min={10}
+            max={80}
+            step={1}
+            unit=" mm"
+          />
           <Note>
             {
               'The Lewis equation treats a tooth as a cantilever loaded at the tip by the tangential force Wt, with the form factor Y (0.322 for 20 teeth, 20° full depth) packing the tooth shape. The velocity factor Kv = (6.1 + v)/6.1 (cut or milled teeth) accounts for dynamic load. Stress falls inversely with the module and face width, and also falls with more teeth for a given module, since Y rises. Modern AGMA design adds overload, size, load-distribution and geometry factors and also checks surface (pitting) stress.'

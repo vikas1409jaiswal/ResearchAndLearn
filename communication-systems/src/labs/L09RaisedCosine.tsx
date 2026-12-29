@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L09RaisedCosine() {
   const [v, set] = useVals({ a: 0.35, Rs: 10 })
@@ -53,6 +52,7 @@ export default function L09RaisedCosine() {
             k="a"
             label={'\\alpha'}
             name="roll-off factor"
+            def="Extra bandwidth beyond the Nyquist minimum, as a fraction of that minimum. A larger value gives smaller pulse tails and tolerates more timing error."
             min={0}
             max={1}
             step={0.05}
@@ -64,6 +64,7 @@ export default function L09RaisedCosine() {
             k="Rs"
             label={'R_s'}
             name="symbol rate"
+            def="Pulses sent each second. The minimum bandwidth without intersymbol interference is half this rate."
             min={1}
             max={100}
             step={1}

@@ -3,7 +3,7 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { rk4 } from '@shared/numeric'
 import { C, plotBox, text } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L20Lyapunov() {
   const [v, set] = useVals({ k: 2, c: 0.6, ang: 30 })

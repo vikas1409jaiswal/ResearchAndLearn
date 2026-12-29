@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
-import { Sl } from '../lib/ui'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L07Laplace() {
   const [v, set] = useVals({ Vt: 100, Vb: 0, Vl: 0, Vr: 0 })
@@ -70,6 +69,7 @@ export default function L07Laplace() {
             k="Vt"
             label={'V_{top}'}
             name="top wall"
+            def="Fixed potential of the top wall of the box."
             min={-100}
             max={100}
             step={10}
@@ -81,6 +81,7 @@ export default function L07Laplace() {
             k="Vb"
             label={'V_{bottom}'}
             name="bottom wall"
+            def="Fixed potential of the bottom wall of the box."
             min={-100}
             max={100}
             step={10}
@@ -92,6 +93,7 @@ export default function L07Laplace() {
             k="Vl"
             label={'V_{left}'}
             name="left wall"
+            def="Fixed potential of the left wall of the box."
             min={-100}
             max={100}
             step={10}
@@ -103,6 +105,7 @@ export default function L07Laplace() {
             k="Vr"
             label={'V_{right}'}
             name="right wall"
+            def="Fixed potential of the right wall of the box."
             min={-100}
             max={100}
             step={10}

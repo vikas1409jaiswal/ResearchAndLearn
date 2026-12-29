@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
-import { Btn, Choice, Note, Slider } from '../components/Controls'
-import { Lab2D } from '../components/Lab'
-import { useRaf, useVals } from '../lib/hooks'
+import { Btn, Choice, Note, Slider } from '@shared/components/Controls'
+import { Lab2D } from '@shared/components/Lab'
+import { useRaf, useVals } from '@shared/vals'
 import { R2D, num } from '../lib/math'
 import { C, arrow, text } from '@shared/draw'
 

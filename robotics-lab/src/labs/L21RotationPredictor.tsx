@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Axes, Box, Frame } from '../components/three'
 import { D2R, I, col, mul, rot, type Axis } from '../lib/math'
 import { record } from '../lib/progress'

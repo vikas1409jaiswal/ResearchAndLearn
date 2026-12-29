@@ -123,14 +123,14 @@ export function plotBox(
     g.lineTo(b.x + b.w, Y(yv))
     g.stroke()
     g.textAlign = 'right'
-    g.fillText(fmt(yv), b.x - 4, Y(yv) + 4)
+    g.fillText(tick(yv), b.x - 4, Y(yv) + 4)
     const xv = o.logx ? 10 ** (fx(x0) + ((fx(x1) - fx(x0)) * i) / 4) : x0 + ((x1 - x0) * i) / 4
     g.beginPath()
     g.moveTo(X(xv), b.y)
     g.lineTo(X(xv), b.y + b.h)
     g.stroke()
     g.textAlign = 'center'
-    g.fillText(fmt(xv), X(xv), b.y + b.h + 14)
+    g.fillText(tick(xv), X(xv), b.y + b.h + 14)
   }
   g.strokeStyle = C.axis
   g.strokeRect(b.x, b.y, b.w, b.h)
@@ -161,8 +161,42 @@ export function plotBox(
   })
   return { X, Y }
 }
-const fmt = (v: number) =>
+const tick = (v: number) =>
   Math.abs(v) >= 1000 || (Math.abs(v) < 0.01 && v !== 0)
     ? v.toExponential(0)
     : String(Math.round(v * 100) / 100)
 export const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v))
+
+export type PlotSpec = { curves: Curve[]; opts?: Parameters<typeof plotBox>[3]; mark?: [number, number] }
+/** Lay out 1–4 plots in the canvas (1 full, 2 side by side, 3–4 in a 2×2 grid) with an optional marker dot on each. */
+export function plots(g: CanvasRenderingContext2D, W: number, H: number, specs: PlotSpec[]) {
+  g.fillStyle = C.bg
+  g.fillRect(0, 0, W, H)
+  const n = specs.length,
+    cols = n <= 2 ? n : 2,
+    rows = Math.ceil(n / cols)
+  const cw = W / cols,
+    ch = H / rows
+  specs.forEach((s, i) => {
+    const bx = (i % cols) * cw + 56,
+      by = Math.floor(i / cols) * ch + 20
+    const m = plotBox(
+      g,
+      { x: bx, y: by, w: cw - 80, h: ch - 66 },
+      s.curves.map((c, j) => ({
+        x: c.x,
+        y: c.y,
+        color: c.color ?? [C.blue, C.orange, C.green, C.red][j % 4],
+        label: c.label ?? '',
+        dash: c.dash,
+      })),
+      s.opts,
+    )
+    if (s.mark && Number.isFinite(s.mark[0]) && Number.isFinite(s.mark[1])) {
+      g.fillStyle = C.red
+      g.beginPath()
+      g.arc(m.X(s.mark[0]), m.Y(s.mark[1]), 5, 0, 7)
+      g.fill()
+    }
+  })
+}

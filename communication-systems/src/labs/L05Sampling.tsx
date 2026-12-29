@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L05Sampling() {
   const [v, set] = useVals({ f: 1500, fs: 2000 })
@@ -65,6 +64,7 @@ export default function L05Sampling() {
             k="f"
             label={'f'}
             name="signal frequency"
+            def="Frequency of the sine wave being sampled. Above half the sampling rate it shows up at a false, lower frequency."
             min={100}
             max={4000}
             step={50}
@@ -76,6 +76,7 @@ export default function L05Sampling() {
             k="fs"
             label={'f_s'}
             name="sampling rate"
+            def="Number of samples taken each second. It must be at least twice the signal frequency to avoid aliasing."
             min={500}
             max={8000}
             step={100}

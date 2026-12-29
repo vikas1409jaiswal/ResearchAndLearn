@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L10Injection() {
   const [v, set] = useVals({ h: 3, al: 0.1, Ti: 230, Tw: 40, Tx: 90, A: 200, p: 50 })
@@ -28,13 +27,25 @@ export default function L10Injection() {
       readout={`t_c=\\dfrac{h^2}{\\pi^2\\alpha}\\ln\\Big[\\dfrac4\\pi\\dfrac{T_i-T_m}{T_x-T_m}\\Big]=${fmt(t0, 1)}\\ \\text{s}\\quad F_{clamp}=pA_p=${fmt(Fc, 0)}\\ \\text{kN}\\ (${fmt(Fc / 9.81, 0)}\\ \\text{t})`}
       controls={
         <>
-          <Sl v={v} set={set} k="h" label={'h'} name="wall thickness" min={1} max={8} step={0.5} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="h"
+            label={'h'}
+            name="wall thickness"
+            def="Thickness of the moulded wall. Cooling time grows with its square."
+            min={1}
+            max={8}
+            step={0.5}
+            unit=" mm"
+          />
           <Sl
             v={v}
             set={set}
             k="al"
             label={'\\alpha'}
             name="thermal diffusivity"
+            def="Conductivity of the plastic divided by density times specific heat. A higher value cools faster."
             min={0.05}
             max={0.2}
             step={0.01}
@@ -46,6 +57,7 @@ export default function L10Injection() {
             k="Ti"
             label={'T_i'}
             name="melt temperature"
+            def="Temperature of the molten plastic when it fills the mould."
             min={180}
             max={300}
             step={5}
@@ -57,6 +69,7 @@ export default function L10Injection() {
             k="Tw"
             label={'T_m'}
             name="mould temperature"
+            def="Temperature of the mould wall. A colder mould shortens the cooling time."
             min={20}
             max={80}
             step={5}
@@ -68,6 +81,7 @@ export default function L10Injection() {
             k="Tx"
             label={'T_x'}
             name="ejection temperature"
+            def="Temperature at the middle of the wall when the part is stiff enough to be pushed out."
             min={70}
             max={120}
             step={5}
@@ -79,6 +93,7 @@ export default function L10Injection() {
             k="A"
             label={'A_p'}
             name="projected area"
+            def="Area of the part seen along the clamping direction. Pressure on it pushes the mould open."
             min={50}
             max={1000}
             step={10}
@@ -90,6 +105,7 @@ export default function L10Injection() {
             k="p"
             label={'p'}
             name="cavity pressure"
+            def="Average pressure of the melt inside the mould. The clamp must hold the mould shut against it."
             min={20}
             max={100}
             step={5}

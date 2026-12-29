@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L10Resonant() {
   const [v, set] = useVals({ L: 50, Cr: 100, R: 10, fs: 90 })
@@ -39,6 +38,7 @@ export default function L10Resonant() {
             k="L"
             label={'L'}
             name="resonant inductor"
+            def="Inductance in series with the load. With the capacitor it sets the resonant frequency."
             min={10}
             max={200}
             step={5}
@@ -50,18 +50,31 @@ export default function L10Resonant() {
             k="Cr"
             label={'C'}
             name="resonant capacitor"
+            def="Capacitance in series with the load. With the inductor it sets the resonant frequency."
             min={10}
             max={500}
             step={10}
             unit=" nF"
           />
-          <Sl v={v} set={set} k="R" label={'R'} name="load" min={1} max={50} step={1} unit=" Ω" />
+          <Sl
+            v={v}
+            set={set}
+            k="R"
+            label={'R'}
+            name="load"
+            def="Load resistance seen by the resonant circuit. A lower one gives a higher Q and a sharper peak."
+            min={1}
+            max={50}
+            step={1}
+            unit=" Ω"
+          />
           <Sl
             v={v}
             set={set}
             k="fs"
             label={'f_s'}
             name="switching frequency"
+            def="Frequency at which the bridge drives the resonant circuit. The gain is highest at resonance."
             min={20}
             max={200}
             step={1}

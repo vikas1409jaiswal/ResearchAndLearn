@@ -2,7 +2,7 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
 import { Psat, Tsat } from '../lib/steam'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 const PATM = 101.325
 const W = (T: number, phi: number, p = PATM) => {

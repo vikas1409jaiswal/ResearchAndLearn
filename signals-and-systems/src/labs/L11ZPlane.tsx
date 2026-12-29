@@ -1,8 +1,8 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { abs, div, polar, type Cx } from '../lib/cx'
-import { fmt, lin, useVals } from '../lib/vals'
+import { cabs, cdiv, cpolar, type Cx } from '@shared/numeric'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** H(z) = (1 − z0 z⁻¹) / (1 − 2r cosθ z⁻¹ + r² z⁻²) */
 export default function L11ZPlane() {
@@ -15,12 +15,12 @@ export default function L11ZPlane() {
   for (let n = 0; n < N; n++)
     h.push((n === 0 ? 1 : n === 1 ? -v.z0 : 0) + (n >= 1 ? a1 * h[n - 1] : 0) - (n >= 2 ? a2 * h[n - 2] : 0))
   const Hw = (w: number) =>
-    div([1 - v.z0 * Math.cos(w), v.z0 * Math.sin(w)], [
+    cdiv([1 - v.z0 * Math.cos(w), v.z0 * Math.sin(w)], [
       1 - a1 * Math.cos(w) + a2 * Math.cos(2 * w),
       a1 * Math.sin(w) - a2 * Math.sin(2 * w),
     ] as Cx)
   const ws = lin(0, Math.PI, 300),
-    mg = ws.map((w) => abs(Hw(w)))
+    mg = ws.map((w) => cabs(Hw(w)))
   const stable = v.r < 1
   const draw = (g: CanvasRenderingContext2D, W: number, Hh: number) => {
     g.fillStyle = C.bg
@@ -40,7 +40,7 @@ export default function L11ZPlane() {
     g.stroke()
     const X = (a: number) => cx + a * sc,
       Y = (b: number) => cy - b * sc
-    const p = polar(v.r, th)
+    const p = cpolar(v.r, th)
     g.strokeStyle = C.red
     g.lineWidth = 3
     for (const q of [p, [p[0], -p[1]]]) {

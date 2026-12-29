@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L07GasExchange() {
   const [v, set] = useVals({ B: 86, S: 86, dv: 30, nv: 2, N: 5000, e0: 0.88 })
@@ -38,14 +37,37 @@ export default function L07GasExchange() {
       readout={`Z=\\dfrac{A_p}{C_sA_i}\\dfrac{\\bar S_p}{c_0}=${fmt(z0, 3)}\\quad \\bar S_p=${fmt(Sp, 1)}\\ \\text{m/s}\\quad \\eta_v=${fmt(ev(v.N), 3)}\\quad A_i=${fmt(Ai, 0)}\\ \\text{mm}^2`}
       controls={
         <>
-          <Sl v={v} set={set} k="B" label={'B'} name="bore" min={60} max={110} step={1} unit=" mm" />
-          <Sl v={v} set={set} k="S" label={'S'} name="stroke" min={60} max={110} step={1} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="B"
+            label={'B'}
+            name="bore"
+            def="Diameter of the cylinder. A larger bore needs more air and also leaves more room for valves."
+            min={60}
+            max={110}
+            step={1}
+            unit=" mm"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="S"
+            label={'S'}
+            name="stroke"
+            def="Distance the piston travels between its dead centres. A longer stroke raises the mean piston speed."
+            min={60}
+            max={110}
+            step={1}
+            unit=" mm"
+          />
           <Sl
             v={v}
             set={set}
             k="dv"
             label={'d_v'}
             name="intake valve diameter"
+            def="Diameter of each intake valve. A larger valve lowers the Mach index and postpones choking."
             min={20}
             max={45}
             step={1}
@@ -57,6 +79,7 @@ export default function L07GasExchange() {
             k="nv"
             label={'n_v'}
             name="intake valves per cylinder"
+            def="Number of intake valves in each cylinder. More valves give more flow area for the same bore."
             min={1}
             max={3}
             step={1}
@@ -68,6 +91,7 @@ export default function L07GasExchange() {
             k="N"
             label={'N'}
             name="engine speed"
+            def="Speed of the crankshaft. The gas speed through the intake valves rises with it."
             min={1000}
             max={9000}
             step={100}
@@ -79,6 +103,7 @@ export default function L07GasExchange() {
             k="e0"
             label={'\\eta_{v0}'}
             name="low-speed volumetric efficiency"
+            def="Fraction of the swept volume filled with fresh charge when the engine turns slowly, before the valves limit the flow."
             min={0.7}
             max={0.95}
             step={0.01}

@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { useVals } from '../lib/vals'
+import { useVals } from '@shared/vals'
 
 export default function L27SrRace() {
   const [v, set] = useVals({ d1: 10, d2: 10, skew: 0 }) // delays in 0.1 ns units, skew in 0.1 ns

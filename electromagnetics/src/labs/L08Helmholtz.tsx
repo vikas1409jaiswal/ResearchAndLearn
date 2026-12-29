@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L08Helmholtz() {
   const [v, set] = useVals({ a: 100, N: 100, I: 1, sa: 1 })
@@ -42,15 +41,49 @@ export default function L08Helmholtz() {
       readout={`B_{loop}(z)=\\dfrac{\\mu_0NIa^2}{2(a^2+z^2)^{3/2}}\\quad B_{centre}=${fmt(B0, 3)}\\ \\text{mT}\\ (\\text{single coil }${fmt(one, 3)}\\ \\text{mT})\\quad \\text{change at }z=0.2a:\\ ${fmt(dev, 2)}\\%\\quad \\text{Helmholtz: }B=0.716\\dfrac{\\mu_0NI}{a}`}
       controls={
         <>
-          <Sl v={v} set={set} k="a" label={'a'} name="coil radius" min={50} max={200} step={5} unit=" mm" />
-          <Sl v={v} set={set} k="N" label={'N'} name="turns per coil" min={10} max={500} step={10} unit="" />
-          <Sl v={v} set={set} k="I" label={'I'} name="current" min={0.1} max={5} step={0.1} unit=" A" />
+          <Sl
+            v={v}
+            set={set}
+            k="a"
+            label={'a'}
+            name="coil radius"
+            def="Mean radius of each of the two coils. For the same current and turns, a larger coil gives a weaker field at the centre."
+            min={50}
+            max={200}
+            step={5}
+            unit=" mm"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="N"
+            label={'N'}
+            name="turns per coil"
+            def="Number of times the wire goes round each coil. The field is proportional to it."
+            min={10}
+            max={500}
+            step={10}
+            unit=""
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="I"
+            label={'I'}
+            name="current"
+            def="Current in both coils, flowing in the same direction. The field is proportional to it."
+            min={0.1}
+            max={5}
+            step={0.1}
+            unit=" A"
+          />
           <Sl
             v={v}
             set={set}
             k="sa"
             label={'s/a'}
             name="separation ÷ radius"
+            def="Distance between the coils divided by their radius. A value of 1 is the Helmholtz arrangement, with the most uniform field."
             min={0.2}
             max={2.5}
             step={0.05}

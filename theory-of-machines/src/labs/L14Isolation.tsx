@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L14Isolation() {
   const [v, set] = useVals({ m: 200, k: 200, z: 0.1, N: 1500, F0: 1000 })
@@ -36,13 +35,25 @@ export default function L14Isolation() {
       readout={`\\omega_n=${fmt(wn, 1)}\\ \\text{rad/s}\\ (${fmt((wn * 60) / (2 * Math.PI), 0)}\\ \\text{rpm})\\quad r=${fmt(r, 2)}\\quad TR=\\dfrac{\\sqrt{1+(2\\zeta r)^2}}{\\sqrt{(1-r^2)^2+(2\\zeta r)^2}}=${fmt(TR, 3)}\\quad F_T=${fmt(TR * v.F0, 0)}\\ \\text{N}`}
       controls={
         <>
-          <Sl v={v} set={set} k="m" label={'m'} name="machine mass" min={50} max={500} step={10} unit=" kg" />
+          <Sl
+            v={v}
+            set={set}
+            k="m"
+            label={'m'}
+            name="machine mass"
+            def="Mass supported by the springs. A heavier machine has a lower natural frequency."
+            min={50}
+            max={500}
+            step={10}
+            unit=" kg"
+          />
           <Sl
             v={v}
             set={set}
             k="k"
             label={'k'}
             name="isolator stiffness"
+            def="Total stiffness of the springs under the machine. Softer springs lower the natural frequency; they isolate only when the running speed is above √2 times it."
             min={10}
             max={1000}
             step={10}
@@ -54,6 +65,7 @@ export default function L14Isolation() {
             k="z"
             label={'\\zeta'}
             name="damping ratio"
+            def="Damping divided by critical damping. It limits the resonance peak, but lets more force through above √2 times the natural frequency."
             min={0.01}
             max={0.5}
             step={0.01}
@@ -65,6 +77,7 @@ export default function L14Isolation() {
             k="N"
             label={'N'}
             name="running speed"
+            def="Speed of the machine, which is the frequency of the unbalance force."
             min={300}
             max={3000}
             step={50}
@@ -76,6 +89,7 @@ export default function L14Isolation() {
             k="F0"
             label={'F_0'}
             name="unbalance force amplitude"
+            def="Peak of the rotating unbalance force at the running speed."
             min={100}
             max={5000}
             step={100}

@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Btn, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Btn, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Arm, Path } from '../components/three'
-import { useVals } from '../lib/hooks'
+import { useVals } from '@shared/vals'
 import { D2R, T4tex, fkChain, pos, type JointRow, type Vec3 } from '../lib/math'
 
 export default function L10Fk() {

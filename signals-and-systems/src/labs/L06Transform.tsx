@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** Asymmetric test signal: ramp up on [−1,1], flat top to 2, then drops to 0 (so shift/flip/scale are obvious). */
 const x = (t: number) => (t < -1 || t > 2 ? 0 : t < 1 ? (t + 1) / 2 : 1)

@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L13Gyro() {
   const [v, set] = useVals({ m: 10, r: 0.2, N: 3000, wp: 0.2 })
@@ -39,13 +38,25 @@ export default function L13Gyro() {
       readout={`I=\\tfrac12mr^2=${fmt(I, 4)}\\ \\text{kg·m}^2\\quad \\omega=${fmt(w, 1)}\\ \\text{rad/s}\\quad C=I\\omega\\omega_p=${fmt(C0, 2)}\\ \\text{N·m}`}
       controls={
         <>
-          <Sl v={v} set={set} k="m" label={'m'} name="rotor mass" min={1} max={50} step={1} unit=" kg" />
+          <Sl
+            v={v}
+            set={set}
+            k="m"
+            label={'m'}
+            name="rotor mass"
+            def="Mass of the spinning rotor, taken as a solid disc."
+            min={1}
+            max={50}
+            step={1}
+            unit=" kg"
+          />
           <Sl
             v={v}
             set={set}
             k="r"
             label={'r'}
             name="rotor radius (disc)"
+            def="Outer radius of the disc. Its moment of inertia grows with the square of this."
             min={0.05}
             max={0.5}
             step={0.01}
@@ -57,6 +68,7 @@ export default function L13Gyro() {
             k="N"
             label={'N'}
             name="spin speed"
+            def="Speed of the rotor about its own axis."
             min={500}
             max={10000}
             step={250}
@@ -68,6 +80,7 @@ export default function L13Gyro() {
             k="wp"
             label={'\\omega_p'}
             name="precession rate"
+            def="Rate at which the spin axis itself is turned, for example by a ship changing course."
             min={0.01}
             max={1}
             step={0.01}

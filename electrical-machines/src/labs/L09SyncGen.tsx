@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, arrow, plotBox, text } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** Per-unit non-salient synchronous generator: E_A = V + (Ra + jXs) I. Current angle φ > 0 lagging. */
 const Vof = (E: number, I: number, phi: number, Ra: number, Xs: number) => {

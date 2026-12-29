@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L06PCM() {
   const [v, set] = useVals({ n: 4, A: 1, fs: 8000 })
@@ -69,6 +68,7 @@ export default function L06PCM() {
             k="n"
             label={'n'}
             name="bits per sample"
+            def="Length of the binary code for each sample. It gives 2ⁿ levels, and every extra bit improves the SQNR by about 6 dB."
             min={1}
             max={12}
             step={1}
@@ -80,6 +80,7 @@ export default function L06PCM() {
             k="A"
             label={'A'}
             name="sine amplitude (fraction of full scale)"
+            def="Peak of the sine divided by the largest input the quantiser accepts. A small signal uses few levels, so its SQNR is lower."
             min={0.05}
             max={1}
             step={0.05}
@@ -91,6 +92,7 @@ export default function L06PCM() {
             k="fs"
             label={'f_s'}
             name="sampling rate"
+            def="Samples taken each second. The bit rate is this rate times the bits per sample."
             min={4000}
             max={48000}
             step={1000}

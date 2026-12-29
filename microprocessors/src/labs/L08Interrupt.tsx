@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
-import { Sl } from '../lib/ui'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L08Interrupt() {
   const [v, set] = useVals({ sel: 1, n: 3, f: 3 })
@@ -59,13 +58,36 @@ export default function L08Interrupt() {
             k="sel"
             label={'int'}
             name="interrupt (0 TRAP, 1 RST7.5, 2 RST6.5, 3 RST5.5, 4 INTR)"
+            def="Which interrupt input is active. TRAP has the highest priority and INTR the lowest."
             min={0}
             max={4}
             step={1}
             unit=""
           />
-          <Sl v={v} set={set} k="n" label={'n'} name="RST n for INTR" min={0} max={7} step={1} unit="" />
-          <Sl v={v} set={set} k="f" label={'f'} name="CPU clock" min={1} max={6} step={0.5} unit=" MHz" />
+          <Sl
+            v={v}
+            set={set}
+            k="n"
+            label={'n'}
+            name="RST n for INTR"
+            def="Number in the RST instruction that the device supplies for INTR. The program jumps to address 8n."
+            min={0}
+            max={7}
+            step={1}
+            unit=""
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="f"
+            label={'f'}
+            name="CPU clock"
+            def="Frequency of the processor clock. A faster clock shortens the response to an interrupt."
+            min={1}
+            max={6}
+            step={0.5}
+            unit=" MHz"
+          />
           <Note>
             {
               'The 8085 has five hardware interrupt inputs in a fixed priority order: TRAP (highest, non-maskable, vector 0024H), RST 7.5 (003CH, rising-edge triggered and latched), RST 6.5 (0034H), RST 5.5 (002CH) and INTR (lowest, supplies an RST or CALL opcode through INTA). The three RST x.5 inputs are masked with the SIM instruction; all except TRAP are disabled by DI and reset. The vector for a software or INTR RST n is 8n (RST 3 is 0018H). When accepted the CPU finishes the current instruction (up to 18 T for CALL), executes the 12-T restart sequence, pushes PC and jumps to the vector. The service routine ends with EI and RET.'

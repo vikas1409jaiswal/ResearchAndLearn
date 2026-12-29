@@ -39,7 +39,7 @@ Work **one course at a time**, in table order. For the chosen course:
    - **Try this** experiments and a **Check yourself** `<details>` question.
    - **Derivations** in collapsed `<details class="deriv">` blocks (`D()` helper in `tools/content-lib.cjs`).
    - Add a quiz question or two where the course has a quiz.
-3. **Wire it up**: lazy import in `App.tsx` (robotics) or `src/lessons.ts` (others), page entries in chapter order, home roadmap, and the course row in the root `README.md`.
+3. **Wire it up**: lazy import in `src/lessons.ts`, page entries in chapter order, home roadmap, and the course row in the root `README.md`.
 4. **Verify**: `npx tsc --noEmit -p tsconfig.app.json` (plain `-p .` checks nothing), `npx vite build`, then screenshot new pages with headless Chrome against the built `dist`.
 5. **Tick** the course's book with ✅ in the table above once every chapter is covered, then ask before committing/pushing.
 

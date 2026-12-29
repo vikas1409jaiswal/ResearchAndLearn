@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** Equal-component Sallen–Key second-order filter: ω0 = 1/RC, Q = 1/(3−K). */
 export default function L08SallenKey() {

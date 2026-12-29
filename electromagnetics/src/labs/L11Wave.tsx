@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L11Wave() {
   const [v, set] = useVals({ f: 100, er: 4, mr: 1, sg: 0.01 })
@@ -54,13 +53,25 @@ export default function L11Wave() {
       readout={`\\tan\\delta=\\dfrac\\sigma{\\omega\\varepsilon}=${fmt(lt, 3)}\\quad \\alpha=${fmt(al, 3)}\\ \\text{Np/m}\\quad \\beta=${fmt(beta, 2)}\\ \\text{rad/m}\\quad \\lambda=${fmt(lam, 3)}\\ \\text{m}\\quad v_p=${fmt(vp / 1e8, 3)}\\times10^8\\ \\text{m/s}\\quad |\\eta|=${fmt(eta, 1)}\\ \\Omega\\quad \\delta=${dl === Infinity ? '\\\\infty' : fmt(dl, 3)}\\ \\text{m}`}
       controls={
         <>
-          <Sl v={v} set={set} k="f" label={'f'} name="frequency" min={1} max={1000} step={1} unit=" MHz" />
+          <Sl
+            v={v}
+            set={set}
+            k="f"
+            label={'f'}
+            name="frequency"
+            def="Frequency of the wave. At a higher frequency the same material behaves more like a dielectric and less like a conductor."
+            min={1}
+            max={1000}
+            step={1}
+            unit=" MHz"
+          />
           <Sl
             v={v}
             set={set}
             k="er"
             label={'\\varepsilon_r'}
             name="relative permittivity"
+            def="Permittivity of the medium divided by that of free space. A higher value slows the wave and shortens the wavelength."
             min={1}
             max={80}
             step={0.5}
@@ -72,6 +83,7 @@ export default function L11Wave() {
             k="mr"
             label={'\\mu_r'}
             name="relative permeability"
+            def="Permeability of the medium divided by that of free space. It is 1 for non-magnetic materials."
             min={1}
             max={10}
             step={0.5}
@@ -83,6 +95,7 @@ export default function L11Wave() {
             k="sg"
             label={'\\sigma'}
             name="conductivity"
+            def="How well the medium conducts current. Conduction turns wave energy into heat, so the wave dies out with distance."
             min={0}
             max={5}
             step={0.005}

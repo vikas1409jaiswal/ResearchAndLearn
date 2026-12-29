@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L12Governor() {
   const [v, set] = useVals({ m: 2, M: 10, l: 250, al: 40 })
@@ -29,25 +28,49 @@ export default function L12Governor() {
       readout={`\\omega^2=\\dfrac{(m+M)g}{m\\,h}\\quad h=l\\cos\\alpha=${fmt(hh * 1000, 0)}\\ \\text{mm}\\quad N=${fmt(N, 1)}\\ \\text{rpm}\\quad \\dfrac{N_{(\\alpha+5)}-N_{(\\alpha-5)}}{N}=${fmt(((N2 - N1) / N) * 100, 1)}\\%`}
       controls={
         <>
-          <Sl v={v} set={set} k="m" label={'m'} name="ball mass" min={1} max={10} step={0.5} unit=" kg" />
+          <Sl
+            v={v}
+            set={set}
+            k="m"
+            label={'m'}
+            name="ball mass"
+            def="Mass of each rotating ball."
+            min={1}
+            max={10}
+            step={0.5}
+            unit=" kg"
+          />
           <Sl
             v={v}
             set={set}
             k="M"
             label={'M'}
             name="central sleeve mass (0 = Watt)"
+            def="Mass of the sleeve on the spindle. It loads the arms, so the governor runs faster at the same height."
             min={0}
             max={30}
             step={1}
             unit=" kg"
           />
-          <Sl v={v} set={set} k="l" label={'l'} name="arm length" min={150} max={400} step={10} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="l"
+            label={'l'}
+            name="arm length"
+            def="Length of each arm, from its pivot to the ball."
+            min={150}
+            max={400}
+            step={10}
+            unit=" mm"
+          />
           <Sl
             v={v}
             set={set}
             k="al"
             label={'\\alpha'}
             name="arm angle from axis"
+            def="Angle between the arm and the spindle. It grows as the speed rises and the balls move outwards."
             min={15}
             max={70}
             step={1}

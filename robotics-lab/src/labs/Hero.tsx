@@ -1,8 +1,8 @@
 import { useState } from 'react'
-import { Btn, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Btn, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Arm, Path } from '../components/three'
-import { useRaf } from '../lib/hooks'
+import { useRaf } from '@shared/vals'
 import { D2R, pos, fkChain, type Vec3 } from '../lib/math'
 import { PRESETS } from '../lib/presets'
 

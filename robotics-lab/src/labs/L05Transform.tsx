@@ -1,7 +1,7 @@
-import { Choice, Note, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Choice, Note, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Axes, Box, Frame } from '../components/three'
-import { useVals } from '../lib/hooks'
+import { useVals } from '@shared/vals'
 import { D2R, T4tex, mul, pt, rot, trans, vecTex } from '../lib/math'
 
 export default function L05Transform() {

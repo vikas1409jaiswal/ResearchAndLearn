@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L09CamMotion() {
   const [v, set] = useVals({ h: 20, beta: 90, rpm: 600 })
@@ -68,13 +67,25 @@ export default function L09CamMotion() {
       readout={`v_{max}=C_v\\dfrac{h\\omega}{\\beta}:\\ ${fmt(vmax(0), 2)},\\ ${fmt(vmax(1), 2)},\\ ${fmt(vmax(2), 2)}\\ \\text{m/s}\\quad a_{max}=C_a\\dfrac{h\\omega^2}{\\beta^2}:\\ ${fmt(amax(0), 0)},\\ ${fmt(amax(1), 0)},\\ ${fmt(amax(2), 0)}\\ \\text{m/s}^2`}
       controls={
         <>
-          <Sl v={v} set={set} k="h" label={'h'} name="follower rise" min={5} max={50} step={1} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="h"
+            label={'h'}
+            name="follower rise"
+            def="Total distance the follower is lifted. Peak velocity and acceleration are proportional to it."
+            min={5}
+            max={50}
+            step={1}
+            unit=" mm"
+          />
           <Sl
             v={v}
             set={set}
             k="beta"
             label={'\\beta'}
             name="rise angle"
+            def="Cam rotation during which the follower rises. Halving it makes the peak acceleration four times larger."
             min={30}
             max={180}
             step={5}
@@ -86,6 +97,7 @@ export default function L09CamMotion() {
             k="rpm"
             label={'N'}
             name="cam speed"
+            def="Speed of the camshaft. Peak acceleration grows with its square."
             min={60}
             max={3000}
             step={60}

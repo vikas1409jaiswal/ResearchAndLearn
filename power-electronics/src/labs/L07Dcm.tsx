@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L07Dcm() {
   const [v, set] = useVals({ D: 0.4, L: 50, R: 20, fs: 50, Vd: 24 })
@@ -32,15 +31,49 @@ export default function L07Dcm() {
       readout={`K=\\dfrac{2L}{RT_s}=${fmt(Kp, 3)}\\quad K_{crit}=1-D=${fmt(Kcrit, 2)}\\quad ${ccm ? '\\\\text{CCM: }V_o=DV_d' : '\\\\text{DCM: }\\\\dfrac{V_o}{V_d}=\\\\dfrac{2}{1+\\\\sqrt{1+4K/D^2}}'}\\quad V_o=${fmt(Vo, 2)}\\ \\text{V}`}
       controls={
         <>
-          <Sl v={v} set={set} k="D" label={'D'} name="duty ratio" min={0.1} max={0.9} step={0.01} unit="" />
-          <Sl v={v} set={set} k="L" label={'L'} name="inductance" min={10} max={500} step={10} unit=" µH" />
-          <Sl v={v} set={set} k="R" label={'R'} name="load resistance" min={1} max={50} step={1} unit=" Ω" />
+          <Sl
+            v={v}
+            set={set}
+            k="D"
+            label={'D'}
+            name="duty ratio"
+            def="Fraction of each switching period for which the switch is on."
+            min={0.1}
+            max={0.9}
+            step={0.01}
+            unit=""
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="L"
+            label={'L'}
+            name="inductance"
+            def="Inductance of the output filter. A small one lets the current fall to zero in every period."
+            min={10}
+            max={500}
+            step={10}
+            unit=" µH"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="R"
+            label={'R'}
+            name="load resistance"
+            def="Resistance of the load. A high resistance is a light load, which leads to discontinuous conduction."
+            min={1}
+            max={50}
+            step={1}
+            unit=" Ω"
+          />
           <Sl
             v={v}
             set={set}
             k="fs"
             label={'f_s'}
             name="switching frequency"
+            def="Switching periods each second. A higher frequency reduces the current ripple."
             min={10}
             max={200}
             step={5}
@@ -52,6 +85,7 @@ export default function L07Dcm() {
             k="Vd"
             label={'V_d'}
             name="input voltage"
+            def="Dc voltage at the input of the converter."
             min={10}
             max={100}
             step={1}

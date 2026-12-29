@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, arrow, plotBox, text } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L15ExactNS() {
   const [v, set] = useVals({ h: 5, U: 0.5, G: 0, mu: 0.1 }) // h mm, U m/s, G = -dp/dx [Pa/m]

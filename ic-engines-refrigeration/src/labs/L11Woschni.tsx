@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L11Woschni() {
   const [v, set] = useVals({ r: 10, N: 3000, Tw: 450, sa: 20 })
@@ -96,6 +95,7 @@ export default function L11Woschni() {
             k="r"
             label={'r'}
             name="compression ratio"
+            def="Cylinder volume at bottom dead centre divided by that at top dead centre. Higher pressure raises the heat-transfer coefficient."
             min={6}
             max={14}
             step={0.5}
@@ -107,6 +107,7 @@ export default function L11Woschni() {
             k="N"
             label={'N'}
             name="engine speed"
+            def="Speed of the crankshaft. It raises the gas velocity, but leaves less time in each cycle for heat loss."
             min={1000}
             max={6000}
             step={100}
@@ -118,6 +119,7 @@ export default function L11Woschni() {
             k="Tw"
             label={'T_w'}
             name="wall temperature"
+            def="Mean temperature of the head, piston and cylinder surfaces. Heat flows to them while the gas is hotter."
             min={350}
             max={550}
             step={10}
@@ -129,6 +131,7 @@ export default function L11Woschni() {
             k="sa"
             label={'\\theta_s'}
             name="spark advance (° BTDC)"
+            def="Crank angle before top dead centre at which the spark fires. More advance raises the peak pressure and the heat loss."
             min={0}
             max={40}
             step={1}

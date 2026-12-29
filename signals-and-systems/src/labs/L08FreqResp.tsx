@@ -2,8 +2,8 @@ import { useState } from 'react'
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { type Cx, abs, add, arg, div } from '../lib/cx'
-import { fmt, lin, useVals } from '../lib/vals'
+import { type Cx, cabs, cadd, carg, cdiv } from '@shared/numeric'
+import { fmt, lin, useVals } from '@shared/vals'
 
 type Kind = 'lp1' | 'lp2' | 'ap'
 export default function L08FreqResp() {
@@ -12,14 +12,15 @@ export default function L08FreqResp() {
   const H = (w: number): Cx => {
     const s: Cx = [0, w],
       w0 = v.w0
-    if (kind === 'lp1') return div([w0, 0], add(s, [w0, 0]))
-    if (kind === 'lp2') return div([w0 * w0, 0], add(add([-w * w, 0], [0, 2 * v.z * w0 * w]), [w0 * w0, 0]))
-    return div(add([w0, 0], [0, -w]), add([w0, 0], [0, w])) // all-pass (w0 − jω)/(w0 + jω)
+    if (kind === 'lp1') return cdiv([w0, 0], cadd(s, [w0, 0]))
+    if (kind === 'lp2')
+      return cdiv([w0 * w0, 0], cadd(cadd([-w * w, 0], [0, 2 * v.z * w0 * w]), [w0 * w0, 0]))
+    return cdiv(cadd([w0, 0], [0, -w]), cadd([w0, 0], [0, w])) // all-pass (w0 − jω)/(w0 + jω)
   }
   const lw = lin(-1, 3, 300),
     ws = lw.map((q) => 10 ** q)
-  const mag = ws.map((w) => 20 * Math.log10(abs(H(w)))),
-    ph = ws.map((w) => (arg(H(w)) * 180) / Math.PI)
+  const mag = ws.map((w) => 20 * Math.log10(cabs(H(w)))),
+    ph = ws.map((w) => (carg(H(w)) * 180) / Math.PI)
   // unwrap phase and differentiate for group delay τ = −dφ/dω
   const un: number[] = []
   let off = 0
@@ -52,7 +53,7 @@ export default function L08FreqResp() {
       { logx: true, xlabel: 'ω [rad/s]', xr: [0.1, 1000] },
     )
   }
-  const dc = abs(H(0.01)),
+  const dc = cabs(H(0.01)),
     tau0 = kind === 'lp1' ? 1 / v.w0 : kind === 'ap' ? 2 / v.w0 : (2 * v.z) / v.w0
   return (
     <Lab2D

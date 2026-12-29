@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L12Belt() {
   const [v, set] = useVals({ F1: 800, mp: 0.3, f: 0.4, phi: 180, vs: 20 })
@@ -35,6 +34,7 @@ export default function L12Belt() {
             k="F1"
             label={'F_{1,max}'}
             name="allowable tight-side tension"
+            def="Largest tension the belt may carry on its tight side."
             min={200}
             max={2000}
             step={50}
@@ -46,6 +46,7 @@ export default function L12Belt() {
             k="mp"
             label={"m'"}
             name="belt mass per metre"
+            def="Mass of one metre of belt. A heavier belt loses more of its tension to centrifugal force."
             min={0.1}
             max={1}
             step={0.05}
@@ -57,6 +58,7 @@ export default function L12Belt() {
             k="f"
             label={'f'}
             name="friction coefficient"
+            def="Friction force divided by normal force between belt and pulley. It limits the ratio of the two tensions."
             min={0.2}
             max={0.8}
             step={0.05}
@@ -68,12 +70,24 @@ export default function L12Belt() {
             k="phi"
             label={'\\phi'}
             name="wrap angle"
+            def="Angle over which the belt touches the pulley. More wrap allows a larger tension ratio."
             min={120}
             max={240}
             step={5}
             unit="°"
           />
-          <Sl v={v} set={set} k="vs" label={'v'} name="belt speed" min={5} max={60} step={1} unit=" m/s" />
+          <Sl
+            v={v}
+            set={set}
+            k="vs"
+            label={'v'}
+            name="belt speed"
+            def="Speed of the belt. Power rises with it at first, then falls as centrifugal tension takes over."
+            min={5}
+            max={60}
+            step={1}
+            unit=" m/s"
+          />
           <Note>
             {
               'The belt’s own mass flung outward adds a centrifugal tension Fc = m′v² to both sides, which uses up part of the allowable tension and does no work. Power H = (F1 − F2) v, with (F1 − Fc)/(F2 − Fc) = e^(f φ). Setting dH/dv = 0 gives the optimum belt speed v = sqrt(F1/(3 m′)), the speed for which Fc is one third of F1; beyond it capacity falls. Slip is governed by the smaller pulley angle of wrap.'

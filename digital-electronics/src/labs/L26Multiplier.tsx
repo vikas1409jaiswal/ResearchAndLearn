@@ -1,6 +1,6 @@
 import { LabShell } from '@shared/components/Lab'
 import { Note, Slider } from '@shared/components/Controls'
-import { useVals } from '../lib/vals'
+import { useVals } from '@shared/vals'
 
 const N = 4,
   b = (x: number, n = N) => x.toString(2).padStart(n, '0')
