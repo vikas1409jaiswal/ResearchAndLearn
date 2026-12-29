@@ -13,7 +13,10 @@ const DANGEROUS = [
   [/\bgit\s+reset\s+--hard\b/, 'git reset --hard'],
   [/\bgit\s+clean\s+-\w*f/, 'git clean -f'],
   [/\brm\s+-\w*(rf|fr)\w*\s+["']?(\/|~|\.\.|\.(\s|$)|\*|[A-Za-z]:)/, 'recursive delete of a broad path'],
-  [/\bRemove-Item\b(?=[^;|\n]*-Recurse)[^;|\n]*\s["']?([A-Za-z]:\\?|~|\.|\.\.|\*)["']?(\s|$)/i, 'recursive delete of a broad path'],
+  [
+    /\bRemove-Item\b(?=[^;|\n]*-Recurse)[^;|\n]*\s["']?([A-Za-z]:\\?|~|\.|\.\.|\*)["']?(\s|$)/i,
+    'recursive delete of a broad path',
+  ],
 ]
 
 export function reason(tool, input = {}, branch = '') {
@@ -35,7 +38,10 @@ export function reason(tool, input = {}, branch = '') {
 
 function currentBranch() {
   try {
-    return execSync('git branch --show-current', { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim()
+    return execSync('git branch --show-current', {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
   } catch {
     return ''
   }

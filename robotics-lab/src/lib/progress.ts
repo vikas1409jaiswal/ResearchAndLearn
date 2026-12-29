@@ -20,7 +20,10 @@ const raw = () => localStorage.getItem(KEY) ?? '{}'
 const subscribe = (cb: () => void) => {
   window.addEventListener(EVT, cb)
   window.addEventListener('storage', cb)
-  return () => { window.removeEventListener(EVT, cb); window.removeEventListener('storage', cb) }
+  return () => {
+    window.removeEventListener(EVT, cb)
+    window.removeEventListener('storage', cb)
+  }
 }
 
 /** Save one attempt (score 0–100) for a topic. */
@@ -30,10 +33,14 @@ export function record(topic: Topic, score: number) {
   localStorage.setItem(KEY, JSON.stringify(s))
   window.dispatchEvent(new Event(EVT))
 }
-export function resetProgress() { localStorage.removeItem(KEY); window.dispatchEvent(new Event(EVT)) }
+export function resetProgress() {
+  localStorage.removeItem(KEY)
+  window.dispatchEvent(new Event(EVT))
+}
 
 /** Mastery = mean of the last 5 attempts (null = not tried). */
-export const mastery = (scores?: number[]): number | null => (scores?.length ? Math.round(scores.slice(-5).reduce((a, b) => a + b, 0) / Math.min(5, scores.length)) : null)
+export const mastery = (scores?: number[]): number | null =>
+  scores?.length ? Math.round(scores.slice(-5).reduce((a, b) => a + b, 0) / Math.min(5, scores.length)) : null
 
 export function useProgress(): Store {
   const s = useSyncExternalStore(subscribe, raw)

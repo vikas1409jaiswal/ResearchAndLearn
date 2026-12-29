@@ -22,14 +22,33 @@ export const mulN = (...Ms: Mat4[]): Mat4 => Ms.reduce(mul)
 
 /** Rot(axis, t) — pure rotation operator. */
 export function rot(ax: Axis, t: number): Mat4 {
-  const c = Math.cos(t), s = Math.sin(t)
+  const c = Math.cos(t),
+    s = Math.sin(t)
   if (ax === 'x') return [1, 0, 0, 0, 0, c, -s, 0, 0, s, c, 0, 0, 0, 0, 1]
   if (ax === 'y') return [c, 0, s, 0, 0, 1, 0, 0, -s, 0, c, 0, 0, 0, 0, 1]
   return [c, -s, 0, 0, s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
 }
 /** Trans(x,y,z) */
-export const trans = (x: number, y: number, z: number): Mat4 => [1, 0, 0, x, 0, 1, 0, y, 0, 0, 1, z, 0, 0, 0, 1]
-export const transAx = (ax: Axis, d: number): Mat4 => (ax === 'x' ? trans(d, 0, 0) : ax === 'y' ? trans(0, d, 0) : trans(0, 0, d))
+export const trans = (x: number, y: number, z: number): Mat4 => [
+  1,
+  0,
+  0,
+  x,
+  0,
+  1,
+  0,
+  y,
+  0,
+  0,
+  1,
+  z,
+  0,
+  0,
+  0,
+  1,
+]
+export const transAx = (ax: Axis, d: number): Mat4 =>
+  ax === 'x' ? trans(d, 0, 0) : ax === 'y' ? trans(0, d, 0) : trans(0, 0, d)
 
 /** Inverse of a rigid transform: [Rᵀ | -Rᵀp]. */
 export function inv(A: Mat4): Mat4 {
@@ -51,7 +70,8 @@ export const dh = (th: number, d: number, a: number, al: number): Mat4 =>
   mulN(rot('z', th), transAx('z', d), rot('x', al), transAx('x', a))
 
 /** Roll-pitch-yaw (fixed axes), as in the notes: Rot(z,ψ) Rot(y,β) Rot(x,α). */
-export const rpy = (al: number, be: number, ps: number): Mat4 => mulN(rot('z', ps), rot('y', be), rot('x', al))
+export const rpy = (al: number, be: number, ps: number): Mat4 =>
+  mulN(rot('z', ps), rot('y', be), rot('x', al))
 
 /** Extract (α, β, ψ) from a rotation matrix (valid when cos β ≠ 0). */
 export function rpyFrom(T: Mat4): { al: number; be: number; ps: number; lock: boolean } {
@@ -72,8 +92,16 @@ export const T4tex = (A: Mat4, d = 2): string => {
   const rows = [0, 1, 2].map((i) => [0, 1, 2, 3].map((j) => f(A[i * 4 + j])).join(' & '))
   return `\\left[\\begin{array}{ccc|c}${rows.join(' \\\\ ')} \\\\ \\hline 0 & 0 & 0 & 1\\end{array}\\right]`
 }
-export const R3tex = (A: Mat4, d = 2): string => matTex([0, 1, 2].map((i) => [0, 1, 2].map((j) => A[i * 4 + j])), d)
-export const vecTex = (v: number[], d = 2): string => matTex(v.map((x) => [x]), d)
+export const R3tex = (A: Mat4, d = 2): string =>
+  matTex(
+    [0, 1, 2].map((i) => [0, 1, 2].map((j) => A[i * 4 + j])),
+    d,
+  )
+export const vecTex = (v: number[], d = 2): string =>
+  matTex(
+    v.map((x) => [x]),
+    d,
+  )
 
 /* ------------ DH arm kinematics ------------ */
 export interface JointRow {
@@ -97,4 +125,5 @@ export function fkChain(rows: JointRow[], q: number[], base: Mat4 = I()): Mat4[]
   return Ts
 }
 /** Slider values (deg for R, m for P) → internal (rad / m). */
-export const qFromUI = (rows: JointRow[], u: number[]): number[] => u.map((v, i) => (rows[i].t === 'R' ? v * D2R : v))
+export const qFromUI = (rows: JointRow[], u: number[]): number[] =>
+  u.map((v, i) => (rows[i].t === 'R' ? v * D2R : v))

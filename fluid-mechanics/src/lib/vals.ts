@@ -5,4 +5,9 @@ export function useVals<T extends Record<string, number | string | boolean>>(ini
   const set = <K extends keyof T>(k: K, x: T[K]) => setV((p) => ({ ...p, [k]: x }))
   return [v, set] as const
 }
-export const fmt = (v: number, d = 2): string => (Number.isFinite(v) ? (Math.abs(v) >= 1e5 || (v !== 0 && Math.abs(v) < 1e-3) ? v.toExponential(2).replace('e+', '\\times 10^{').replace('e-', '\\times 10^{-') + '}' : v.toFixed(d)) : '\\text{n/a}')
+export const fmt = (v: number, d = 2): string =>
+  Number.isFinite(v)
+    ? Math.abs(v) >= 1e5 || (v !== 0 && Math.abs(v) < 1e-3)
+      ? v.toExponential(2).replace('e+', '\\times 10^{').replace('e-', '\\times 10^{-') + '}'
+      : v.toFixed(d)
+    : '\\text{n/a}'

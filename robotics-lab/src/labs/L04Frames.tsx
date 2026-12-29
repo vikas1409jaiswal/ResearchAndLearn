@@ -13,18 +13,79 @@ export default function L04Frames() {
   const q = pt(T, Qb)
   const org: Vec3 = [v.ox, v.oy, v.oz]
   return (
-    <Lab title="Frame B relative to the universal frame U" sub="drag to orbit" cam={{ dist: 7, target: [1, 1, 0.8] }}
+    <Lab
+      title="Frame B relative to the universal frame U"
+      sub="drag to orbit"
+      cam={{ dist: 7, target: [1, 1, 0.8] }}
       readout={`{}^U_B R=${R3tex(R)}=\\begin{bmatrix}\\vec n & \\vec s & \\vec a\\end{bmatrix},\\quad {}^U\\bar Q = {}^U_B R\\,{}^B\\bar Q + {}^U\\bar Q_{Borg} = ${vecTex(q)}`}
-      controls={<>
-        <Slider label="{}^U Q_{Borg,x}" value={v.ox} min={-3} max={3} step={0.1} unit="" onChange={(x) => set('ox', x)} />
-        <Slider label="{}^U Q_{Borg,y}" value={v.oy} min={-3} max={3} step={0.1} unit="" onChange={(x) => set('oy', x)} />
-        <Slider label="{}^U Q_{Borg,z}" value={v.oz} min={-1} max={3} step={0.1} unit="" onChange={(x) => set('oz', x)} />
-        <Slider label="\alpha\ (\text{roll}, x)" value={v.al} min={-180} max={180} onChange={(x) => set('al', x)} />
-        <Slider label="\beta\ (\text{pitch}, y)" value={v.be} min={-180} max={180} onChange={(x) => set('be', x)} />
-        <Slider label="\psi\ (\text{yaw}, z)" value={v.ps} min={-180} max={180} onChange={(x) => set('ps', x)} />
-        <Note>Q is a point fixed in B at <b>(0.8, 0.5, 0.6)</b>. The white dot is its position expressed in U.</Note>
-        <Btn onClick={() => { set('ox', 0); set('oy', 0); set('oz', 0); set('al', 0); set('be', 0); set('ps', 0) }}>Reset</Btn>
-      </>}>
+      controls={
+        <>
+          <Slider
+            label="{}^U Q_{Borg,x}"
+            value={v.ox}
+            min={-3}
+            max={3}
+            step={0.1}
+            unit=""
+            onChange={(x) => set('ox', x)}
+          />
+          <Slider
+            label="{}^U Q_{Borg,y}"
+            value={v.oy}
+            min={-3}
+            max={3}
+            step={0.1}
+            unit=""
+            onChange={(x) => set('oy', x)}
+          />
+          <Slider
+            label="{}^U Q_{Borg,z}"
+            value={v.oz}
+            min={-1}
+            max={3}
+            step={0.1}
+            unit=""
+            onChange={(x) => set('oz', x)}
+          />
+          <Slider
+            label="\alpha\ (\text{roll}, x)"
+            value={v.al}
+            min={-180}
+            max={180}
+            onChange={(x) => set('al', x)}
+          />
+          <Slider
+            label="\beta\ (\text{pitch}, y)"
+            value={v.be}
+            min={-180}
+            max={180}
+            onChange={(x) => set('be', x)}
+          />
+          <Slider
+            label="\psi\ (\text{yaw}, z)"
+            value={v.ps}
+            min={-180}
+            max={180}
+            onChange={(x) => set('ps', x)}
+          />
+          <Note>
+            Q is a point fixed in B at <b>(0.8, 0.5, 0.6)</b>. The white dot is its position expressed in U.
+          </Note>
+          <Btn
+            onClick={() => {
+              set('ox', 0)
+              set('oy', 0)
+              set('oz', 0)
+              set('al', 0)
+              set('be', 0)
+              set('ps', 0)
+            }}
+          >
+            Reset
+          </Btn>
+        </>
+      }
+    >
       <Axes len={1.6} sub="U" />
       <Frame T={T}>
         <Axes len={1.2} sub="B" />

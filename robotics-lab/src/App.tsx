@@ -52,17 +52,42 @@ function Lesson() {
   const { id = 'home' } = useParams()
   const Labc = labs[id]
   const i = FLAT.findIndex((p) => p.id === id)
-  useEffect(() => { window.scrollTo(0, 0) }, [id])
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [id])
   if (!Labc) return <p>Page not found.</p>
-  const prev = FLAT[i - 1], next = FLAT[i + 1]
+  const prev = FLAT[i - 1],
+    next = FLAT[i + 1]
   return (
     <main key={id}>
       <Prose html={content(id, 0)} />
-      <Suspense fallback={<div className="lab"><header>Loading 3D lab…</header></div>}><Labc /></Suspense>
+      <Suspense
+        fallback={
+          <div className="lab">
+            <header>Loading 3D lab…</header>
+          </div>
+        }
+      >
+        <Labc />
+      </Suspense>
       <Prose html={content(id, 1)} />
       <div className="pager">
-        {prev ? <Link to={prev.id === 'home' ? '/' : '/' + prev.id}><small>← Previous</small>{prev.title}</Link> : <span />}
-        {next ? <Link to={'/' + next.id}><small>Next →</small>{next.title}</Link> : <span />}
+        {prev ? (
+          <Link to={prev.id === 'home' ? '/' : '/' + prev.id}>
+            <small>← Previous</small>
+            {prev.title}
+          </Link>
+        ) : (
+          <span />
+        )}
+        {next ? (
+          <Link to={'/' + next.id}>
+            <small>Next →</small>
+            {next.title}
+          </Link>
+        ) : (
+          <span />
+        )}
       </div>
     </main>
   )
@@ -73,13 +98,23 @@ function Sidebar({ open, close }: { open: boolean; close: () => void }) {
     <nav id="side" className={open ? 'open' : ''}>
       <h1>Robotics Lab Notes</h1>
       <div className="sub">NPTEL · IIT Kharagpur · Robotics</div>
-      <a href="../" style={{ fontSize: 12.5, display: 'block', margin: '4px 0 8px' }}>← All courses</a>
+      <a href="../" style={{ fontSize: 12.5, display: 'block', margin: '4px 0 8px' }}>
+        ← All courses
+      </a>
       {GROUPS.map((g) => (
         <div key={g.name}>
           <h4>{g.name}</h4>
           {g.pages.map((p) => (
-            <NavLink key={p.id} to={p.id === 'home' ? '/' : '/' + p.id} end onClick={close} className={({ isActive }) => (isActive ? 'cur' : '')}>
-              {p.id.length === 2 ? p.id + ' · ' : ''}{p.title}{p.sub && <small>{p.sub}</small>}
+            <NavLink
+              key={p.id}
+              to={p.id === 'home' ? '/' : '/' + p.id}
+              end
+              onClick={close}
+              className={({ isActive }) => (isActive ? 'cur' : '')}
+            >
+              {p.id.length === 2 ? p.id + ' · ' : ''}
+              {p.title}
+              {p.sub && <small>{p.sub}</small>}
             </NavLink>
           ))}
         </div>
@@ -92,7 +127,9 @@ export default function App() {
   const [open, setOpen] = useState(false)
   return (
     <HashRouter>
-      <button id="menu" onClick={() => setOpen(!open)}>☰ Menu</button>
+      <button id="menu" onClick={() => setOpen(!open)}>
+        ☰ Menu
+      </button>
       <div className={open ? 'open' : ''}>
         <Sidebar open={open} close={() => setOpen(false)} />
         <Routes>
