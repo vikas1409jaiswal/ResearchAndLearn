@@ -55,7 +55,7 @@ export default function L08Isolated() {
             k="Vd"
             label={'V_d'}
             name="input voltage"
-
+            def="Dc voltage applied to the transformer primary while the switch is on."
             min={12}
             max={400}
             step={4}
@@ -67,7 +67,7 @@ export default function L08Isolated() {
             k="n"
             label={'n'}
             name="turns ratio N2/N1"
-
+            def="Secondary turns divided by primary turns. The output voltage is proportional to it."
             min={0.1}
             max={2}
             step={0.05}
@@ -79,7 +79,7 @@ export default function L08Isolated() {
             k="D"
             label={'D'}
             name="duty ratio"
-
+            def="Fraction of each period for which the switch is on. In the flyback, a high value also raises the switch voltage."
             min={0.1}
             max={0.8}
             step={0.01}

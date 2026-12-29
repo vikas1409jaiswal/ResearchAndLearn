@@ -40,7 +40,7 @@ export default function L07Radial() {
             k="r1"
             label={'r_1'}
             name="pipe outer radius"
-
+            def="Radius of the bare pipe, where the insulation begins. If it is below the critical radius, thin insulation increases the heat loss."
             min={5}
             max={30}
             step={1}
@@ -52,7 +52,7 @@ export default function L07Radial() {
             k="r2"
             label={'r_2'}
             name="insulation outer radius"
-
+            def="Radius to the outside of the insulation. The insulation thickness is this minus the pipe radius."
             min={10}
             max={80}
             step={1}
@@ -64,7 +64,7 @@ export default function L07Radial() {
             k="k"
             label={'k'}
             name="insulation conductivity"
-
+            def="Thermal conductivity of the insulation. A lower value insulates better and makes the critical radius smaller."
             min={0.03}
             max={0.5}
             step={0.01}
@@ -76,7 +76,7 @@ export default function L07Radial() {
             k="h"
             label={'h'}
             name="outside film coefficient"
-
+            def="Heat-transfer coefficient between the outer surface and the surrounding air. A higher value makes the critical radius smaller."
             min={5}
             max={50}
             step={1}
@@ -88,7 +88,7 @@ export default function L07Radial() {
             k="dT"
             label={'\\Delta T'}
             name="pipe-to-ambient difference"
-
+            def="Temperature of the pipe surface minus that of the surrounding air. Heat loss is proportional to it."
             min={20}
             max={100}
             step={5}

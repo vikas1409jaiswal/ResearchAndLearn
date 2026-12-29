@@ -48,7 +48,7 @@ export default function L09MagCircuit() {
             k="N"
             label={'N'}
             name="turns"
-
+            def="Number of times the winding goes round the core. Inductance grows with its square."
             min={100}
             max={2000}
             step={50}
@@ -60,7 +60,7 @@ export default function L09MagCircuit() {
             k="I"
             label={'I'}
             name="current"
-
+            def="Current in the winding. Turns times current is the magnetomotive force that drives the flux."
             min={0.1}
             max={10}
             step={0.1}
@@ -72,7 +72,7 @@ export default function L09MagCircuit() {
             k="lc"
             label={'l_c'}
             name="mean core length"
-
+            def="Average length of the flux path through the iron. A longer path has more reluctance."
             min={0.1}
             max={0.8}
             step={0.01}
@@ -84,7 +84,7 @@ export default function L09MagCircuit() {
             k="Ac"
             label={'A'}
             name="core cross-section"
-
+            def="Area of the core that the flux passes through. A larger area lowers the reluctance of both core and gap."
             min={1}
             max={20}
             step={0.5}
@@ -96,7 +96,7 @@ export default function L09MagCircuit() {
             k="mur"
             label={'\\mu_r'}
             name="core relative permeability"
-
+            def="Permeability of the core material divided by that of free space. The higher it is, the more the air gap dominates."
             min={100}
             max={10000}
             step={100}
@@ -108,7 +108,7 @@ export default function L09MagCircuit() {
             k="g"
             label={'g'}
             name="air gap"
-
+            def="Length of the break in the core. A small gap can have more reluctance than the whole iron path."
             min={0}
             max={5}
             step={0.1}

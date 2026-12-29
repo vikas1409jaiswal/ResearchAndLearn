@@ -44,7 +44,7 @@ export default function L06Cycles() {
             k="r"
             label={'r'}
             name="compression ratio"
-
+            def="Cylinder volume at bottom dead centre divided by that at top dead centre. Efficiency rises with it in all three cycles."
             min={4}
             max={24}
             step={0.5}
@@ -56,7 +56,7 @@ export default function L06Cycles() {
             k="g"
             label={'\\gamma'}
             name="specific-heat ratio"
-
+            def="Specific heat at constant pressure divided by that at constant volume. It is 1.4 for cold air and lower for hot burned gas."
             min={1.25}
             max={1.4}
             step={0.01}
@@ -68,7 +68,7 @@ export default function L06Cycles() {
             k="rc"
             label={'r_c'}
             name="cutoff ratio (Diesel / dual)"
-
+            def="Volume at the end of constant-pressure heat addition divided by the volume at its start. A longer heat addition lowers the efficiency."
             min={1.2}
             max={4}
             step={0.1}
@@ -80,7 +80,7 @@ export default function L06Cycles() {
             k="rp"
             label={'r_p'}
             name="pressure ratio (dual)"
-
+            def="Pressure after the constant-volume part of heat addition divided by the pressure before it. At 1 the dual cycle becomes a Diesel cycle."
             min={1}
             max={2.5}
             step={0.05}

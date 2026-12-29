@@ -40,7 +40,7 @@ export default function L10Faraday() {
             k="N"
             label={'N'}
             name="turns"
-
+            def="Number of turns of the rotating coil. Each turn adds its own emf, so the total is proportional to it."
             min={10}
             max={500}
             step={10}
@@ -52,7 +52,7 @@ export default function L10Faraday() {
             k="B"
             label={'B'}
             name="flux density"
-
+            def="Strength of the uniform magnetic field in which the coil turns."
             min={0.1}
             max={1.5}
             step={0.05}
@@ -64,7 +64,7 @@ export default function L10Faraday() {
             k="A"
             label={'A'}
             name="coil area"
-
+            def="Area enclosed by one turn of the coil. It sets the largest flux through the coil."
             min={10}
             max={500}
             step={10}
@@ -76,7 +76,7 @@ export default function L10Faraday() {
             k="f"
             label={'f'}
             name="rotation frequency"
-
+            def="Revolutions of the coil each second. It is also the frequency of the emf, and the peak emf is proportional to it."
             min={10}
             max={100}
             step={5}

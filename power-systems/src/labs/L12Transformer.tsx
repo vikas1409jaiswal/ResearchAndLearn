@@ -47,7 +47,7 @@ export default function L12Transformer() {
             k="S"
             label={'S'}
             name="rating"
-
+            def="Apparent power the transformer can deliver continuously."
             min={100}
             max={5000}
             step={100}
@@ -59,7 +59,7 @@ export default function L12Transformer() {
             k="Pi"
             label={'P_i'}
             name="iron loss"
-
+            def="Loss in the core from hysteresis and eddy currents. It is present whenever the transformer is energised, at any load."
             min={200}
             max={3000}
             step={50}
@@ -71,7 +71,7 @@ export default function L12Transformer() {
             k="Pc"
             label={'P_c'}
             name="full-load copper loss"
-
+            def="Loss in the winding resistance at full load. It changes with the square of the load."
             min={500}
             max={8000}
             step={100}
@@ -83,7 +83,7 @@ export default function L12Transformer() {
             k="pf"
             label={'pf'}
             name="load power factor (lagging)"
-
+            def="Cosine of the angle by which the load current lags the voltage."
             min={0.5}
             max={1}
             step={0.01}
@@ -95,7 +95,7 @@ export default function L12Transformer() {
             k="x"
             label={'x'}
             name="load fraction"
-
+            def="Actual load divided by the rating: 1 is full load, and above 1 is an overload."
             min={0.1}
             max={1.2}
             step={0.05}
@@ -107,7 +107,7 @@ export default function L12Transformer() {
             k="Rp"
             label={'R_{eq}'}
             name="equivalent resistance"
-
+            def="Resistance of both windings referred to one side. It is used for the voltage regulation."
             min={0.005}
             max={0.03}
             step={0.001}
@@ -119,7 +119,7 @@ export default function L12Transformer() {
             k="Xp"
             label={'X_{eq}'}
             name="equivalent reactance"
-
+            def="Leakage reactance of both windings referred to one side. Its share of the voltage drop grows as the load current lags more."
             min={0.02}
             max={0.1}
             step={0.005}

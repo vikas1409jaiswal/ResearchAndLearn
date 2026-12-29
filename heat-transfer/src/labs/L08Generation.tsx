@@ -40,7 +40,7 @@ export default function L08Generation() {
             k="q"
             label={'q'}
             name="volumetric heat generation"
-
+            def="Heat produced in each cubic metre of the wall, for example by electric current or nuclear fission."
             min={0.1}
             max={5}
             step={0.1}
@@ -52,7 +52,7 @@ export default function L08Generation() {
             k="L"
             label={'L'}
             name="half thickness"
-
+            def="Distance from the centreline of the wall to either cooled face. The rise inside the wall grows with its square."
             min={5}
             max={50}
             step={1}
@@ -64,7 +64,7 @@ export default function L08Generation() {
             k="k"
             label={'k'}
             name="conductivity"
-
+            def="Thermal conductivity of the wall. A higher value brings the centre closer to the surface temperature."
             min={1}
             max={100}
             step={1}
@@ -76,7 +76,7 @@ export default function L08Generation() {
             k="h"
             label={'h'}
             name="convection coefficient"
-
+            def="Heat-transfer coefficient between each face and the fluid at 30 °C. A higher value lowers the surface temperature."
             min={100}
             max={5000}
             step={100}

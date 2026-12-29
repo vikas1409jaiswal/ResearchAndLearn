@@ -53,7 +53,7 @@ export default function L09BoundaryLayer() {
             k="u"
             label={'u_\\infty'}
             name="free-stream velocity"
-
+            def="Speed of the air far from the plate. A higher speed thins the boundary layer and moves transition towards the leading edge."
             min={0.5}
             max={20}
             step={0.5}
@@ -65,7 +65,7 @@ export default function L09BoundaryLayer() {
             k="L"
             label={'L'}
             name="plate length"
-
+            def="Length of the plate in the flow direction."
             min={0.2}
             max={3}
             step={0.1}
@@ -77,7 +77,7 @@ export default function L09BoundaryLayer() {
             k="Rc"
             label={'Re_c'}
             name="transition Reynolds number"
-
+            def="Reynolds number, based on distance from the leading edge, at which the layer turns turbulent. About 5×10⁵ is typical for a smooth plate."
             min={100000}
             max={1000000}
             step={100000}

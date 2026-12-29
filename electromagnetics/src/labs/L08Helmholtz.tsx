@@ -47,7 +47,7 @@ export default function L08Helmholtz() {
             k="a"
             label={'a'}
             name="coil radius"
-
+            def="Mean radius of each of the two coils. For the same current and turns, a larger coil gives a weaker field at the centre."
             min={50}
             max={200}
             step={5}
@@ -59,7 +59,7 @@ export default function L08Helmholtz() {
             k="N"
             label={'N'}
             name="turns per coil"
-
+            def="Number of times the wire goes round each coil. The field is proportional to it."
             min={10}
             max={500}
             step={10}
@@ -71,7 +71,7 @@ export default function L08Helmholtz() {
             k="I"
             label={'I'}
             name="current"
-
+            def="Current in both coils, flowing in the same direction. The field is proportional to it."
             min={0.1}
             max={5}
             step={0.1}
@@ -83,7 +83,7 @@ export default function L08Helmholtz() {
             k="sa"
             label={'s/a'}
             name="separation ÷ radius"
-
+            def="Distance between the coils divided by their radius. A value of 1 is the Helmholtz arrangement, with the most uniform field."
             min={0.2}
             max={2.5}
             step={0.05}

@@ -59,7 +59,7 @@ export default function L11Wave() {
             k="f"
             label={'f'}
             name="frequency"
-
+            def="Frequency of the wave. At a higher frequency the same material behaves more like a dielectric and less like a conductor."
             min={1}
             max={1000}
             step={1}
@@ -71,7 +71,7 @@ export default function L11Wave() {
             k="er"
             label={'\\varepsilon_r'}
             name="relative permittivity"
-
+            def="Permittivity of the medium divided by that of free space. A higher value slows the wave and shortens the wavelength."
             min={1}
             max={80}
             step={0.5}
@@ -83,7 +83,7 @@ export default function L11Wave() {
             k="mr"
             label={'\\mu_r'}
             name="relative permeability"
-
+            def="Permeability of the medium divided by that of free space. It is 1 for non-magnetic materials."
             min={1}
             max={10}
             step={0.5}
@@ -95,7 +95,7 @@ export default function L11Wave() {
             k="sg"
             label={'\\sigma'}
             name="conductivity"
-
+            def="How well the medium conducts current. Conduction turns wave energy into heat, so the wave dies out with distance."
             min={0}
             max={5}
             step={0.005}

@@ -48,7 +48,7 @@ export default function L07Coherent() {
             k="phi"
             label={'\\phi'}
             name="phase error"
-
+            def="Angle between the receiver's local carrier and the incoming carrier. The output amplitude falls as its cosine and vanishes at 90°."
             min={0}
             max={90}
             step={1}
@@ -60,7 +60,7 @@ export default function L07Coherent() {
             k="df"
             label={'\\Delta f'}
             name="frequency error"
-
+            def="Difference in frequency between the local and the incoming carrier. The output is multiplied by a cosine of this frequency, so it fades out twice in each of its cycles."
             min={0}
             max={20}
             step={0.5}

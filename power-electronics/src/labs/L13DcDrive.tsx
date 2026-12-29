@@ -41,7 +41,7 @@ export default function L13DcDrive() {
             k="Vd"
             label={'V_d'}
             name="dc supply"
-
+            def="Dc voltage that feeds the chopper."
             min={100}
             max={400}
             step={10}
@@ -53,7 +53,7 @@ export default function L13DcDrive() {
             k="D"
             label={'D'}
             name="duty ratio"
-
+            def="Fraction of each period for which the chopper is on. The armature voltage is this times the supply."
             min={0.1}
             max={1}
             step={0.05}
@@ -65,7 +65,7 @@ export default function L13DcDrive() {
             k="Ra"
             label={'R_a'}
             name="armature resistance"
-
+            def="Resistance of the armature winding. It makes the speed fall as the load rises."
             min={0.2}
             max={2}
             step={0.05}
@@ -77,7 +77,7 @@ export default function L13DcDrive() {
             k="Ke"
             label={'K_e'}
             name="motor constant (Ke = Kt)"
-
+            def="Back emf per unit of speed. In SI units it equals the torque per ampere."
             min={0.5}
             max={2}
             step={0.05}
@@ -89,7 +89,7 @@ export default function L13DcDrive() {
             k="TL"
             label={'T_L'}
             name="load torque"
-
+            def="Torque demanded by the load. It sets the armature current."
             min={0}
             max={100}
             step={2}

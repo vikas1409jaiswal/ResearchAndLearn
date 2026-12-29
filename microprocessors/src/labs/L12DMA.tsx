@@ -35,7 +35,7 @@ export default function L12DMA() {
             k="f"
             label={'f'}
             name="CPU clock"
-
+            def="Frequency of the processor clock, on which all three transfer times depend."
             min={1}
             max={6}
             step={0.5}
@@ -47,7 +47,7 @@ export default function L12DMA() {
             k="N"
             label={'N'}
             name="block size"
-
+            def="Number of bytes to move. The transfer time is proportional to it."
             min={16}
             max={2048}
             step={16}
@@ -59,7 +59,7 @@ export default function L12DMA() {
             k="tp"
             label={'T_{prog}'}
             name="T-states per byte, polled loop"
-
+            def="Clock periods the program needs for each byte when it waits for the device in a loop."
             min={20}
             max={80}
             step={1}
@@ -71,7 +71,7 @@ export default function L12DMA() {
             k="ti"
             label={'T_{int}'}
             name="T-states per byte, interrupt driven"
-
+            def="Clock periods for each byte when the device interrupts the CPU, including saving and restoring registers."
             min={50}
             max={200}
             step={5}
@@ -83,7 +83,7 @@ export default function L12DMA() {
             k="td"
             label={'T_{dma}'}
             name="clock periods per byte, DMA"
-
+            def="Clock periods for each byte when the DMA controller moves it directly between device and memory."
             min={2}
             max={8}
             step={1}

@@ -46,7 +46,7 @@ export default function L12PFC() {
             k="Vr"
             label={'V_{rms}'}
             name="ac input voltage"
-
+            def="RMS voltage of the mains. At a low voltage the same power needs more current."
             min={85}
             max={265}
             step={5}
@@ -58,7 +58,7 @@ export default function L12PFC() {
             k="Vo"
             label={'V_o'}
             name="output voltage"
-
+            def="Dc voltage after the boost stage. It must stay above the peak of the mains."
             min={380}
             max={450}
             step={5}
@@ -70,7 +70,7 @@ export default function L12PFC() {
             k="P"
             label={'P'}
             name="power"
-
+            def="Power drawn from the mains. The peak input current is proportional to it."
             min={100}
             max={3000}
             step={100}
@@ -82,7 +82,7 @@ export default function L12PFC() {
             k="L"
             label={'L'}
             name="boost inductance"
-
+            def="Inductance of the boost inductor. A larger one reduces the current ripple."
             min={100}
             max={2000}
             step={50}
@@ -94,7 +94,7 @@ export default function L12PFC() {
             k="fs"
             label={'f_s'}
             name="switching frequency"
-
+            def="Switching periods each second. A higher frequency reduces the ripple, so a smaller inductor is enough."
             min={20}
             max={200}
             step={5}

@@ -43,7 +43,7 @@ export default function L09WeldHeat() {
             k="V"
             label={'V'}
             name="arc voltage"
-
+            def="Voltage across the arc. With the current it gives the electrical power."
             min={15}
             max={40}
             step={1}
@@ -55,7 +55,7 @@ export default function L09WeldHeat() {
             k="I"
             label={'I'}
             name="welding current"
-
+            def="Current through the arc. More current gives more heat and a wider heat-affected zone."
             min={50}
             max={400}
             step={10}
@@ -67,7 +67,7 @@ export default function L09WeldHeat() {
             k="s"
             label={'v'}
             name="travel speed"
-
+            def="Speed of the arc along the joint. Faster travel puts less heat into each millimetre."
             min={2}
             max={15}
             step={0.5}
@@ -79,7 +79,7 @@ export default function L09WeldHeat() {
             k="eta"
             label={'\\eta'}
             name="heat-transfer efficiency"
-
+            def="Fraction of the arc power that enters the workpiece. The rest is lost to the surroundings."
             min={0.4}
             max={0.95}
             step={0.05}
@@ -91,7 +91,7 @@ export default function L09WeldHeat() {
             k="t"
             label={'t'}
             name="plate thickness"
-
+            def="Thickness of the plates. A thicker plate carries heat away, so the heat-affected zone is narrower."
             min={2}
             max={15}
             step={0.5}

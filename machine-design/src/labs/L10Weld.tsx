@@ -61,7 +61,7 @@ export default function L10Weld() {
             k="h"
             label={'h'}
             name="weld leg size"
-
+            def="Length of the side of the fillet triangle. The throat that carries the load is 0.707 times this."
             min={3}
             max={12}
             step={0.5}
@@ -73,7 +73,7 @@ export default function L10Weld() {
             k="d"
             label={'d'}
             name="weld length"
-
+            def="Length of each of the two parallel welds."
             min={50}
             max={200}
             step={10}
@@ -85,7 +85,7 @@ export default function L10Weld() {
             k="b"
             label={'b'}
             name="weld spacing"
-
+            def="Distance between the two parallel welds. Moving them apart makes the group much stiffer in torsion."
             min={40}
             max={150}
             step={10}
@@ -97,7 +97,7 @@ export default function L10Weld() {
             k="F"
             label={'F'}
             name="load"
-
+            def="Force on the bracket, parallel to the welds."
             min={1}
             max={30}
             step={1}
@@ -109,7 +109,7 @@ export default function L10Weld() {
             k="e"
             label={'e'}
             name="load eccentricity"
-
+            def="Distance from the line of the load to the centroid of the weld group. It creates the twisting moment."
             min={50}
             max={250}
             step={10}
@@ -121,7 +121,7 @@ export default function L10Weld() {
             k="ta"
             label={'\\tau_{all}'}
             name="allowable shear stress"
-
+            def="Largest shear stress permitted in the weld throat. Divided by the actual stress it gives the safety factor."
             min={60}
             max={200}
             step={10}

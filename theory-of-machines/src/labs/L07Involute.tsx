@@ -52,7 +52,7 @@ export default function L07Involute() {
             k="N1"
             label={'N_1'}
             name="pinion teeth"
-
+            def="Teeth on the driving gear, normally the smaller one. Below the minimum number, the teeth are undercut at the root."
             min={8}
             max={60}
             step={1}
@@ -64,7 +64,7 @@ export default function L07Involute() {
             k="N2"
             label={'N_2'}
             name="gear teeth"
-
+            def="Teeth on the driven gear. Divided by the pinion teeth it gives the speed ratio."
             min={20}
             max={120}
             step={1}
@@ -76,7 +76,7 @@ export default function L07Involute() {
             k="phi"
             label={'\\phi'}
             name="pressure angle"
-
+            def="Angle between the line of action and the common tangent of the pitch circles. The usual value is 20°."
             min={14}
             max={26}
             step={0.5}
@@ -88,7 +88,7 @@ export default function L07Involute() {
             k="m"
             label={'m'}
             name="module"
-
+            def="Pitch diameter divided by the number of teeth. Two gears mesh only if it is the same for both."
             min={1}
             max={6}
             step={0.5}

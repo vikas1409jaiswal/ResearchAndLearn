@@ -52,7 +52,7 @@ export default function L11Natural() {
             k="dT"
             label={'\\Delta T'}
             name="plate-to-air difference"
-
+            def="Temperature of the plate minus that of the still air. It creates the buoyancy that drives the flow."
             min={5}
             max={80}
             step={5}
@@ -64,7 +64,7 @@ export default function L11Natural() {
             k="L"
             label={'L'}
             name="plate height"
-
+            def="Vertical height of the plate. The Rayleigh number grows with its cube."
             min={0.1}
             max={2}
             step={0.1}

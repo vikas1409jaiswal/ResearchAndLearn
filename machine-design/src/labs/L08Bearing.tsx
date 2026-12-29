@@ -36,7 +36,7 @@ export default function L08Bearing() {
             k="C"
             label={'C'}
             name="basic dynamic load rating"
-
+            def="Load at which 90 % of a group of identical bearings survive one million revolutions. It comes from the catalogue."
             min={5}
             max={100}
             step={1}
@@ -48,7 +48,7 @@ export default function L08Bearing() {
             k="P"
             label={'P'}
             name="equivalent radial load"
-
+            def="Constant radial load that would give the same life as the actual radial and axial loads together."
             min={0.5}
             max={30}
             step={0.5}
@@ -60,7 +60,7 @@ export default function L08Bearing() {
             k="n"
             label={'n'}
             name="shaft speed"
-
+            def="Speed of the shaft. The life in revolutions does not depend on it, but the life in hours does."
             min={100}
             max={6000}
             step={100}

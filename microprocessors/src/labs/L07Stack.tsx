@@ -56,7 +56,7 @@ export default function L07Stack() {
             k="hi"
             label={'SP_{hi}'}
             name="initial SP high byte"
-
+            def="Upper half of the address first loaded into the stack pointer. The lower half is 00H."
             min={32}
             max={255}
             step={1}
@@ -68,7 +68,7 @@ export default function L07Stack() {
             k="calls"
             label={'n_{CALL}'}
             name="nested CALLs"
-
+            def="Subroutine calls that have not returned yet. Each one stores a 2-byte return address."
             min={0}
             max={6}
             step={1}
@@ -80,7 +80,7 @@ export default function L07Stack() {
             k="push"
             label={'n_{PUSH}'}
             name="PUSH instructions"
-
+            def="PUSH instructions without a matching POP. Each one stores a register pair, 2 bytes."
             min={0}
             max={6}
             step={1}

@@ -42,7 +42,7 @@ export default function L13DSSS() {
             k="Rb"
             label={'R_b'}
             name="data rate"
-
+            def="Data bits sent each second. A lower data rate at the same chip rate gives a larger processing gain."
             min={1}
             max={100}
             step={1}
@@ -54,7 +54,7 @@ export default function L13DSSS() {
             k="Rc"
             label={'R_c'}
             name="chip rate"
-
+            def="Pseudo-noise chips sent each second. It sets the spread bandwidth and, divided by the data rate, the processing gain."
             min={0.1}
             max={100}
             step={0.1}
@@ -66,7 +66,7 @@ export default function L13DSSS() {
             k="req"
             label={'(E_b/N_0)_{req}'}
             name="required Eb/N0"
-
+            def="Smallest energy per bit to noise density ratio at which the receiver still meets its error rate."
             min={3}
             max={15}
             step={0.5}
@@ -78,7 +78,7 @@ export default function L13DSSS() {
             k="js"
             label={'J/S'}
             name="jammer-to-signal power ratio"
-
+            def="Jammer power divided by the wanted signal power at the receiver input. The link works while it stays below the jamming margin."
             min={0}
             max={50}
             step={1}

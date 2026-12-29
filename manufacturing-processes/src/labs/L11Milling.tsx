@@ -54,7 +54,7 @@ export default function L11Milling() {
             k="D"
             label={'D'}
             name="cutter diameter"
-
+            def="Diameter of the milling cutter. At the same spindle speed, a larger cutter has a higher cutting speed."
             min={40}
             max={200}
             step={5}
@@ -66,7 +66,7 @@ export default function L11Milling() {
             k="nt"
             label={'n_t'}
             name="number of teeth"
-
+            def="Number of cutting edges on the cutter. Feed rate is proportional to it."
             min={2}
             max={12}
             step={1}
@@ -78,7 +78,7 @@ export default function L11Milling() {
             k="N"
             label={'N'}
             name="spindle speed"
-
+            def="Rotational speed of the spindle. It sets both the cutting speed and the feed rate."
             min={100}
             max={1500}
             step={20}
@@ -90,7 +90,7 @@ export default function L11Milling() {
             k="ft"
             label={'f_t'}
             name="feed per tooth"
-
+            def="Distance the work advances for each tooth that passes. It sets the chip thickness."
             min={0.02}
             max={0.3}
             step={0.01}
@@ -102,7 +102,7 @@ export default function L11Milling() {
             k="d"
             label={'d'}
             name="depth of cut"
-
+            def="Thickness of the layer removed in one pass."
             min={0.5}
             max={10}
             step={0.5}
@@ -114,7 +114,7 @@ export default function L11Milling() {
             k="w"
             label={'w'}
             name="width of cut"
-
+            def="Width of the surface cut in one pass."
             min={10}
             max={100}
             step={5}
@@ -126,7 +126,7 @@ export default function L11Milling() {
             k="L"
             label={'L'}
             name="length of workpiece"
-
+            def="Length to be milled. The cutter also travels a short approach distance before full depth."
             min={50}
             max={500}
             step={10}
@@ -138,7 +138,7 @@ export default function L11Milling() {
             k="Ps"
             label={'P_s'}
             name="specific energy"
-
+            def="Energy needed to remove one cubic millimetre of metal. About 2.7 for steel and 0.7 for aluminium."
             min={1}
             max={6}
             step={0.1}

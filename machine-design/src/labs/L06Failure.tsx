@@ -45,7 +45,7 @@ export default function L06Failure() {
             k="s1"
             label={'\\sigma_1'}
             name="principal stress 1"
-
+            def="Normal stress on the first principal plane, where shear stress is zero. Positive is tension."
             min={-300}
             max={300}
             step={5}
@@ -57,7 +57,7 @@ export default function L06Failure() {
             k="s2"
             label={'\\sigma_2'}
             name="principal stress 2"
-
+            def="Normal stress on the second principal plane, at 90° to the first. The third principal stress is zero."
             min={-300}
             max={300}
             step={5}
@@ -69,7 +69,7 @@ export default function L06Failure() {
             k="Sy"
             label={'S_y'}
             name="yield strength"
-
+            def="Stress at which the material starts to deform permanently in a simple tension test. It sets the size of both envelopes."
             min={200}
             max={600}
             step={10}

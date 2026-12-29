@@ -79,7 +79,7 @@ export default function L08SICombustion() {
             k="r"
             label={'r'}
             name="compression ratio"
-
+            def="Cylinder volume at bottom dead centre divided by that at top dead centre. A higher ratio raises pressure and efficiency."
             min={6}
             max={14}
             step={0.5}
@@ -91,7 +91,7 @@ export default function L08SICombustion() {
             k="sa"
             label={'\\theta_s'}
             name="spark advance (° before TDC)"
-
+            def="Crank angle before top dead centre at which the spark fires. The advance that gives the most work is called MBT timing."
             min={0}
             max={50}
             step={1}
@@ -103,7 +103,7 @@ export default function L08SICombustion() {
             k="du"
             label={'\\Delta\\theta'}
             name="burn duration"
-
+            def="Crank angle from the spark until almost all of the charge has burned. A slower burn needs an earlier spark."
             min={30}
             max={80}
             step={1}

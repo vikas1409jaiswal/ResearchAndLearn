@@ -47,7 +47,7 @@ export default function L13Boost() {
             k="pc"
             label={'\\pi_c'}
             name="compressor pressure ratio"
-
+            def="Air pressure after the compressor divided by the pressure before it."
             min={1}
             max={4}
             step={0.05}
@@ -59,7 +59,7 @@ export default function L13Boost() {
             k="ec"
             label={'\\eta_c'}
             name="compressor isentropic efficiency"
-
+            def="Ideal compression work divided by the actual work. A lower value means hotter, less dense air at the outlet."
             min={0.6}
             max={0.85}
             step={0.01}
@@ -71,7 +71,7 @@ export default function L13Boost() {
             k="ic"
             label={'\\varepsilon_{ic}'}
             name="intercooler effectiveness"
-
+            def="Temperature drop in the intercooler divided by the largest possible drop, down to ambient. Zero means no intercooler."
             min={0}
             max={0.9}
             step={0.05}
@@ -83,7 +83,7 @@ export default function L13Boost() {
             k="T1"
             label={'T_1'}
             name="ambient temperature"
-
+            def="Temperature of the air entering the compressor."
             min={260}
             max={330}
             step={5}

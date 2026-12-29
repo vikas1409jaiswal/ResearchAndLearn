@@ -81,7 +81,7 @@ export default function L14Dipole() {
             k="L"
             label={'L/\\lambda'}
             name="dipole length in wavelengths"
-
+            def="Total length of the antenna divided by the wavelength. A half-wave dipole is 0.5; beyond about 1.25 the pattern splits into several lobes."
             min={0.1}
             max={2}
             step={0.05}
@@ -93,7 +93,7 @@ export default function L14Dipole() {
             k="Pt"
             label={'P_t'}
             name="transmitted power"
-
+            def="Power fed to the transmitting antenna, which is taken as lossless."
             min={0.1}
             max={100}
             step={0.1}
@@ -105,7 +105,7 @@ export default function L14Dipole() {
             k="R"
             label={'R'}
             name="distance"
-
+            def="Distance between the transmitting and receiving antennas. Received power falls with its square."
             min={10}
             max={10000}
             step={10}
@@ -117,7 +117,7 @@ export default function L14Dipole() {
             k="Gr"
             label={'G_r'}
             name="receive-antenna gain"
-
+            def="Gain of the receiving antenna compared with an isotropic one. A half-wave dipole has 2.15 dBi."
             min={0}
             max={30}
             step={1}
@@ -129,7 +129,7 @@ export default function L14Dipole() {
             k="f"
             label={'f'}
             name="frequency"
-
+            def="Frequency of the radio link. For fixed antenna gains, the received power falls as frequency rises."
             min={100}
             max={3000}
             step={50}

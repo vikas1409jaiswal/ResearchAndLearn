@@ -47,7 +47,7 @@ export default function L11Serial() {
             k="baud"
             label={'baud'}
             name="bit rate"
-
+            def="Bits sent each second, counting the start, parity and stop bits."
             min={1200}
             max={115200}
             step={1200}
@@ -59,7 +59,7 @@ export default function L11Serial() {
             k="d"
             label={'d'}
             name="data bits"
-
+            def="Number of data bits in each character. The least significant one is sent first."
             min={5}
             max={8}
             step={1}
@@ -71,7 +71,7 @@ export default function L11Serial() {
             k="par"
             label={'P'}
             name="parity (0 none, 1 even, 2 odd)"
-
+            def="Extra bit that makes the number of ones even or odd, so that the receiver can detect a single wrong bit."
             min={0}
             max={2}
             step={1}
@@ -83,7 +83,7 @@ export default function L11Serial() {
             k="st"
             label={'s'}
             name="stop bits"
-
+            def="Number of bits at level 1 that end each character and give the receiver time before the next one."
             min={1}
             max={2}
             step={1}
@@ -95,7 +95,7 @@ export default function L11Serial() {
             k="byte"
             label={'data'}
             name="byte value"
-
+            def="The character being sent, as a number. With fewer than 8 data bits, its upper bits are not sent."
             min={0}
             max={255}
             step={1}

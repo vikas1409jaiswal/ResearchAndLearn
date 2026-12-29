@@ -57,7 +57,7 @@ export default function L14Boiling() {
             k="qf"
             label={'q^{\\prime\\prime}'}
             name="imposed heat flux"
-
+            def="Heat supplied per unit area of the heater, for example electrically. Above the critical heat flux the surface jumps to film boiling."
             min={10}
             max={2000}
             step={10}
@@ -69,7 +69,7 @@ export default function L14Boiling() {
             k="Csf"
             label={'C_{sf}'}
             name="surface–fluid constant"
-
+            def="Empirical Rohsenow constant for a pair of surface and liquid. A smaller value means the same flux needs less excess temperature."
             min={0.006}
             max={0.02}
             step={0.001}

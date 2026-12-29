@@ -60,7 +60,7 @@ export default function L13BCD() {
             k="a"
             label={'a'}
             name="first number (decimal digits)"
-
+            def="Two-digit decimal number held in the accumulator as packed BCD, one digit in each half of the byte."
             min={0}
             max={99}
             step={1}
@@ -72,7 +72,7 @@ export default function L13BCD() {
             k="b"
             label={'b'}
             name="second number"
-
+            def="Two-digit decimal number that is added, also stored as packed BCD."
             min={0}
             max={99}
             step={1}

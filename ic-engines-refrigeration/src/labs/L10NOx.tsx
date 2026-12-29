@@ -51,7 +51,7 @@ export default function L10NOx() {
             k="T"
             label={'T_b'}
             name="burned-gas temperature"
-
+            def="Temperature of the gas behind the flame. The formation rate of NO rises very steeply with it."
             min={1800}
             max={2900}
             step={20}
@@ -63,7 +63,7 @@ export default function L10NOx() {
             k="tm"
             label={'t'}
             name="residence time at temperature"
-
+            def="Time the burned gas stays at this temperature. The NO formed grows with it, until equilibrium is approached."
             min={0.2}
             max={5}
             step={0.1}
@@ -75,7 +75,7 @@ export default function L10NOx() {
             k="lam"
             label={'\\lambda'}
             name="excess air ratio"
-
+            def="Actual air–fuel ratio divided by the stoichiometric one. The three-way catalyst works well only in a narrow band around 1."
             min={0.9}
             max={1.1}
             step={0.005}

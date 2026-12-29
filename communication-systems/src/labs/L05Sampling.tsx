@@ -64,7 +64,7 @@ export default function L05Sampling() {
             k="f"
             label={'f'}
             name="signal frequency"
-
+            def="Frequency of the sine wave being sampled. Above half the sampling rate it shows up at a false, lower frequency."
             min={100}
             max={4000}
             step={50}
@@ -76,7 +76,7 @@ export default function L05Sampling() {
             k="fs"
             label={'f_s'}
             name="sampling rate"
-
+            def="Number of samples taken each second. It must be at least twice the signal frequency to avoid aliasing."
             min={500}
             max={8000}
             step={100}

@@ -44,7 +44,7 @@ export default function L10Pipe() {
             k="D"
             label={'D'}
             name="pipe diameter"
-
+            def="Inside diameter of the pipe. At the same mass flow, a smaller pipe has faster flow and a higher heat-transfer coefficient."
             min={10}
             max={50}
             step={1}
@@ -56,7 +56,7 @@ export default function L10Pipe() {
             k="m"
             label={'\\dot m'}
             name="mass flow"
-
+            def="Mass of water flowing through the pipe each second."
             min={0.02}
             max={1}
             step={0.02}
@@ -68,7 +68,7 @@ export default function L10Pipe() {
             k="Ts"
             label={'T_s'}
             name="wall temperature"
-
+            def="Constant temperature of the pipe wall. The water, entering at 20 °C, approaches it but never passes it."
             min={40}
             max={100}
             step={5}
@@ -80,7 +80,7 @@ export default function L10Pipe() {
             k="L"
             label={'L'}
             name="length"
-
+            def="Heated length of the pipe. Each extra metre adds less, because the water is already closer to the wall temperature."
             min={1}
             max={10}
             step={0.5}

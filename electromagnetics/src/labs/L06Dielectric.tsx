@@ -54,7 +54,7 @@ export default function L06Dielectric() {
             k="A"
             label={'A'}
             name="plate area"
-
+            def="Area of each capacitor plate. Capacitance is proportional to it."
             min={10}
             max={500}
             step={10}
@@ -66,7 +66,7 @@ export default function L06Dielectric() {
             k="d1"
             label={'d_1'}
             name="thickness of layer 1"
-
+            def="Thickness of the dielectric next to the positive plate. A thicker layer takes a larger share of the voltage."
             min={0.5}
             max={10}
             step={0.5}
@@ -78,7 +78,7 @@ export default function L06Dielectric() {
             k="e1"
             label={'\\varepsilon_{r1}'}
             name="relative permittivity 1"
-
+            def="Permittivity of layer 1 divided by that of free space. The field is weaker in the layer with the higher value."
             min={1}
             max={20}
             step={0.5}
@@ -90,7 +90,7 @@ export default function L06Dielectric() {
             k="d2"
             label={'d_2'}
             name="thickness of layer 2"
-
+            def="Thickness of the dielectric next to the grounded plate. A thicker layer takes a larger share of the voltage."
             min={0.5}
             max={10}
             step={0.5}
@@ -102,7 +102,7 @@ export default function L06Dielectric() {
             k="e2"
             label={'\\varepsilon_{r2}'}
             name="relative permittivity 2"
-
+            def="Permittivity of layer 2 divided by that of free space. A value of 1 represents an air gap, where the field concentrates."
             min={1}
             max={20}
             step={0.5}
@@ -114,7 +114,7 @@ export default function L06Dielectric() {
             k="V"
             label={'V'}
             name="applied voltage"
-
+            def="Potential difference between the two plates. The stored energy grows with its square."
             min={100}
             max={5000}
             step={100}

@@ -48,7 +48,7 @@ export default function L09PVCurve() {
             k="P"
             label={'P'}
             name="load active power"
-
+            def="Active power drawn by the load. Beyond the nose of the curve there is no solution, and the voltage collapses."
             min={0.1}
             max={3}
             step={0.05}
@@ -60,7 +60,7 @@ export default function L09PVCurve() {
             k="tp"
             label={'\\tan\\varphi'}
             name="load Q/P (lagging +)"
-
+            def="Reactive power of the load divided by its active power. Negative means a leading load, which supports the voltage."
             min={-0.5}
             max={0.8}
             step={0.05}
@@ -72,7 +72,7 @@ export default function L09PVCurve() {
             k="X"
             label={'X'}
             name="line reactance"
-
+            def="Reactance between the source and the load. A larger one lowers the power that can be delivered."
             min={0.1}
             max={0.5}
             step={0.01}
@@ -84,7 +84,7 @@ export default function L09PVCurve() {
             k="Rr"
             label={'R'}
             name="line resistance"
-
+            def="Resistance between the source and the load. It adds to the voltage drop caused by active power."
             min={0}
             max={0.1}
             step={0.01}

@@ -34,7 +34,7 @@ export default function L12Belt() {
             k="F1"
             label={'F_{1,max}'}
             name="allowable tight-side tension"
-
+            def="Largest tension the belt may carry on its tight side."
             min={200}
             max={2000}
             step={50}
@@ -46,7 +46,7 @@ export default function L12Belt() {
             k="mp"
             label={"m'"}
             name="belt mass per metre"
-
+            def="Mass of one metre of belt. A heavier belt loses more of its tension to centrifugal force."
             min={0.1}
             max={1}
             step={0.05}
@@ -58,7 +58,7 @@ export default function L12Belt() {
             k="f"
             label={'f'}
             name="friction coefficient"
-
+            def="Friction force divided by normal force between belt and pulley. It limits the ratio of the two tensions."
             min={0.2}
             max={0.8}
             step={0.05}
@@ -70,7 +70,7 @@ export default function L12Belt() {
             k="phi"
             label={'\\phi'}
             name="wrap angle"
-
+            def="Angle over which the belt touches the pulley. More wrap allows a larger tension ratio."
             min={120}
             max={240}
             step={5}
@@ -82,7 +82,7 @@ export default function L12Belt() {
             k="vs"
             label={'v'}
             name="belt speed"
-
+            def="Speed of the belt. Power rises with it at first, then falls as centrifugal tension takes over."
             min={5}
             max={60}
             step={1}

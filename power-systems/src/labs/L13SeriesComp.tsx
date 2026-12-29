@@ -41,7 +41,7 @@ export default function L13SeriesComp() {
             k="V"
             label={'V'}
             name="line voltage (L-L)"
-
+            def="RMS voltage between two lines. The power that can be sent grows with its square."
             min={132}
             max={765}
             step={1}
@@ -53,7 +53,7 @@ export default function L13SeriesComp() {
             k="L"
             label={'L'}
             name="inductance"
-
+            def="Inductance of each phase for one kilometre of line."
             min={0.8}
             max={1.4}
             step={0.01}
@@ -65,7 +65,7 @@ export default function L13SeriesComp() {
             k="Cc"
             label={'C'}
             name="capacitance"
-
+            def="Capacitance of each phase to neutral for one kilometre of line."
             min={8}
             max={14}
             step={0.1}
@@ -77,7 +77,7 @@ export default function L13SeriesComp() {
             k="len"
             label={'\\ell'}
             name="length"
-
+            def="Length of the line. A longer line has more reactance and can carry less power."
             min={100}
             max={800}
             step={10}
@@ -89,7 +89,7 @@ export default function L13SeriesComp() {
             k="k"
             label={'k'}
             name="series compensation"
-
+            def="Fraction of the line reactance cancelled by series capacitors. It raises the maximum power."
             min={0}
             max={0.7}
             step={0.05}

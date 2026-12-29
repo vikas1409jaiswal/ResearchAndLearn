@@ -50,7 +50,7 @@ export default function L10Capacity() {
             k="B"
             label={'B'}
             name="bandwidth"
-
+            def="Width of the frequency band the channel passes. At a fixed SNR, capacity is proportional to it."
             min={1}
             max={1000}
             step={1}
@@ -62,7 +62,7 @@ export default function L10Capacity() {
             k="snr"
             label={'SNR'}
             name="signal-to-noise ratio"
-
+            def="Signal power divided by noise power in the channel band. At high SNR, each extra 3 dB adds only about 1 bit/s per hertz."
             min={-5}
             max={40}
             step={1}

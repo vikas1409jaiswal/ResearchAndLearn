@@ -40,7 +40,7 @@ export default function L07StressConc() {
             k="dw"
             label={'d/w'}
             name="hole diameter ÷ plate width"
-
+            def="Size of the hole compared with the plate. As it grows, the stress concentration on the net section falls."
             min={0.05}
             max={0.7}
             step={0.01}
@@ -52,7 +52,7 @@ export default function L07StressConc() {
             k="w"
             label={'w'}
             name="plate width"
-
+            def="Full width of the plate. With the diameter ratio it gives the hole size, on which notch sensitivity depends."
             min={20}
             max={100}
             step={5}
@@ -64,7 +64,7 @@ export default function L07StressConc() {
             k="Sut"
             label={'S_{ut}'}
             name="tensile strength"
-
+            def="Highest stress the steel carries in a tension test. Stronger steels are more sensitive to notches."
             min={300}
             max={1200}
             step={20}

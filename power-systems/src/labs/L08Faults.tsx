@@ -48,7 +48,7 @@ export default function L08Faults() {
             k="X1"
             label={'X_1'}
             name="positive-sequence reactance"
-
+            def="Reactance up to the fault for balanced currents in normal phase order. It alone limits a bolted three-phase fault."
             min={0.05}
             max={0.5}
             step={0.01}
@@ -60,7 +60,7 @@ export default function L08Faults() {
             k="X2"
             label={'X_2'}
             name="negative-sequence reactance"
-
+            def="Reactance up to the fault for balanced currents in reverse phase order. It matters only in unsymmetrical faults."
             min={0.05}
             max={0.5}
             step={0.01}
@@ -72,7 +72,7 @@ export default function L08Faults() {
             k="X0"
             label={'X_0'}
             name="zero-sequence reactance"
-
+            def="Reactance for equal, in-phase currents in all three phases. It depends on earthing and matters only in earth faults."
             min={0.05}
             max={1.5}
             step={0.01}
@@ -84,7 +84,7 @@ export default function L08Faults() {
             k="Xf"
             label={'X_f'}
             name="fault impedance"
-
+            def="Impedance in the fault itself, taken here as a reactance. Zero is a direct, bolted fault."
             min={0}
             max={0.3}
             step={0.01}

@@ -47,7 +47,7 @@ export default function L13SemiInfinite() {
             k="al"
             label={'\\alpha'}
             name="thermal diffusivity"
-
+            def="Conductivity divided by density times specific heat. It says how fast a temperature change spreads into the solid."
             min={1}
             max={100}
             step={1}
@@ -59,7 +59,7 @@ export default function L13SemiInfinite() {
             k="t"
             label={'t'}
             name="time"
-
+            def="Time since the surface temperature was changed. The heated depth grows with its square root."
             min={1}
             max={3600}
             step={10}
@@ -71,7 +71,7 @@ export default function L13SemiInfinite() {
             k="Ts"
             label={'T_s'}
             name="surface temperature"
-
+            def="Temperature to which the surface is suddenly raised and then held. The solid starts at 20 °C."
             min={50}
             max={200}
             step={10}
@@ -83,7 +83,7 @@ export default function L13SemiInfinite() {
             k="k"
             label={'k'}
             name="conductivity"
-
+            def="Thermal conductivity of the solid. At a given diffusivity it sets the surface heat flux, not the temperature profile."
             min={1}
             max={400}
             step={1}

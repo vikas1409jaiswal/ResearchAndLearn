@@ -45,7 +45,7 @@ export default function L05Drawing() {
             k="Db"
             label={'D_b'}
             name="blank diameter"
-
+            def="Diameter of the flat sheet disc before drawing. A larger blank makes a deeper cup."
             min={80}
             max={200}
             step={2}
@@ -57,7 +57,7 @@ export default function L05Drawing() {
             k="Dp"
             label={'D_p'}
             name="punch diameter"
-
+            def="Diameter of the punch, which sets the inside diameter of the cup."
             min={40}
             max={120}
             step={1}
@@ -69,7 +69,7 @@ export default function L05Drawing() {
             k="t"
             label={'t'}
             name="sheet thickness"
-
+            def="Thickness of the sheet. The punch force is proportional to it."
             min={0.5}
             max={4}
             step={0.1}
@@ -81,7 +81,7 @@ export default function L05Drawing() {
             k="UTS"
             label={'S_{ut}'}
             name="tensile strength"
-
+            def="Highest stress the sheet carries in a tension test. The punch force is proportional to it."
             min={200}
             max={700}
             step={10}

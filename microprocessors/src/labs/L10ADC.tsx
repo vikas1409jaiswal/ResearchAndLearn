@@ -61,7 +61,7 @@ export default function L10ADC() {
             k="n"
             label={'n'}
             name="resolution"
-
+            def="Number of output bits. The input range is divided into 2ⁿ steps, and the conversion takes n clocks."
             min={4}
             max={12}
             step={1}
@@ -73,7 +73,7 @@ export default function L10ADC() {
             k="vref"
             label={'V_{ref}'}
             name="reference voltage"
-
+            def="Upper end of the input range. One step is this voltage divided by 2ⁿ."
             min={1}
             max={10}
             step={0.5}
@@ -85,7 +85,7 @@ export default function L10ADC() {
             k="pct"
             label={'V_{in}'}
             name="input as % of Vref"
-
+            def="Voltage to be converted, as a percentage of the reference voltage."
             min={0}
             max={99}
             step={1}

@@ -54,7 +54,7 @@ export default function L06ThreePhase() {
             k="VL"
             label={'V_{LL}'}
             name="line voltage (rms)"
-
+            def="RMS voltage between two supply lines. The average dc voltage is up to 1.35 times this."
             min={200}
             max={700}
             step={10}
@@ -66,7 +66,7 @@ export default function L06ThreePhase() {
             k="al"
             label={'\\alpha'}
             name="firing angle"
-
+            def="Delay in firing each thyristor after the point where a diode would start to conduct. Beyond 90° the converter can invert."
             min={0}
             max={150}
             step={1}
@@ -78,7 +78,7 @@ export default function L06ThreePhase() {
             k="Ls"
             label={'L_s'}
             name="source inductance per phase"
-
+            def="Inductance of the supply in each line. It slows commutation, which reduces the dc voltage."
             min={0.05}
             max={3}
             step={0.05}
@@ -90,7 +90,7 @@ export default function L06ThreePhase() {
             k="Id"
             label={'I_d'}
             name="dc current"
-
+            def="Steady current on the dc side. A larger current makes the commutation overlap longer."
             min={1}
             max={150}
             step={1}

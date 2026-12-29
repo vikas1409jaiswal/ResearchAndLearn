@@ -35,7 +35,7 @@ export default function L11Entropy() {
             k="p"
             label={'p'}
             name="probability / crossover probability"
-
+            def="For the source, the probability of one of its two symbols. For the channel, the probability that a bit arrives inverted."
             min={0.01}
             max={0.5}
             step={0.01}

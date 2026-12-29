@@ -58,7 +58,7 @@ export default function L08Interrupt() {
             k="sel"
             label={'int'}
             name="interrupt (0 TRAP, 1 RST7.5, 2 RST6.5, 3 RST5.5, 4 INTR)"
-
+            def="Which interrupt input is active. TRAP has the highest priority and INTR the lowest."
             min={0}
             max={4}
             step={1}
@@ -70,7 +70,7 @@ export default function L08Interrupt() {
             k="n"
             label={'n'}
             name="RST n for INTR"
-
+            def="Number in the RST instruction that the device supplies for INTR. The program jumps to address 8n."
             min={0}
             max={7}
             step={1}
@@ -82,7 +82,7 @@ export default function L08Interrupt() {
             k="f"
             label={'f'}
             name="CPU clock"
-
+            def="Frequency of the processor clock. A faster clock shortens the response to an interrupt."
             min={1}
             max={6}
             step={0.5}

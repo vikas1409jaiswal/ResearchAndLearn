@@ -42,7 +42,7 @@ export default function L12Friction() {
             k="im"
             label={'imep'}
             name="indicated mean effective pressure"
-
+            def="Work done by the gas on the piston in each cycle, divided by the displaced volume."
             min={6}
             max={14}
             step={0.5}
@@ -54,7 +54,7 @@ export default function L12Friction() {
             k="a"
             label={'a'}
             name="constant friction term"
-
+            def="Part of the friction mean effective pressure that does not depend on speed."
             min={0.5}
             max={1.5}
             step={0.05}
@@ -66,7 +66,7 @@ export default function L12Friction() {
             k="b"
             label={'b'}
             name="linear speed term"
-
+            def="Friction mean effective pressure added for each 1000 rpm, as in oil-film friction."
             min={0.05}
             max={0.3}
             step={0.01}
@@ -78,7 +78,7 @@ export default function L12Friction() {
             k="c"
             label={'c'}
             name="quadratic speed term"
-
+            def="Friction mean effective pressure that grows with the square of speed, as in pumping losses. It is the value at 1000 rpm."
             min={0.01}
             max={0.1}
             step={0.005}
@@ -90,7 +90,7 @@ export default function L12Friction() {
             k="Vd"
             label={'V_d'}
             name="displacement"
-
+            def="Volume swept by all pistons in one stroke. Torque and power are proportional to it."
             min={0.5}
             max={3}
             step={0.1}
@@ -102,7 +102,7 @@ export default function L12Friction() {
             k="N"
             label={'N'}
             name="engine speed"
-
+            def="Speed of the crankshaft. Friction rises with it, so brake power reaches a peak and then falls."
             min={800}
             max={7000}
             step={100}

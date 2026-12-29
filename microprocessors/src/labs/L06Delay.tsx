@@ -33,7 +33,7 @@ export default function L06Delay() {
             k="f"
             label={'f'}
             name="CPU clock"
-
+            def="Frequency of the processor clock. One T-state lasts one clock period."
             min={1}
             max={6}
             step={0.5}
@@ -45,7 +45,7 @@ export default function L06Delay() {
             k="N"
             label={'N'}
             name="inner count"
-
+            def="Number of times the inner loop (DCR, JNZ) runs. Each pass takes 14 T-states."
             min={1}
             max={255}
             step={1}
@@ -57,7 +57,7 @@ export default function L06Delay() {
             k="M"
             label={'M'}
             name="outer count"
-
+            def="Number of times the whole inner loop is repeated."
             min={1}
             max={255}
             step={1}

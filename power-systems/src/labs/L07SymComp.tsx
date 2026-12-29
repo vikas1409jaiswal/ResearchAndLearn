@@ -76,7 +76,7 @@ export default function L07SymComp() {
             k="Vb"
             label={'|V_b|'}
             name="magnitude of phase b"
-
+            def="Size of the phase b voltage. Phase a is fixed at 1 pu, and a balanced set also has 1 here."
             min={0.3}
             max={1.5}
             step={0.05}
@@ -88,7 +88,7 @@ export default function L07SymComp() {
             k="tb"
             label={'\\angle V_b'}
             name="angle of phase b"
-
+            def="Angle of the phase b voltage measured from phase a. It is 240° in a balanced set."
             min={180}
             max={300}
             step={5}
@@ -100,7 +100,7 @@ export default function L07SymComp() {
             k="Vc"
             label={'|V_c|'}
             name="magnitude of phase c"
-
+            def="Size of the phase c voltage. Phase a is fixed at 1 pu, and a balanced set also has 1 here."
             min={0.3}
             max={1.5}
             step={0.05}
@@ -112,7 +112,7 @@ export default function L07SymComp() {
             k="tc"
             label={'\\angle V_c'}
             name="angle of phase c"
-
+            def="Angle of the phase c voltage measured from phase a. It is 120° in a balanced set."
             min={60}
             max={180}
             step={5}

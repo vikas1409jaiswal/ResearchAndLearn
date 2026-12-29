@@ -40,7 +40,7 @@ export default function L12ViewFactor() {
             k="r1"
             label={'r_1'}
             name="disk 1 radius"
-
+            def="Radius of the disk that emits the radiation counted by F₁₂."
             min={10}
             max={200}
             step={5}
@@ -52,7 +52,7 @@ export default function L12ViewFactor() {
             k="r2"
             label={'r_2'}
             name="disk 2 radius"
-
+            def="Radius of the disk that receives it. A larger disk intercepts a larger share."
             min={10}
             max={200}
             step={5}
@@ -64,7 +64,7 @@ export default function L12ViewFactor() {
             k="d"
             label={'d'}
             name="separation"
-
+            def="Distance between the two parallel disks. The view factor falls as they move apart."
             min={20}
             max={300}
             step={5}
@@ -76,7 +76,7 @@ export default function L12ViewFactor() {
             k="T1"
             label={'T_1'}
             name="disk 1 temperature"
-
+            def="Absolute temperature of disk 1, taken as a black surface. It emits in proportion to the fourth power of this."
             min={400}
             max={1200}
             step={50}
@@ -88,7 +88,7 @@ export default function L12ViewFactor() {
             k="T2"
             label={'T_2'}
             name="disk 2 temperature"
-
+            def="Absolute temperature of disk 2, taken as a black surface. It sends radiation back, which reduces the net exchange."
             min={300}
             max={600}
             step={25}

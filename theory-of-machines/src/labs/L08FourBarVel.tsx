@@ -73,7 +73,7 @@ export default function L08FourBarVel() {
             k="a"
             label={'a'}
             name="ground link"
-
+            def="Distance between the two fixed pivots."
             min={60}
             max={150}
             step={5}
@@ -85,7 +85,7 @@ export default function L08FourBarVel() {
             k="b"
             label={'b'}
             name="crank"
-
+            def="Length of the driving link, from its fixed pivot to the coupler."
             min={20}
             max={80}
             step={5}
@@ -97,7 +97,7 @@ export default function L08FourBarVel() {
             k="c"
             label={'c'}
             name="coupler"
-
+            def="Length of the link that joins the crank to the rocker."
             min={40}
             max={150}
             step={5}
@@ -109,7 +109,7 @@ export default function L08FourBarVel() {
             k="d"
             label={'d'}
             name="rocker"
-
+            def="Length of the driven link, from its fixed pivot to the coupler."
             min={40}
             max={150}
             step={5}
@@ -121,7 +121,7 @@ export default function L08FourBarVel() {
             k="t2"
             label={'\\theta_2'}
             name="crank angle"
-
+            def="Angle of the crank measured from the line between the fixed pivots."
             min={0}
             max={360}
             step={5}

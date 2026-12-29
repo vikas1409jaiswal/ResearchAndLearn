@@ -60,7 +60,7 @@ export default function L09Lewis() {
             k="P"
             label={'P'}
             name="transmitted power"
-
+            def="Power carried by the gear pair. At a given speed the tooth force is proportional to it."
             min={1}
             max={50}
             step={1}
@@ -72,7 +72,7 @@ export default function L09Lewis() {
             k="n"
             label={'n'}
             name="gear speed"
-
+            def="Speed of the gear. At the same power, a faster gear has a smaller tooth force but a larger dynamic factor."
             min={100}
             max={3000}
             step={50}
@@ -84,7 +84,7 @@ export default function L09Lewis() {
             k="m"
             label={'m'}
             name="module"
-
+            def="Pitch diameter divided by the number of teeth. A larger module means thicker, stronger teeth."
             min={1}
             max={8}
             step={0.5}
@@ -96,7 +96,7 @@ export default function L09Lewis() {
             k="N"
             label={'N'}
             name="number of teeth"
-
+            def="Teeth on the gear. More teeth give a larger diameter, a smaller tooth force and a better form factor."
             min={12}
             max={100}
             step={1}
@@ -108,7 +108,7 @@ export default function L09Lewis() {
             k="F"
             label={'F'}
             name="face width"
-
+            def="Length of the tooth along the gear axis. Bending stress is inversely proportional to it."
             min={10}
             max={80}
             step={1}

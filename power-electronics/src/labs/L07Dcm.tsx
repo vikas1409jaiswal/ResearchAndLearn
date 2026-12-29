@@ -37,7 +37,7 @@ export default function L07Dcm() {
             k="D"
             label={'D'}
             name="duty ratio"
-
+            def="Fraction of each switching period for which the switch is on."
             min={0.1}
             max={0.9}
             step={0.01}
@@ -49,7 +49,7 @@ export default function L07Dcm() {
             k="L"
             label={'L'}
             name="inductance"
-
+            def="Inductance of the output filter. A small one lets the current fall to zero in every period."
             min={10}
             max={500}
             step={10}
@@ -61,7 +61,7 @@ export default function L07Dcm() {
             k="R"
             label={'R'}
             name="load resistance"
-
+            def="Resistance of the load. A high resistance is a light load, which leads to discontinuous conduction."
             min={1}
             max={50}
             step={1}
@@ -73,7 +73,7 @@ export default function L07Dcm() {
             k="fs"
             label={'f_s'}
             name="switching frequency"
-
+            def="Switching periods each second. A higher frequency reduces the current ripple."
             min={10}
             max={200}
             step={5}
@@ -85,7 +85,7 @@ export default function L07Dcm() {
             k="Vd"
             label={'V_d'}
             name="input voltage"
-
+            def="Dc voltage at the input of the converter."
             min={10}
             max={100}
             step={1}

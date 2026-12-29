@@ -59,7 +59,7 @@ export default function L12Capability() {
             k="mu"
             label={'\\mu'}
             name="process mean"
-
+            def="Average size of the parts produced. The target is 10.00 mm, the middle of the tolerance band."
             min={9.95}
             max={10.05}
             step={0.002}
@@ -71,7 +71,7 @@ export default function L12Capability() {
             k="sg"
             label={'\\sigma'}
             name="process standard deviation"
-
+            def="Spread of the part sizes about their average. A smaller value raises both capability indices."
             min={0.004}
             max={0.03}
             step={0.001}

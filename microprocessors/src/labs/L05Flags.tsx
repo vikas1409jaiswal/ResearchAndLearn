@@ -65,7 +65,7 @@ export default function L05Flags() {
             k="a"
             label={'A'}
             name="accumulator"
-
+            def="Value in register A before the operation, from 0 to 255. The result replaces it."
             min={0}
             max={255}
             step={1}
@@ -77,7 +77,7 @@ export default function L05Flags() {
             k="b"
             label={'B'}
             name="second operand"
-
+            def="Value that is added to the accumulator or subtracted from it, from 0 to 255."
             min={0}
             max={255}
             step={1}
@@ -89,7 +89,7 @@ export default function L05Flags() {
             k="op"
             label={'op'}
             name="0 = ADD, 1 = SUB"
-
+            def="Operation done by the ALU. In a subtraction, CY shows the borrow."
             min={0}
             max={1}
             step={1}

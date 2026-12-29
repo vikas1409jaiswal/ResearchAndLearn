@@ -45,7 +45,7 @@ export default function L08NoisePerf() {
             k="mu"
             label={'\\mu'}
             name="AM modulation factor"
-
+            def="Peak message amplitude divided by the carrier amplitude, in AM. More modulation puts more of the power into the sidebands."
             min={0.1}
             max={1}
             step={0.05}
@@ -57,7 +57,7 @@ export default function L08NoisePerf() {
             k="beta"
             label={'\\beta'}
             name="FM deviation ratio"
-
+            def="Peak frequency deviation divided by the message bandwidth, in FM. A larger ratio improves the output SNR but needs more bandwidth and raises the threshold."
             min={0.5}
             max={10}
             step={0.5}
@@ -69,7 +69,7 @@ export default function L08NoisePerf() {
             k="snr"
             label={'SNR_{ref}'}
             name="channel SNR (reference)"
-
+            def="Received power divided by the noise power in the message bandwidth. It is the common reference for comparing the systems."
             min={0}
             max={40}
             step={1}

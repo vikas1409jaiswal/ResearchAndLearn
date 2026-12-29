@@ -34,7 +34,7 @@ export default function L12Governor() {
             k="m"
             label={'m'}
             name="ball mass"
-
+            def="Mass of each rotating ball."
             min={1}
             max={10}
             step={0.5}
@@ -46,7 +46,7 @@ export default function L12Governor() {
             k="M"
             label={'M'}
             name="central sleeve mass (0 = Watt)"
-
+            def="Mass of the sleeve on the spindle. It loads the arms, so the governor runs faster at the same height."
             min={0}
             max={30}
             step={1}
@@ -58,7 +58,7 @@ export default function L12Governor() {
             k="l"
             label={'l'}
             name="arm length"
-
+            def="Length of each arm, from its pivot to the ball."
             min={150}
             max={400}
             step={10}
@@ -70,7 +70,7 @@ export default function L12Governor() {
             k="al"
             label={'\\alpha'}
             name="arm angle from axis"
-
+            def="Angle between the arm and the spindle. It grows as the speed rises and the balls move outwards."
             min={15}
             max={70}
             step={1}

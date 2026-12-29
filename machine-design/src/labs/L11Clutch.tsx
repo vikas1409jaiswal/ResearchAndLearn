@@ -36,7 +36,7 @@ export default function L11Clutch() {
             k="mu"
             label={'\\mu'}
             name="friction coefficient"
-
+            def="Friction force divided by normal force between the clutch faces. Torque is proportional to it."
             min={0.1}
             max={0.6}
             step={0.02}
@@ -48,7 +48,7 @@ export default function L11Clutch() {
             k="F"
             label={'F'}
             name="axial force"
-
+            def="Force that presses the clutch faces together, along the shaft."
             min={500}
             max={5000}
             step={100}
@@ -60,7 +60,7 @@ export default function L11Clutch() {
             k="ro"
             label={'r_o'}
             name="outer radius"
-
+            def="Outer radius of the friction lining. At the same force, a larger disc transmits more torque."
             min={60}
             max={200}
             step={5}
@@ -72,7 +72,7 @@ export default function L11Clutch() {
             k="rr"
             label={'r_i/r_o'}
             name="radius ratio"
-
+            def="Inner radius of the lining divided by its outer radius. As it approaches 1, the two theories agree."
             min={0.2}
             max={0.95}
             step={0.01}

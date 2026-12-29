@@ -68,7 +68,7 @@ export default function L09PPI() {
             k="ma"
             label={'mode_A'}
             name="group A mode (0, 1, 2)"
-
+            def="How port A and upper port C work: 0 is simple I/O, 1 is I/O with handshake, 2 is a two-way bus on port A."
             min={0}
             max={2}
             step={1}
@@ -80,7 +80,7 @@ export default function L09PPI() {
             k="pa"
             label={'PA'}
             name="port A: 0 = output, 1 = input"
-
+            def="Direction of the eight lines of port A. It is bit D4 of the control word."
             min={0}
             max={1}
             step={1}
@@ -92,7 +92,7 @@ export default function L09PPI() {
             k="pcu"
             label={'PC_U'}
             name="upper C: 0 = output, 1 = input"
-
+            def="Direction of lines PC7 to PC4. It is bit D3 of the control word."
             min={0}
             max={1}
             step={1}
@@ -104,7 +104,7 @@ export default function L09PPI() {
             k="mb"
             label={'mode_B'}
             name="group B mode (0, 1)"
-
+            def="How port B and lower port C work: 0 is simple I/O, 1 is I/O with handshake."
             min={0}
             max={1}
             step={1}
@@ -116,7 +116,7 @@ export default function L09PPI() {
             k="pb"
             label={'PB'}
             name="port B: 0 = output, 1 = input"
-
+            def="Direction of the eight lines of port B. It is bit D1 of the control word."
             min={0}
             max={1}
             step={1}
@@ -128,7 +128,7 @@ export default function L09PPI() {
             k="pcl"
             label={'PC_L'}
             name="lower C: 0 = output, 1 = input"
-
+            def="Direction of lines PC3 to PC0. It is bit D0 of the control word."
             min={0}
             max={1}
             step={1}

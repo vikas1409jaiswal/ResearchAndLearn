@@ -49,7 +49,7 @@ export default function L07WireDraw() {
             k="r"
             label={'r'}
             name="area reduction"
-
+            def="Fraction of the cross-section removed in one pass. Too much and the drawn wire breaks."
             min={0.05}
             max={0.65}
             step={0.01}
@@ -61,7 +61,7 @@ export default function L07WireDraw() {
             k="al"
             label={'\\alpha'}
             name="die half-angle"
-
+            def="Angle between the die wall and the wire axis. A small angle increases friction, a large one increases redundant shearing."
             min={3}
             max={20}
             step={1}
@@ -73,7 +73,7 @@ export default function L07WireDraw() {
             k="mu"
             label={'\\mu'}
             name="die friction"
-
+            def="Coefficient of friction between wire and die. Lubrication lowers it, and with it the draw stress."
             min={0.02}
             max={0.2}
             step={0.01}

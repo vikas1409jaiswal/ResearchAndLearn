@@ -69,7 +69,7 @@ export default function L07Laplace() {
             k="Vt"
             label={'V_{top}'}
             name="top wall"
-
+            def="Fixed potential of the top wall of the box."
             min={-100}
             max={100}
             step={10}
@@ -81,7 +81,7 @@ export default function L07Laplace() {
             k="Vb"
             label={'V_{bottom}'}
             name="bottom wall"
-
+            def="Fixed potential of the bottom wall of the box."
             min={-100}
             max={100}
             step={10}
@@ -93,7 +93,7 @@ export default function L07Laplace() {
             k="Vl"
             label={'V_{left}'}
             name="left wall"
-
+            def="Fixed potential of the left wall of the box."
             min={-100}
             max={100}
             step={10}
@@ -105,7 +105,7 @@ export default function L07Laplace() {
             k="Vr"
             label={'V_{right}'}
             name="right wall"
-
+            def="Fixed potential of the right wall of the box."
             min={-100}
             max={100}
             step={10}

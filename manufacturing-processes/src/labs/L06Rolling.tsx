@@ -42,7 +42,7 @@ export default function L06Rolling() {
             k="t0"
             label={'t_0'}
             name="entry thickness"
-
+            def="Thickness of the strip before it enters the rolls."
             min={10}
             max={50}
             step={1}
@@ -54,7 +54,7 @@ export default function L06Rolling() {
             k="d"
             label={'d'}
             name="draft (reduction in thickness)"
-
+            def="Entry thickness minus exit thickness in one pass. It cannot exceed μ²R, or the rolls do not grip the strip."
             min={0.5}
             max={15}
             step={0.5}
@@ -66,7 +66,7 @@ export default function L06Rolling() {
             k="R"
             label={'R'}
             name="roll radius"
-
+            def="Radius of the work rolls. Larger rolls allow more draft, but their longer contact raises the force."
             min={100}
             max={500}
             step={10}
@@ -78,7 +78,7 @@ export default function L06Rolling() {
             k="mu"
             label={'\\mu'}
             name="roll friction"
-
+            def="Coefficient of friction between rolls and strip. It pulls the strip in, so it limits the draft."
             min={0.05}
             max={0.4}
             step={0.01}
@@ -90,7 +90,7 @@ export default function L06Rolling() {
             k="w"
             label={'w'}
             name="strip width"
-
+            def="Width of the strip. The rolling force is proportional to it."
             min={100}
             max={1000}
             step={50}

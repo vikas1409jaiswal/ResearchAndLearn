@@ -54,7 +54,7 @@ export default function L12Fresnel() {
             k="n1"
             label={'n_1'}
             name="refractive index 1"
-
+            def="Index of the medium the wave comes from. If it is larger than the second index, total internal reflection is possible."
             min={1}
             max={3.5}
             step={0.05}
@@ -66,7 +66,7 @@ export default function L12Fresnel() {
             k="n2"
             label={'n_2'}
             name="refractive index 2"
-
+            def="Index of the medium behind the interface. At normal incidence, the closer it is to the first index, the less is reflected."
             min={1}
             max={3.5}
             step={0.05}
@@ -78,7 +78,7 @@ export default function L12Fresnel() {
             k="th"
             label={'\\theta_i'}
             name="angle of incidence"
-
+            def="Angle between the incoming ray and the normal to the interface."
             min={0}
             max={89}
             step={1}

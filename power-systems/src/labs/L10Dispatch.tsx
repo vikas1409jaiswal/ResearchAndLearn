@@ -56,7 +56,7 @@ export default function L10Dispatch() {
             k="Pd"
             label={'P_D'}
             name="total demand"
-
+            def="Power the three units must supply together."
             min={150}
             max={850}
             step={10}
@@ -68,7 +68,7 @@ export default function L10Dispatch() {
             k="b1"
             label={'b_1'}
             name="unit 1 linear cost term"
-
+            def="Constant part b of the incremental cost b + 2cP of unit 1. A cheaper unit is given more load."
             min={6}
             max={12}
             step={0.1}
@@ -80,7 +80,7 @@ export default function L10Dispatch() {
             k="b2"
             label={'b_2'}
             name="unit 2 linear cost term"
-
+            def="Constant part b of the incremental cost b + 2cP of unit 2. A cheaper unit is given more load."
             min={6}
             max={12}
             step={0.1}
@@ -92,7 +92,7 @@ export default function L10Dispatch() {
             k="b3"
             label={'b_3'}
             name="unit 3 linear cost term"
-
+            def="Constant part b of the incremental cost b + 2cP of unit 3. A cheaper unit is given more load."
             min={6}
             max={12}
             step={0.1}

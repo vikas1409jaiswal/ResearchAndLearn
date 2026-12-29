@@ -60,7 +60,7 @@ export default function L11LFC() {
             k="H"
             label={'H'}
             name="inertia constant"
-
+            def="Kinetic energy of the rotating machines at rated speed divided by their rated power. More inertia slows the fall in frequency."
             min={2}
             max={8}
             step={0.5}
@@ -72,7 +72,7 @@ export default function L11LFC() {
             k="Dd"
             label={'D'}
             name="load damping"
-
+            def="Change in load power for a change in frequency, both per unit. Motors slow down and draw less, which helps."
             min={0}
             max={2}
             step={0.1}
@@ -84,7 +84,7 @@ export default function L11LFC() {
             k="Rd"
             label={'R'}
             name="speed regulation (droop)"
-
+            def="Fall in frequency that makes the governor raise output by its full rating. A smaller droop leaves a smaller final error."
             min={0.02}
             max={0.1}
             step={0.005}
@@ -96,7 +96,7 @@ export default function L11LFC() {
             k="Tg"
             label={'T_g'}
             name="governor time constant"
-
+            def="Time the governor needs to make about 63 % of its change after a sudden change in frequency."
             min={0.05}
             max={0.5}
             step={0.05}
@@ -108,7 +108,7 @@ export default function L11LFC() {
             k="Tt"
             label={'T_t'}
             name="turbine time constant"
-
+            def="Time the turbine needs to make about 63 % of its power change after the valve has moved."
             min={0.2}
             max={1}
             step={0.05}
@@ -120,7 +120,7 @@ export default function L11LFC() {
             k="dl"
             label={'\\Delta P_L'}
             name="load step"
-
+            def="Sudden increase in load at time zero, on the area's power base."
             min={0.01}
             max={0.2}
             step={0.01}

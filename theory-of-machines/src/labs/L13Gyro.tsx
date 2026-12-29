@@ -44,7 +44,7 @@ export default function L13Gyro() {
             k="m"
             label={'m'}
             name="rotor mass"
-
+            def="Mass of the spinning rotor, taken as a solid disc."
             min={1}
             max={50}
             step={1}
@@ -56,7 +56,7 @@ export default function L13Gyro() {
             k="r"
             label={'r'}
             name="rotor radius (disc)"
-
+            def="Outer radius of the disc. Its moment of inertia grows with the square of this."
             min={0.05}
             max={0.5}
             step={0.01}
@@ -68,7 +68,7 @@ export default function L13Gyro() {
             k="N"
             label={'N'}
             name="spin speed"
-
+            def="Speed of the rotor about its own axis."
             min={500}
             max={10000}
             step={250}
@@ -80,7 +80,7 @@ export default function L13Gyro() {
             k="wp"
             label={'\\omega_p'}
             name="precession rate"
-
+            def="Rate at which the spin axis itself is turned, for example by a ship changing course."
             min={0.01}
             max={1}
             step={0.01}

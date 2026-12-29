@@ -41,7 +41,7 @@ export default function L08Forging() {
             k="D0"
             label={'D_0'}
             name="initial diameter"
-
+            def="Diameter of the billet before forging."
             min={20}
             max={150}
             step={5}
@@ -53,7 +53,7 @@ export default function L08Forging() {
             k="h0"
             label={'h_0'}
             name="initial height"
-
+            def="Height of the billet before forging."
             min={30}
             max={150}
             step={5}
@@ -65,7 +65,7 @@ export default function L08Forging() {
             k="h"
             label={'h'}
             name="current height"
-
+            def="Height of the billet at this moment. As it falls, both the area and the friction factor grow."
             min={8}
             max={150}
             step={1}
@@ -77,7 +77,7 @@ export default function L08Forging() {
             k="mu"
             label={'\\mu'}
             name="die friction"
-
+            def="Coefficient of friction between billet and dies. It raises the pressure towards the centre."
             min={0.02}
             max={0.5}
             step={0.01}
@@ -89,7 +89,7 @@ export default function L08Forging() {
             k="K"
             label={'K'}
             name="strength coefficient"
-
+            def="True stress at a true strain of 1, in the flow curve Y = Kεⁿ."
             min={300}
             max={800}
             step={20}
@@ -101,7 +101,7 @@ export default function L08Forging() {
             k="n"
             label={'n'}
             name="strain-hardening exponent"
-
+            def="Exponent in the flow curve Y = Kεⁿ. A higher value means the metal strengthens more as it deforms."
             min={0.05}
             max={0.4}
             step={0.01}
