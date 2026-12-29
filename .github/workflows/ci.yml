@@ -23,3 +23,70 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+
+  # Which courses the browser test opens: those that a pull request changes, all of them on main
+  courses:
+    runs-on: ubuntu-latest
+    outputs:
+      jobs: ${{ steps.choose.outputs.jobs }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - id: choose
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -o pipefail
+          choose="node --experimental-strip-types --no-warnings tests/browser/affected.ts"
+          if [ -n "$BASE" ]; then
+            jobs=$(git -c core.quotePath=false diff --name-only --no-renames "$BASE...HEAD" | $choose)
+          else
+            jobs=$($choose --all)
+          fi
+          echo "$jobs"
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
+
+  browser:
+    needs: courses
+    if: needs.courses.outputs.jobs != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        job: ${{ fromJSON(needs.courses.outputs.jobs) }}
+    name: browser ${{ matrix.job.name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - env:
+          COURSES: ${{ matrix.job.courses }}
+        run: npm run test:browser -- $COURSES
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: failures-${{ matrix.job.name }}
+          path: tests/browser/failures/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # One result for the browser test, also when no course needed it
+  browser-result:
+    needs: [courses, browser]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          CHOSEN: ${{ needs.courses.result }}
+          BROWSER: ${{ needs.browser.result }}
+        run: |
+          echo "courses: $CHOSEN, browser: $BROWSER"
+          [ "$CHOSEN" = success ] && { [ "$BROWSER" = success ] || [ "$BROWSER" = skipped ]; }

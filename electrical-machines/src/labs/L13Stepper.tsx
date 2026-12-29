@@ -12,6 +12,7 @@ export default function L13Stepper() {
   // response of the rotor angle (in units of one step) to one step: 2nd-order underdamped
   const resp = (t: number) => {
     if (t < 0) return 0
+    if (zeta === 1) return 1 - Math.exp(-wn * t) * (1 + wn * t) // critical damping
     const wd = wn * Math.sqrt(1 - zeta * zeta)
     return (
       1 -

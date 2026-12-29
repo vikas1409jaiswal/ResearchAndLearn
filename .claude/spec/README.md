@@ -22,7 +22,7 @@ Status is `draft`, `approved`, `building` or `merged`. Update it in the pull req
 | 04 | [Put every lesson in learning order](04-lesson-order.md) | 02, 03 | merged |
 | 05 | [Lesson format and checker](05-lesson-format.md) | 02, 04 | draft |
 | 06 | [3D lab kit](06-lab-3d-kit.md) | 02 | draft |
-| 07 | [Physics and browser tests](07-lab-tests.md) | 02 | draft |
+| 07 | [Physics and browser tests](07-lab-tests.md) | 02 | merged |
 | 08 | [Home page, learning paths and search](08-home-and-search.md) | 03, 04 | draft |
 | 09 | [Practice problems, tests and progress](09-practice-and-progress.md) | 05, 07 | draft |
 | 10 | [Speed, accessibility and offline use](10-performance-and-accessibility.md) | 06, 08 | draft |

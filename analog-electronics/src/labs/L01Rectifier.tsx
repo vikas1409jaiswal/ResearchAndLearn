@@ -32,11 +32,11 @@ export default function L01Rectifier() {
     vin.push(s)
     vo.push(v)
   }
-  const tail = vo.slice(Math.floor(vo.length / 2)),
+  const tail = vo.slice(N / 2, N), // two whole periods
     Vmax = Math.max(...tail),
     Vmin = Math.min(...tail),
     ripple = Vmax - Vmin,
-    Vavg = (Vmax + Vmin) / 2
+    Vavg = tail.reduce((sum, x) => sum + x, 0) / tail.length
   const theory = (Vm - drop) / ((bridge ? 2 : 1) * f * Rl * Cuf * 1e-6)
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     plotBox(
@@ -54,7 +54,7 @@ export default function L01Rectifier() {
       title="Rectifier with capacitor filter"
       sub="50 Hz source; diode drop model"
       draw={draw}
-      readout={`V_r\\approx\\dfrac{V_{max}}{${bridge ? '2' : ''}fRC}=${theory.toFixed(2)}\\ \\text{V (theory)}\\quad V_{r,pp}=${ripple.toFixed(2)}\\ \\text{V (sim)}\\quad V_{dc}=${Vavg.toFixed(2)}\\ \\text{V}`}
+      readout={`V_r\\approx\\dfrac{V_{max}}{${bridge ? '2' : ''}fRC}${Cuf > 0 ? `=${theory.toFixed(2)}\\ \\text{V (theory)}` : `\\ \\text{(only with a filter)}`}\\quad V_{r,pp}=${ripple.toFixed(2)}\\ \\text{V (sim)}\\quad V_{dc}=${Vavg.toFixed(2)}\\ \\text{V}`}
       controls={
         <>
           <Btn on={bridge} onClick={() => setBridge(!bridge)}>

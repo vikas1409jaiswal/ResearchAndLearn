@@ -12,4 +12,4 @@
 <p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
 
 <details class="deriv"><summary>Derivation · Maximum frequency</summary><p>The last output settles at $n\,t_{pd}$ after the edge. To read a valid count before the next edge, $T>n\,t_{pd}$, so $f<1/(n\,t_{pd})$. For $t_{pd}=10$ ns, $n=4$: 25 MHz; $n=8$: 12.5 MHz. The synchronous version stays near $1/(t_{pd}+t_{AND})$.</p></details>
-<details class="deriv"><summary>Derivation · Toggle conditions</summary><p>Binary count increments by 1: bit $i$ flips exactly when bits $0..i-1$ are all 1 (carry into bit $i$). So $T_i=\prod_{j<i}Q_j$.</p></details>
+<details class="deriv"><summary>Derivation · Toggle conditions</summary><p>Binary count increments by 1: bit $i$ flips exactly when bits $0..i-1$ are all 1 (carry into bit $i$). So $T_i=\prod_{j\lt i}Q_j$.</p></details>

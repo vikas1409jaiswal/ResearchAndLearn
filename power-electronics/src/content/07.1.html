@@ -1,7 +1,7 @@
 
 <h2>1. Boundary and gain</h2>
 <p>Define $K=\dfrac{2L}{RT_s}$ and $K_{crit}(D)=1-D$ for the buck converter.</p>
-$$ K\ge K_{crit}:\ \frac{V_o}{V_d}=D;\qquad K<K_{crit}:\ \frac{V_o}{V_d}=\frac{2}{1+\sqrt{1+4K/D^2}}. $$
+$$ K\ge K_{crit}:\ \frac{V_o}{V_d}=D;\qquad K\lt K_{crit}:\ \frac{V_o}{V_d}=\frac{2}{1+\sqrt{1+4K/D^2}}. $$
 <p>In DCM the gain exceeds $D$ and depends on the load. The inductor current ripple in CCM is $\Delta I_L=\dfrac{(V_d-V_o)DT_s}{L}$; the boundary is at $I_o=\Delta I_L/2$.</p>
 <h3>Try this</h3>
 <ol><li>Defaults ($D=0.4$, $L=50$ µH, $R=20$ Ω, 50 kHz): $K=0.25<0.6$ — DCM, gain $0.54$.</li>

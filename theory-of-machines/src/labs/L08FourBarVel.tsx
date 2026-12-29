@@ -64,7 +64,7 @@ export default function L08FourBarVel() {
       title="Four-bar linkage: angular velocity ratio and transmission angle"
       sub="position solved exactly; ω₄/ω₂ from the derivative of θ₄(θ₂)"
       draw={draw}
-      readout={`\\dfrac{\\omega_4}{\\omega_2}=\\dfrac{O_2I_{24}}{O_4I_{24}}=${cur === null ? '\\\\text{n/a}' : fmt(cur, 3)}\\quad \\mu=${sc ? fmt((sc.mu * 180) / Math.PI, 1) : '\\\\text{n/a}'}^\\circ\\quad s+l\\le p+q:\\ ${gr ? '\\\\text{Grashof}' : '\\\\text{non-Grashof}'}`}
+      readout={`\\dfrac{\\omega_4}{\\omega_2}=\\dfrac{O_2I_{24}}{O_4I_{24}}=${cur === null ? '\\text{n/a}' : fmt(cur, 3)}\\quad \\mu=${sc ? fmt((sc.mu * 180) / Math.PI, 1) : '\\text{n/a}'}^\\circ\\quad s+l\\le p+q:\\ ${gr ? '\\text{Grashof}' : '\\text{non-Grashof}'}`}
       controls={
         <>
           <Sl

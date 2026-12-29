@@ -13,7 +13,7 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
 - `<course>/src/`: `lessons.ts` (pages and labs), `content/<id>.0.html` (before the lab) and `<id>.1.html`
   (after), `labs/` (playgrounds), `lib/`
 - `shared/src/`: what two or more courses use (app shell, `components/`, `draw.ts`, `numeric.ts`, quiz)
-- `tests/`: the same folders as the source, plus `support/` and `project/` (rules of the repository)
+- `tests/`: the same folders as the source, plus `support/`, `project/` (rules of the repository) and `browser/`
 - `tools/`: `catalogue.cjs`, `new-course.cjs`, `content-lib.cjs`, `serve.cjs`, `typecheck.cjs`
 - `.claude/spec/`: one spec per feature; `.claude/plans/`: its plan
 - `robotics-docs/`: the old static version; leave it alone
@@ -24,6 +24,8 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
 - `npm run build` (into `dist/`; `launch.cmd` serves it)
 - `npm run typecheck`
 - `npm test`
+- `npm run test:browser` (needs Chrome; builds, then opens every page and uses its controls), or
+  `npm run test:browser -- <course> ...`
 - `npm run lint` (errors fail, warnings do not)
 - `npm run format` (rewrites the code), `npm run format:check`
 - `npm run new -- <slug>` for a planned course; for one that is not in the catalogue,
@@ -36,6 +38,7 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
 - A page id is a permanent name, not a number. Numbers come from the order in `lessons.ts`: never type one. Refer to
   a lesson as `{{lesson:07}}` (or `{{Lesson:07}}`) in text and `<LessonLink id="07" />` in a lab; `{{roadmap}}` is
   the list of lessons.
+- The equations of a new or upgraded lab are plain functions in `<course>/src/lib/` with tests in `tests/<course>/`.
 - A course imports no other course; `shared/` imports no course.
 - Components are `PascalCase`; other code is `camelCase.ts`.
 - Each slider has a name and a definition for its symbol. Derivations go in `<details class="deriv">`.

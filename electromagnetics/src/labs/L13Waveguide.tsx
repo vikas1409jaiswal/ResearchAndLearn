@@ -43,7 +43,7 @@ export default function L13Waveguide() {
       title="Rectangular waveguide: cutoff and velocities"
       sub="TE10 dominant mode; phase velocity above and group velocity below c"
       draw={draw}
-      readout={`f_{c,mn}=\\dfrac c2\\sqrt{(m/a)^2+(n/b)^2}:\\ f_{c,10}=${fmt(fc10, 3)}\\ \\text{GHz},\\ \\text{single-mode to }${fmt(band, 2)}\\ \\text{GHz}\\quad \\lambda_g=${fmt(lg, 1)}\\ \\text{mm}\\quad Z_{TE}=${fmt(zte, 0)}\\ \\Omega\\quad \\text{modes: }${modes.length ? modes.join(', ') : '\\\\text{none (below cutoff)}'}`}
+      readout={`f_{c,mn}=\\dfrac c2\\sqrt{(m/a)^2+(n/b)^2}:\\ f_{c,10}=${fmt(fc10, 3)}\\ \\text{GHz},\\ \\text{single-mode to }${fmt(band, 2)}\\ \\text{GHz}\\quad \\lambda_g=${fmt(lg, 1)}\\ \\text{mm}\\quad Z_{TE}=${fmt(zte, 0)}\\ \\Omega\\quad \\text{modes: }${modes.length ? modes.join(', ') : '\\text{none (below cutoff)}'}`}
       controls={
         <>
           <Sl

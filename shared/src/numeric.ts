@@ -59,7 +59,13 @@ export function roots(p: number[]): Cx[] {
   }
   return z.map(([x, y]) => [Math.abs(x) < 1e-9 ? 0 : x, Math.abs(y) < 1e-9 ? 0 : y] as Cx)
 }
-/** Routh array for polynomial p (highest power first). Returns rows and the number of sign changes in column 1. */
+/** Stands in for a zero in the first column of a Routh array. */
+export const ROUTH_EPS = 1e-9
+/**
+ * Routh array for polynomial p (highest power first). Returns rows and the number of sign changes in column 1.
+ * A row of zeros is replaced by the derivative of the auxiliary polynomial, which the row above it holds. A single
+ * zero in the first column is replaced by a small positive number, ROUTH_EPS.
+ */
 export function routh(p: number[]): { rows: number[][]; changes: number } {
   const n = p.length - 1,
     w = Math.ceil((n + 1) / 2)
@@ -69,11 +75,16 @@ export function routh(p: number[]): { rows: number[][]; changes: number } {
   ]
   for (let r = 2; r <= n; r++) {
     const a = rows[r - 2],
-      b = rows[r - 1],
-      piv = Math.abs(b[0]) < 1e-12 ? 1e-9 : b[0]
+      b = rows[r - 1]
+    if (b.every((v) => Math.abs(v) < 1e-12)) {
+      const power = n - r + 2 // of the first term in row a; the others go down by 2
+      a.forEach((v, i) => (b[i] = v * Math.max(0, power - 2 * i)))
+    }
+    if (Math.abs(b[0]) < 1e-12) b[0] = ROUTH_EPS
+    const piv = b[0]
     rows.push(Array.from({ length: w }, (_, i) => (piv * (a[i + 1] ?? 0) - a[0] * (b[i + 1] ?? 0)) / piv))
   }
-  const col = rows.map((r) => r[0]).filter((v) => Math.abs(v) > 1e-12 || true)
+  const col = rows.map((r) => r[0])
   let changes = 0
   for (let i = 1; i < col.length; i++) if (col[i] * col[i - 1] < 0) changes++
   return { rows, changes }

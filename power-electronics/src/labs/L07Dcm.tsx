@@ -28,7 +28,7 @@ export default function L07Dcm() {
       title="Buck converter: continuous and discontinuous conduction"
       sub="light load or a small inductor makes the inductor current touch zero and the gain rise above D"
       draw={draw}
-      readout={`K=\\dfrac{2L}{RT_s}=${fmt(Kp, 3)}\\quad K_{crit}=1-D=${fmt(Kcrit, 2)}\\quad ${ccm ? '\\\\text{CCM: }V_o=DV_d' : '\\\\text{DCM: }\\\\dfrac{V_o}{V_d}=\\\\dfrac{2}{1+\\\\sqrt{1+4K/D^2}}'}\\quad V_o=${fmt(Vo, 2)}\\ \\text{V}`}
+      readout={`K=\\dfrac{2L}{RT_s}=${fmt(Kp, 3)}\\quad K_{crit}=1-D=${fmt(Kcrit, 2)}\\quad ${ccm ? '\\text{CCM: }V_o=DV_d' : '\\text{DCM: }\\dfrac{V_o}{V_d}=\\dfrac{2}{1+\\sqrt{1+4K/D^2}}'}\\quad V_o=${fmt(Vo, 2)}\\ \\text{V}`}
       controls={
         <>
           <Sl

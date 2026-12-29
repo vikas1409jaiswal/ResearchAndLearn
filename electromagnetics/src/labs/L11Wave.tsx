@@ -50,7 +50,7 @@ export default function L11Wave() {
       sub="attenuation constant, phase constant, wavelength and wave impedance; E(z, t) animated"
       draw={draw}
       animate
-      readout={`\\tan\\delta=\\dfrac\\sigma{\\omega\\varepsilon}=${fmt(lt, 3)}\\quad \\alpha=${fmt(al, 3)}\\ \\text{Np/m}\\quad \\beta=${fmt(beta, 2)}\\ \\text{rad/m}\\quad \\lambda=${fmt(lam, 3)}\\ \\text{m}\\quad v_p=${fmt(vp / 1e8, 3)}\\times10^8\\ \\text{m/s}\\quad |\\eta|=${fmt(eta, 1)}\\ \\Omega\\quad \\delta=${dl === Infinity ? '\\\\infty' : fmt(dl, 3)}\\ \\text{m}`}
+      readout={`\\tan\\delta=\\dfrac\\sigma{\\omega\\varepsilon}=${fmt(lt, 3)}\\quad \\alpha=${fmt(al, 3)}\\ \\text{Np/m}\\quad \\beta=${fmt(beta, 2)}\\ \\text{rad/m}\\quad \\lambda=${fmt(lam, 3)}\\ \\text{m}\\quad v_p=${fmt(vp / 1e8, 3)}\\times10^8\\ \\text{m/s}\\quad |\\eta|=${fmt(eta, 1)}\\ \\Omega\\quad \\delta=${dl === Infinity ? '\\infty' : fmt(dl, 3)}\\ \\text{m}`}
       controls={
         <>
           <Sl

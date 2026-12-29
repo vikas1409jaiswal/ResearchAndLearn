@@ -51,7 +51,7 @@ export default function L20TwoPort() {
       title="Two-port network parameters (T-network)"
       sub="V = Z I ; I = Y V ; ABCD ; hybrid h"
       draw={draw}
-      readout={`z=\\begin{bmatrix}${fmt(z11)}&${fmt(z12)}\\\\${fmt(z12)}&${fmt(z22)}\\end{bmatrix}\\ ABCD=\\begin{bmatrix}${fmt(A)}&${fmt(B)}\\\\${fmt(Cc, 4)}&${fmt(D)}\\end{bmatrix}\\ h=\\begin{bmatrix}${fmt(h11)}&${fmt(h12)}\\\\${fmt(h21)}&${fmt(h22, 4)}\\end{bmatrix}\\\\quad Z_{in}=${fmt(zin(v.RL))}\\ \\Omega,\\ Z_{out}=${fmt(zout)}\\ \\Omega,\\ V_2/V_s=${fmt(vs, 3)}`}
+      readout={`z=\\begin{bmatrix}${fmt(z11)}&${fmt(z12)}\\\\${fmt(z12)}&${fmt(z22)}\\end{bmatrix}\\ ABCD=\\begin{bmatrix}${fmt(A)}&${fmt(B)}\\\\${fmt(Cc, 4)}&${fmt(D)}\\end{bmatrix}\\ h=\\begin{bmatrix}${fmt(h11)}&${fmt(h12)}\\\\${fmt(h21)}&${fmt(h22, 4)}\\end{bmatrix}\\quad Z_{in}=${fmt(zin(v.RL))}\\ \\Omega,\\ Z_{out}=${fmt(zout)}\\ \\Omega,\\ V_2/V_s=${fmt(vs, 3)}`}
       controls={
         <>
           <Slider

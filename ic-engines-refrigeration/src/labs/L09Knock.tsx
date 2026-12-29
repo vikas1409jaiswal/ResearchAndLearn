@@ -80,7 +80,7 @@ export default function L09Knock() {
       title="Knock: the Livengood–Wu integral"
       sub="the end gas auto-ignites when ∫ dt/τ reaches 1; octane number lengthens the delay τ"
       draw={draw}
-      readout={`\\tau=17.68\\Big(\\dfrac{ON}{100}\\Big)^{3.402}p^{-1.7}e^{3800/T_u}\\ \\text{ms}\\quad \\int\\dfrac{dt}\\tau=${fmt(integ[integ.length - 1], 2)}\\quad ${kn > -999 ? '\\\\text{KNOCK at }' + fmt(kn, 0) + '^\\\\circ' : '\\\\text{no knock}'}`}
+      readout={`\\tau=17.68\\Big(\\dfrac{ON}{100}\\Big)^{3.402}p^{-1.7}e^{3800/T_u}\\ \\text{ms}\\quad \\int\\dfrac{dt}\\tau=${fmt(integ[integ.length - 1], 2)}\\quad ${kn > -999 ? '\\text{KNOCK at }' + fmt(kn, 0) + '^\\circ' : '\\text{no knock}'}`}
       controls={
         <>
           <Sl

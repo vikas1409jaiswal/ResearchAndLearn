@@ -1,4 +1,5 @@
 import { Edges, Html, Line } from '@react-three/drei'
+import { useThree } from '@react-three/fiber'
 import { useLayoutEffect, useMemo, useRef, type ReactNode } from 'react'
 import * as THREE from 'three'
 import { col, fkChain, I, pos, type JointRow, type Mat4, type Vec3 } from '../lib/math'
@@ -74,8 +75,12 @@ export function Arrow({
 }
 
 export function Label({ children, position }: { children: ReactNode; position: Vec3 }) {
+  // Without a fixed place, Html moves to another one while the canvas closes. It then has two React roots in
+  // one element, and removing the first one throws.
+  const canvas = useThree((s) => s.gl.domElement)
+  const place = useRef(canvas.parentElement!)
   return (
-    <Html position={position} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
+    <Html portal={place} position={position} center zIndexRange={[5, 0]} style={{ pointerEvents: 'none' }}>
       <span className="axlabel">{children}</span>
     </Html>
   )

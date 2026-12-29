@@ -6,7 +6,7 @@
 Link and joint parameters ⇒ length of link ($a_i$), angle of twist of link ($\alpha_i$), offset of link ($d_i$), joint angle ($\theta_i$).<br>
 Notes: for <b>revolute</b> joints $\theta_i$ is the variable, the rest 3 constant; for <b>prismatic</b> joints $d_i$ is the variable, the rest 3 constant.<br>
 Rules for coordinate assignment → after this all joints have $x,y,z$ lines for $X_iY_iZ_i$ and $X_{i-1}Y_{i-1}Z_{i-1}$.<br>
-${}^{i-1}_{i}T={}^{i-1}_{A}T\ {}^{A}_{B}T\ {}^{B}_{C}T\ {}^{C}_{i}T = ROT(\hat z,\theta_i)\,TRANS(\hat z,d_i)\,ROT(\hat x,\alpha_i)\,TRANS(\hat x,a_i)$ — i.e. $Screw_z\cdot Screw_x$ (forward direction).</div>
+${}^{i-1}_{i}T={}^{i-1}_{A}T\ {}^{A}_{B}T\ {}^{B}_{C}T\ {}^{C}_{i}T = ROT(\hat z,\theta_i)\,\allowbreak TRANS(\hat z,d_i)\,\allowbreak ROT(\hat x,\alpha_i)\,\allowbreak TRANS(\hat x,a_i)$ — i.e. $Screw_z\cdot Screw_x$ (forward direction).</div>
 
 <h2>1. The four parameters</h2>
 <table>

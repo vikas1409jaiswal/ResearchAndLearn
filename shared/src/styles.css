@@ -39,6 +39,12 @@ h2{margin:40px 0 8px;font-size:23px;border-top:1px solid var(--line);padding-top
 h3{margin:26px 0 6px;font-size:18px}
 p{margin:10px 0}
 .roadmap{margin:6px 0}
+/* On a small screen wide equations and tables scroll in their own box, not the whole page */
+@media (max-width:980px){
+  main .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+  main table{display:block;max-width:100%;overflow-x:auto}
+  main .callout{overflow-x:auto}
+}
 .roadmap .plain{list-style:none}
 code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:.92em}
 pre{background:var(--code);padding:12px;border-radius:8px;overflow:auto}

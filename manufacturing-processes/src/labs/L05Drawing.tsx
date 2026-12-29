@@ -36,7 +36,7 @@ export default function L05Drawing() {
       title="Deep drawing of a cup"
       sub="drawing ratio, reduction and punch force; the limiting drawing ratio is about 2"
       draw={draw}
-      readout={`DR=\\dfrac{D_b}{D_p}=${fmt(DR, 2)}\\quad r=1-\\dfrac1{DR}=${fmt(red, 3)}\\quad F=\\pi D_ptS_{ut}\\Big(DR-0.7\\Big)=${fmt(Fd(v.Db), 1)}\\ \\text{kN}\\quad ${ok ? '\\\\text{feasible (DR}\\\\le2\\\\text{)}' : '\\\\text{TOO DEEP: will tear}'}`}
+      readout={`DR=\\dfrac{D_b}{D_p}=${fmt(DR, 2)}\\quad r=1-\\dfrac1{DR}=${fmt(red, 3)}\\quad F=\\pi D_ptS_{ut}\\Big(DR-0.7\\Big)=${fmt(Fd(v.Db), 1)}\\ \\text{kN}\\quad ${ok ? '\\text{feasible (DR}\\le2\\text{)}' : '\\text{TOO DEEP: will tear}'}`}
       controls={
         <>
           <Sl

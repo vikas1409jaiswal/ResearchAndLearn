@@ -48,7 +48,7 @@ export default function L14Boiling() {
       title="Pool boiling curve (Nukiyama)"
       sub="water at 1 atm: nucleate boiling, critical heat flux, film boiling"
       draw={draw}
-      readout={`q''_{max}=0.131h_{fg}\\rho_v^{1/2}[\\sigma g(\\rho_l-\\rho_v)]^{1/4}\\approx${fmt(chf / 1000, 0)}\\ \\text{kW/m}^2\\quad \\Delta T_e=${fmt(dT, 1)}\\ \\text{K}${burn ? '\\\\ \\\\text{BURNOUT: jumps to film boiling}' : ''}`}
+      readout={`q''_{max}=0.131h_{fg}\\rho_v^{1/2}[\\sigma g(\\rho_l-\\rho_v)]^{1/4}\\approx${fmt(chf / 1000, 0)}\\ \\text{kW/m}^2\\quad \\Delta T_e=${fmt(dT, 1)}\\ \\text{K}${burn ? '\\ \\text{BURNOUT: jumps to film boiling}' : ''}`}
       controls={
         <>
           <Sl

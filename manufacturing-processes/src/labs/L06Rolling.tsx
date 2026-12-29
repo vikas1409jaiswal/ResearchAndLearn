@@ -33,7 +33,7 @@ export default function L06Rolling() {
       title="Flat rolling: draft, contact length and rolling force"
       sub="maximum draft μ²R, force F = Ȳf w L"
       draw={draw}
-      readout={`d_{max}=\\mu^2R=${fmt(dmax, 1)}\\ \\text{mm}${dd > dmax ? '\\\\ \\\\text{(draft exceeds max: rolls cannot bite)}' : ''}\\quad L=\\sqrt{Rd}=${fmt(Lc, 1)}\\ \\text{mm}\\quad \\bar Y_f=${fmt(Yf, 0)}\\ \\text{MPa}\\quad F=\\bar Y_fwL=${fmt(F, 2)}\\ \\text{MN}`}
+      readout={`d_{max}=\\mu^2R=${fmt(dmax, 1)}\\ \\text{mm}${dd > dmax ? '\\ \\text{(draft exceeds max: rolls cannot bite)}' : ''}\\quad L=\\sqrt{Rd}=${fmt(Lc, 1)}\\ \\text{mm}\\quad \\bar Y_f=${fmt(Yf, 0)}\\ \\text{MPa}\\quad F=\\bar Y_fwL=${fmt(F, 2)}\\ \\text{MN}`}
       controls={
         <>
           <Sl

@@ -18,6 +18,9 @@ Reference: Moran & Shapiro, Fundamentals of Engineering Thermodynamics.
 4. The lab column gives the type and subject. An existing 2D lab stays beside its new 3D view when it still teaches something; otherwise it is replaced.
 5. The quiz grows to at least three questions per lesson, and the overview page gives the road map and the key results.
 6. Page ids do not change. New pages take the next free id.
+7. Steam properties in `lib/steam.ts` are within 1 % of the steam tables wherever a slider reaches. Today superheated
+   steam near saturation is wrong at high pressure: at 400 °C, h is 5 % low at 15 MPa and 12 % low at 20 MPa, and hf is
+   4 % low at 360 °C. The test marked `todo` in `tests/thermodynamics/steam.test.ts` (spec 07) becomes a normal test.
 
 ## Lessons
 
