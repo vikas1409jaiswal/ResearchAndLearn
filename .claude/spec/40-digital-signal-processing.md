@@ -1,0 +1,74 @@
+# 40 · Digital Signal Processing
+
+Branch: `feature/course-digital-signal-processing`
+
+## Overview
+A new course for Electronics Engineering: 11 lessons in 3 groups, 6 of them with a 3D lab.
+
+Reference: Oppenheim & Schafer, Discrete-Time Signal Processing; Proakis & Manolakis, Digital Signal Processing.
+
+## Depends on
+- To build: specs 01 to 07.
+- For the student (listed in the catalogue, not needed to build): [Signals & Systems](36-signals-and-systems.md).
+
+## Requirements
+1. The lessons are exactly those below, in this order and in these groups.
+2. Every lesson meets [LESSON-STANDARD.md](LESSON-STANDARD.md) and is marked `standard: 1`. Rows that say "no derivation" are exempt.
+3. "Derive or prove" is the minimum. Items marked "stated" or "outlined" need the idea and a citation, not a full proof.
+4. The lab column gives the type and subject. Controls and readouts are set in the plan.
+5. The course ends with a concept quiz of at least three questions per lesson, and the overview page gives the road map and the key results.
+
+## Lessons
+
+### A · Transforms
+
+| Page | Lesson | Derive or prove | Lab |
+|---|---|---|---|
+| new | DTFT and DFT | DFT properties, with proof; zero padding | 3D: samples on the unit circle |
+| new | Fast Fourier transform | radix-2 decomposition; (N/2)log₂N multiplications | 3D: butterfly network |
+| new | Fast convolution | overlap-add and overlap-save, with proof | 2D: block processing |
+
+### B · Filter design
+
+| Page | Lesson | Derive or prove | Lab |
+|---|---|---|---|
+| new | Filter structures | direct, cascade and lattice forms; coefficient sensitivity | 3D: poles moving on quantisation |
+| new | FIR design | linear-phase conditions, with proof; window method; Parks–McClellan alternation theorem | 2D: filter designer |
+| new | IIR design | impulse invariance; bilinear transform and warping | 3D: s-plane mapped to the z-plane |
+| new | Finite word length | round-off noise; limit cycles; scaling | 2D: fixed-point simulator |
+
+### C · Advanced topics
+
+| Page | Lesson | Derive or prove | Lab |
+|---|---|---|---|
+| new | Multirate processing | decimation and interpolation; noble identities; polyphase form | 2D: rate changer |
+| new | Spectral estimation | periodogram variance; Welch's method; AR model | 2D: estimator comparison |
+| new | Adaptive filters | Wiener solution; LMS convergence bound | 3D: descent on the error bowl |
+| new | Time–frequency and wavelets | short-time transform; perfect-reconstruction conditions | 3D: spectrogram as terrain |
+
+## Files to change or create
+- `digital-signal-processing/` made with `npm run new`: `src/lessons.ts`, `src/content/`, `src/labs/`, `src/lib/`
+- The catalogue entry, `package.json` (workspace), `README.md`, `COURSES.md`
+- `tests/digital-signal-processing/`
+
+## New dependencies
+None.
+
+## Rules
+- Build and commit one group at a time; typecheck and tests pass at each commit.
+- Equations go in `src/lib/` with tests whose expected values are worked by hand.
+- A part that a second course needs moves to `shared/`; no course imports another.
+- Original text and figures only; books are cited by chapter.
+
+## Out of scope
+- Topics not in the tables. Suggestions go in the pull request as a possible later spec.
+- Randomised numeric problems, until spec 09 is merged.
+
+## Definition of done
+- [ ] All 11 pages are present in the order above, and the lesson checker passes for each that is not exempt
+- [ ] Every item under "Derive or prove" is present, step by step, and was checked by a second reading
+- [ ] 6 pages have a working 3D lab
+- [ ] Lab functions are tested, including one limiting case each
+- [ ] The browser test passes for this course: sliders at both ends, no console errors, no `NaN`
+- [ ] Worked examples and practice answers were recomputed independently
+- [ ] Typecheck, all tests and the build pass
