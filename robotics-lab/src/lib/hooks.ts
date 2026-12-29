@@ -13,7 +13,8 @@ export function useRaf(cb: (dt: number, t: number) => void, active = true) {
   f.current = cb
   useEffect(() => {
     if (!active) return
-    let id = 0, last = performance.now()
+    let id = 0,
+      last = performance.now()
     const t0 = last
     const loop = (now: number) => {
       f.current(Math.min((now - last) / 1000, 0.1), (now - t0) / 1000)
@@ -30,7 +31,10 @@ import { PRESETS, type PresetKey } from './presets'
 export function usePresetArm(initial: PresetKey) {
   const [key, setKeyRaw] = useState<PresetKey>(initial)
   const [u, setU] = useState<number[]>(PRESETS[initial].q0)
-  const setKey = (k: PresetKey) => { setKeyRaw(k); setU(PRESETS[k].q0) }
+  const setKey = (k: PresetKey) => {
+    setKeyRaw(k)
+    setU(PRESETS[k].q0)
+  }
   const setOne = (i: number, x: number) => setU((p) => p.map((v, j) => (j === i ? x : v)))
   return { key, setKey, P: PRESETS[key], u, setOne }
 }

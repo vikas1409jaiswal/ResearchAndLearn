@@ -1,5 +1,7 @@
 // Typecheck every course, each with its own tsconfig
-const fs = require('fs'), path = require('path'), { spawnSync } = require('child_process')
+const fs = require('fs'),
+  path = require('path'),
+  { spawnSync } = require('child_process')
 const root = path.join(__dirname, '..')
 const courses = require('../package.json').workspaces.filter((w) => w !== 'shared')
 const tsc = path.join(path.dirname(require.resolve('typescript/package.json')), 'bin', 'tsc')
@@ -8,5 +10,8 @@ const failed = courses.filter((c) => {
   const config = fs.existsSync(app) ? app : path.join(root, c, 'tsconfig.json')
   return spawnSync(process.execPath, [tsc, '--noEmit', '-p', config], { stdio: 'inherit' }).status !== 0
 })
-if (failed.length) { console.error('typecheck failed:', failed.join(', ')); process.exit(1) }
+if (failed.length) {
+  console.error('typecheck failed:', failed.join(', '))
+  process.exit(1)
+}
 console.log('typecheck passed:', courses.length, 'courses')

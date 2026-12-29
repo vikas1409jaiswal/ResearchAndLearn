@@ -7,12 +7,16 @@ for (const course of courses) {
   test(`${course}: has what the app needs`, () => {
     assert.match(read(`${course}/index.html`), /src="\.\/src\/main\.tsx"/)
     assert.ok(list(`${course}/src/labs`).length, 'no labs')
-    if (course !== 'robotics-lab') assert.match(read(`${course}/src/lessons.ts`), /title: '[^']+',\s*subtitle: '[^']*',\s*branch: '[^']*'/)
+    if (course !== 'robotics-lab')
+      assert.match(read(`${course}/src/lessons.ts`), /title: '[^']+',\s*subtitle: '[^']*',\s*branch: '[^']*'/)
   })
 
   test(`${course}: page ids are unique and every content file belongs to a page`, () => {
     const ids = pageIds(course)
-    assert.deepEqual(ids.filter((id, i) => ids.indexOf(id) !== i), [])
+    assert.deepEqual(
+      ids.filter((id, i) => ids.indexOf(id) !== i),
+      [],
+    )
     const orphans = list(`${course}/src/content`).filter((f) => !ids.includes(f.replace(/\.[01]\.html$/, '')))
     assert.deepEqual(orphans, [])
   })
@@ -22,7 +26,8 @@ for (const course of courses) {
     const broken = list(`${course}/src/content`).flatMap((file) =>
       [...read(`${course}/src/content/${file}`).matchAll(/href="#\/([^"]*)"/g)]
         .filter((m) => m[1] && !ids.includes(m[1]))
-        .map((m) => `${file} -> ${m[1]}`))
+        .map((m) => `${file} -> ${m[1]}`),
+    )
     assert.deepEqual(broken, [])
   })
 }

@@ -5,11 +5,21 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url))
-const courses = JSON.parse(fs.readFileSync(at('./package.json'), 'utf8')).workspaces.filter((w) => w !== 'shared')
-const META = { 'robotics-lab': ['Robotics', 'NPTEL · Robotics (IIT Kharagpur, Prof. D. K. Pratihar) · 3D labs', 'Mechanical'] }
+const courses = JSON.parse(fs.readFileSync(at('./package.json'), 'utf8')).workspaces.filter(
+  (w) => w !== 'shared',
+)
+const META = {
+  'robotics-lab': [
+    'Robotics',
+    'NPTEL · Robotics (IIT Kharagpur, Prof. D. K. Pratihar) · 3D labs',
+    'Mechanical',
+  ],
+}
 
 function card(slug) {
-  const m = fs.readFileSync(at(`./${slug}/src/lessons.ts`), 'utf8').match(/title: '([^']+)',\s*\n\s*subtitle: '([^']*)',\s*\n\s*branch: '([^']*)'/)
+  const m = fs
+    .readFileSync(at(`./${slug}/src/lessons.ts`), 'utf8')
+    .match(/title: '([^']+)',\s*\n\s*subtitle: '([^']*)',\s*\n\s*branch: '([^']*)'/)
   const [title, sub, branch] = META[slug] ?? (m ? m.slice(1) : [slug, '', 'Mechanical'])
   return { slug, title, sub, branch, lessons: fs.readdirSync(at(`./${slug}/src/labs`)).length }
 }

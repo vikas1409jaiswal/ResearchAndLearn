@@ -1,8 +1,13 @@
 import { useState, type MouseEvent, type ReactNode } from 'react'
-export interface Gloss { name: string; def: string }
+export interface Gloss {
+  name: string
+  def: string
+}
 let glossFn: (label: string) => Gloss | undefined = () => undefined
 /** A course can register a symbol glossary: label (TeX) -> name + hover definition. */
-export const setGlossary = (f: (label: string) => Gloss | undefined) => { glossFn = f }
+export const setGlossary = (f: (label: string) => Gloss | undefined) => {
+  glossFn = f
+}
 import { Tex } from './Tex'
 
 interface SliderProps {
@@ -26,21 +31,52 @@ export function Slider({ label, value, min, max, step = 1, unit = '°', onChange
   return (
     <div className="row" onMouseEnter={g ? show : undefined} onMouseLeave={() => setTip(null)}>
       <label>
-        <span><Tex>{label}</Tex>{g?.name && <em className="sname">{g.name}</em>}</span>
+        <span>
+          <Tex>{label}</Tex>
+          {g?.name && <em className="sname">{g.name}</em>}
+        </span>
         <output>{(step < 1 ? value.toFixed(2) : value) + unit}</output>
       </label>
-      <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => onChange(+e.target.value)} />
-      {tip && g && <div className="tip" style={{ left: tip.x, top: tip.y }}><b>{g.name}</b>{g.def}</div>}
+      <input
+        type="range"
+        min={min}
+        max={max}
+        step={step}
+        value={value}
+        onChange={(e) => onChange(+e.target.value)}
+      />
+      {tip && g && (
+        <div className="tip" style={{ left: tip.x, top: tip.y }}>
+          <b>{g.name}</b>
+          {g.def}
+        </div>
+      )}
     </div>
   )
 }
 export function Btn({ children, on, onClick }: { children: ReactNode; on?: boolean; onClick: () => void }) {
-  return <button className={on ? 'on' : ''} onClick={onClick}>{children}</button>
+  return (
+    <button className={on ? 'on' : ''} onClick={onClick}>
+      {children}
+    </button>
+  )
 }
-export function Choice<T extends string>({ value, options, onChange }: { value: T; options: [T, string][]; onChange: (v: T) => void }) {
+export function Choice<T extends string>({
+  value,
+  options,
+  onChange,
+}: {
+  value: T
+  options: [T, string][]
+  onChange: (v: T) => void
+}) {
   return (
     <select value={value} onChange={(e) => onChange(e.target.value as T)}>
-      {options.map(([v, t]) => <option key={v} value={v}>{t}</option>)}
+      {options.map(([v, t]) => (
+        <option key={v} value={v}>
+          {t}
+        </option>
+      ))}
     </select>
   )
 }

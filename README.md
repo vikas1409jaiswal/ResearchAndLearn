@@ -40,7 +40,7 @@ npm run build    # builds the whole app into dist/ (launch.cmd serves it)
 
 ## Workflow
 
-Spec-driven, see `CLAUDE.md`: `/build-feature <request>` writes a spec and a plan for your approval, then builds, tests, reviews and opens a pull request. Check locally with `npm run typecheck` and `npm test`.
+Spec-driven, see `CLAUDE.md`: `/build-feature <request>` writes a spec and a plan for your approval, then builds, tests, reviews and opens a pull request. Check locally with `npm run lint`, `npm run format:check`, `npm run typecheck` and `npm test`; `npm run format` fixes the layout.
 
 ## Add a course
 
