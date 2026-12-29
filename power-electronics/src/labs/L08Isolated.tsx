@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L08Isolated() {
   const [v, set] = useVals({ Vd: 48, n: 0.5, D: 0.4 })
@@ -56,6 +55,7 @@ export default function L08Isolated() {
             k="Vd"
             label={'V_d'}
             name="input voltage"
+
             min={12}
             max={400}
             step={4}
@@ -67,12 +67,24 @@ export default function L08Isolated() {
             k="n"
             label={'n'}
             name="turns ratio N2/N1"
+
             min={0.1}
             max={2}
             step={0.05}
             unit=""
           />
-          <Sl v={v} set={set} k="D" label={'D'} name="duty ratio" min={0.1} max={0.8} step={0.01} unit="" />
+          <Sl
+            v={v}
+            set={set}
+            k="D"
+            label={'D'}
+            name="duty ratio"
+
+            min={0.1}
+            max={0.8}
+            step={0.01}
+            unit=""
+          />
           <Note>
             {
               'The flyback converter is a buck–boost with the inductor split into a coupled pair: the transformer stores energy while the switch is on and releases it to the output when it turns off, so its gain is n D/(1 − D) and the switch sees the input voltage plus the reflected output voltage. The forward converter is a transformer-isolated buck: gain n D, with a demagnetising winding that forces D below 0.5 so that the core resets, and a switch stress of twice the input voltage. Flyback suits low power, wide input ranges; forward suits higher power (a few hundred watts). Continuous conduction, ideal components.'

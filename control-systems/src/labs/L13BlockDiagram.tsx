@@ -3,7 +3,7 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
 import { stepInfo, tfSim } from '../lib/tf'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L13BlockDiagram() {
   const [v, set] = useVals({ K: 10, a: 1, b: 3, h1: 2, h2: 0.5 })

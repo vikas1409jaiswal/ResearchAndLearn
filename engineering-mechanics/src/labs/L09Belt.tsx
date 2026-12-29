@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { arrow, C, plotBox, text } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L09Belt() {
   const [v, set] = useVals({ mu: 0.3, turns: 1, T2: 100 })

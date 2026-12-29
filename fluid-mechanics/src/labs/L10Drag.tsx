@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
 import { Btn, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { useRaf } from '../lib/hooks'
 import { C, plotBox, text } from '@shared/draw'
+import { useRaf } from '@shared/vals'
 
 const g = 9.81
 /** Drag coefficient of a smooth sphere (Clift–Gauvin), valid for Re up to ~3×10⁵. */

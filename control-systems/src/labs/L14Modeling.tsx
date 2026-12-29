@@ -3,7 +3,7 @@ import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
 import { pmul, stepInfo, tfSim } from '../lib/tf'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L14Modeling() {
   const [v, set] = useVals({ mode: 'msd', m: 1, b: 0.8, k: 4, Ra: 2, La: 0.01, J: 0.02, Bf: 0.005, Kt: 0.2 })

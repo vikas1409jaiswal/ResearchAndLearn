@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L10Feedback() {
   const [v, set] = useVals({ A0: 4, beta: 0.05, fp: 1000, drift: 20 })

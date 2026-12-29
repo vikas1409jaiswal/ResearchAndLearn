@@ -1,7 +1,7 @@
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L18PumpSystem() {
   const [v, set] = useVals({ H0: 40, Qmax: 0.06, Hst: 10, K: 4000, r: 1, cfg: 'one' })

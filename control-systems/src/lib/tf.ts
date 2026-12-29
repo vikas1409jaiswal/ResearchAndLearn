@@ -1,4 +1,4 @@
-import { cabs, carg, peval, pmul, type Cx } from '@shared/numeric'
+import { cabs, carg, cdiv, peval, pmul, type Cx } from '@shared/numeric'
 
 /** Simulate num(s)/den(s) (proper, any order) driven by u(t). Phase-variable form + RK4. Returns sampled output. */
 export function tfSim(
@@ -85,12 +85,7 @@ export const logspace = (a: number, b: number, n: number) =>
 /** Frequency response of num/den at jω → [magnitude, phase(rad, unwrapped later)]. */
 export function fresp(num: number[], den: number[], w: number): { mag: number; ph: number } {
   const s: Cx = [0, w],
-    a = peval(num, s),
-    b = peval(den, s),
-    q: Cx = [
-      (a[0] * b[0] + a[1] * b[1]) / (b[0] ** 2 + b[1] ** 2),
-      (a[1] * b[0] - a[0] * b[1]) / (b[0] ** 2 + b[1] ** 2),
-    ]
+    q = cdiv(peval(num, s), peval(den, s))
   return { mag: cabs(q), ph: carg(q) }
 }
 export const unwrap = (ph: number[]) => {

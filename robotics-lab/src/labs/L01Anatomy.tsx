@@ -1,5 +1,5 @@
-import { Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Arm, Label } from '../components/three'
 import { usePresetArm } from '../lib/hooks'
 import { fkChain, pos, qFromUI, type Vec3 } from '../lib/math'

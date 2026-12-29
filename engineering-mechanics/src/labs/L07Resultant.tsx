@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { arrow, C, text } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L07Resultant() {
   const [v, set] = useVals({ F1: 10, F2: -6, F3: 8, x3: 7, Cm: 0 })

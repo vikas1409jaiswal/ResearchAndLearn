@@ -3,7 +3,7 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { rk4 } from '@shared/numeric'
 import { C, plotBox } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L15Linearization() {
   const [v, set] = useVals({ th0: 60, zeta: 0.05, wn: 2 })

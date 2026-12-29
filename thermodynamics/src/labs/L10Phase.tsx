@@ -2,7 +2,7 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
 import { Tsat, hf, hfg } from '../lib/steam'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** Temperature of water/steam at pressure p (MPa) and enthalpy h (kJ/kg): liquid cp≈4.2, dome plateau, vapour cp from steam model. */
 function state(p: number, h: number) {

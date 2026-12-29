@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L14Boiling() {
   const [v, set] = useVals({ qf: 500, Csf: 0.013 })
@@ -58,6 +57,7 @@ export default function L14Boiling() {
             k="qf"
             label={'q^{\\prime\\prime}'}
             name="imposed heat flux"
+
             min={10}
             max={2000}
             step={10}
@@ -69,6 +69,7 @@ export default function L14Boiling() {
             k="Csf"
             label={'C_{sf}'}
             name="surface–fluid constant"
+
             min={0.006}
             max={0.02}
             step={0.001}

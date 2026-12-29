@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L10Weld() {
   const [v, set] = useVals({ h: 6, d: 100, b: 60, F: 10, e: 120, ta: 120 })
@@ -56,16 +55,61 @@ export default function L10Weld() {
       readout={`\\tau'=\\dfrac{F}{1.414hd}=${fmt(tp, 1)}\\ \\text{MPa}\\quad J=0.707h\\dfrac{d(3b^2+d^2)}6\\quad \\tau_{max}=${fmt(tm, 1)}\\ \\text{MPa}\\quad n=\\dfrac{\\tau_{all}}{\\tau_{max}}=${fmt(nn, 2)}\\quad h_{req}\\approx${fmt(hreq, 1)}\\ \\text{mm}`}
       controls={
         <>
-          <Sl v={v} set={set} k="h" label={'h'} name="weld leg size" min={3} max={12} step={0.5} unit=" mm" />
-          <Sl v={v} set={set} k="d" label={'d'} name="weld length" min={50} max={200} step={10} unit=" mm" />
-          <Sl v={v} set={set} k="b" label={'b'} name="weld spacing" min={40} max={150} step={10} unit=" mm" />
-          <Sl v={v} set={set} k="F" label={'F'} name="load" min={1} max={30} step={1} unit=" kN" />
+          <Sl
+            v={v}
+            set={set}
+            k="h"
+            label={'h'}
+            name="weld leg size"
+
+            min={3}
+            max={12}
+            step={0.5}
+            unit=" mm"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="d"
+            label={'d'}
+            name="weld length"
+
+            min={50}
+            max={200}
+            step={10}
+            unit=" mm"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="b"
+            label={'b'}
+            name="weld spacing"
+
+            min={40}
+            max={150}
+            step={10}
+            unit=" mm"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="F"
+            label={'F'}
+            name="load"
+
+            min={1}
+            max={30}
+            step={1}
+            unit=" kN"
+          />
           <Sl
             v={v}
             set={set}
             k="e"
             label={'e'}
             name="load eccentricity"
+
             min={50}
             max={250}
             step={10}
@@ -77,6 +121,7 @@ export default function L10Weld() {
             k="ta"
             label={'\\tau_{all}'}
             name="allowable shear stress"
+
             min={60}
             max={200}
             step={10}

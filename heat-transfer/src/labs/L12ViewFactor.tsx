@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L12ViewFactor() {
   const [v, set] = useVals({ r1: 50, r2: 50, d: 50, T1: 800, T2: 300 })
@@ -41,6 +40,7 @@ export default function L12ViewFactor() {
             k="r1"
             label={'r_1'}
             name="disk 1 radius"
+
             min={10}
             max={200}
             step={5}
@@ -52,18 +52,31 @@ export default function L12ViewFactor() {
             k="r2"
             label={'r_2'}
             name="disk 2 radius"
+
             min={10}
             max={200}
             step={5}
             unit=" mm"
           />
-          <Sl v={v} set={set} k="d" label={'d'} name="separation" min={20} max={300} step={5} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="d"
+            label={'d'}
+            name="separation"
+
+            min={20}
+            max={300}
+            step={5}
+            unit=" mm"
+          />
           <Sl
             v={v}
             set={set}
             k="T1"
             label={'T_1'}
             name="disk 1 temperature"
+
             min={400}
             max={1200}
             step={50}
@@ -75,6 +88,7 @@ export default function L12ViewFactor() {
             k="T2"
             label={'T_2'}
             name="disk 2 temperature"
+
             min={300}
             max={600}
             step={25}

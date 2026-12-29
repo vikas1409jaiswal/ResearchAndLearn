@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L06Dielectric() {
   const [v, set] = useVals({ A: 100, d1: 2, e1: 4, d2: 3, e2: 2, V: 1000 })
@@ -49,13 +48,25 @@ export default function L06Dielectric() {
       readout={`C=\\dfrac{\\varepsilon_0A}{d_1/\\varepsilon_{r1}+d_2/\\varepsilon_{r2}}=${fmt(Cap * 1e12, 1)}\\ \\text{pF}\\quad D=${fmt(Dd * 1e6, 3)}\\ \\mu\\text{C/m}^2\\quad E_1=${fmt(E1 / 1e3, 1)},\\ E_2=${fmt(E2 / 1e3, 1)}\\ \\text{kV/m}\\quad W=${fmt(En, 2)}\\ \\text{mJ}`}
       controls={
         <>
-          <Sl v={v} set={set} k="A" label={'A'} name="plate area" min={10} max={500} step={10} unit=" cm²" />
+          <Sl
+            v={v}
+            set={set}
+            k="A"
+            label={'A'}
+            name="plate area"
+
+            min={10}
+            max={500}
+            step={10}
+            unit=" cm²"
+          />
           <Sl
             v={v}
             set={set}
             k="d1"
             label={'d_1'}
             name="thickness of layer 1"
+
             min={0.5}
             max={10}
             step={0.5}
@@ -67,6 +78,7 @@ export default function L06Dielectric() {
             k="e1"
             label={'\\varepsilon_{r1}'}
             name="relative permittivity 1"
+
             min={1}
             max={20}
             step={0.5}
@@ -78,6 +90,7 @@ export default function L06Dielectric() {
             k="d2"
             label={'d_2'}
             name="thickness of layer 2"
+
             min={0.5}
             max={10}
             step={0.5}
@@ -89,6 +102,7 @@ export default function L06Dielectric() {
             k="e2"
             label={'\\varepsilon_{r2}'}
             name="relative permittivity 2"
+
             min={1}
             max={20}
             step={0.5}
@@ -100,6 +114,7 @@ export default function L06Dielectric() {
             k="V"
             label={'V'}
             name="applied voltage"
+
             min={100}
             max={5000}
             step={100}

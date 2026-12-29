@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L11Clutch() {
   const [v, set] = useVals({ mu: 0.3, F: 2000, ro: 100, rr: 0.6 })
@@ -37,6 +36,7 @@ export default function L11Clutch() {
             k="mu"
             label={'\\mu'}
             name="friction coefficient"
+
             min={0.1}
             max={0.6}
             step={0.02}
@@ -48,6 +48,7 @@ export default function L11Clutch() {
             k="F"
             label={'F'}
             name="axial force"
+
             min={500}
             max={5000}
             step={100}
@@ -59,6 +60,7 @@ export default function L11Clutch() {
             k="ro"
             label={'r_o'}
             name="outer radius"
+
             min={60}
             max={200}
             step={5}
@@ -70,6 +72,7 @@ export default function L11Clutch() {
             k="rr"
             label={'r_i/r_o'}
             name="radius ratio"
+
             min={0.2}
             max={0.95}
             step={0.01}

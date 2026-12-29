@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L08Bearing() {
   const [v, set] = useVals({ C: 30, P: 5, n: 1500 })
@@ -37,6 +36,7 @@ export default function L08Bearing() {
             k="C"
             label={'C'}
             name="basic dynamic load rating"
+
             min={5}
             max={100}
             step={1}
@@ -48,6 +48,7 @@ export default function L08Bearing() {
             k="P"
             label={'P'}
             name="equivalent radial load"
+
             min={0.5}
             max={30}
             step={0.5}
@@ -59,6 +60,7 @@ export default function L08Bearing() {
             k="n"
             label={'n'}
             name="shaft speed"
+
             min={100}
             max={6000}
             step={100}

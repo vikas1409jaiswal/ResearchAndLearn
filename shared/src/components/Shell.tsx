@@ -1,0 +1,33 @@
+import { useEffect, useRef, useState } from 'react'
+import { HashRouter, Route, Routes } from 'react-router-dom'
+import type { CourseConfig } from '../course'
+import { Lesson } from './Lesson'
+import { Sidebar } from './Sidebar'
+
+/** Menu button, course menu and the current page. */
+export function Shell({ cfg }: { cfg: CourseConfig }) {
+  const [open, setOpen] = useState(false)
+  const button = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return
+      setOpen(false)
+      button.current?.focus()
+    }
+    document.addEventListener('keydown', onKey)
+    return () => document.removeEventListener('keydown', onKey)
+  }, [open])
+  return (
+    <HashRouter>
+      <button ref={button} id="menu" aria-expanded={open} aria-controls="side" onClick={() => setOpen(!open)}>
+        ☰ Menu
+      </button>
+      <Sidebar cfg={cfg} open={open} close={() => setOpen(false)} />
+      <Routes>
+        <Route path="/" element={<Lesson cfg={cfg} />} />
+        <Route path="/:id" element={<Lesson cfg={cfg} />} />
+      </Routes>
+    </HashRouter>
+  )
+}

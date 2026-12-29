@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L10ADC() {
   const [v, set] = useVals({ n: 8, vref: 5, pct: 63 })
@@ -56,13 +55,25 @@ export default function L10ADC() {
       readout={`\\text{LSB}=\\dfrac{V_{ref}}{2^n}=${fmt(lsb * 1000, 2)}\\ \\text{mV}\\quad V_{in}=${fmt(vin, 3)}\\ \\text{V}\\Rightarrow\\text{code}=${code}=\\text{${hx(code, 2)}H}\\quad t_{conv}=n\\ \\text{clocks}\\quad \\text{error}\\le1\\ \\text{LSB}`}
       controls={
         <>
-          <Sl v={v} set={set} k="n" label={'n'} name="resolution" min={4} max={12} step={1} unit=" bits" />
+          <Sl
+            v={v}
+            set={set}
+            k="n"
+            label={'n'}
+            name="resolution"
+
+            min={4}
+            max={12}
+            step={1}
+            unit=" bits"
+          />
           <Sl
             v={v}
             set={set}
             k="vref"
             label={'V_{ref}'}
             name="reference voltage"
+
             min={1}
             max={10}
             step={0.5}
@@ -74,6 +85,7 @@ export default function L10ADC() {
             k="pct"
             label={'V_{in}'}
             name="input as % of Vref"
+
             min={0}
             max={99}
             step={1}

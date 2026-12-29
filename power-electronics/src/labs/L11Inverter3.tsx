@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L11Inverter3() {
   const [v, set] = useVals({ ma: 0.9, inj: 0 })
@@ -65,6 +64,7 @@ export default function L11Inverter3() {
             k="ma"
             label={'m_a'}
             name="amplitude modulation index"
+
             min={0.1}
             max={1.4}
             step={0.02}
@@ -76,6 +76,7 @@ export default function L11Inverter3() {
             k="inj"
             label={'inj'}
             name="third-harmonic injection (0 off, 1 on)"
+
             min={0}
             max={1}
             step={1}

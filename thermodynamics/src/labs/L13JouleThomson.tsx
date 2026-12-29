@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** van der Waals in reduced form, energy unit pc·vc: pr = 8Tr/(3vr−1) − 3/vr², h = (cv/R)(8/3)Tr − 3/vr + pr·vr with cv/R = 2.5. */
 const pr = (T: number, vr: number) => (8 * T) / (3 * vr - 1) - 3 / (vr * vr)

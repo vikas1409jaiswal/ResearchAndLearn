@@ -1,8 +1,8 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { type Cx, abs, add, arg, par } from '../lib/cx'
-import { fmt, lin, useVals } from '../lib/vals'
+import { type Cx, cabs, cadd, carg, cpar } from '@shared/numeric'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** 4-pole, 50 Hz, 400 V (line), Y-connected motor; per-phase exact equivalent circuit. */
 export default function L10InductionPower() {
@@ -11,12 +11,12 @@ export default function L10InductionPower() {
     ws = (2 * Math.PI * 1500) / 60
   const calc = (s: number) => {
     const Z2: Cx = [v.R2 / s, v.X],
-      Zf = par([0, v.Xm], Z2),
-      Zin = add([v.R1, v.X], Zf),
-      I1 = V / abs(Zin),
-      phi = arg(Zin)
-    const Eag = I1 * abs(Zf),
-      I2 = Eag / abs(Z2)
+      Zf = cpar([0, v.Xm], Z2),
+      Zin = cadd([v.R1, v.X], Zf),
+      I1 = V / cabs(Zin),
+      phi = carg(Zin)
+    const Eag = I1 * cabs(Zf),
+      I2 = Eag / cabs(Z2)
     const Pin = 3 * V * I1 * Math.cos(phi),
       Pscl = 3 * I1 * I1 * v.R1,
       Pag = Pin - Pscl,

@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L06ThreePhase() {
   const [v, set] = useVals({ VL: 400, al: 30, Ls: 0.5, Id: 50 })
@@ -55,6 +54,7 @@ export default function L06ThreePhase() {
             k="VL"
             label={'V_{LL}'}
             name="line voltage (rms)"
+
             min={200}
             max={700}
             step={10}
@@ -66,6 +66,7 @@ export default function L06ThreePhase() {
             k="al"
             label={'\\alpha'}
             name="firing angle"
+
             min={0}
             max={150}
             step={1}
@@ -77,12 +78,24 @@ export default function L06ThreePhase() {
             k="Ls"
             label={'L_s'}
             name="source inductance per phase"
+
             min={0.05}
             max={3}
             step={0.05}
             unit=" mH"
           />
-          <Sl v={v} set={set} k="Id" label={'I_d'} name="dc current" min={1} max={150} step={1} unit=" A" />
+          <Sl
+            v={v}
+            set={set}
+            k="Id"
+            label={'I_d'}
+            name="dc current"
+
+            min={1}
+            max={150}
+            step={1}
+            unit=" A"
+          />
           <Note>
             {
               'The ideal six-pulse bridge gives Vd = 1.35 V_LL cos α, falling to zero at 90°, then negative: the converter inverts (power flows back to the ac side) when the dc side has a source that drives current in the same direction. Source inductance prevents instantaneous current transfer between phases: during the overlap angle u two devices conduct together and the output loses 3ωLs Id/π, an equivalent resistance without any dissipation. In inversion the overlap eats into the extinction angle: the firing angle must stay below about 150° or the converter fails to commutate.'

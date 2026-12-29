@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L08Generation() {
   const [v, set] = useVals({ q: 1, L: 20, k: 20, h: 1000 })
@@ -41,18 +40,31 @@ export default function L08Generation() {
             k="q"
             label={'q'}
             name="volumetric heat generation"
+
             min={0.1}
             max={5}
             step={0.1}
             unit=" MW/m³"
           />
-          <Sl v={v} set={set} k="L" label={'L'} name="half thickness" min={5} max={50} step={1} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="L"
+            label={'L'}
+            name="half thickness"
+
+            min={5}
+            max={50}
+            step={1}
+            unit=" mm"
+          />
           <Sl
             v={v}
             set={set}
             k="k"
             label={'k'}
             name="conductivity"
+
             min={1}
             max={100}
             step={1}
@@ -64,6 +76,7 @@ export default function L08Generation() {
             k="h"
             label={'h'}
             name="convection coefficient"
+
             min={100}
             max={5000}
             step={100}

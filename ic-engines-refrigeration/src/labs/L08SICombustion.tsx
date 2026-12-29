@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L08SICombustion() {
   const [v, set] = useVals({ r: 10, sa: 20, du: 50 })
@@ -80,6 +79,7 @@ export default function L08SICombustion() {
             k="r"
             label={'r'}
             name="compression ratio"
+
             min={6}
             max={14}
             step={0.5}
@@ -91,6 +91,7 @@ export default function L08SICombustion() {
             k="sa"
             label={'\\theta_s'}
             name="spark advance (° before TDC)"
+
             min={0}
             max={50}
             step={1}
@@ -102,6 +103,7 @@ export default function L08SICombustion() {
             k="du"
             label={'\\Delta\\theta'}
             name="burn duration"
+
             min={30}
             max={80}
             step={1}

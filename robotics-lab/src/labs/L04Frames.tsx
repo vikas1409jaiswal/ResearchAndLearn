@@ -1,7 +1,7 @@
-import { Btn, Note, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Btn, Note, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Axes, Box, Frame, Path, Pt } from '../components/three'
-import { useVals } from '../lib/hooks'
+import { useVals } from '@shared/vals'
 import { D2R, R3tex, mul, pt, rpy, trans, vecTex, type Vec3 } from '../lib/math'
 
 const Qb: Vec3 = [0.8, 0.5, 0.6] // point fixed in B

@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react'
-import { Btn, Choice, Note, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Btn, Choice, Note, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Arm, Cloud } from '../components/three'
 import { fkChain, num, pos, qFromUI, type JointRow } from '../lib/math'
 import { PRESETS, type PresetKey } from '../lib/presets'

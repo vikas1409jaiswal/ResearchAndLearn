@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L07WireDraw() {
   const [v, set] = useVals({ r: 0.3, al: 10, mu: 0.1 })
@@ -50,6 +49,7 @@ export default function L07WireDraw() {
             k="r"
             label={'r'}
             name="area reduction"
+
             min={0.05}
             max={0.65}
             step={0.01}
@@ -61,6 +61,7 @@ export default function L07WireDraw() {
             k="al"
             label={'\\alpha'}
             name="die half-angle"
+
             min={3}
             max={20}
             step={1}
@@ -72,6 +73,7 @@ export default function L07WireDraw() {
             k="mu"
             label={'\\mu'}
             name="die friction"
+
             min={0.02}
             max={0.2}
             step={0.01}

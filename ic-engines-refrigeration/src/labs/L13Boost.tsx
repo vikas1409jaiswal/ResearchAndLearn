@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L13Boost() {
   const [v, set] = useVals({ pc: 2, ec: 0.72, ic: 0.7, T1: 300 })
@@ -48,6 +47,7 @@ export default function L13Boost() {
             k="pc"
             label={'\\pi_c'}
             name="compressor pressure ratio"
+
             min={1}
             max={4}
             step={0.05}
@@ -59,6 +59,7 @@ export default function L13Boost() {
             k="ec"
             label={'\\eta_c'}
             name="compressor isentropic efficiency"
+
             min={0.6}
             max={0.85}
             step={0.01}
@@ -70,6 +71,7 @@ export default function L13Boost() {
             k="ic"
             label={'\\varepsilon_{ic}'}
             name="intercooler effectiveness"
+
             min={0}
             max={0.9}
             step={0.05}
@@ -81,6 +83,7 @@ export default function L13Boost() {
             k="T1"
             label={'T_1'}
             name="ambient temperature"
+
             min={260}
             max={330}
             step={5}

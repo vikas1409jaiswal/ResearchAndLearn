@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L11Wave() {
   const [v, set] = useVals({ f: 100, er: 4, mr: 1, sg: 0.01 })
@@ -54,13 +53,25 @@ export default function L11Wave() {
       readout={`\\tan\\delta=\\dfrac\\sigma{\\omega\\varepsilon}=${fmt(lt, 3)}\\quad \\alpha=${fmt(al, 3)}\\ \\text{Np/m}\\quad \\beta=${fmt(beta, 2)}\\ \\text{rad/m}\\quad \\lambda=${fmt(lam, 3)}\\ \\text{m}\\quad v_p=${fmt(vp / 1e8, 3)}\\times10^8\\ \\text{m/s}\\quad |\\eta|=${fmt(eta, 1)}\\ \\Omega\\quad \\delta=${dl === Infinity ? '\\\\infty' : fmt(dl, 3)}\\ \\text{m}`}
       controls={
         <>
-          <Sl v={v} set={set} k="f" label={'f'} name="frequency" min={1} max={1000} step={1} unit=" MHz" />
+          <Sl
+            v={v}
+            set={set}
+            k="f"
+            label={'f'}
+            name="frequency"
+
+            min={1}
+            max={1000}
+            step={1}
+            unit=" MHz"
+          />
           <Sl
             v={v}
             set={set}
             k="er"
             label={'\\varepsilon_r'}
             name="relative permittivity"
+
             min={1}
             max={80}
             step={0.5}
@@ -72,6 +83,7 @@ export default function L11Wave() {
             k="mr"
             label={'\\mu_r'}
             name="relative permeability"
+
             min={1}
             max={10}
             step={0.5}
@@ -83,6 +95,7 @@ export default function L11Wave() {
             k="sg"
             label={'\\sigma'}
             name="conductivity"
+
             min={0}
             max={5}
             step={0.005}

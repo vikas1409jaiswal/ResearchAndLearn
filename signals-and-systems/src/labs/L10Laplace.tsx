@@ -1,21 +1,22 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { abs, div, mul, type Cx } from '../lib/cx'
-import { fmt, lin, useVals } from '../lib/vals'
+import { cabs, cdiv, cmul, type Cx } from '@shared/numeric'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** H(s) = (s − z) / ((s − p)(s − p̄)), p = σ + jω. */
 export default function L10Laplace() {
   const [v, set] = useVals({ sg: -1, wd: 6, z: -3 })
   const p: Cx = [v.sg, v.wd],
     pc: Cx = [v.sg, -v.wd]
-  const H = (w: number): Cx => div([-v.z, w], mul([-v.sg, w - v.wd], [-v.sg, w + v.wd]))
+  const H = (w: number): Cx => cdiv([-v.z, w], cmul([-v.sg, w - v.wd], [-v.sg, w + v.wd]))
   // impulse response: h(t) = Σ residues; residue at p: (p−z)/(p−p̄) = (σ−z + jω)/(j2ω)
-  const res: Cx = div([v.sg - v.z, v.wd], [0, 2 * v.wd])
+  const res: Cx = cdiv([v.sg - v.z, v.wd], [0, 2 * v.wd])
   const ts = lin(0, 6, 400),
     h = ts.map((t) => 2 * Math.exp(v.sg * t) * (res[0] * Math.cos(v.wd * t) - res[1] * Math.sin(v.wd * t)))
-  const ws = lin(0, 20, 400),
-    mg = ws.map((w) => abs(H(w)))
+  // On the jω axis |H| is infinite at the pole itself, so that point is left out
+  const ws = lin(0, 20, 400).filter((w) => v.sg !== 0 || w !== v.wd),
+    mg = ws.map((w) => cabs(H(w)))
   const stable = v.sg < 0
   const draw = (g: CanvasRenderingContext2D, W: number, Hh: number) => {
     g.fillStyle = C.bg

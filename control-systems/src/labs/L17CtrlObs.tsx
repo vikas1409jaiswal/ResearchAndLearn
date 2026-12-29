@@ -3,7 +3,7 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { rk4 } from '@shared/numeric'
 import { C, plotBox } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 /** G(s) = (s + z)/((s+1)(s+2)) in controllable canonical form: A=[[0,1],[-2,-3]], B=[0,1], C=[z,1]. */
 export default function L17CtrlObs() {

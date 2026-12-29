@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L09WeldHeat() {
   const [v, set] = useVals({ V: 25, I: 200, s: 5, eta: 0.8, t: 6 })
@@ -38,13 +37,25 @@ export default function L09WeldHeat() {
       readout={`H_{net}=\\dfrac{\\eta VI}{v}=${fmt(Hn, 0)}\\ \\text{J/mm}\\quad \\dfrac1{T_p-T_0}=\\dfrac{4.13\\rho ctY}{H_{net}}+\\dfrac1{T_m-T_0}\\quad \\text{HAZ half-width to }723^\\circ\\text{C}\\approx${fmt(yHaz, 1)}\\ \\text{mm}`}
       controls={
         <>
-          <Sl v={v} set={set} k="V" label={'V'} name="arc voltage" min={15} max={40} step={1} unit=" V" />
+          <Sl
+            v={v}
+            set={set}
+            k="V"
+            label={'V'}
+            name="arc voltage"
+
+            min={15}
+            max={40}
+            step={1}
+            unit=" V"
+          />
           <Sl
             v={v}
             set={set}
             k="I"
             label={'I'}
             name="welding current"
+
             min={50}
             max={400}
             step={10}
@@ -56,6 +67,7 @@ export default function L09WeldHeat() {
             k="s"
             label={'v'}
             name="travel speed"
+
             min={2}
             max={15}
             step={0.5}
@@ -67,6 +79,7 @@ export default function L09WeldHeat() {
             k="eta"
             label={'\\eta'}
             name="heat-transfer efficiency"
+
             min={0.4}
             max={0.95}
             step={0.05}
@@ -78,6 +91,7 @@ export default function L09WeldHeat() {
             k="t"
             label={'t'}
             name="plate thickness"
+
             min={2}
             max={15}
             step={0.5}

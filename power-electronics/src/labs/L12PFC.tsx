@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L12PFC() {
   const [v, set] = useVals({ Vr: 230, Vo: 400, P: 1000, L: 500, fs: 65 })
@@ -47,6 +46,7 @@ export default function L12PFC() {
             k="Vr"
             label={'V_{rms}'}
             name="ac input voltage"
+
             min={85}
             max={265}
             step={5}
@@ -58,18 +58,31 @@ export default function L12PFC() {
             k="Vo"
             label={'V_o'}
             name="output voltage"
+
             min={380}
             max={450}
             step={5}
             unit=" V"
           />
-          <Sl v={v} set={set} k="P" label={'P'} name="power" min={100} max={3000} step={100} unit=" W" />
+          <Sl
+            v={v}
+            set={set}
+            k="P"
+            label={'P'}
+            name="power"
+
+            min={100}
+            max={3000}
+            step={100}
+            unit=" W"
+          />
           <Sl
             v={v}
             set={set}
             k="L"
             label={'L'}
             name="boost inductance"
+
             min={100}
             max={2000}
             step={50}
@@ -81,6 +94,7 @@ export default function L12PFC() {
             k="fs"
             label={'f_s'}
             name="switching frequency"
+
             min={20}
             max={200}
             step={5}

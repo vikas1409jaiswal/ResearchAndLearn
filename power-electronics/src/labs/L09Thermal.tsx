@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L09Thermal() {
   const [v, set] = useVals({ Vd: 400, I: 10, D: 0.5, Rds: 100, ts: 50, f: 100, th: 2, Ta: 40 })
@@ -47,19 +46,43 @@ export default function L09Thermal() {
             k="Vd"
             label={'V_d'}
             name="blocking voltage"
+
             min={50}
             max={600}
             step={10}
             unit=" V"
           />
-          <Sl v={v} set={set} k="I" label={'I'} name="switched current" min={1} max={50} step={1} unit=" A" />
-          <Sl v={v} set={set} k="D" label={'D'} name="duty ratio" min={0.1} max={0.9} step={0.05} unit="" />
+          <Sl
+            v={v}
+            set={set}
+            k="I"
+            label={'I'}
+            name="switched current"
+
+            min={1}
+            max={50}
+            step={1}
+            unit=" A"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="D"
+            label={'D'}
+            name="duty ratio"
+
+            min={0.1}
+            max={0.9}
+            step={0.05}
+            unit=""
+          />
           <Sl
             v={v}
             set={set}
             k="Rds"
             label={'R_{ds(on)}'}
             name="on-state resistance"
+
             min={10}
             max={500}
             step={10}
@@ -71,6 +94,7 @@ export default function L09Thermal() {
             k="ts"
             label={'t_{sw}'}
             name="rise + fall time"
+
             min={10}
             max={200}
             step={5}
@@ -82,6 +106,7 @@ export default function L09Thermal() {
             k="f"
             label={'f_s'}
             name="switching frequency"
+
             min={10}
             max={500}
             step={10}
@@ -93,6 +118,7 @@ export default function L09Thermal() {
             k="th"
             label={'\\theta_{ja}'}
             name="total thermal resistance"
+
             min={0.5}
             max={5}
             step={0.1}
@@ -104,6 +130,7 @@ export default function L09Thermal() {
             k="Ta"
             label={'T_a'}
             name="ambient temperature"
+
             min={20}
             max={70}
             step={5}

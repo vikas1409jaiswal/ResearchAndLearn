@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L12Transformer() {
   const [v, set] = useVals({ S: 500, Pi: 1000, Pc: 3000, pf: 0.8, x: 1, Rp: 0.015, Xp: 0.05 })
@@ -42,13 +41,25 @@ export default function L12Transformer() {
       readout={`\\eta=\\dfrac{xS\\,pf}{xS\\,pf+P_i+x^2P_c}=${fmt(eff(v.x), 2)}\\%\\quad x_{\\eta max}=\\sqrt{P_i/P_c}=${fmt(xm, 3)}\\quad \\eta_{max}=${fmt(eff(xm), 2)}\\%\\quad VR\\approx x(R\\cos\\varphi+X\\sin\\varphi)=${fmt(reg(ph), 2)}\\%`}
       controls={
         <>
-          <Sl v={v} set={set} k="S" label={'S'} name="rating" min={100} max={5000} step={100} unit=" kVA" />
+          <Sl
+            v={v}
+            set={set}
+            k="S"
+            label={'S'}
+            name="rating"
+
+            min={100}
+            max={5000}
+            step={100}
+            unit=" kVA"
+          />
           <Sl
             v={v}
             set={set}
             k="Pi"
             label={'P_i'}
             name="iron loss"
+
             min={200}
             max={3000}
             step={50}
@@ -60,6 +71,7 @@ export default function L12Transformer() {
             k="Pc"
             label={'P_c'}
             name="full-load copper loss"
+
             min={500}
             max={8000}
             step={100}
@@ -71,6 +83,7 @@ export default function L12Transformer() {
             k="pf"
             label={'pf'}
             name="load power factor (lagging)"
+
             min={0.5}
             max={1}
             step={0.01}
@@ -82,6 +95,7 @@ export default function L12Transformer() {
             k="x"
             label={'x'}
             name="load fraction"
+
             min={0.1}
             max={1.2}
             step={0.05}
@@ -93,6 +107,7 @@ export default function L12Transformer() {
             k="Rp"
             label={'R_{eq}'}
             name="equivalent resistance"
+
             min={0.005}
             max={0.03}
             step={0.001}
@@ -104,6 +119,7 @@ export default function L12Transformer() {
             k="Xp"
             label={'X_{eq}'}
             name="equivalent reactance"
+
             min={0.02}
             max={0.1}
             step={0.005}

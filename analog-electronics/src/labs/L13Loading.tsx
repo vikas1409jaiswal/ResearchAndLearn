@@ -1,7 +1,7 @@
 import { Btn, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 import { useState } from 'react'
 
 /** Amplifier as a two-port: input resistance Rin, open-circuit gain Avo, output resistance Ro. */

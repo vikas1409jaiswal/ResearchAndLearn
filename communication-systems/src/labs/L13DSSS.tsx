@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L13DSSS() {
   const [v, set] = useVals({ Rb: 10, Rc: 10, req: 10, js: 20 })
@@ -43,6 +42,7 @@ export default function L13DSSS() {
             k="Rb"
             label={'R_b'}
             name="data rate"
+
             min={1}
             max={100}
             step={1}
@@ -54,6 +54,7 @@ export default function L13DSSS() {
             k="Rc"
             label={'R_c'}
             name="chip rate"
+
             min={0.1}
             max={100}
             step={0.1}
@@ -65,6 +66,7 @@ export default function L13DSSS() {
             k="req"
             label={'(E_b/N_0)_{req}'}
             name="required Eb/N0"
+
             min={3}
             max={15}
             step={0.5}
@@ -76,6 +78,7 @@ export default function L13DSSS() {
             k="js"
             label={'J/S'}
             name="jammer-to-signal power ratio"
+
             min={0}
             max={50}
             step={1}

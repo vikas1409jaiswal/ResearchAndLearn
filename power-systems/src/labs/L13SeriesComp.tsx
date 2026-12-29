@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L13SeriesComp() {
   const [v, set] = useVals({ V: 400, L: 1, Cc: 11.5, len: 300, k: 0 })
@@ -42,6 +41,7 @@ export default function L13SeriesComp() {
             k="V"
             label={'V'}
             name="line voltage (L-L)"
+
             min={132}
             max={765}
             step={1}
@@ -53,6 +53,7 @@ export default function L13SeriesComp() {
             k="L"
             label={'L'}
             name="inductance"
+
             min={0.8}
             max={1.4}
             step={0.01}
@@ -64,6 +65,7 @@ export default function L13SeriesComp() {
             k="Cc"
             label={'C'}
             name="capacitance"
+
             min={8}
             max={14}
             step={0.1}
@@ -75,6 +77,7 @@ export default function L13SeriesComp() {
             k="len"
             label={'\\ell'}
             name="length"
+
             min={100}
             max={800}
             step={10}
@@ -86,6 +89,7 @@ export default function L13SeriesComp() {
             k="k"
             label={'k'}
             name="series compensation"
+
             min={0}
             max={0.7}
             step={0.05}

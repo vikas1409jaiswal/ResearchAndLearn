@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L12Fresnel() {
   const [v, set] = useVals({ n1: 1, n2: 1.5, th: 45 })
@@ -55,6 +54,7 @@ export default function L12Fresnel() {
             k="n1"
             label={'n_1'}
             name="refractive index 1"
+
             min={1}
             max={3.5}
             step={0.05}
@@ -66,6 +66,7 @@ export default function L12Fresnel() {
             k="n2"
             label={'n_2'}
             name="refractive index 2"
+
             min={1}
             max={3.5}
             step={0.05}
@@ -77,6 +78,7 @@ export default function L12Fresnel() {
             k="th"
             label={'\\theta_i'}
             name="angle of incidence"
+
             min={0}
             max={89}
             step={1}

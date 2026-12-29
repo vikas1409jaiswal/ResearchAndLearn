@@ -2,13 +2,8 @@ import { useMemo, useState } from 'react'
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
+import { cdiv, cmul, type Cx } from '@shared/numeric'
 
-type Cx = [number, number]
-const mul = (a: Cx, b: Cx): Cx => [a[0] * b[0] - a[1] * b[1], a[0] * b[1] + a[1] * b[0]]
-const div = (a: Cx, b: Cx): Cx => {
-  const d = b[0] ** 2 + b[1] ** 2
-  return [(a[0] * b[0] + a[1] * b[1]) / d, (a[1] * b[0] - a[0] * b[1]) / d]
-}
 const sqrtc = (a: Cx): Cx => {
   const r = Math.hypot(...a),
     th = Math.atan2(a[1], a[0])
@@ -25,14 +20,14 @@ function setup(alphaDeg: number, ex: number, ey: number) {
   const dwdz = (z: Cx): Cx => {
     // dw/dz = e^{-iα} − R² e^{iα}/(z−zc)² + iG/(2π(z−zc))
     const d: Cx = [z[0] - zc[0], z[1] - zc[1]],
-      d2 = mul(d, d)
+      d2 = cmul(d, d)
     const t1: Cx = [Math.cos(-al), Math.sin(-al)],
-      t2 = div([R * R * Math.cos(al), R * R * Math.sin(al)], d2),
-      t3 = div([0, G / (2 * Math.PI)], d)
+      t2 = cdiv([R * R * Math.cos(al), R * R * Math.sin(al)], d2),
+      t3 = cdiv([0, G / (2 * Math.PI)], d)
     return [t1[0] - t2[0] + t3[0], t1[1] - t2[1] + t3[1]]
   }
   const zeta = (z: Cx): Cx => {
-    const i = div([1, 0], z)
+    const i = cdiv([1, 0], z)
     return [z[0] + i[0], z[1] + i[1]]
   }
   const inv = (s: Cx): Cx => {
@@ -46,8 +41,8 @@ function setup(alphaDeg: number, ex: number, ey: number) {
     // velocity (u,v) in ζ-plane
     const z = inv(s),
       w = dwdz(z),
-      dz: Cx = [1 - div([1, 0], mul(z, z))[0], -div([1, 0], mul(z, z))[1]]
-    const c = div(w, dz)
+      dz: Cx = [1 - cdiv([1, 0], cmul(z, z))[0], -cdiv([1, 0], cmul(z, z))[1]]
+    const c = cdiv(w, dz)
     return [c[0], -c[1]]
   }
   const surf = Array.from({ length: 241 }, (_, i) => {
@@ -58,7 +53,7 @@ function setup(alphaDeg: number, ex: number, ey: number) {
   const cp = surf.map((p) => {
     const w = dwdz(p.z),
       dz = 1 - 0,
-      d1 = div([1, 0], mul(p.z, p.z)),
+      d1 = cdiv([1, 0], cmul(p.z, p.z)),
       m = Math.hypot(1 - d1[0], -d1[1])
     void dz
     const V = Math.hypot(w[0], w[1]) / Math.max(m, 1e-6)

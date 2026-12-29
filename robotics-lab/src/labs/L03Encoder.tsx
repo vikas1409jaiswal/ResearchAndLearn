@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Slider } from '../components/Controls'
-import { Tex } from '../components/Tex'
+import { Slider } from '@shared/components/Controls'
+import { Tex } from '@shared/components/Tex'
 
 export default function L03Encoder() {
   const [ppr, setPpr] = useState(1000),

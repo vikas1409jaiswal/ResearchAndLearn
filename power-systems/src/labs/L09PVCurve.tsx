@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L09PVCurve() {
   const [v, set] = useVals({ P: 1, tp: 0.3, X: 0.15, Rr: 0.03 })
@@ -49,6 +48,7 @@ export default function L09PVCurve() {
             k="P"
             label={'P'}
             name="load active power"
+
             min={0.1}
             max={3}
             step={0.05}
@@ -60,6 +60,7 @@ export default function L09PVCurve() {
             k="tp"
             label={'\\tan\\varphi'}
             name="load Q/P (lagging +)"
+
             min={-0.5}
             max={0.8}
             step={0.05}
@@ -71,6 +72,7 @@ export default function L09PVCurve() {
             k="X"
             label={'X'}
             name="line reactance"
+
             min={0.1}
             max={0.5}
             step={0.01}
@@ -82,6 +84,7 @@ export default function L09PVCurve() {
             k="Rr"
             label={'R'}
             name="line resistance"
+
             min={0}
             max={0.1}
             step={0.01}

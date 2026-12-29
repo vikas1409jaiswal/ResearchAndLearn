@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L09Knock() {
   const [v, set] = useVals({ r: 10, sa: 25, du: 50, ON: 95, N: 3000 })
@@ -90,6 +89,7 @@ export default function L09Knock() {
             k="r"
             label={'r'}
             name="compression ratio"
+
             min={6}
             max={14}
             step={0.5}
@@ -101,6 +101,7 @@ export default function L09Knock() {
             k="sa"
             label={'\\theta_s'}
             name="spark advance (° BTDC)"
+
             min={0}
             max={50}
             step={1}
@@ -112,18 +113,31 @@ export default function L09Knock() {
             k="du"
             label={'\\Delta\\theta'}
             name="burn duration"
+
             min={30}
             max={80}
             step={1}
             unit="°"
           />
-          <Sl v={v} set={set} k="ON" label={'ON'} name="octane number" min={80} max={110} step={1} unit="" />
+          <Sl
+            v={v}
+            set={set}
+            k="ON"
+            label={'ON'}
+            name="octane number"
+
+            min={80}
+            max={110}
+            step={1}
+            unit=""
+          />
           <Sl
             v={v}
             set={set}
             k="N"
             label={'N'}
             name="engine speed"
+
             min={1000}
             max={6000}
             step={100}

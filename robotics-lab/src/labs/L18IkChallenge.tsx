@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Btn, Note, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Btn, Note, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Arm, Path, Pt } from '../components/three'
 import { R2D, fkChain, num, pos, qFromUI, type Vec3 } from '../lib/math'
 import { ik3R } from '../lib/ik'

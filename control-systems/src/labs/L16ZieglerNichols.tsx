@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L16ZieglerNichols() {
   const [v, set] = useVals({ K: 1, T: 2, L: 0.5, rule: 'pid' })

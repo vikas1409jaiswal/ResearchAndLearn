@@ -1,6 +1,6 @@
 import { useState } from 'react'
-import { Btn, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Btn, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Arm, Arrow, Frame } from '../components/three'
 import { fkChain, num, pos, qFromUI, matTex, type Mat4, type Vec3 } from '../lib/math'
 import { det3, jac } from '../lib/jacobian'

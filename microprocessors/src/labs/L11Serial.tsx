@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L11Serial() {
   const [v, set] = useVals({ baud: 9600, d: 8, par: 1, st: 1, byte: 65 })
@@ -48,25 +47,60 @@ export default function L11Serial() {
             k="baud"
             label={'baud'}
             name="bit rate"
+
             min={1200}
             max={115200}
             step={1200}
             unit=" baud"
           />
-          <Sl v={v} set={set} k="d" label={'d'} name="data bits" min={5} max={8} step={1} unit="" />
+          <Sl
+            v={v}
+            set={set}
+            k="d"
+            label={'d'}
+            name="data bits"
+
+            min={5}
+            max={8}
+            step={1}
+            unit=""
+          />
           <Sl
             v={v}
             set={set}
             k="par"
             label={'P'}
             name="parity (0 none, 1 even, 2 odd)"
+
             min={0}
             max={2}
             step={1}
             unit=""
           />
-          <Sl v={v} set={set} k="st" label={'s'} name="stop bits" min={1} max={2} step={1} unit="" />
-          <Sl v={v} set={set} k="byte" label={'data'} name="byte value" min={0} max={255} step={1} unit="" />
+          <Sl
+            v={v}
+            set={set}
+            k="st"
+            label={'s'}
+            name="stop bits"
+
+            min={1}
+            max={2}
+            step={1}
+            unit=""
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="byte"
+            label={'data'}
+            name="byte value"
+
+            min={0}
+            max={255}
+            step={1}
+            unit=""
+          />
           <Note>
             {
               'Asynchronous serial transmission (the 8251 USART, or the 8085 SOD/SID pins in software) has no clock line: the line idles at 1, every character starts with a 0 start bit that lets the receiver align its clock, then the data bits go out least-significant bit first, then an optional parity bit (even parity makes the total number of ones even), then 1 or 2 stop bits at logic 1. The receiver samples in the middle of each bit (using a 16× or 64× clock), which tolerates a few percent of baud-rate mismatch. With 8 data bits, no parity and one stop bit, 10 bits are sent per byte, so 9600 baud carries 960 characters per second and only 80 % of the line time is data. Try 41H (ASCII A): 0 1000 0010 then parity and stop.'

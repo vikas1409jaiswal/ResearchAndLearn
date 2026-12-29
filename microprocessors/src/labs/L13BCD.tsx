@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { useVals } from '../lib/vals'
-import { Sl } from '../lib/ui'
+import { useVals } from '@shared/vals'
 
 export default function L13BCD() {
   const [v, set] = useVals({ a: 47, b: 38 })
@@ -61,12 +60,24 @@ export default function L13BCD() {
             k="a"
             label={'a'}
             name="first number (decimal digits)"
+
             min={0}
             max={99}
             step={1}
             unit=""
           />
-          <Sl v={v} set={set} k="b" label={'b'} name="second number" min={0} max={99} step={1} unit="" />
+          <Sl
+            v={v}
+            set={set}
+            k="b"
+            label={'b'}
+            name="second number"
+
+            min={0}
+            max={99}
+            step={1}
+            unit=""
+          />
           <Note>
             {
               'Binary addition of two packed-BCD bytes gives a wrong answer whenever a digit exceeds 9 (it lands in the unused codes A–F) or a decimal carry is lost. DAA corrects the accumulator after ADD: if the low nibble is greater than 9 or AC = 1 it adds 06H; then if the high nibble is greater than 9 or CY = 1 it adds 60H, and CY becomes the decimal carry. Example 47 + 38: binary 47H + 38H = 7FH, low nibble F → add 06H → 85H, the correct decimal sum. 99 + 99 gives 98 with a carry (198). DAA only works directly after addition; for subtraction use the 10’s complement method.'

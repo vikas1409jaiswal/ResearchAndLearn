@@ -1,7 +1,7 @@
-import { Btn, Note, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Btn, Note, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { arcPoints, Arm, Path, Pt } from '../components/three'
-import { useVals } from '../lib/hooks'
+import { useVals } from '@shared/vals'
 import { R2D, fkChain, num, pos, type Vec3 } from '../lib/math'
 import { PRESETS } from '../lib/presets'
 

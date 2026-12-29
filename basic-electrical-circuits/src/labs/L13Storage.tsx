@@ -1,7 +1,7 @@
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L13Storage() {
   const [v, set] = useVals({ el: 'C', wave: 'square', A: 1, f: 50, val: 100 }) // C in µF, L in mH

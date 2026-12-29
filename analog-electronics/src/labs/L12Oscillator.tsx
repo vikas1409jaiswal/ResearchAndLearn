@@ -2,7 +2,7 @@ import { useMemo } from 'react'
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 /** Wien-bridge oscillator: s² + ω0(3−K)s + ω0² = 0 with amplitude-dependent gain K_eff = K − c·v². */
 export default function L12Oscillator() {

@@ -1,7 +1,7 @@
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 const FL: Record<string, { s: number; th: number; rho: number; name: string }> = {
   water: { s: 0.073, th: 0, rho: 1000, name: 'water' },

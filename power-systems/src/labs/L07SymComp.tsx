@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text, arrow } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
-import { Sl } from '../lib/ui'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L07SymComp() {
   const [v, set] = useVals({ Vb: 1, tb: 240, Vc: 1, tc: 120 })
@@ -77,6 +76,7 @@ export default function L07SymComp() {
             k="Vb"
             label={'|V_b|'}
             name="magnitude of phase b"
+
             min={0.3}
             max={1.5}
             step={0.05}
@@ -88,6 +88,7 @@ export default function L07SymComp() {
             k="tb"
             label={'\\angle V_b'}
             name="angle of phase b"
+
             min={180}
             max={300}
             step={5}
@@ -99,6 +100,7 @@ export default function L07SymComp() {
             k="Vc"
             label={'|V_c|'}
             name="magnitude of phase c"
+
             min={0.3}
             max={1.5}
             step={0.05}
@@ -110,6 +112,7 @@ export default function L07SymComp() {
             k="tc"
             label={'\\angle V_c'}
             name="angle of phase c"
+
             min={60}
             max={180}
             step={5}

@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L12Friction() {
   const [v, set] = useVals({ im: 10, a: 0.97, b: 0.15, c: 0.05, Vd: 2, N: 3000 })
@@ -43,6 +42,7 @@ export default function L12Friction() {
             k="im"
             label={'imep'}
             name="indicated mean effective pressure"
+
             min={6}
             max={14}
             step={0.5}
@@ -54,6 +54,7 @@ export default function L12Friction() {
             k="a"
             label={'a'}
             name="constant friction term"
+
             min={0.5}
             max={1.5}
             step={0.05}
@@ -65,6 +66,7 @@ export default function L12Friction() {
             k="b"
             label={'b'}
             name="linear speed term"
+
             min={0.05}
             max={0.3}
             step={0.01}
@@ -76,6 +78,7 @@ export default function L12Friction() {
             k="c"
             label={'c'}
             name="quadratic speed term"
+
             min={0.01}
             max={0.1}
             step={0.005}
@@ -87,6 +90,7 @@ export default function L12Friction() {
             k="Vd"
             label={'V_d'}
             name="displacement"
+
             min={0.5}
             max={3}
             step={0.1}
@@ -98,6 +102,7 @@ export default function L12Friction() {
             k="N"
             label={'N'}
             name="engine speed"
+
             min={800}
             max={7000}
             step={100}

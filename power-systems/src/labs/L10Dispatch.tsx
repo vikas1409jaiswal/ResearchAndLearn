@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L10Dispatch() {
   const [v, set] = useVals({ Pd: 500, b1: 8, b2: 7.5, b3: 9 })
@@ -57,6 +56,7 @@ export default function L10Dispatch() {
             k="Pd"
             label={'P_D'}
             name="total demand"
+
             min={150}
             max={850}
             step={10}
@@ -68,6 +68,7 @@ export default function L10Dispatch() {
             k="b1"
             label={'b_1'}
             name="unit 1 linear cost term"
+
             min={6}
             max={12}
             step={0.1}
@@ -79,6 +80,7 @@ export default function L10Dispatch() {
             k="b2"
             label={'b_2'}
             name="unit 2 linear cost term"
+
             min={6}
             max={12}
             step={0.1}
@@ -90,6 +92,7 @@ export default function L10Dispatch() {
             k="b3"
             label={'b_3'}
             name="unit 3 linear cost term"
+
             min={6}
             max={12}
             step={0.1}

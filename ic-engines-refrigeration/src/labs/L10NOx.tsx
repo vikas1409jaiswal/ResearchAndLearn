@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L10NOx() {
   const [v, set] = useVals({ T: 2500, tm: 1, lam: 1 })
@@ -52,6 +51,7 @@ export default function L10NOx() {
             k="T"
             label={'T_b'}
             name="burned-gas temperature"
+
             min={1800}
             max={2900}
             step={20}
@@ -63,6 +63,7 @@ export default function L10NOx() {
             k="tm"
             label={'t'}
             name="residence time at temperature"
+
             min={0.2}
             max={5}
             step={0.1}
@@ -74,6 +75,7 @@ export default function L10NOx() {
             k="lam"
             label={'\\lambda'}
             name="excess air ratio"
+
             min={0.9}
             max={1.1}
             step={0.005}

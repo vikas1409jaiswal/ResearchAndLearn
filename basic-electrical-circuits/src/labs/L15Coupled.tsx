@@ -2,7 +2,7 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { cabs, carg, cdiv, cmul, type Cx } from '@shared/numeric'
 import { C, plotBox } from '@shared/draw'
-import { fmt, useVals } from '../lib/vals'
+import { fmt, useVals } from '@shared/vals'
 
 export default function L15Coupled() {
   const [v, set] = useVals({ L1: 500, L2: 2000, k: 0.995, R: 1, RL: 50 }) // mH, mH, Ω, Ω

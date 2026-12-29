@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L08Forging() {
   const [v, set] = useVals({ D0: 50, h0: 75, h: 30, mu: 0.1, K: 500, n: 0.2 })
@@ -42,6 +41,7 @@ export default function L08Forging() {
             k="D0"
             label={'D_0'}
             name="initial diameter"
+
             min={20}
             max={150}
             step={5}
@@ -53,18 +53,31 @@ export default function L08Forging() {
             k="h0"
             label={'h_0'}
             name="initial height"
+
             min={30}
             max={150}
             step={5}
             unit=" mm"
           />
-          <Sl v={v} set={set} k="h" label={'h'} name="current height" min={8} max={150} step={1} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="h"
+            label={'h'}
+            name="current height"
+
+            min={8}
+            max={150}
+            step={1}
+            unit=" mm"
+          />
           <Sl
             v={v}
             set={set}
             k="mu"
             label={'\\mu'}
             name="die friction"
+
             min={0.02}
             max={0.5}
             step={0.01}
@@ -76,6 +89,7 @@ export default function L08Forging() {
             k="K"
             label={'K'}
             name="strength coefficient"
+
             min={300}
             max={800}
             step={20}
@@ -87,6 +101,7 @@ export default function L08Forging() {
             k="n"
             label={'n'}
             name="strain-hardening exponent"
+
             min={0.05}
             max={0.4}
             step={0.01}

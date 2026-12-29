@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L06Failure() {
   const [v, set] = useVals({ s1: 200, s2: 80, Sy: 350 })
@@ -46,6 +45,7 @@ export default function L06Failure() {
             k="s1"
             label={'\\sigma_1'}
             name="principal stress 1"
+
             min={-300}
             max={300}
             step={5}
@@ -57,6 +57,7 @@ export default function L06Failure() {
             k="s2"
             label={'\\sigma_2'}
             name="principal stress 2"
+
             min={-300}
             max={300}
             step={5}
@@ -68,6 +69,7 @@ export default function L06Failure() {
             k="Sy"
             label={'S_y'}
             name="yield strength"
+
             min={200}
             max={600}
             step={10}

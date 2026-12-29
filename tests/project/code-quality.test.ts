@@ -1,7 +1,7 @@
 // Spec 01: format and lint setup. CI lints and format-checks the whole repository in its own steps.
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { existsSync, mkdirSync, readdirSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readdirSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { at, courses, list, read } from '../support/courses.ts'
@@ -40,7 +40,7 @@ test('package.json: scripts and development dependencies', () => {
 
 test('robotics-lab no longer has its own Oxlint', () => {
   const pkg = JSON.parse(read('robotics-lab/package.json'))
-  assert.equal(pkg.scripts.lint, undefined)
+  assert.equal(pkg.scripts?.lint, undefined)
   assert.equal(pkg.dependencies?.oxlint, undefined)
   assert.equal(pkg.devDependencies?.oxlint, undefined)
 })
@@ -187,10 +187,4 @@ test('no `any` in the source outside a commented exception', () => {
       }),
   )
   assert.deepEqual(found, [])
-})
-
-test('the copies of src/lib/ui.tsx are identical', () => {
-  const copies = courses.map((c) => `${c}/src/lib/ui.tsx`).filter((path) => existsSync(at(path)))
-  const different = copies.filter((path) => lines(path).join('\n') !== lines(copies[0]).join('\n'))
-  assert.deepEqual(different, [])
 })

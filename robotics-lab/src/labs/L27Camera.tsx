@@ -1,7 +1,7 @@
-import { Note, Slider } from '../components/Controls'
-import { Canvas2D, Lab } from '../components/Lab'
+import { Note, Slider } from '@shared/components/Controls'
+import { Canvas2D, Lab } from '@shared/components/Lab'
 import { Axes, Box, Path, Pt } from '../components/three'
-import { useVals } from '../lib/hooks'
+import { useVals } from '@shared/vals'
 import { D2R, num, type Vec3 } from '../lib/math'
 import { C, text } from '@shared/draw'
 

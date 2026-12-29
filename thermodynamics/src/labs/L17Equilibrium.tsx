@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** N2O4 ⇌ 2 NO2.  Kp(T) from van't Hoff with ΔH° = 57.2 kJ/mol, Kp(298 K) = 0.148 atm. */
 const Ru = 8.314e-3,

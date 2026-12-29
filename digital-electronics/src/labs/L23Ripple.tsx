@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { useVals } from '../lib/vals'
+import { useVals } from '@shared/vals'
 
 export default function L23Ripple() {
   const [v, set] = useVals({ n: 4, tpd: 10, T: 60, from: 7 })

@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L13Waveguide() {
   const [v, set] = useVals({ a: 22.86, b: 10.16, f: 10 })
@@ -53,6 +52,7 @@ export default function L13Waveguide() {
             k="a"
             label={'a'}
             name="wide dimension"
+
             min={10}
             max={60}
             step={0.5}
@@ -64,6 +64,7 @@ export default function L13Waveguide() {
             k="b"
             label={'b'}
             name="narrow dimension"
+
             min={5}
             max={40}
             step={0.5}
@@ -75,6 +76,7 @@ export default function L13Waveguide() {
             k="f"
             label={'f'}
             name="operating frequency"
+
             min={3}
             max={40}
             step={0.1}

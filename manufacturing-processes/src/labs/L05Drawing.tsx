@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L05Drawing() {
   const [v, set] = useVals({ Db: 140, Dp: 75, t: 1.5, UTS: 300 })
@@ -46,6 +45,7 @@ export default function L05Drawing() {
             k="Db"
             label={'D_b'}
             name="blank diameter"
+
             min={80}
             max={200}
             step={2}
@@ -57,6 +57,7 @@ export default function L05Drawing() {
             k="Dp"
             label={'D_p'}
             name="punch diameter"
+
             min={40}
             max={120}
             step={1}
@@ -68,6 +69,7 @@ export default function L05Drawing() {
             k="t"
             label={'t'}
             name="sheet thickness"
+
             min={0.5}
             max={4}
             step={0.1}
@@ -79,6 +81,7 @@ export default function L05Drawing() {
             k="UTS"
             label={'S_{ut}'}
             name="tensile strength"
+
             min={200}
             max={700}
             step={10}

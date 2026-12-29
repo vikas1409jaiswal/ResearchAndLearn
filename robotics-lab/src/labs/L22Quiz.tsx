@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Prose } from '../components/Prose'
+import { Prose } from '@shared/components/Prose'
 import { record, type Topic } from '../lib/progress'
 
 interface Q {

@@ -2,14 +2,16 @@ import 'katex/dist/katex.min.css'
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import * as THREE from 'three'
-import App from './App'
+import { CourseApp } from '@shared/CourseApp'
+import { setGlossary } from '@shared/components/Controls'
 import '@shared/styles.css'
+import { cfg } from './lessons'
+import { gloss } from './lib/glossary'
 
-// Robotics convention: Z is up (three.js defaults to Y up).
-THREE.Object3D.DEFAULT_UP.set(0, 0, 1)
-
+THREE.Object3D.DEFAULT_UP.set(0, 0, 1) // Robotics convention: Z is up
+setGlossary(gloss)
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <CourseApp cfg={cfg} />
   </StrictMode>,
 )

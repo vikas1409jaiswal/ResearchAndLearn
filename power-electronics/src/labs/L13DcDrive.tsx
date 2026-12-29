@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L13DcDrive() {
   const [v, set] = useVals({ Vd: 240, D: 0.8, Ra: 0.5, Ke: 1, TL: 20 })
@@ -36,14 +35,37 @@ export default function L13DcDrive() {
       readout={`V_a=DV_d=${fmt(Va, 0)}\\ \\text{V}\\quad I_a=\\dfrac{T}{K_t}=${fmt(Ia, 1)}\\ \\text{A}\\quad \\omega=\\dfrac{V_a-R_aI_a}{K_e}=${fmt(w, 1)}\\ \\text{rad/s}\\ (${fmt(rpm, 0)}\\ \\text{rpm})\\quad \\eta=${fmt(eta, 1)}\\%`}
       controls={
         <>
-          <Sl v={v} set={set} k="Vd" label={'V_d'} name="dc supply" min={100} max={400} step={10} unit=" V" />
-          <Sl v={v} set={set} k="D" label={'D'} name="duty ratio" min={0.1} max={1} step={0.05} unit="" />
+          <Sl
+            v={v}
+            set={set}
+            k="Vd"
+            label={'V_d'}
+            name="dc supply"
+
+            min={100}
+            max={400}
+            step={10}
+            unit=" V"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="D"
+            label={'D'}
+            name="duty ratio"
+
+            min={0.1}
+            max={1}
+            step={0.05}
+            unit=""
+          />
           <Sl
             v={v}
             set={set}
             k="Ra"
             label={'R_a'}
             name="armature resistance"
+
             min={0.2}
             max={2}
             step={0.05}
@@ -55,6 +77,7 @@ export default function L13DcDrive() {
             k="Ke"
             label={'K_e'}
             name="motor constant (Ke = Kt)"
+
             min={0.5}
             max={2}
             step={0.05}
@@ -66,6 +89,7 @@ export default function L13DcDrive() {
             k="TL"
             label={'T_L'}
             name="load torque"
+
             min={0}
             max={100}
             step={2}

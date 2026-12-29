@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L07Radial() {
   const [v, set] = useVals({ r1: 10, r2: 20, k: 0.15, h: 10, dT: 60 })
@@ -41,6 +40,7 @@ export default function L07Radial() {
             k="r1"
             label={'r_1'}
             name="pipe outer radius"
+
             min={5}
             max={30}
             step={1}
@@ -52,6 +52,7 @@ export default function L07Radial() {
             k="r2"
             label={'r_2'}
             name="insulation outer radius"
+
             min={10}
             max={80}
             step={1}
@@ -63,6 +64,7 @@ export default function L07Radial() {
             k="k"
             label={'k'}
             name="insulation conductivity"
+
             min={0.03}
             max={0.5}
             step={0.01}
@@ -74,6 +76,7 @@ export default function L07Radial() {
             k="h"
             label={'h'}
             name="outside film coefficient"
+
             min={5}
             max={50}
             step={1}
@@ -85,6 +88,7 @@ export default function L07Radial() {
             k="dT"
             label={'\\Delta T'}
             name="pipe-to-ambient difference"
+
             min={20}
             max={100}
             step={5}

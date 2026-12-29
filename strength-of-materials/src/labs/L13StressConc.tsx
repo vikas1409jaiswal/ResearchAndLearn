@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** Plate of width w with a central hole of diameter d: Kt = σmax/σnet (Peterson fit). */
 const Kt = (r: number) => 3.0 - 3.14 * r + 3.667 * r * r - 1.527 * r ** 3

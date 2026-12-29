@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L11Natural() {
   const [v, set] = useVals({ dT: 30, L: 0.5 })
@@ -53,12 +52,24 @@ export default function L11Natural() {
             k="dT"
             label={'\\Delta T'}
             name="plate-to-air difference"
+
             min={5}
             max={80}
             step={5}
             unit=" K"
           />
-          <Sl v={v} set={set} k="L" label={'L'} name="plate height" min={0.1} max={2} step={0.1} unit=" m" />
+          <Sl
+            v={v}
+            set={set}
+            k="L"
+            label={'L'}
+            name="plate height"
+
+            min={0.1}
+            max={2}
+            step={0.1}
+            unit=" m"
+          />
           <Note>
             {
               'There is no imposed velocity: buoyancy from the heated layer drives the flow. The governing group is Ra = g beta dT L^3/(nu alpha) = Gr·Pr; below Ra of about 1e9 the layer is laminar (h falls slowly with height, roughly L^(-1/4)), above it turns turbulent and h becomes nearly independent of L. Typical natural-convection coefficients in air are only 2 to 10 W/m²K, which is why radiation is comparable. Air properties fixed near 300 K.'

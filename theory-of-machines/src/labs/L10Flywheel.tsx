@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L10Flywheel() {
   const [v, set] = useVals({ Tm: 200, K: 2, N: 1000, I: 2 })
@@ -55,6 +54,7 @@ export default function L10Flywheel() {
             k="Tm"
             label={'T_m'}
             name="mean torque"
+
             min={50}
             max={500}
             step={10}
@@ -66,6 +66,7 @@ export default function L10Flywheel() {
             k="K"
             label={'K'}
             name="torque swing ratio"
+
             min={0.5}
             max={4}
             step={0.1}
@@ -77,6 +78,7 @@ export default function L10Flywheel() {
             k="N"
             label={'N'}
             name="mean speed"
+
             min={200}
             max={3000}
             step={50}
@@ -88,6 +90,7 @@ export default function L10Flywheel() {
             k="I"
             label={'I'}
             name="flywheel inertia"
+
             min={0.1}
             max={10}
             step={0.1}

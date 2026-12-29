@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L06Cycles() {
   const [v, set] = useVals({ r: 9, g: 1.4, rc: 2, rp: 1.5 })
@@ -45,6 +44,7 @@ export default function L06Cycles() {
             k="r"
             label={'r'}
             name="compression ratio"
+
             min={4}
             max={24}
             step={0.5}
@@ -56,6 +56,7 @@ export default function L06Cycles() {
             k="g"
             label={'\\gamma'}
             name="specific-heat ratio"
+
             min={1.25}
             max={1.4}
             step={0.01}
@@ -67,6 +68,7 @@ export default function L06Cycles() {
             k="rc"
             label={'r_c'}
             name="cutoff ratio (Diesel / dual)"
+
             min={1.2}
             max={4}
             step={0.1}
@@ -78,6 +80,7 @@ export default function L06Cycles() {
             k="rp"
             label={'r_p'}
             name="pressure ratio (dual)"
+
             min={1}
             max={2.5}
             step={0.05}

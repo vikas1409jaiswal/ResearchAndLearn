@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { Choice, Note, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Choice, Note, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { Arm, Cloud } from '../components/three'
 import { usePresetArm } from '../lib/hooks'
 import { fkChain, num, pos, qFromUI } from '../lib/math'

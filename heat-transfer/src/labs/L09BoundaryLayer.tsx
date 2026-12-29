@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L09BoundaryLayer() {
   const [v, set] = useVals({ u: 3, L: 1, Rc: 500000 })
@@ -54,18 +53,31 @@ export default function L09BoundaryLayer() {
             k="u"
             label={'u_\\infty'}
             name="free-stream velocity"
+
             min={0.5}
             max={20}
             step={0.5}
             unit=" m/s"
           />
-          <Sl v={v} set={set} k="L" label={'L'} name="plate length" min={0.2} max={3} step={0.1} unit=" m" />
+          <Sl
+            v={v}
+            set={set}
+            k="L"
+            label={'L'}
+            name="plate length"
+
+            min={0.2}
+            max={3}
+            step={0.1}
+            unit=" m"
+          />
           <Sl
             v={v}
             set={set}
             k="Rc"
             label={'Re_c'}
             name="transition Reynolds number"
+
             min={100000}
             max={1000000}
             step={100000}

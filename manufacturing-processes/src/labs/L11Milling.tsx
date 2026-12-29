@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L11Milling() {
   const [v, set] = useVals({ D: 100, nt: 4, N: 300, ft: 0.1, d: 3, w: 40, L: 250, Ps: 2.7 })
@@ -55,18 +54,31 @@ export default function L11Milling() {
             k="D"
             label={'D'}
             name="cutter diameter"
+
             min={40}
             max={200}
             step={5}
             unit=" mm"
           />
-          <Sl v={v} set={set} k="nt" label={'n_t'} name="number of teeth" min={2} max={12} step={1} unit="" />
+          <Sl
+            v={v}
+            set={set}
+            k="nt"
+            label={'n_t'}
+            name="number of teeth"
+
+            min={2}
+            max={12}
+            step={1}
+            unit=""
+          />
           <Sl
             v={v}
             set={set}
             k="N"
             label={'N'}
             name="spindle speed"
+
             min={100}
             max={1500}
             step={20}
@@ -78,6 +90,7 @@ export default function L11Milling() {
             k="ft"
             label={'f_t'}
             name="feed per tooth"
+
             min={0.02}
             max={0.3}
             step={0.01}
@@ -89,18 +102,31 @@ export default function L11Milling() {
             k="d"
             label={'d'}
             name="depth of cut"
+
             min={0.5}
             max={10}
             step={0.5}
             unit=" mm"
           />
-          <Sl v={v} set={set} k="w" label={'w'} name="width of cut" min={10} max={100} step={5} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="w"
+            label={'w'}
+            name="width of cut"
+
+            min={10}
+            max={100}
+            step={5}
+            unit=" mm"
+          />
           <Sl
             v={v}
             set={set}
             k="L"
             label={'L'}
             name="length of workpiece"
+
             min={50}
             max={500}
             step={10}
@@ -112,6 +138,7 @@ export default function L11Milling() {
             k="Ps"
             label={'P_s'}
             name="specific energy"
+
             min={1}
             max={6}
             step={0.1}

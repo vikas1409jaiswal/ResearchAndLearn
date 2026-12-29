@@ -1,7 +1,7 @@
-import { Btn, Slider } from '../components/Controls'
-import { Lab } from '../components/Lab'
+import { Btn, Slider } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
 import { arcPoints, Axes, Frame, Path, Pt } from '../components/three'
-import { useVals } from '../lib/hooks'
+import { useVals } from '@shared/vals'
 import { D2R, T4tex, mulN, pos, pt, rot, trans, type Vec3 } from '../lib/math'
 
 export default function L07CylSph() {

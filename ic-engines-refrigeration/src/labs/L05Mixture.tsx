@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L05Mixture() {
   const [v, set] = useVals({ y: 1.87, phi: 0.9 })
@@ -53,6 +52,7 @@ export default function L05Mixture() {
             k="y"
             label={'y'}
             name="fuel H/C ratio (CHy)"
+
             min={0}
             max={4}
             step={0.05}
@@ -64,6 +64,7 @@ export default function L05Mixture() {
             k="phi"
             label={'\\phi'}
             name="equivalence ratio"
+
             min={0.5}
             max={1.5}
             step={0.01}

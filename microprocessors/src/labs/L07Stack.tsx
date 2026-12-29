@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { useVals } from '../lib/vals'
-import { Sl } from '../lib/ui'
+import { useVals } from '@shared/vals'
 
 export default function L07Stack() {
   const [v, set] = useVals({ hi: 128, calls: 2, push: 2 })
@@ -57,6 +56,7 @@ export default function L07Stack() {
             k="hi"
             label={'SP_{hi}'}
             name="initial SP high byte"
+
             min={32}
             max={255}
             step={1}
@@ -68,6 +68,7 @@ export default function L07Stack() {
             k="calls"
             label={'n_{CALL}'}
             name="nested CALLs"
+
             min={0}
             max={6}
             step={1}
@@ -79,6 +80,7 @@ export default function L07Stack() {
             k="push"
             label={'n_{PUSH}'}
             name="PUSH instructions"
+
             min={0}
             max={6}
             step={1}

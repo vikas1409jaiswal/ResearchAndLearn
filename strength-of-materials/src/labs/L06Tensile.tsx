@@ -1,7 +1,7 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
+import { fmt, lin, useVals } from '@shared/vals'
 
 /** Idealised ductile-steel curve: elastic → yield plateau → strain hardening → necking drop. */
 const curve = (e: number, E: number, sy: number, su: number) => {

@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L08FourBarVel() {
   const [v, set] = useVals({ a: 100, b: 40, c: 80, d: 70, t2: 60 })
@@ -68,16 +67,61 @@ export default function L08FourBarVel() {
       readout={`\\dfrac{\\omega_4}{\\omega_2}=\\dfrac{O_2I_{24}}{O_4I_{24}}=${cur === null ? '\\\\text{n/a}' : fmt(cur, 3)}\\quad \\mu=${sc ? fmt((sc.mu * 180) / Math.PI, 1) : '\\\\text{n/a}'}^\\circ\\quad s+l\\le p+q:\\ ${gr ? '\\\\text{Grashof}' : '\\\\text{non-Grashof}'}`}
       controls={
         <>
-          <Sl v={v} set={set} k="a" label={'a'} name="ground link" min={60} max={150} step={5} unit=" mm" />
-          <Sl v={v} set={set} k="b" label={'b'} name="crank" min={20} max={80} step={5} unit=" mm" />
-          <Sl v={v} set={set} k="c" label={'c'} name="coupler" min={40} max={150} step={5} unit=" mm" />
-          <Sl v={v} set={set} k="d" label={'d'} name="rocker" min={40} max={150} step={5} unit=" mm" />
+          <Sl
+            v={v}
+            set={set}
+            k="a"
+            label={'a'}
+            name="ground link"
+
+            min={60}
+            max={150}
+            step={5}
+            unit=" mm"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="b"
+            label={'b'}
+            name="crank"
+
+            min={20}
+            max={80}
+            step={5}
+            unit=" mm"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="c"
+            label={'c'}
+            name="coupler"
+
+            min={40}
+            max={150}
+            step={5}
+            unit=" mm"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="d"
+            label={'d'}
+            name="rocker"
+
+            min={40}
+            max={150}
+            step={5}
+            unit=" mm"
+          />
           <Sl
             v={v}
             set={set}
             k="t2"
             label={'\\theta_2'}
             name="crank angle"
+
             min={0}
             max={360}
             step={5}

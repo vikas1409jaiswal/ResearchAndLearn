@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L08NoisePerf() {
   const [v, set] = useVals({ mu: 1, beta: 5, snr: 25 })
@@ -46,6 +45,7 @@ export default function L08NoisePerf() {
             k="mu"
             label={'\\mu'}
             name="AM modulation factor"
+
             min={0.1}
             max={1}
             step={0.05}
@@ -57,6 +57,7 @@ export default function L08NoisePerf() {
             k="beta"
             label={'\\beta'}
             name="FM deviation ratio"
+
             min={0.5}
             max={10}
             step={0.5}
@@ -68,6 +69,7 @@ export default function L08NoisePerf() {
             k="snr"
             label={'SNR_{ref}'}
             name="channel SNR (reference)"
+
             min={0}
             max={40}
             step={1}

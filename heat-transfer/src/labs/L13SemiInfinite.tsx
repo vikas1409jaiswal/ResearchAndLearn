@@ -1,8 +1,7 @@
-import { Note } from '@shared/components/Controls'
+import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C } from '@shared/draw'
-import { fmt, lin, useVals } from '../lib/vals'
-import { Sl, plots } from '../lib/ui'
+import { C, plots } from '@shared/draw'
+import { fmt, lin, useVals } from '@shared/vals'
 
 export default function L13SemiInfinite() {
   const [v, set] = useVals({ al: 12, t: 60, Ts: 100, k: 15 })
@@ -48,18 +47,31 @@ export default function L13SemiInfinite() {
             k="al"
             label={'\\alpha'}
             name="thermal diffusivity"
+
             min={1}
             max={100}
             step={1}
             unit=" ×10⁻⁶ m²/s"
           />
-          <Sl v={v} set={set} k="t" label={'t'} name="time" min={1} max={3600} step={10} unit=" s" />
+          <Sl
+            v={v}
+            set={set}
+            k="t"
+            label={'t'}
+            name="time"
+
+            min={1}
+            max={3600}
+            step={10}
+            unit=" s"
+          />
           <Sl
             v={v}
             set={set}
             k="Ts"
             label={'T_s'}
             name="surface temperature"
+
             min={50}
             max={200}
             step={10}
@@ -71,6 +83,7 @@ export default function L13SemiInfinite() {
             k="k"
             label={'k'}
             name="conductivity"
+
             min={1}
             max={400}
             step={1}
