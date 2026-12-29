@@ -1,30 +1,33 @@
-// usage: node tools/new-course.cjs <slug> "<Title>" "<subtitle>"
+// usage: npm run new -- <slug> ["<Title>" "<subtitle>" [branch]]   (only the slug for a planned course)
 const fs = require('fs'),
   path = require('path')
-const [slug, title, sub, branch = 'Mechanical'] = process.argv.slice(2)
-if (!slug || !title) {
-  console.error(
-    'usage: node tools/new-course.cjs <slug> "<Title>" "<subtitle>" [Mechanical|Electrical|Electronics]',
-  )
-  process.exit(1)
-}
-// Longer ones make Prettier wrap the line in lessons.ts, and the home page cannot read a wrapped one
-if (title.length > 95 || (sub || '').length > 95) {
-  console.error('title and subtitle can have at most 95 characters each')
-  process.exit(1)
-}
+const { liveSlugs, readCatalogue, updateTables, writeCatalogue } = require('./catalogue.cjs')
+
+const [slug, ...facts] = process.argv.slice(2)
+const [title, subtitle = '', home = 'Mechanical'] = facts
 const root = path.join(__dirname, '..'),
-  dir = path.join(root, slug)
-if (fs.existsSync(dir)) {
-  console.error(slug + ' exists')
+  dir = path.join(root, slug || '')
+const catalogue = readCatalogue()
+const branches = Object.keys(catalogue.orders)
+const stop = (message) => {
+  console.error(message)
   process.exit(1)
 }
+
+if (!slug || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))
+  stop(`usage: npm run new -- <slug> "<Title>" "<subtitle>" [${branches.join('|')}]\n<slug>: a-z, 0-9 and -`)
+if (fs.existsSync(dir)) stop(slug + ' exists')
+const known = Object.hasOwn(catalogue.courses, slug)
+if (known && catalogue.courses[slug].status === 'live') stop(slug + ' is already live in catalogue.json')
+if (known && facts.length)
+  stop(slug + ' is in catalogue.json: give only the slug, and change its title or subtitle there')
+if (!known && !title?.trim()) stop(slug + ' is not in catalogue.json: give a title')
+if (!known && !branches.includes(home)) stop(`unknown branch "${home}": use ${branches.join(', ')}`)
+
 const w = (f, s) => {
   fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true })
   fs.writeFileSync(path.join(dir, f), s)
 }
-// The home page reads up to the next single quote, so a straight apostrophe becomes ’
-const quoted = (s) => `'${JSON.stringify(s.replaceAll("'", '’')).slice(1, -1).replaceAll('\\"', '"')}'`
 w(
   'package.json',
   JSON.stringify(
@@ -59,7 +62,7 @@ w(
 )
 w(
   'index.html',
-  `<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8" />\n    <link rel="icon" href="data:,">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <title>${title}</title>\n  </head>\n  <body>\n    <div id="root"></div>\n    <script type="module" src="./src/main.tsx"></script>\n  </body>\n</html>\n`,
+  `<!doctype html>\n<html lang="en">\n  <head>\n    <meta charset="UTF-8" />\n    <link rel="icon" href="data:,">\n    <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n    <title>{{title}}</title>\n  </head>\n  <body>\n    <div id="root"></div>\n    <script type="module" src="./src/main.tsx"></script>\n  </body>\n</html>\n`,
 )
 w(
   'tsconfig.json',
@@ -96,17 +99,26 @@ w(
 )
 w(
   'src/lessons.ts',
-  `import { lazy, type Group } from '@shared/CourseApp'\n\nexport const groups: Group[] = [{ name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] }]\nexport const cfg = {\n  title: ${quoted(title)},\n  subtitle: ${quoted(sub || '')},\n  branch: ${quoted(branch)},\n  groups,\n  labs: {\n    // '01': lazy(() => import('./labs/L01')),\n  } as Record<string, React.ComponentType>,\n  content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<\n    string,\n    string\n  >,\n}\nvoid lazy\n`,
+  `import { lazy, type Group } from '@shared/CourseApp'\n\nexport const groups: Group[] = [{ name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] }]\nexport const cfg = {\n  slug: '${slug}',\n  groups,\n  labs: {\n    // '01': lazy(() => import('./labs/L01')),\n  } as Record<string, React.ComponentType>,\n  content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<\n    string,\n    string\n  >,\n}\nvoid lazy\n`,
 )
 w(
   'src/content/home.0.html',
-  `<span class="tag">${sub || 'Course'}</span>\n<h1 class="title">${title}</h1>\n<p class="lede">TODO</p>\n`,
+  `<span class="tag">Course</span>\n<h1 class="title">{{title}}</h1>\n<p class="lede">TODO</p>\n`,
 )
 fs.mkdirSync(path.join(dir, 'src/labs'), { recursive: true })
-const pj = path.join(root, 'package.json'),
-  p = JSON.parse(fs.readFileSync(pj, 'utf8'))
-if (!p.workspaces.includes(slug)) {
-  p.workspaces.push(slug)
-  fs.writeFileSync(pj, JSON.stringify(p, null, 2) + '\n')
+
+if (known) catalogue.courses[slug].status = 'live'
+else {
+  catalogue.courses[slug] = { title, subtitle, home, needs: [], book: '', status: 'live' }
+  catalogue.orders[home].push(slug)
 }
-console.log('created', slug, '- now run: npm install (at repo root)')
+writeCatalogue(catalogue)
+const packageFile = path.join(root, 'package.json')
+const pkg = JSON.parse(fs.readFileSync(packageFile, 'utf8'))
+const missing = liveSlugs(catalogue).filter((s) => !pkg.workspaces.includes(s))
+pkg.workspaces.push(...missing)
+fs.writeFileSync(packageFile, JSON.stringify(pkg, null, 2) + '\n')
+updateTables()
+console.log('created', slug, '- now run: npm install (at the root)')
+if (!known)
+  console.log('fill in "needs" and "book" in catalogue.json, and move the course in the study order')

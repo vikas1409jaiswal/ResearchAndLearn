@@ -1,5 +1,6 @@
 import { Suspense, useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { fillTitle } from '../catalogue'
 import { pagePath, type CourseConfig } from '../course'
 import { Prose } from './Prose'
 
@@ -18,7 +19,7 @@ export function Lesson({ cfg }: { cfg: CourseConfig }) {
       </main>
     )
   const Lab = cfg.labs[id]
-  const text = (part: 0 | 1) => cfg.content[`./content/${id}.${part}.html`] ?? ''
+  const text = (part: 0 | 1) => fillTitle(cfg.content[`./content/${id}.${part}.html`] ?? '', cfg.slug)
   const prev = pages[i - 1],
     next = pages[i + 1]
   return (

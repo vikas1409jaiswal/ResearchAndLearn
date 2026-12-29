@@ -39,9 +39,7 @@ export const groups: Group[] = [
   { name: 'E · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '25 questions · progress' }] },
 ]
 export const cfg = {
-  title: 'Thermodynamics',
-  subtitle: 'NPTEL · Basic Thermodynamics (e.g. IIT Kharagpur / IISc)',
-  branch: 'Mechanical',
+  slug: 'thermodynamics',
   groups,
   labs: {
     '01': lazy(() => import('./labs/L01IdealGas')),

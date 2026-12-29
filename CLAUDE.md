@@ -8,11 +8,13 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
 
 ## Layout
 - `index.html`, `vite.config.mjs`: the home page and the one app that serves every course
+- `catalogue.json`: every course (title, subtitle, home branch, prerequisites, book, live or planned) and the
+  study order of each branch
 - `<course>/src/`: `lessons.ts` (pages and labs), `content/<id>.0.html` (before the lab) and `<id>.1.html`
   (after), `labs/` (playgrounds), `lib/`
 - `shared/src/`: what two or more courses use (app shell, `components/`, `draw.ts`, `numeric.ts`, quiz)
 - `tests/`: the same folders as the source, plus `support/` and `project/` (rules of the repository)
-- `tools/`: `new-course.cjs`, `content-lib.cjs`, `serve.cjs`, `typecheck.cjs`
+- `tools/`: `catalogue.cjs`, `new-course.cjs`, `content-lib.cjs`, `serve.cjs`, `typecheck.cjs`
 - `.claude/spec/`: one spec per feature; `.claude/plans/`: its plan
 - `robotics-docs/`: the old static version; leave it alone
 
@@ -24,10 +26,13 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
 - `npm test`
 - `npm run lint` (errors fail, warnings do not)
 - `npm run format` (rewrites the code), `npm run format:check`
-- `npm run new -- <slug> "<Title>" "<subtitle>" [Mechanical|Electrical|Electronics]`
+- `npm run new -- <slug>` for a planned course; for one that is not in the catalogue,
+  `npm run new -- <slug> "<Title>" "<subtitle>" [Mechanical|Electrical|Electronics|"Computer Science"]`
+- `npm run catalogue` (writes the course names in the tables of `README.md` and `COURSES.md`)
 
 ## Conventions
-- In `lessons.ts`, `title`, `subtitle` and `branch` are single-quoted: the home page reads them.
+- A course title is written only in `catalogue.json`; pages use `{{title}}`. After changing one, run
+  `npm run catalogue`.
 - A course imports no other course; `shared/` imports no course.
 - Components are `PascalCase`; other code is `camelCase.ts`.
 - Each slider has a name and a definition for its symbol. Derivations go in `<details class="deriv">`.

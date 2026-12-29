@@ -29,9 +29,7 @@ export const groups: Group[] = [
   { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '27 questions · progress' }] },
 ]
 export const cfg = {
-  title: 'Communication Systems',
-  subtitle: 'NPTEL · Analog and Digital Communication (IIT Kanpur / IIT Kharagpur)',
-  branch: 'Electronics',
+  slug: 'communication-systems',
   groups,
   labs: {
     '01': lazy(() => import('./labs/L01AM')),

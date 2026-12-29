@@ -1,12 +1,14 @@
 import { NavLink } from 'react-router-dom'
+import { courseFacts } from '../catalogue'
 import { pagePath, type CourseConfig } from '../course'
 
 /** Course menu. On a small screen it is shown only while `open`. */
 export function Sidebar({ cfg, open, close }: { cfg: CourseConfig; open: boolean; close: () => void }) {
+  const { title, subtitle } = courseFacts(cfg.slug)
   return (
     <nav id="side" className={open ? 'open' : ''}>
-      <h1>{cfg.title}</h1>
-      <div className="sub">{cfg.subtitle}</div>
+      <h1>{title}</h1>
+      <div className="sub">{subtitle}</div>
       <a href="../" style={{ fontSize: 12.5, display: 'block', margin: '4px 0 8px' }}>
         ← All courses
       </a>

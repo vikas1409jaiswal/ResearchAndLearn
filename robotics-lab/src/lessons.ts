@@ -75,9 +75,7 @@ export const groups: Group[] = [
   },
 ]
 export const cfg = {
-  title: 'Robotics Lab Notes',
-  subtitle: 'NPTEL · IIT Kharagpur · Robotics',
-  branch: 'Mechanical',
+  slug: 'robotics-lab',
   numbered: true,
   groups,
   labs: {

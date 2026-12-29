@@ -39,9 +39,7 @@ export const groups: Group[] = [
   { name: 'D · Test yourself', pages: [{ id: '08', title: 'Concept quiz', sub: '31 questions · progress' }] },
 ]
 export const cfg = {
-  title: 'Basic Electrical Circuits',
-  subtitle: 'NPTEL · Basic Electrical Circuits (IIT Madras)',
-  branch: 'Electrical',
+  slug: 'basic-electrical-circuits',
   groups,
   labs: {
     '01': lazy(() => import('./labs/L01Ohm')),
