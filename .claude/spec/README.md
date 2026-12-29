@@ -16,7 +16,7 @@ Status is `draft`, `approved`, `building` or `merged`. Update it in the pull req
 
 | # | Spec | Needs | Status |
 |---|---|---|---|
-| 01 | [Code quality baseline](01-code-quality.md) | none | draft |
+| 01 | [Code quality baseline](01-code-quality.md) | none | merged |
 | 02 | [One shared kit](02-shared-kit.md) | 01 | draft |
 | 03 | [Course catalogue and Computer Science branch](03-course-catalogue.md) | 02 | draft |
 | 04 | [Put every lesson in learning order](04-lesson-order.md) | 02, 03 | draft |

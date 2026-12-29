@@ -72,8 +72,9 @@ export default function L30InverseDynamics() {
   }
   const data = useMemo(
     () => Array.from({ length: 101 }, (_, i) => at(i / 100)),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [v.a1, v.a2, v.b1, v.b2, v.tf, v.m1, v.m2, v.grav],
-  ) // eslint-disable-line
+  )
   const j = v.joint === '1' ? 0 : 1,
     T = data.map((_, i) => (i / 100) * v.tf),
     now = at(v.tau)

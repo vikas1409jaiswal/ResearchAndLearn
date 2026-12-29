@@ -22,6 +22,8 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
 - `npm run build` (into `dist/`; `launch.cmd` serves it)
 - `npm run typecheck`
 - `npm test`
+- `npm run lint` (errors fail, warnings do not)
+- `npm run format` (rewrites the code), `npm run format:check`
 - `npm run new -- <slug> "<Title>" "<subtitle>" [Mechanical|Electrical|Electronics]`
 
 ## Conventions

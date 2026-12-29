@@ -1,11 +1,10 @@
 import { Slider } from '@shared/components/Controls'
 import { C, plotBox } from '@shared/draw'
 
-type Vs = Record<string, number>
-export function Sl(p: {
-  v: Vs
-  set: (k: any, x: any) => void
-  k: string
+export function Sl<K extends string>(p: {
+  v: Record<K, number>
+  set: (k: K, x: number) => void
+  k: K
   label: string
   name: string
   min: number
@@ -28,7 +27,7 @@ export function Sl(p: {
   )
 }
 export type Curve = { x: number[]; y: number[]; color?: string; label?: string }
-export type PlotSpec = { curves: Curve[]; opts?: Record<string, any>; mark?: [number, number] }
+export type PlotSpec = { curves: Curve[]; opts?: Parameters<typeof plotBox>[3]; mark?: [number, number] }
 /** Lay out 1–4 plots in the canvas (1 full, 2 side by side, 3–4 in a 2×2 grid) with an optional marker dot on each. */
 export function plots(g: CanvasRenderingContext2D, W: number, H: number, specs: PlotSpec[]) {
   g.fillStyle = C.bg
@@ -50,7 +49,7 @@ export function plots(g: CanvasRenderingContext2D, W: number, H: number, specs: 
         color: c.color ?? [C.blue, C.orange, C.green, C.red][j % 4],
         label: c.label ?? '',
       })),
-      (s.opts ?? {}) as any,
+      s.opts,
     )
     if (s.mark && Number.isFinite(s.mark[0]) && Number.isFinite(s.mark[1])) {
       g.fillStyle = C.red

@@ -140,8 +140,9 @@ export default function L26PathPlanning() {
   if (v.preset === 'trap') s[0] = Math.min(s[0], 3.5)
   const pf = useMemo(
     () => potentialPath(s, g, obs, v.katt, v.krep, v.rho0),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [s[0], s[1], g[0], g[1], obs, v.katt, v.krep, v.rho0],
-  ) // eslint-disable-line
+  )
   const as = useMemo(() => astar(s, g, obs, v.infl), [s[0], s[1], g[0], g[1], obs, v.infl]) // eslint-disable-line
   const draw = (gx: CanvasRenderingContext2D, w: number, h: number) => {
     gx.fillStyle = C.bg

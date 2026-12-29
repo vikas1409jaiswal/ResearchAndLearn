@@ -55,8 +55,9 @@ export default function L14Trajectory() {
   }
   const path = useMemo<Vec3[]>(
     () => Array.from({ length: 81 }, (_, i) => [...fk(pose(i / 80)), 0.02] as Vec3),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [v.a1, v.a2, v.b1, v.b2, v.mode],
-  ) // eslint-disable-line
+  )
   const q = pose(P.s(v.tau))
   const T = Array.from({ length: 101 }, (_, i) => i / 100)
   const t = T.map((x) => x * v.tf)
