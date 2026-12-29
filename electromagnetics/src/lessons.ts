@@ -30,9 +30,7 @@ export const groups: Group[] = [
   { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '27 questions · progress' }] },
 ]
 export const cfg = {
-  title: 'Electromagnetic Fields',
-  subtitle: 'NPTEL · Electromagnetic Field Theory (IIT Kharagpur / IIT Bombay)',
-  branch: 'Electrical',
+  slug: 'electromagnetics',
   groups,
   labs: {
     '01': lazy(() => import('./labs/L01Charges')),

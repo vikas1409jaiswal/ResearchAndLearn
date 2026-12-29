@@ -7,23 +7,23 @@ One course per folder in this repo, each paired with one well-regarded English t
 | 1 | Robotics (`robotics-lab/`) | IIT Kharagpur, Prof. D. K. Pratihar | ✅ *Introduction to Robotics: Mechanics and Control* — John J. Craig |
 | 2 | Fluid Mechanics (`fluid-mechanics/`) | IIT Kharagpur | ✅ *Fluid Mechanics* — Frank M. White |
 | 3 | Basic Electrical Circuits (`basic-electrical-circuits/`) | IIT Madras | ✅ *Fundamentals of Electric Circuits* — Charles K. Alexander & Matthew N. O. Sadiku |
-| 4 | Digital Circuits and Systems (`digital-electronics/`) | IIT Madras | ✅ *Digital Design* — M. Morris Mano |
-| 5 | Control Engineering (`control-systems/`) | IIT Madras | ✅ *Modern Control Engineering* — Katsuhiko Ogata |
-| 6 | Basic Thermodynamics (`thermodynamics/`) | IIT KGP / IISc | ✅ *Fundamentals of Engineering Thermodynamics* — Moran & Shapiro |
+| 4 | Digital Electronics (`digital-electronics/`) | IIT Madras | ✅ *Digital Design* — M. Morris Mano |
+| 5 | Control Systems (`control-systems/`) | IIT Madras | ✅ *Modern Control Engineering* — Katsuhiko Ogata |
+| 6 | Thermodynamics (`thermodynamics/`) | IIT KGP / IISc | ✅ *Fundamentals of Engineering Thermodynamics* — Moran & Shapiro |
 | 7 | Strength of Materials (`strength-of-materials/`) | IIT KGP / IIT Madras | ✅ *Mechanics of Materials* — Ferdinand P. Beer & E. Russell Johnston Jr. |
 | 8 | Electrical Machines (`electrical-machines/`) | NPTEL | ✅ *Electric Machinery Fundamentals* — Stephen J. Chapman |
-| 9 | Analog Electronic Circuits (`analog-electronics/`) | NPTEL | ✅ *Microelectronic Circuits* — Adel S. Sedra & Kenneth C. Smith |
-| 10 | Signals and Systems (`signals-and-systems/`) | NPTEL | ✅ *Signals and Systems* — Alan V. Oppenheim & Alan S. Willsky |
+| 9 | Analog Electronics (`analog-electronics/`) | NPTEL | ✅ *Microelectronic Circuits* — Adel S. Sedra & Kenneth C. Smith |
+| 10 | Signals & Systems (`signals-and-systems/`) | NPTEL | ✅ *Signals and Systems* — Alan V. Oppenheim & Alan S. Willsky |
 | 11 | Engineering Mechanics (`engineering-mechanics/`) | IIT Madras | ✅ *Engineering Mechanics: Statics and Dynamics* — J. L. Meriam & L. G. Kraige |
-| 12 | Heat and Mass Transfer (`heat-transfer/`) | IIT KGP | ✅ *Fundamentals of Heat and Mass Transfer* — Incropera & DeWitt |
-| 13 | Kinematics of Machines & Vibrations (`theory-of-machines/`) | NPTEL | ✅ *Theory of Machines and Mechanisms* — Shigley & Uicker |
-| 14 | Design of Machine Elements (`machine-design/`) | IIT KGP | ✅ *Shigley's Mechanical Engineering Design* — Richard G. Budynas & J. Keith Nisbett |
+| 12 | Heat Transfer (`heat-transfer/`) | IIT KGP | ✅ *Fundamentals of Heat and Mass Transfer* — Incropera & DeWitt |
+| 13 | Theory of Machines (`theory-of-machines/`) | NPTEL | ✅ *Theory of Machines and Mechanisms* — Shigley & Uicker |
+| 14 | Machine Design (`machine-design/`) | IIT KGP | ✅ *Shigley's Mechanical Engineering Design* — Richard G. Budynas & J. Keith Nisbett |
 | 15 | Manufacturing Processes (`manufacturing-processes/`) | NPTEL | ✅ *Fundamentals of Modern Manufacturing* — Mikell P. Groover |
-| 16 | IC Engines, Refrigeration & AC (`ic-engines-refrigeration/`) | NPTEL | ✅ *Internal Combustion Engine Fundamentals* — John B. Heywood |
-| 17 | Power System Analysis (`power-systems/`) | NPTEL | ✅ *Power System Analysis and Design* — J. Duncan Glover, Mulukutla Sarma & Thomas Overbye |
+| 16 | IC Engines & Refrigeration (`ic-engines-refrigeration/`) | NPTEL | ✅ *Internal Combustion Engine Fundamentals* — John B. Heywood |
+| 17 | Power Systems (`power-systems/`) | NPTEL | ✅ *Power System Analysis and Design* — J. Duncan Glover, Mulukutla Sarma & Thomas Overbye |
 | 18 | Power Electronics (`power-electronics/`) | NPTEL | ✅ *Power Electronics: Converters, Applications, and Design* — Mohan, Undeland & Robbins |
-| 19 | Electromagnetic Field Theory (`electromagnetics/`) | NPTEL | ✅ *Engineering Electromagnetics* — William H. Hayt Jr. & John A. Buck |
-| 20 | Analog & Digital Communication (`communication-systems/`) | NPTEL | ✅ *Communication Systems* — Simon Haykin |
+| 19 | Electromagnetic Fields (`electromagnetics/`) | NPTEL | ✅ *Engineering Electromagnetics* — William H. Hayt Jr. & John A. Buck |
+| 20 | Communication Systems (`communication-systems/`) | NPTEL | ✅ *Communication Systems* — Simon Haykin |
 | 21 | Microprocessors & Microcontrollers (`microprocessors/`) | NPTEL | ✅ *Microprocessor Architecture, Programming, and Applications with the 8085* — Ramesh S. Gaonkar |
 
 ✅ = the whole book has been covered course-side (every chapter has a page with theory, collapsed derivations and a playground).

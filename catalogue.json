@@ -1,0 +1,565 @@
+{
+  "orders": {
+    "Mechanical": [
+      "engineering-mathematics-1",
+      "engineering-mechanics",
+      "thermodynamics",
+      "materials-science",
+      "strength-of-materials",
+      "engineering-mathematics-2",
+      "fluid-mechanics",
+      "theory-of-machines",
+      "heat-transfer",
+      "manufacturing-processes",
+      "machine-design",
+      "ic-engines-refrigeration",
+      "signals-and-systems",
+      "control-systems",
+      "robotics-lab",
+      "finite-element-method",
+      "operations-research"
+    ],
+    "Electrical": [
+      "engineering-mathematics-1",
+      "basic-electrical-circuits",
+      "electromagnetics",
+      "digital-electronics",
+      "signals-and-systems",
+      "semiconductor-devices",
+      "analog-electronics",
+      "electrical-machines",
+      "measurements-instrumentation",
+      "engineering-mathematics-2",
+      "control-systems",
+      "microprocessors",
+      "power-systems",
+      "power-electronics",
+      "switchgear-protection"
+    ],
+    "Electronics": [
+      "engineering-mathematics-1",
+      "basic-electrical-circuits",
+      "digital-electronics",
+      "electromagnetics",
+      "semiconductor-devices",
+      "signals-and-systems",
+      "analog-electronics",
+      "engineering-mathematics-2",
+      "microprocessors",
+      "control-systems",
+      "communication-systems",
+      "digital-signal-processing",
+      "vlsi-design",
+      "microwave-engineering"
+    ],
+    "Computer Science": [
+      "programming-data-structures",
+      "discrete-mathematics",
+      "engineering-mathematics-1",
+      "digital-electronics",
+      "computer-architecture",
+      "algorithms",
+      "engineering-mathematics-2",
+      "operating-systems",
+      "database-systems",
+      "computer-networks",
+      "theory-of-computation",
+      "compiler-design",
+      "software-engineering",
+      "artificial-intelligence",
+      "machine-learning",
+      "computer-graphics",
+      "information-security",
+      "distributed-systems"
+    ]
+  },
+  "courses": {
+    "engineering-mathematics-1": {
+      "title": "Engineering Mathematics I: Calculus, Linear Algebra & Differential Equations",
+      "subtitle": "Vector calculus, eigenvalues, Laplace and Fourier transforms, PDEs",
+      "home": "Common",
+      "needs": [],
+      "book": "Kreyszig, Advanced Engineering Mathematics; Strang, Introduction to Linear Algebra",
+      "status": "planned"
+    },
+    "engineering-mathematics-2": {
+      "title": "Engineering Mathematics II: Complex Analysis, Probability & Numerical Methods",
+      "subtitle": "Residues, estimation and testing, Runge–Kutta, finite differences",
+      "home": "Common",
+      "needs": [
+        "engineering-mathematics-1"
+      ],
+      "book": "Kreyszig, Advanced Engineering Mathematics; Ross, Introduction to Probability and Statistics for Engineers and Scientists",
+      "status": "planned"
+    },
+    "engineering-mechanics": {
+      "title": "Engineering Mechanics",
+      "subtitle": "NPTEL · Engineering Mechanics (IIT Madras)",
+      "home": "Mechanical",
+      "needs": [
+        "engineering-mathematics-1"
+      ],
+      "book": "Meriam & Kraige, Engineering Mechanics: Statics; Dynamics",
+      "status": "live"
+    },
+    "strength-of-materials": {
+      "title": "Strength of Materials",
+      "subtitle": "NPTEL · Strength of Materials (e.g. IIT Kharagpur / IIT Madras)",
+      "home": "Mechanical",
+      "needs": [
+        "engineering-mechanics"
+      ],
+      "book": "Beer & Johnston, Mechanics of Materials",
+      "status": "live"
+    },
+    "thermodynamics": {
+      "title": "Thermodynamics",
+      "subtitle": "NPTEL · Basic Thermodynamics (e.g. IIT Kharagpur / IISc)",
+      "home": "Mechanical",
+      "needs": [
+        "engineering-mathematics-1"
+      ],
+      "book": "Moran & Shapiro, Fundamentals of Engineering Thermodynamics",
+      "status": "live"
+    },
+    "fluid-mechanics": {
+      "title": "Fluid Mechanics",
+      "subtitle": "NPTEL · Fluid Mechanics (IIT Kharagpur)",
+      "home": "Mechanical",
+      "needs": [
+        "engineering-mechanics",
+        "engineering-mathematics-1"
+      ],
+      "book": "White, Fluid Mechanics",
+      "status": "live"
+    },
+    "heat-transfer": {
+      "title": "Heat Transfer",
+      "subtitle": "NPTEL · Heat and Mass Transfer (IIT Kharagpur)",
+      "home": "Mechanical",
+      "needs": [
+        "thermodynamics",
+        "fluid-mechanics"
+      ],
+      "book": "Incropera & DeWitt, Fundamentals of Heat and Mass Transfer",
+      "status": "live"
+    },
+    "theory-of-machines": {
+      "title": "Theory of Machines",
+      "subtitle": "NPTEL · Kinematics of Machines and Mechanical Vibrations",
+      "home": "Mechanical",
+      "needs": [
+        "engineering-mechanics"
+      ],
+      "book": "Uicker, Pennock & Shigley, Theory of Machines and Mechanisms",
+      "status": "live"
+    },
+    "machine-design": {
+      "title": "Machine Design",
+      "subtitle": "NPTEL · Design of Machine Elements (IIT Kharagpur)",
+      "home": "Mechanical",
+      "needs": [
+        "strength-of-materials",
+        "theory-of-machines"
+      ],
+      "book": "Budynas & Nisbett, Shigley's Mechanical Engineering Design",
+      "status": "live"
+    },
+    "manufacturing-processes": {
+      "title": "Manufacturing Processes",
+      "subtitle": "NPTEL · Manufacturing Processes (IIT Kharagpur / IIT Madras)",
+      "home": "Mechanical",
+      "needs": [
+        "strength-of-materials",
+        "heat-transfer"
+      ],
+      "book": "Groover, Fundamentals of Modern Manufacturing",
+      "status": "live"
+    },
+    "ic-engines-refrigeration": {
+      "title": "IC Engines & Refrigeration",
+      "subtitle": "NPTEL · IC Engines, Refrigeration and Air Conditioning",
+      "home": "Mechanical",
+      "needs": [
+        "thermodynamics",
+        "heat-transfer"
+      ],
+      "book": "Heywood, Internal Combustion Engine Fundamentals; Stoecker & Jones, Refrigeration and Air Conditioning",
+      "status": "live"
+    },
+    "robotics-lab": {
+      "title": "Robotics",
+      "subtitle": "NPTEL · Robotics (IIT Kharagpur, Prof. D. K. Pratihar) · 3D labs",
+      "home": "Mechanical",
+      "needs": [
+        "engineering-mechanics",
+        "control-systems"
+      ],
+      "book": "Craig, Introduction to Robotics: Mechanics and Control",
+      "status": "live"
+    },
+    "materials-science": {
+      "title": "Materials Science",
+      "subtitle": "Crystal structure, phase diagrams and material behaviour",
+      "home": "Mechanical",
+      "needs": [
+        "engineering-mathematics-1"
+      ],
+      "book": "Callister & Rethwisch, Materials Science and Engineering",
+      "status": "planned"
+    },
+    "finite-element-method": {
+      "title": "Finite Element Method",
+      "subtitle": "Stiffness method, element types and analysis",
+      "home": "Mechanical",
+      "needs": [
+        "strength-of-materials",
+        "engineering-mathematics-2"
+      ],
+      "book": "Reddy, An Introduction to the Finite Element Method; Logan, A First Course in the Finite Element Method",
+      "status": "planned"
+    },
+    "operations-research": {
+      "title": "Industrial Engineering & Operations Research",
+      "subtitle": "Optimisation, queues and stochastic models",
+      "home": "Mechanical",
+      "needs": [
+        "engineering-mathematics-2"
+      ],
+      "book": "Hillier & Lieberman, Introduction to Operations Research",
+      "status": "planned"
+    },
+    "basic-electrical-circuits": {
+      "title": "Basic Electrical Circuits",
+      "subtitle": "NPTEL · Basic Electrical Circuits (IIT Madras)",
+      "home": "Electrical",
+      "needs": [
+        "engineering-mathematics-1"
+      ],
+      "book": "Alexander & Sadiku, Fundamentals of Electric Circuits",
+      "status": "live"
+    },
+    "electromagnetics": {
+      "title": "Electromagnetic Fields",
+      "subtitle": "NPTEL · Electromagnetic Field Theory (IIT Kharagpur / IIT Bombay)",
+      "home": "Electrical",
+      "needs": [
+        "engineering-mathematics-1"
+      ],
+      "book": "Hayt & Buck, Engineering Electromagnetics",
+      "status": "live"
+    },
+    "electrical-machines": {
+      "title": "Electrical Machines",
+      "subtitle": "NPTEL · Electrical Machines (transformers, DC and induction machines)",
+      "home": "Electrical",
+      "needs": [
+        "basic-electrical-circuits",
+        "electromagnetics"
+      ],
+      "book": "Chapman, Electric Machinery Fundamentals",
+      "status": "live"
+    },
+    "power-systems": {
+      "title": "Power Systems",
+      "subtitle": "NPTEL · Power System Analysis (IIT Kharagpur / IIT Kanpur)",
+      "home": "Electrical",
+      "needs": [
+        "electrical-machines",
+        "basic-electrical-circuits"
+      ],
+      "book": "Glover, Sarma & Overbye, Power System Analysis and Design",
+      "status": "live"
+    },
+    "power-electronics": {
+      "title": "Power Electronics",
+      "subtitle": "NPTEL · Power Electronics (IIT Madras / IIT Kharagpur)",
+      "home": "Electrical",
+      "needs": [
+        "basic-electrical-circuits",
+        "analog-electronics"
+      ],
+      "book": "Mohan, Undeland & Robbins, Power Electronics",
+      "status": "live"
+    },
+    "control-systems": {
+      "title": "Control Systems",
+      "subtitle": "NPTEL · Control Engineering (e.g. IIT Madras, Prof. R. Pasumarthy)",
+      "home": "Electrical",
+      "needs": [
+        "signals-and-systems",
+        "engineering-mathematics-1"
+      ],
+      "book": "Ogata, Modern Control Engineering",
+      "status": "live"
+    },
+    "measurements-instrumentation": {
+      "title": "Measurements & Instrumentation",
+      "subtitle": "Measurement errors, electrical measurement and sensors",
+      "home": "Electrical",
+      "needs": [
+        "basic-electrical-circuits",
+        "analog-electronics"
+      ],
+      "book": "Doebelin, Measurement Systems; Golding & Widdis, Electrical Measurements",
+      "status": "planned"
+    },
+    "switchgear-protection": {
+      "title": "Switchgear, Protection & High Voltage",
+      "subtitle": "Circuit breakers, relays and high-voltage engineering",
+      "home": "Electrical",
+      "needs": [
+        "power-systems"
+      ],
+      "book": "Paithankar & Bhide, Fundamentals of Power System Protection; Kuffel, Zaengl & Kuffel, High Voltage Engineering",
+      "status": "planned"
+    },
+    "analog-electronics": {
+      "title": "Analog Electronics",
+      "subtitle": "NPTEL · Analog Electronic Circuits (e.g. IIT Kharagpur / IIT Madras)",
+      "home": "Electronics",
+      "needs": [
+        "basic-electrical-circuits",
+        "semiconductor-devices"
+      ],
+      "book": "Sedra & Smith, Microelectronic Circuits",
+      "status": "live"
+    },
+    "digital-electronics": {
+      "title": "Digital Electronics",
+      "subtitle": "NPTEL · Digital Circuits and Systems (IIT Madras)",
+      "home": "Electronics",
+      "needs": [],
+      "book": "Mano & Ciletti, Digital Design",
+      "status": "live"
+    },
+    "signals-and-systems": {
+      "title": "Signals & Systems",
+      "subtitle": "NPTEL · Signals and Systems (e.g. IIT Bombay / IIT Kanpur)",
+      "home": "Electronics",
+      "needs": [
+        "engineering-mathematics-1"
+      ],
+      "book": "Oppenheim & Willsky, Signals and Systems",
+      "status": "live"
+    },
+    "communication-systems": {
+      "title": "Communication Systems",
+      "subtitle": "NPTEL · Analog and Digital Communication (IIT Kanpur / IIT Kharagpur)",
+      "home": "Electronics",
+      "needs": [
+        "signals-and-systems",
+        "engineering-mathematics-2"
+      ],
+      "book": "Haykin, Communication Systems",
+      "status": "live"
+    },
+    "microprocessors": {
+      "title": "Microprocessors & Microcontrollers",
+      "subtitle": "NPTEL · Microprocessors and Microcontrollers (IIT Kharagpur)",
+      "home": "Electronics",
+      "needs": [
+        "digital-electronics"
+      ],
+      "book": "Gaonkar, Microprocessor Architecture, Programming, and Applications with the 8085; Yiu, The Definitive Guide to ARM Cortex-M3 and Cortex-M4",
+      "status": "live"
+    },
+    "semiconductor-devices": {
+      "title": "Semiconductor Devices",
+      "subtitle": "Carriers, junctions, transistors and optoelectronics",
+      "home": "Electronics",
+      "needs": [
+        "electromagnetics",
+        "engineering-mathematics-1"
+      ],
+      "book": "Streetman & Banerjee, Solid State Electronic Devices; Sze & Ng, Physics of Semiconductor Devices",
+      "status": "planned"
+    },
+    "digital-signal-processing": {
+      "title": "Digital Signal Processing",
+      "subtitle": "Transforms, filter design and advanced topics",
+      "home": "Electronics",
+      "needs": [
+        "signals-and-systems"
+      ],
+      "book": "Oppenheim & Schafer, Discrete-Time Signal Processing; Proakis & Manolakis, Digital Signal Processing",
+      "status": "planned"
+    },
+    "vlsi-design": {
+      "title": "VLSI Design",
+      "subtitle": "CMOS process, layout, circuits and systems",
+      "home": "Electronics",
+      "needs": [
+        "digital-electronics",
+        "semiconductor-devices"
+      ],
+      "book": "Weste & Harris, CMOS VLSI Design",
+      "status": "planned"
+    },
+    "microwave-engineering": {
+      "title": "Microwave Engineering",
+      "subtitle": "Transmission lines, waveguide components and active devices",
+      "home": "Electronics",
+      "needs": [
+        "electromagnetics"
+      ],
+      "book": "Pozar, Microwave Engineering",
+      "status": "planned"
+    },
+    "programming-data-structures": {
+      "title": "Programming & Data Structures",
+      "subtitle": "Programming, lists, stacks, trees and graphs",
+      "home": "Computer Science",
+      "needs": [],
+      "book": "Kernighan & Ritchie, The C Programming Language; Goodrich, Tamassia & Goldwasser, Data Structures and Algorithms in Java",
+      "status": "planned"
+    },
+    "discrete-mathematics": {
+      "title": "Discrete Mathematics",
+      "subtitle": "Logic, proof, counting, number theory and graphs",
+      "home": "Computer Science",
+      "needs": [],
+      "book": "Rosen, Discrete Mathematics and Its Applications",
+      "status": "planned"
+    },
+    "algorithms": {
+      "title": "Design & Analysis of Algorithms",
+      "subtitle": "Analysis, design paradigms, graph algorithms and hardness",
+      "home": "Computer Science",
+      "needs": [
+        "programming-data-structures",
+        "discrete-mathematics"
+      ],
+      "book": "Cormen, Leiserson, Rivest & Stein, Introduction to Algorithms",
+      "status": "planned"
+    },
+    "computer-architecture": {
+      "title": "Computer Organisation & Architecture",
+      "subtitle": "Processor, pipeline, memory and parallel machines",
+      "home": "Computer Science",
+      "needs": [
+        "digital-electronics"
+      ],
+      "book": "Patterson & Hennessy, Computer Organization and Design: RISC-V Edition; Hennessy & Patterson, Computer Architecture: A Quantitative Approach",
+      "status": "planned"
+    },
+    "operating-systems": {
+      "title": "Operating Systems",
+      "subtitle": "Processes, memory, storage and protection",
+      "home": "Computer Science",
+      "needs": [
+        "computer-architecture",
+        "programming-data-structures"
+      ],
+      "book": "Silberschatz, Galvin & Gagne, Operating System Concepts",
+      "status": "planned"
+    },
+    "database-systems": {
+      "title": "Database Management Systems",
+      "subtitle": "Relational model, design theory, queries and transactions",
+      "home": "Computer Science",
+      "needs": [
+        "discrete-mathematics",
+        "programming-data-structures"
+      ],
+      "book": "Silberschatz, Korth & Sudarshan, Database System Concepts",
+      "status": "planned"
+    },
+    "computer-networks": {
+      "title": "Computer Networks",
+      "subtitle": "Link, network, transport and application layers",
+      "home": "Computer Science",
+      "needs": [
+        "programming-data-structures"
+      ],
+      "book": "Kurose & Ross, Computer Networking: A Top-Down Approach; Tanenbaum & Wetherall, Computer Networks",
+      "status": "planned"
+    },
+    "theory-of-computation": {
+      "title": "Theory of Computation",
+      "subtitle": "Automata, grammars, computability and complexity",
+      "home": "Computer Science",
+      "needs": [
+        "discrete-mathematics"
+      ],
+      "book": "Sipser, Introduction to the Theory of Computation; Hopcroft, Motwani & Ullman, Introduction to Automata Theory",
+      "status": "planned"
+    },
+    "compiler-design": {
+      "title": "Compiler Design",
+      "subtitle": "Front end, optimisation and code generation",
+      "home": "Computer Science",
+      "needs": [
+        "theory-of-computation",
+        "computer-architecture"
+      ],
+      "book": "Aho, Lam, Sethi & Ullman, Compilers: Principles, Techniques, and Tools",
+      "status": "planned"
+    },
+    "machine-learning": {
+      "title": "Machine Learning",
+      "subtitle": "Foundations, models, neural networks and decision making",
+      "home": "Computer Science",
+      "needs": [
+        "engineering-mathematics-1",
+        "engineering-mathematics-2"
+      ],
+      "book": "Bishop, Pattern Recognition and Machine Learning; Hastie, Tibshirani & Friedman, The Elements of Statistical Learning",
+      "status": "planned"
+    },
+    "artificial-intelligence": {
+      "title": "Artificial Intelligence",
+      "subtitle": "Search, knowledge, planning and uncertainty",
+      "home": "Computer Science",
+      "needs": [
+        "algorithms",
+        "engineering-mathematics-2"
+      ],
+      "book": "Russell & Norvig, Artificial Intelligence: A Modern Approach",
+      "status": "planned"
+    },
+    "computer-graphics": {
+      "title": "Computer Graphics",
+      "subtitle": "Geometry, appearance and motion",
+      "home": "Computer Science",
+      "needs": [
+        "programming-data-structures",
+        "engineering-mathematics-1"
+      ],
+      "book": "Hughes et al., Computer Graphics: Principles and Practice; Marschner & Shirley, Fundamentals of Computer Graphics",
+      "status": "planned"
+    },
+    "information-security": {
+      "title": "Cryptography & Information Security",
+      "subtitle": "Symmetric and public-key cryptography, systems security",
+      "home": "Computer Science",
+      "needs": [
+        "discrete-mathematics",
+        "computer-networks"
+      ],
+      "book": "Stallings, Cryptography and Network Security; Katz & Lindell, Introduction to Modern Cryptography",
+      "status": "planned"
+    },
+    "distributed-systems": {
+      "title": "Distributed Systems & Cloud",
+      "subtitle": "Time and order, agreement, data and operations",
+      "home": "Computer Science",
+      "needs": [
+        "operating-systems",
+        "computer-networks"
+      ],
+      "book": "van Steen & Tanenbaum, Distributed Systems; Kleppmann, Designing Data-Intensive Applications",
+      "status": "planned"
+    },
+    "software-engineering": {
+      "title": "Software Engineering",
+      "subtitle": "Requirements, design, verification and delivery",
+      "home": "Computer Science",
+      "needs": [
+        "programming-data-structures"
+      ],
+      "book": "Sommerville, Software Engineering; Pressman & Maxim, Software Engineering: A Practitioner's Approach",
+      "status": "planned"
+    }
+  }
+}

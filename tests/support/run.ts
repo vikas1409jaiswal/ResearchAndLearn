@@ -13,13 +13,22 @@ export function runNode(cwd: string, script: string, ...args: string[]) {
   return { status: r.status, output: `${r.stdout}${r.stderr}` }
 }
 
-/** Call `body` with a temporary folder holding tools/, package.json and the lint and format config. */
+const rootFiles = [
+  'package.json',
+  'catalogue.json',
+  'README.md',
+  'COURSES.md',
+  '.oxlintrc.json',
+  '.prettierrc.json',
+  '.prettierignore',
+]
+
+/** Call `body` with a temporary folder holding tools/ and the root files that the tools read. */
 export function inTempRepo(body: (root: string) => void) {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'research-and-learn-')))
   try {
     cpSync(at('tools'), join(root, 'tools'), { recursive: true })
-    for (const file of ['package.json', '.oxlintrc.json', '.prettierrc.json', '.prettierignore'])
-      copyFileSync(at(file), join(root, file))
+    for (const file of rootFiles) copyFileSync(at(file), join(root, file))
     body(root)
   } finally {
     rmSync(root, { recursive: true, force: true, maxRetries: 5 })

@@ -32,9 +32,7 @@ export const groups: Group[] = [
   { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '26 questions · progress' }] },
 ]
 export const cfg = {
-  title: 'Machine Design',
-  subtitle: 'NPTEL · Design of Machine Elements (IIT Kharagpur)',
-  branch: 'Mechanical',
+  slug: 'machine-design',
   groups,
   labs: {
     '01': lazy(() => import('./labs/L01Fatigue')),

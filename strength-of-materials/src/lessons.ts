@@ -29,9 +29,7 @@ export const groups: Group[] = [
   { name: 'D · Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '24 questions · progress' }] },
 ]
 export const cfg = {
-  title: 'Strength of Materials',
-  subtitle: 'NPTEL · Strength of Materials (e.g. IIT Kharagpur / IIT Madras)',
-  branch: 'Mechanical',
+  slug: 'strength-of-materials',
   groups,
   labs: {
     '01': lazy(() => import('./labs/L01Mohr')),

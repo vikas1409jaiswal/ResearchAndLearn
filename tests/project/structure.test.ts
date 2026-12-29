@@ -7,8 +7,8 @@ for (const course of courses) {
   test(`${course}: has what the app needs`, () => {
     assert.match(read(`${course}/index.html`), /src="\.\/src\/main\.tsx"/)
     assert.ok(list(`${course}/src/labs`).length, 'no labs')
-    if (course !== 'robotics-lab')
-      assert.match(read(`${course}/src/lessons.ts`), /title: '[^']+',\s*subtitle: '[^']*',\s*branch: '[^']*'/)
+    // The folder's name, which is the key in catalogue.json
+    assert.equal(read(`${course}/src/lessons.ts`).match(/^ {2}slug: '([^']*)',$/m)?.[1], course)
   })
 
   test(`${course}: page ids are unique and every content file belongs to a page`, () => {

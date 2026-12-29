@@ -10,8 +10,8 @@ export interface Group {
   pages: Page[]
 }
 export interface CourseConfig {
-  title: string
-  subtitle: string
+  /** Folder of the course and its key in `catalogue.json` */
+  slug: string
   groups: Group[]
   /** id -> lab component (pages without one show only their text) */
   labs: Record<string, ComponentType>

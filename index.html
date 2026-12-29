@@ -15,41 +15,74 @@ a.card,div.card{display:block;padding:16px 16px 14px;border:1px solid var(--line
 a.card:hover{border-color:var(--accent);transform:translateY(-1px)}
 .card b{display:block;font-size:17px;margin-bottom:2px}.card span{color:var(--muted);font-size:13.5px;display:block}
 .pill{display:inline-block;margin-top:10px;font-size:11.5px;padding:2px 9px;border-radius:999px;background:#22304b;color:#9bb7ff}
-.soon{opacity:.5}.soon .pill{background:#2a2f3a;color:#9aa3b5}
-.mech{border-top:3px solid #ff9f43}.elec{border-top:3px solid #5b8cff}.eln{border-top:3px solid #3ddc84}
+.soon{opacity:.6}.soon .pill{background:#2a2f3a;color:#9aa3b5}
+.card.mech{border-top:3px solid #ff9f43}.card.elec{border-top:3px solid #5b8cff}.card.eln{border-top:3px solid #3ddc84}.card.cs{border-top:3px solid #b18cff}.card.common{border-top:3px solid #9db0d4}
+.pill+.pill{margin-left:6px}
 </style></head>
 <body><main>
 <h1>Research &amp; Learn</h1>
-<p class="sub">Interactive notes, playgrounds, worked derivations and quizzes for B.Tech Mechanical, Electrical and Electronics engineering — following NPTEL lecture series. Every topic has something you can drag.</p>
+<p class="sub">Interactive notes, playgrounds, worked derivations and quizzes for B.Tech Mechanical, Electrical, Electronics and Computer Science — following NPTEL lecture series. Every topic has something you can drag.</p>
 <div class="bar" id="bar"></div>
 <div id="out"></div>
 <script>
-const COURSES = /*COURSES*/[]
-const PLANNED = [
- ['Mechanical','Engineering Mechanics','Statics, friction, dynamics'],['Mechanical','Theory of Machines','Mechanisms, gears, vibrations'],['Mechanical','Machine Design','Fasteners, shafts, bearings'],['Mechanical','Manufacturing Processes','Casting, forming, machining'],['Mechanical','IC Engines & Refrigeration','Cycles and performance'],
- ['Electrical','Power Systems','Transmission lines, load flow, faults'],['Electrical','Power Electronics','Rectifiers, choppers, inverters'],['Electrical','Electromagnetic Fields','Fields, waves, transmission lines'],
- ['Electronics','Communication Systems','AM/FM, digital modulation'],['Electronics','Microprocessors','Architecture and assembly']]
-const BR = {Mechanical:'mech',Electrical:'elec',Electronics:'eln'}
-let branch='All', q=''
-const done = new Set(COURSES.map(c=>c.title.toLowerCase()))
-function render(){
-  const bar=document.getElementById('bar');bar.innerHTML=''
-  for(const b of ['All','Mechanical','Electrical','Electronics']){const x=document.createElement('button');x.textContent=b;x.className=b===branch?'on':'';x.onclick=()=>{branch=b;render()};bar.appendChild(x)}
-  const s=document.createElement('input');s.placeholder='Search courses…';s.value=q;s.oninput=e=>{q=e.target.value;renderList()};bar.appendChild(s)
-  renderList(); if(document.activeElement!==s&&q)s.focus()
+const { orders, courses } = /*CATALOGUE*/ null
+const CLASS = { Mechanical: 'mech', Electrical: 'elec', Electronics: 'eln', 'Computer Science': 'cs', Common: 'common' }
+const HEADING = { Mechanical: 'Mechanical engineering', Electrical: 'Electrical engineering', Electronics: 'Electronics engineering', 'Computer Science': 'Computer Science', Common: 'Common to all branches' }
+const bySlug = Object.fromEntries(courses.map((c) => [c.slug, c]))
+let branch = 'All', query = ''
+
+function add(parent, tag, className, text) {
+  const e = document.createElement(tag)
+  if (className) e.className = className
+  if (text) e.textContent = text
+  return parent.appendChild(e)
 }
-function renderList(){
-  const out=document.getElementById('out');out.innerHTML=''
-  const ok=(b,t,s)=>(branch==='All'||b===branch)&&(t+' '+s).toLowerCase().includes(q.toLowerCase())
-  for(const b of ['Mechanical','Electrical','Electronics']){
-    const live=COURSES.filter(c=>c.branch===b&&ok(b,c.title,c.sub)), soon=PLANNED.filter(p=>p[0]===b&&!done.has(p[1].toLowerCase())&&ok(b,p[1],p[2]))
-    if(!live.length&&!soon.length)continue
-    out.insertAdjacentHTML('beforeend',`<h2>${b} engineering</h2>`)
-    const g=document.createElement('div');g.className='grid'
-    g.innerHTML=live.map(c=>`<a class="card ${BR[b]}" href="./${c.slug}/"><b>${c.title}</b><span>${c.sub}</span><i class="pill">${c.lessons} pages · playgrounds</i></a>`).join('')+soon.map(p=>`<div class="card soon ${BR[b]}"><b>${p[1]}</b><span>${p[2]}</span><i class="pill">coming soon</i></div>`).join('')
-    out.appendChild(g)
+// The courses under one heading: a whole branch in study order, or only the courses at home there
+function coursesOf(name) {
+  if (branch !== 'All') return orders[name].map((slug) => bySlug[slug])
+  const order = [...new Set(Object.values(orders).flatMap((o) => o))]
+  const at = (c) => (orders[name] ?? order).indexOf(c.slug)
+  return courses.filter((c) => c.home === name).sort((a, b) => at(a) - at(b))
+}
+function addCard(grid, c, number) {
+  const card = add(grid, c.live ? 'a' : 'div', `card ${CLASS[c.home]}${c.live ? '' : ' soon'}`)
+  if (c.live) card.href = `./${c.slug}/`
+  add(card, 'b', '', number ? `${number}. ${c.title}` : c.title)
+  add(card, 'span', '', c.subtitle)
+  add(card, 'i', 'pill', c.live ? `${c.lessons} lessons · playgrounds` : 'planned')
+  if (number && c.home !== branch) add(card, 'i', 'pill', c.home === 'Common' ? 'all branches' : `from ${c.home}`)
+}
+function renderList() {
+  const out = document.getElementById('out')
+  out.textContent = ''
+  for (const name of branch === 'All' ? ['Common', ...Object.keys(orders)] : [branch]) {
+    const found = coursesOf(name)
+      .map((c, i) => [c, branch === 'All' ? 0 : i + 1])
+      .filter(([c]) => `${c.title} ${c.subtitle}`.toLowerCase().includes(query.toLowerCase()))
+    if (!found.length) continue
+    add(out, 'h2', '', HEADING[name])
+    const grid = add(out, 'div', 'grid')
+    for (const [c, number] of found) addCard(grid, c, number)
   }
 }
-render()
+function renderBar() {
+  const bar = document.getElementById('bar')
+  for (const name of ['All', ...Object.keys(orders)]) {
+    const button = add(bar, 'button', name === branch ? 'on' : '', name)
+    button.onclick = () => {
+      branch = name
+      for (const b of bar.querySelectorAll('button')) b.className = b === button ? 'on' : ''
+      renderList()
+    }
+  }
+  const search = add(bar, 'input')
+  search.placeholder = 'Search courses…'
+  search.oninput = () => {
+    query = search.value
+    renderList()
+  }
+}
+renderBar()
+renderList()
 </script>
 </main></body></html>

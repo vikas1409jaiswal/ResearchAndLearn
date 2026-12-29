@@ -1,6 +1,6 @@
-# Robotics Lab Notes (React + TypeScript)
+# Robotics (React + TypeScript)
 
-Interactive companion to the NPTEL Robotics course (IIT Kharagpur) — 18 lessons, each with a 3D lab.
+Interactive companion to the NPTEL Robotics course (IIT Kharagpur), with 3D labs.
 
 **Stack:** Vite · React 19 · TypeScript · react-three-fiber + drei (3D) · three.js · KaTeX · React Router (hash routes, so it works on GitHub Pages).
 
