@@ -38,6 +38,10 @@ npm run dev      # one app: home page lists every course, opens in the browser
 npm run build    # builds the whole app into dist/ (launch.cmd serves it)
 ```
 
+## Workflow
+
+Spec-driven, see `CLAUDE.md`: `/build-feature <request>` writes a spec and a plan for your approval, then builds, tests, reviews and opens a pull request. Check locally with `npm run typecheck` and `npm test`.
+
 ## Add a course
 
 ```bash
