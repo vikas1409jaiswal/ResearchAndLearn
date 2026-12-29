@@ -73,6 +73,7 @@ function Sidebar({ open, close }: { open: boolean; close: () => void }) {
     <nav id="side" className={open ? 'open' : ''}>
       <h1>Robotics Lab Notes</h1>
       <div className="sub">NPTEL · IIT Kharagpur · Robotics</div>
+      <a href="../" style={{ fontSize: 12.5, display: 'block', margin: '4px 0 8px' }}>← All courses</a>
       {GROUPS.map((g) => (
         <div key={g.name}>
           <h4>{g.name}</h4>

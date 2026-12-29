@@ -33,9 +33,9 @@ All planned courses are built; next: more labs per course (most have 3-4) and ne
 ## Run
 
 ```bash
-npm install                      # once, at the repo root (npm workspaces)
-cd fluid-mechanics && npm run dev   # any course folder
-npm run build:all                # builds every course into dist/<course>/ plus a hub page
+npm install      # once, at the repo root (npm workspaces)
+npm run dev      # one app: home page lists every course, opens in the browser
+npm run build    # builds the whole app into dist/ (launch.cmd serves it)
 ```
 
 ## Add a course
