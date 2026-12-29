@@ -39,7 +39,7 @@ export default function L09MagCircuit() {
       title="Magnetic circuit with an air gap"
       sub="reluctances in series: the gap dominates inductance, flux and stored energy"
       draw={draw}
-      readout={`\\mathcal R_c=\\dfrac{l_c}{\\mu_0\\mu_rA}=${fmt(Rc / 1000, 1)}\\ \\text{kA/Wb}\\quad \\mathcal R_g=\\dfrac g{\\mu_0A}=${fmt(Rg / 1000, 1)}\\ \\text{kA/Wb}\\quad \\Phi=\\dfrac{NI}{\\mathcal R}=${fmt(Phi * 1e6, 0)}\\ \\mu\\text{Wb}\\quad B=${fmt(Bm, 3)}\\ \\text{T}\\quad L=\\dfrac{N^2}{\\mathcal R}=${fmt(Lh * 1000, 1)}\\ \\text{mH}\\quad W=${fmt(En, 3)}\\ \\text{J}${Bm > 1.5 ? '\\\\ \\\\text{(core saturates)}' : ''}`}
+      readout={`\\mathcal R_c=\\dfrac{l_c}{\\mu_0\\mu_rA}=${fmt(Rc / 1000, 1)}\\ \\text{kA/Wb}\\quad \\mathcal R_g=\\dfrac g{\\mu_0A}=${fmt(Rg / 1000, 1)}\\ \\text{kA/Wb}\\quad \\Phi=\\dfrac{NI}{\\mathcal R}=${fmt(Phi * 1e6, 0)}\\ \\mu\\text{Wb}\\quad B=${fmt(Bm, 3)}\\ \\text{T}\\quad L=\\dfrac{N^2}{\\mathcal R}=${fmt(Lh * 1000, 1)}\\ \\text{mH}\\quad W=${fmt(En, 3)}\\ \\text{J}${Bm > 1.5 ? '\\ \\text{(core saturates)}' : ''}`}
       controls={
         <>
           <Sl

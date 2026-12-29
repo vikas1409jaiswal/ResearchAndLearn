@@ -184,7 +184,7 @@ const BANK: Q[] = [
   {
     topic: 'mach',
     q: 'An off-centre process has…',
-    o: ['$C_{pk}<C_p$', '$C_{pk}>C_p$', '$C_{pk}=C_p$', 'no $C_p$'],
+    o: ['$C_{pk}\\lt C_p$', '$C_{pk}>C_p$', '$C_{pk}=C_p$', 'no $C_p$'],
     a: 0,
     why: '$C_{pk}$ includes the distance to the nearer limit.',
   },

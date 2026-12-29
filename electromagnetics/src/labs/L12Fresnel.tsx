@@ -45,7 +45,7 @@ export default function L12Fresnel() {
       title="Reflection at a dielectric interface: oblique incidence"
       sub="Fresnel coefficients for TE and TM polarisation; Brewster and critical angles"
       draw={draw}
-      readout={`|\\Gamma_{TE}|=${fmt(te, 3)}\\quad |\\Gamma_{TM}|=${fmt(tm_, 3)}\\quad \\theta_B=\\tan^{-1}\\dfrac{n_2}{n_1}=${fmt(thB, 1)}^\\circ\\quad \\theta_c=${Number.isNaN(thC) ? '\\\\text{none}' : fmt(thC, 1) + '^\\\\circ'}\\quad \\text{normal incidence: }R=\\Big(\\dfrac{n_1-n_2}{n_1+n_2}\\Big)^2=${fmt(r0 * 100, 2)}\\%`}
+      readout={`|\\Gamma_{TE}|=${fmt(te, 3)}\\quad |\\Gamma_{TM}|=${fmt(tm_, 3)}\\quad \\theta_B=\\tan^{-1}\\dfrac{n_2}{n_1}=${fmt(thB, 1)}^\\circ\\quad \\theta_c=${Number.isNaN(thC) ? '\\text{none}' : fmt(thC, 1) + '^\\circ'}\\quad \\text{normal incidence: }R=\\Big(\\dfrac{n_1-n_2}{n_1+n_2}\\Big)^2=${fmt(r0 * 100, 2)}\\%`}
       controls={
         <>
           <Sl

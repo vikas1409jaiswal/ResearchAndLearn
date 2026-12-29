@@ -40,7 +40,7 @@ export default function L07WireDraw() {
       title="Wire and rod drawing: draw stress and maximum reduction"
       sub="draw stress with friction and die angle, compared with the strength of the drawn wire"
       draw={draw}
-      readout={`\\sigma_d=\\bar Y_f\\Big(1+\\dfrac{\\mu}{\\tan\\alpha}\\Big)\\phi\\ln\\dfrac{A_0}{A_f}=${fmt(sd0, 0)}\\ \\text{MPa}\\quad Y_{exit}=${fmt(sy0, 0)}\\ \\text{MPa}\\quad r_{max}\\approx${fmt(rmax, 2)}\\quad ${sd0 < sy0 ? '\\\\text{safe}' : '\\\\text{wire breaks}'}`}
+      readout={`\\sigma_d=\\bar Y_f\\Big(1+\\dfrac{\\mu}{\\tan\\alpha}\\Big)\\phi\\ln\\dfrac{A_0}{A_f}=${fmt(sd0, 0)}\\ \\text{MPa}\\quad Y_{exit}=${fmt(sy0, 0)}\\ \\text{MPa}\\quad r_{max}\\approx${fmt(rmax, 2)}\\quad ${sd0 < sy0 ? '\\text{safe}' : '\\text{wire breaks}'}`}
       controls={
         <>
           <Sl

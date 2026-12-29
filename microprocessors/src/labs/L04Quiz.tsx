@@ -99,7 +99,7 @@ const BANK: Q[] = [
     q: 'The carry flag after $5-10$ on the 8085 is…',
     o: ['1 (borrow)', '0', 'undefined', 'unchanged'],
     a: 0,
-    why: 'CY = 1 when $A<B$ in a subtraction.',
+    why: 'CY = 1 when $A\\lt B$ in a subtraction.',
   },
   {
     topic: 'alu',

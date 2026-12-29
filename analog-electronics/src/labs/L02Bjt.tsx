@@ -26,9 +26,9 @@ export default function L02Bjt() {
   } else if (Ib <= 0) region = 'cutoff'
   const VT = 0.025,
     gm = Ic / 1000 / VT,
-    rpi = beta / gm || 1e9
+    rpi = beta / gm // infinite in cutoff: only the bias resistors are left
   const Av = -gm * (Rc * 1000),
-    Rin = (Rth * 1000 * rpi) / (Rth * 1000 + rpi)
+    Rin = (Rth * 1000) / (1 + (Rth * 1000) / rpi)
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     const Icsat = Vcc / (Rc + Re)
     const pw = W * 0.5

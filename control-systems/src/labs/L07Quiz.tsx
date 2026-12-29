@@ -186,7 +186,7 @@ const BANK: Q[] = [
     q: 'S + T equals…',
     o: ['1', '0', 'L', '1/L'],
     a: 0,
-    why: '/(1+L)+L/(1+L)=1$: you cannot make both small at the same frequency.',
+    why: '$1/(1+L)+L/(1+L)=1$: you cannot make both small at the same frequency.',
   },
   {
     topic: 'extras',

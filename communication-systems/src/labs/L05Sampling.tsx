@@ -55,7 +55,7 @@ export default function L05Sampling() {
       title="Sampling and aliasing"
       sub="a tone sampled below the Nyquist rate appears at a lower, false frequency"
       draw={draw}
-      readout={`f_s\\ge2f_{max}:\\ ${ok ? '\\\\text{yes: no aliasing}' : '\\\\text{NO: aliasing}'}\\quad f_{apparent}=|f-kf_s|=${fmt(fa, 0)}\\ \\text{Hz}\\quad \\text{Nyquist rate}=${fmt(2 * v.f, 0)}\\ \\text{Hz}`}
+      readout={`f_s\\ge2f_{max}:\\ ${ok ? '\\text{yes: no aliasing}' : '\\text{NO: aliasing}'}\\quad f_{apparent}=|f-kf_s|=${fmt(fa, 0)}\\ \\text{Hz}\\quad \\text{Nyquist rate}=${fmt(2 * v.f, 0)}\\ \\text{Hz}`}
       controls={
         <>
           <Sl

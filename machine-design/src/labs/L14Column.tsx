@@ -39,7 +39,7 @@ export default function L14Column() {
       title="Column buckling: Euler and Johnson"
       sub="critical stress against slenderness ratio with end-condition constant C"
       draw={draw}
-      readout={`\\sigma_{cr}^{Euler}=\\dfrac{C\\pi^2E}{(l/k)^2}\\quad (l/k)_1=\\sqrt{\\dfrac{2\\pi^2CE}{S_y}}=${fmt(s1, 1)}\\quad \\sigma_{cr}=${fmt(cr(v.sl), 1)}\\ \\text{MPa}\\ (${v.sl < s1 ? '\\\\text{Johnson}' : '\\\\text{Euler}'})`}
+      readout={`\\sigma_{cr}^{Euler}=\\dfrac{C\\pi^2E}{(l/k)^2}\\quad (l/k)_1=\\sqrt{\\dfrac{2\\pi^2CE}{S_y}}=${fmt(s1, 1)}\\quad \\sigma_{cr}=${fmt(cr(v.sl), 1)}\\ \\text{MPa}\\ (${v.sl < s1 ? '\\text{Johnson}' : '\\text{Euler}'})`}
       controls={
         <>
           <Sl

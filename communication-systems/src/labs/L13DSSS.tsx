@@ -33,7 +33,7 @@ export default function L13DSSS() {
       title="Direct-sequence spread spectrum: processing gain and jamming margin"
       sub="how spreading buys resistance to a narrowband jammer"
       draw={draw}
-      readout={`G_p=\\dfrac{R_c}{R_b}=${fmt(Gp, 1)}\\ \\text{dB}\\quad \\text{jamming margin}=G_p-(E_b/N_0)_{req}=${fmt(margin, 1)}\\ \\text{dB}\\quad \\dfrac{E_b}{I_0}=G_p-J/S=${fmt(sinr, 1)}\\ \\text{dB}\\ ${ok ? '\\\\ \\\\text{(link works)}' : '\\\\ \\\\text{(jammed)}'}`}
+      readout={`G_p=\\dfrac{R_c}{R_b}=${fmt(Gp, 1)}\\ \\text{dB}\\quad \\text{jamming margin}=G_p-(E_b/N_0)_{req}=${fmt(margin, 1)}\\ \\text{dB}\\quad \\dfrac{E_b}{I_0}=G_p-J/S=${fmt(sinr, 1)}\\ \\text{dB}\\ ${ok ? '\\ \\text{(link works)}' : '\\ \\text{(jammed)}'}`}
       controls={
         <>
           <Sl

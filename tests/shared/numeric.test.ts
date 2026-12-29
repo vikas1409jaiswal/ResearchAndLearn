@@ -17,14 +17,10 @@ import {
   rk4,
   roots,
   routh,
+  ROUTH_EPS,
   type Cx,
 } from '../../shared/src/numeric.ts'
-
-function near(actual: number[], expected: number[], tolerance = 1e-9) {
-  const ok =
-    actual.length === expected.length && actual.every((x, i) => Math.abs(x - expected[i]) <= tolerance)
-  assert.ok(ok, `[${actual}] is not [${expected}]`)
-}
+import { near } from '../support/near.ts'
 
 test('complex arithmetic', () => {
   near(cadd([1, 2], [3, -4]), [4, -2])
@@ -112,10 +108,47 @@ test('Routh: two sign changes for (s + 2)(s^2 - s + 4)', () => {
   assert.equal(changes, 2)
 })
 
-// The first column is 1, 1, ε, (2ε - 3)/ε < 0, 3: two changes. The code leaves 0 in place of ε and counts one.
-// Older than spec 02, so it is recorded here and not hidden.
-test('Routh: a zero in the first column counts as a small positive ε', { todo: 'known defect' }, () => {
-  assert.equal(routh([1, 1, 2, 2, 3]).changes, 2)
+test('Routh: a zero in the first column counts as a small positive ε', () => {
+  const { rows, changes } = routh([1, 1, 2, 2, 3])
+  // 1, 1, ε, (2ε - 3)/ε < 0, 3
+  assert.equal(rows[2][0], ROUTH_EPS)
+  assert.ok(ROUTH_EPS > 0 && rows[3][0] < 0)
+  assert.equal(changes, 2)
+})
+
+test('Routh: a row of zeros is replaced by the derivative of the auxiliary polynomial s^2 + 1', () => {
+  for (const [p, column] of [
+    [
+      [1, 1, 1, 1], // (s + 1)(s^2 + 1)
+      [1, 1, 2, 1],
+    ],
+    [
+      [1, 0, 1], // s^2 + 1
+      [1, 2, 1],
+    ],
+  ]) {
+    const { rows, changes } = routh(p)
+    near(
+      rows.map((r) => r[0]),
+      column,
+    )
+    assert.equal(changes, 0)
+  }
+})
+
+test('Routh: one sign change for s^4 - 1, whose roots are 1, -1, j and -j', () => {
+  assert.equal(routh([1, 0, 0, 0, -1]).changes, 1)
+})
+
+// The roots are ±j and ±2j. The row of s^3 is all zero, so ε is not enough: 1, ε, 5, -4ε/5, 4 has two changes.
+// With the derivative of the auxiliary polynomial, 4s^3 + 10s, the column is 1, 4, 5/2, 18/5, 4: no change.
+test('Routh: no sign change for (s^2 + 1)(s^2 + 4)', () => {
+  const { rows, changes } = routh([1, 0, 5, 0, 4])
+  near(
+    rows.map((r) => r[0]),
+    [1, 4, 2.5, 3.6, 4],
+  )
+  assert.equal(changes, 0)
 })
 
 test('RK4: exact for dx/dt = 4t^3', () => {

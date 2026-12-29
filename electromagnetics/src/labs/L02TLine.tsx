@@ -50,7 +50,7 @@ export default function L02TLine() {
     // Smith-chart-style Γ plane
     const sx = 60 + pw + (w - 60 - pw) / 2 + 10,
       sy = h * 0.42,
-      sr = Math.min((w - pw - 120) / 2, h * 0.33)
+      sr = Math.max(0, Math.min((w - pw - 120) / 2, h * 0.33))
     g.strokeStyle = C.axis
     g.lineWidth = 1.5
     g.beginPath()

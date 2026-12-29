@@ -189,7 +189,12 @@ const BANK: Q[] = [
   {
     topic: 'wave',
     q: 'Total internal reflection requires…',
-    o: ['$n_1>n_2$ and an angle above critical', '$n_1<n_2$', 'normal incidence', 'a conducting interface'],
+    o: [
+      '$n_1>n_2$ and an angle above critical',
+      '$n_1\\lt n_2$',
+      'normal incidence',
+      'a conducting interface',
+    ],
     a: 0,
     why: '$\\sin\\theta_c=n_2/n_1$.',
   },

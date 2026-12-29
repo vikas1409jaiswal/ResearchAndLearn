@@ -91,7 +91,7 @@ export default function L03Rankine() {
   return (
     <Lab2D
       title="Rankine steam power cycle on the T–s diagram"
-      sub="steam properties: IF97 saturation line + fitted tables (≈ few % accuracy)"
+      sub="steam properties: IF97 saturation line + fitted tables (≈ few % accuracy, less near saturation above 10 MPa)"
       draw={draw}
       readout={`w_t=${wt.toFixed(0)},\\ w_p=${wp.toFixed(1)},\\ q_{in}=${qin.toFixed(0)}\\ \\text{kJ/kg}\\quad \\eta=\\dfrac{w_t-w_p}{q_{in}}=${(eta * 100).toFixed(1)}\\%`}
       controls={

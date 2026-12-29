@@ -37,7 +37,7 @@ export default function L09Thermal() {
       title="Switch losses and junction temperature"
       sub="conduction and switching losses of a MOSFET; the thermal-resistance chain"
       draw={draw}
-      readout={`P_{cond}=I^2D\\,R_{ds}=${fmt(Pc, 2)}\\ \\text{W}\\quad P_{sw}=\\tfrac12V_dIt_{sw}f_s=${fmt(Ps(v.f), 2)}\\ \\text{W}\\quad T_j=T_a+P\\theta=${fmt(Tj, 0)}\\ ^\\circ\\text{C}${Tj > 150 ? '\\\\ \\\\text{(OVER LIMIT)}' : ''}\\quad \\dfrac{P_{loss}}{P_{sw,throughput}}=${fmt((100 * Pt) / Pout, 2)}\\%`}
+      readout={`P_{cond}=I^2D\\,R_{ds}=${fmt(Pc, 2)}\\ \\text{W}\\quad P_{sw}=\\tfrac12V_dIt_{sw}f_s=${fmt(Ps(v.f), 2)}\\ \\text{W}\\quad T_j=T_a+P\\theta=${fmt(Tj, 0)}\\ ^\\circ\\text{C}${Tj > 150 ? '\\ \\text{(OVER LIMIT)}' : ''}\\quad \\dfrac{P_{loss}}{P_{sw,throughput}}=${fmt((100 * Pt) / Pout, 2)}\\%`}
       controls={
         <>
           <Sl

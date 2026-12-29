@@ -39,7 +39,7 @@ export default function L09PVCurve() {
       title="Voltage at the receiving end: the PV (nose) curve"
       sub="a source behind a line impedance feeding a constant-power load: voltage collapse"
       draw={draw}
-      readout={`V_2^4+\\big[2(RP+XQ)-V_1^2\\big]V_2^2+|Z|^2(P^2+Q^2)=0\\quad V_2=${V2 === null ? '\\\\text{no solution (collapse)}' : fmt(V2, 3)}\\ \\text{pu}\\quad P_{max}\\approx${fmt(Pmax, 2)}\\ \\text{pu}`}
+      readout={`V_2^4+\\big[2(RP+XQ)-V_1^2\\big]V_2^2+|Z|^2(P^2+Q^2)=0\\quad V_2=${V2 === null ? '\\text{no solution (collapse)}' : fmt(V2, 3)}\\ \\text{pu}\\quad P_{max}\\approx${fmt(Pmax, 2)}\\ \\text{pu}`}
       controls={
         <>
           <Sl

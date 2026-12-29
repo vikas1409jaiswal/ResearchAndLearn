@@ -1,8 +1,20 @@
 import { useState } from 'react'
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { roots, routh } from '@shared/numeric'
+import { ROUTH_EPS, roots, routh } from '@shared/numeric'
+import { verdict, type Verdict } from '../lib/stability'
 import { C, text } from '@shared/draw'
+
+/** An entry of the array in the limit ε → 0. */
+const entry = (v: number) =>
+  v === ROUTH_EPS ? 'ε' : Math.abs(v) > 1e6 ? (v > 0 ? '+∞' : '−∞') : Math.abs(v) < 1e-9 ? '0' : v.toFixed(2)
+
+const VERDICTS: Record<Verdict, [text: string, color: string]> = {
+  stable: ['✔ all poles in the left half-plane — stable', C.green],
+  marginal: ['⚠ marginally stable (simple poles on the imaginary axis)', C.yellow],
+  repeated: ['✘ unstable — repeated poles on the imaginary axis', C.red],
+  unstable: ['✘ unstable — poles in the right half-plane', C.red],
+}
 
 export default function L05Routh() {
   const [a3, setA3] = useState(6),
@@ -12,8 +24,7 @@ export default function L05Routh() {
   const p = [1, a3, a2, a1, a0]
   const { rows, changes } = routh(p),
     r = roots(p)
-  const marginal = r.some((c) => Math.abs(c[0]) < 1e-6 && Math.abs(c[1]) > 1e-6)
-  const stable = changes === 0 && r.every((c) => c[0] < -1e-9)
+  const [message, color] = VERDICTS[verdict(p)]
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     text(g, 'Routh array', 30, 30, C.text, 13)
     const labels = ['s⁴', 's³', 's²', 's¹', 's⁰']
@@ -22,14 +33,7 @@ export default function L05Routh() {
       row
         .slice(0, 3)
         .forEach((v, j) =>
-          text(
-            g,
-            Math.abs(v) < 1e-9 ? '0' : v.toFixed(2),
-            70 + j * 80,
-            66 + i * 34,
-            j === 0 ? (v > 0 ? C.green : C.red) : C.text,
-            15,
-          ),
+          text(g, entry(v), 70 + j * 80, 66 + i * 34, j === 0 ? (v > 0 ? C.green : C.red) : C.text, 15),
         )
       if (i < rows.length) {
         g.strokeStyle = '#26324a'
@@ -45,18 +49,7 @@ export default function L05Routh() {
     g.lineTo(52, 66 + 4 * 34 + 8)
     g.stroke()
     text(g, `sign changes in first column: ${changes}`, 30, 66 + 5 * 34 + 10, changes ? C.red : C.green, 14)
-    text(
-      g,
-      stable
-        ? '✔ all poles in the left half-plane — stable'
-        : marginal
-          ? '⚠ marginally stable (poles on the imaginary axis)'
-          : `✘ unstable — ${changes} pole(s) in the right half-plane`,
-      30,
-      66 + 5 * 34 + 36,
-      stable ? C.green : marginal ? C.yellow : C.red,
-      15,
-    )
+    text(g, message, 30, 66 + 5 * 34 + 36, color, 15)
     // pole map
     const cx = W - 190,
       cy = H / 2,
@@ -138,8 +131,10 @@ export default function L05Routh() {
           />
           <Note>
             Each sign change in the first column = one right-half-plane root. Try a₀ ≈ 20 with the defaults:
-            the s¹ entry turns negative and two poles cross into the RHP. A zero in the first column signals
-            marginal stability.
+            the s¹ entry turns negative and two poles cross into the RHP. A zero in the first column is
+            replaced by a small positive ε; a whole row of zeros means roots placed symmetrically about the
+            origin, for example on the imaginary axis, and is replaced by the derivative of the polynomial
+            above it.
           </Note>
         </>
       }
