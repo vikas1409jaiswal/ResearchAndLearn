@@ -1,69 +1,53 @@
-<h2>1. Euler turbomachine equation</h2>
-<p>
-  Angular momentum balance on the impeller gives the shaft torque $T=\rho Q(r_2V_{\theta2}-r_1V_{\theta1})$
-  and power $P=\omega T$, so the ideal head is
-</p>
-$$ H=\frac{u_2V_{\theta2}-u_1V_{\theta1}}{g},\qquad u=\omega r. $$
-<p>
-  With no inlet swirl ($V_{\theta1}=0$) and blade angle $\beta_2$ from the tangent:
-  $V_{\theta2}=u_2-\dfrac{V_{r2}}{\tan\beta_2}$, $V_{r2}=\dfrac{Q}{2\pi r_2b_2}$, so
-  $H=\dfrac{u_2^2}{g}-\dfrac{u_2Q}{2\pi r_2b_2g\tan\beta_2}$ — linear in $Q$.
-</p>
-<h2>2. Blade shape</h2>
-<table>
-  <tr>
-    <th>blades</th>
-    <th>$\beta_2$</th>
-    <th>ideal $H$–$Q$</th>
-  </tr>
-  <tr>
-    <td>backward-curved</td>
-    <td>&lt; 90°</td>
-    <td>falling, stable, efficient</td>
-  </tr>
-  <tr>
-    <td>radial</td>
-    <td>90°</td>
-    <td>flat</td>
-  </tr>
-  <tr>
-    <td>forward-curved</td>
-    <td>&gt; 90°</td>
-    <td>rising; large exit velocity, prone to instability</td>
-  </tr>
-</table>
-<h3>Try this</h3>
-<ol>
-  <li>
-    $N=1450$ rpm, $r_2=0.15$ m: $u_2\approx22.8$ m/s so the shut-off head is about $u_2^2/g\approx53$ m.
-  </li>
-  <li>
-    Rotate $\beta_2$ through 90° and watch $V_{\theta2}$ pass through $u_2$ at $Q$ where the relative velocity
-    is radial.
-  </li>
-  <li>Double the speed at the same $Q$: head roughly quadruples (an affinity law).</li>
-</ol>
-<details>
-  <summary>Check yourself · why are real pumps' heads lower than Euler's?</summary>
-  Slip (the fluid does not follow the blades perfectly), friction and shock losses, and the conversion of exit
-  kinetic energy into pressure are all imperfect.
-</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Head of an impeller</h3>
+<p>$N=1450$ rpm, $r_2=0.15$ m, $b_2=20$ mm, $\beta_2=25^\circ$, $Q=0.05$ m³/s: $u_2=22.8$, $V_{r2}=2.65$, $V_{\theta2}=22.8-2.65\cot25^\circ=17.1$ m/s, $H=39.7$ m.</p>
+</div>
 
-<details class="deriv">
-  <summary>Derivation · Angular momentum on a control volume</summary>
-  <p>
-    For steady flow, torque on the fluid $=\dot m(r_2V_{\theta2}-r_1V_{\theta1})$. Torque on the fluid from
-    the impeller is $T$; power $P=\omega T=\dot m(u_2V_{\theta2}-u_1V_{\theta1})$. Equating $P=\rho gQH$ gives
-    $H$.
-  </p>
-</details>
-<details class="deriv">
-  <summary>Derivation · Velocity triangle</summary>
-  <p>
-    At the exit the absolute velocity is the vector sum of the blade velocity $u_2$ (tangential) and the
-    relative velocity $W_2$ (along the blade, at $\beta_2$): $V_{\theta2}=u_2-W_2\cos\beta_2$ and
-    $V_{r2}=W_2\sin\beta_2$.
-  </p>
-</details>
+<div class="example">
+<h3>2 · Power of a turbine (exam level)</h3>
+<p>Water enters a runner with $u_1=20$, $V_{\theta1}=18$ m/s and leaves with no swirl, $Q=2$ m³/s. Find the head used and the power.</p>
+<p>$H=u_1V_{\theta1}/g=36.7$ m, $P=\rho gQH=1000\times2\times360=720$ kW.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>The Pelton wheel of {{lesson:06}} is this equation with $r_1=r_2$.</li>
+<li>Real head is lower by slip and losses; hydraulic efficiencies reach about 90 %.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using the relative velocity in Euler's equation.</b> It needs the absolute swirl $V_\theta$.</li>
+<li><b>Measuring $\beta$ from the radius</b> in one place and from the tangent in another.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find $u$ at 1000 rpm and radius 0.2 m.
+<details class="answer"><summary>Answer</summary>20.9 m/s</details>
+<details class="solution"><summary>Solution</summary>$\omega r$.</details></li>
+<li class="problem">$u_2=20$, $V_{\theta2}=15$ m/s, no inlet swirl. Find $H$.
+<details class="answer"><summary>Answer</summary>30.6 m</details>
+<details class="solution"><summary>Solution</summary>$300/9.81$.</details></li>
+<li class="problem">For radial blades, how does ideal head vary with $Q$?
+<details class="answer"><summary>Answer</summary>not at all</details>
+<details class="solution"><summary>Solution</summary>$\cot90^\circ=0$.</details></li>
+<li class="problem">What torque turns 50 kg/s from no swirl to $rV_\theta=3$ m²/s?
+<details class="answer"><summary>Answer</summary>150 N·m</details>
+<details class="solution"><summary>Solution</summary>$\dot mrV_\theta$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>The specific speed $N\sqrt Q/H^{3/4}$ picks the shape of the machine: radial for high head, axial for high flow.</p>
+<p class="source">Source for further reading: White, Fluid Mechanics, Ch. 11.</p>
+</section>

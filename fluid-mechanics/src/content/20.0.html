@@ -1,6 +1,70 @@
-<span class="tag">Textbook · White, Fluid Mechanics · Ch. 9 Compressible flow</span>
-<h1 class="title">Oblique shock waves: the θ–β–M relation</h1>
-<p class="lede">
-  A supersonic flow turned by a wedge forms an oblique shock whose angle depends on the Mach number and
-  deflection.
-</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 9 Compressible flow</span><h1 class="title">Oblique shocks and expansion fans</h1><p class="lede">A supersonic stream turns a sharp corner either through a slanted shock, when it is compressed, or through a fan of waves, when it expands.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<ul>
+<li>derive the θ–β–M relation and find the weak and strong shocks;</li>
+<li>read a shock polar;</li>
+<li>derive the Prandtl–Meyer function.</li>
+</ul>
+<p>It uses the normal shock of {{lesson:12}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Watch a normal shock while sliding along it. The sliding speed is unchanged by the shock, and only the part of the flow across the front is slowed. So an oblique shock is a normal shock plus a sideways drift, and the flow bends towards the front.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\beta$</td><td>angle of the shock to the incoming stream</td><td>degrees</td></tr>
+<tr><td>$\theta$</td><td>angle through which the flow turns</td><td>degrees</td></tr>
+<tr><td>$\mu=\sin^{-1}(1/M)$</td><td>Mach angle</td><td>degrees</td></tr>
+<tr><td>$\nu(M)$</td><td>Prandtl–Meyer function</td><td>degrees</td></tr>
+<tr><td>$M_{n1}=M_1\sin\beta$</td><td>normal Mach number</td><td>–</td></tr>
+</table>
+
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Ideal gas, constant $\gamma$, inviscid</b> flow.</li>
+<li><b>Straight attached shock</b> on a wedge. A detached shock is curved.</li>
+<li><b>Two-dimensional flow.</b> Over a cone the angles differ.</li>
+<li><b>Expansion fans are isentropic.</b></li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>θ–β–M and Prandtl–Meyer</h2>
+<div class="key" data-label="θ–β–M">$\tan\theta=2\cot\beta\dfrac{M_1^2\sin^2\beta-1}{M_1^2(\gamma+\cos2\beta)+2}$</div>
+<details class="deriv"><summary>Derivation · The deflection of an oblique shock</summary>
+<ol class="steps">
+<li><div>$V_{t1}=V_{t2}$</div><div class="why">no pressure gradient along the shock</div></li>
+<li><div>$\tan\beta=V_{n1}/V_t,\quad\tan(\beta-\theta)=V_{n2}/V_t$</div><div class="why">geometry of the two velocity triangles</div></li>
+<li><div>$\dfrac{\tan(\beta-\theta)}{\tan\beta}=\dfrac{V_{n2}}{V_{n1}}=\dfrac{\rho_1}{\rho_2}$</div><div class="why">mass across the front</div></li>
+<li><div>$\dfrac{\rho_1}{\rho_2}=\dfrac{(\gamma-1)M_1^2\sin^2\beta+2}{(\gamma+1)M_1^2\sin^2\beta}$</div><div class="why">normal-shock density ratio with Mₙ</div></li>
+<li><div>$\tan\theta=2\cot\beta\dfrac{M_1^2\sin^2\beta-1}{M_1^2(\gamma+\cos2\beta)+2}$</div><div class="why">expand tan(β − θ) and solve for tan θ</div></li>
+</ol>
+<p>θ = 0 at β = μ (a Mach wave) and at 90° (a normal shock), so θ has a maximum between.</p>
+</details>
+<div class="key" data-label="Prandtl–Meyer">$\nu=\sqrt{\dfrac{\gamma+1}{\gamma-1}}\tan^{-1}\sqrt{\dfrac{\gamma-1}{\gamma+1}(M^2-1)}-\tan^{-1}\sqrt{M^2-1}$</div>
+<details class="deriv"><summary>Derivation · The expansion fan</summary>
+<ol class="steps">
+<li><div>$d\theta=\sqrt{M^2-1}\,\dfrac{dV}{V}$</div><div class="why">a weak Mach wave changes only the velocity normal to it</div></li>
+<li><div>$\dfrac{dV}{V}=\dfrac{dM}{M\,(1+\frac{\gamma-1}{2}M^2)}$</div><div class="why">V = Ma, with a² from the energy equation</div></li>
+<li><div>$\nu(M)=\int_1^M\dfrac{\sqrt{m^2-1}}{1+\frac{\gamma-1}{2}m^2}\dfrac{dm}{m}$</div><div class="why">integrate from sonic flow</div></li>
+<li><div>$\theta=\nu(M_2)-\nu(M_1)$</div><div class="why">the fan turns the flow through θ</div></li>
+</ol>
+</details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+<li><b>Predict</b> the two solutions for $M_1=2.5$, $\theta=15^\circ$. <b>Read</b> them. <b>Explain</b> which has $M_2\lt1$.</li>
+<li><b>Predict</b> what happens as $\theta$ passes $\theta_{max}$. <b>Raise</b> it. <b>Explain</b> the bow shock.</li>
+<li><b>Predict</b> $\theta_{max}$ at higher Mach. <b>Change</b> $M_1$. <b>Explain</b> its limit of about 45°.</li>
+</ol>

@@ -55,12 +55,12 @@ export const groups: Group[] = [
   {
     name: 'D · Compressible flow, channels and machines',
     pages: [
-      { id: '12', title: 'Compressible nozzle', sub: 'choking, normal shocks' },
-      { id: '20', title: 'Oblique shocks', sub: 'White Ch.9 · θ–β–M' },
-      { id: '21', title: 'Uniform channel flow (Manning)', sub: 'White Ch.10' },
-      { id: '13', title: 'Open channel & hydraulic jump', sub: 'specific energy, Froude' },
-      { id: '17', title: 'Turbomachinery: Euler head', sub: 'White Ch.11 · velocity triangles' },
-      { id: '18', title: 'Pump & system curves', sub: 'White Ch.11 · affinity laws' },
+      { id: '12', title: 'Compressible nozzle', sub: 'choking, normal shocks', standard: 1 },
+      { id: '20', title: 'Oblique shocks', sub: 'White Ch.9 · θ–β–M', standard: 1 },
+      { id: '21', title: 'Uniform channel flow (Manning)', sub: 'White Ch.10', standard: 1 },
+      { id: '13', title: 'Open channel & hydraulic jump', sub: 'specific energy, Froude', standard: 1 },
+      { id: '17', title: 'Turbomachinery: Euler head', sub: 'White Ch.11 · velocity triangles', standard: 1 },
+      { id: '18', title: 'Pump & system curves', sub: 'White Ch.11 · affinity laws', standard: 1 },
     ],
   },
   { name: 'Test yourself', pages: [{ id: '08', title: 'Concept quiz', sub: '27 questions · progress' }] },

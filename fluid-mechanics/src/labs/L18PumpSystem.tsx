@@ -1,51 +1,42 @@
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C, plotBox } from '@shared/draw'
+import { C, plotBox, text } from '@shared/draw'
 import { fmt, useVals } from '@shared/vals'
+import { operatingPoint, type Pumping } from '../lib/flow.ts'
 
 export default function L18PumpSystem() {
   const [v, set] = useVals({ H0: 40, Qmax: 0.06, Hst: 10, K: 4000, r: 1, cfg: 'one' })
-  const np = v.cfg === 'par' ? 2 : 1,
-    ns = v.cfg === 'ser' ? 2 : 1
-  // one pump at speed ratio r: H = r² H0 (1 − (Q/(r Qmax))²). parallel: Q per pump = Q/2. series: H doubles.
-  const Hp = (Q: number) => ns * v.r * v.r * v.H0 * (1 - (Q / (np * v.r * v.Qmax)) ** 2)
-  const Hs = (Q: number) => v.Hst + v.K * Q * Q
-  // operating point: solve Hp = Hs by bisection
-  let lo = 0,
-    hi = np * v.r * v.Qmax
-  for (let i = 0; i < 60; i++) {
-    const m = (lo + hi) / 2
-    if (Hp(m) > Hs(m)) lo = m
-    else hi = m
-  }
-  const Qop = (lo + hi) / 2,
-    Hop = Hs(Qop),
-    feasible = Hp(0) > v.Hst
-  const Qbep = 0.6 * v.Qmax * v.r * np,
-    x = Qop / Qbep,
-    eta = Math.max(0, 0.8 * (2 * x - x * x))
-  const power = eta > 0.02 ? (9810 * Qop * Hop) / eta : NaN
+  const o = operatingPoint({ ...v, speed: v.r, layout: v.cfg as Pumping['layout'] })
+  const ns = v.cfg === 'ser' ? 2 : 1
+  const { pump: Hp, system: Hs, delivers: feasible, Q: Qop, H: Hop, eta, power } = o
   const Qs = Array.from({ length: 80 }, (_, i) => (i / 79) * 2 * v.Qmax)
   const draw = (g: CanvasRenderingContext2D, W: number, h: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, W, h)
-    plotBox(
+    const box = plotBox(
       g,
       { x: 60, y: 24, w: W - 80, h: h - 70 },
       [
         { x: Qs, y: Qs.map(Hp), color: C.blue, label: 'pump curve' },
-        { x: Qs, y: Qs.map(Hs), color: C.orange, label: 'system curve H_st + K Q²' },
+        { x: Qs, y: Qs.map(Hs), color: C.orange, label: 'system curve' },
         {
           x: Qs,
           y: Qs.map((q) => v.H0 * (1 - (q / v.Qmax) ** 2)),
-          color: C.grid,
+          color: C.purple,
           dash: [4, 4],
-          label: 'single pump at N₀',
+          label: 'one pump at N₀',
         },
-        ...(feasible ? [{ x: [Qop], y: [Hop], color: C.green, label: 'operating point' }] : []),
       ],
       { xlabel: 'Q [m³/s]', ylabel: 'head H [m]', yr: [0, Math.max(60, v.H0 * ns * v.r * v.r * 1.1)] },
     )
+    if (feasible) {
+      // one point draws no line, so it is a dot
+      g.fillStyle = C.green
+      g.beginPath()
+      g.arc(box.X(Qop), box.Y(Hop), 6, 0, 7)
+      g.fill()
+      text(g, 'operating point', box.X(Qop) + 10, box.Y(Hop) + 4, C.green, 12)
+    }
   }
   return (
     <Lab2D

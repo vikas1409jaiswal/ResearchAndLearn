@@ -1,5 +1,67 @@
-<span class="tag">Textbook · White, Fluid Mechanics · Ch. 11 Pumps & systems</span>
-<h1 class="title">Pump curves, system curves and affinity laws</h1>
-<p class="lede">
-  The operating point is where the pump can deliver exactly the head the pipe system demands.
-</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 11 Turbomachinery</span><h1 class="title">Pump and system curves</h1><p class="lede">A pump does not choose its flow. It runs where the head it can give equals the head the pipes demand.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<ul>
+<li>find the operating point of a pump in a system;</li>
+<li>derive the affinity laws;</li>
+<li>check for cavitation with NPSH.</li>
+</ul>
+<p>It uses {{lesson:17}}, {{lesson:14}} and {{lesson:07}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>The pump's head falls as more flows through it. The system needs a fixed lift plus friction which rises with flow. Plot both: the crossing is the only flow that satisfies both.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$H_p(Q)$</td><td>pump head curve</td><td>m</td></tr>
+<tr><td>$H_{st},\ K$</td><td>static head; friction coefficient, $h=H_{st}+KQ^2$</td><td>m, s²/m⁵</td></tr>
+<tr><td>$N$</td><td>rotational speed</td><td>rpm</td></tr>
+<tr><td>$\eta$</td><td>pump efficiency, $\rho gQH/P$</td><td>–</td></tr>
+<tr><td>NPSH</td><td>head above vapour pressure at the pump inlet</td><td>m</td></tr>
+</table>
+
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Steady flow of an incompressible liquid.</b></li>
+<li><b>Similar flow at different speeds</b> (same efficiency) for the affinity laws.</li>
+<li><b>Identical pumps</b> in series or parallel.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Affinity laws and NPSH</h2>
+<div class="key" data-label="Affinity laws">$\dfrac{Q_2}{Q_1}=\dfrac{N_2}{N_1},\quad\dfrac{H_2}{H_1}=\Big(\dfrac{N_2}{N_1}\Big)^2,\quad\dfrac{P_2}{P_1}=\Big(\dfrac{N_2}{N_1}\Big)^3$</div>
+<details class="deriv"><summary>Derivation · From dimensional analysis</summary>
+<ol class="steps">
+<li><div>$gH=f(Q,N,D,\nu)$</div><div class="why">the variables of a pump</div></li>
+<li><div>$\dfrac{gH}{N^2D^2}=\varphi\Big(\dfrac{Q}{ND^3}\Big)$</div><div class="why">pi theorem, neglecting the Reynolds number</div></li>
+<li><div>$Q/ND^3$ equal at both speeds</div><div class="why">similar operating points</div></li>
+<li><div>$Q\propto N,\quad H\propto N^2$</div><div class="why">same D</div></li>
+<li><div>$P=\rho gQH/\eta\propto N^3$</div><div class="why">equal efficiency</div></li>
+</ol>
+</details>
+<div class="key" data-label="Available NPSH">$\text{NPSH}_a=\dfrac{p_{atm}-p_v}{\rho g}-z_s-h_{fs}$</div>
+<details class="deriv"><summary>Derivation · Net positive suction head</summary>
+<ol class="steps">
+<li><div>$\dfrac{p_{atm}}{\rho g}=\dfrac{p_i}{\rho g}+\dfrac{V_i^2}{2g}+z_s+h_{fs}$</div><div class="why">energy from the sump surface to the pump inlet</div></li>
+<li><div>$\text{NPSH}_a=\dfrac{p_i}{\rho g}+\dfrac{V_i^2}{2g}-\dfrac{p_v}{\rho g}$</div><div class="why">definition</div></li>
+<li><div>$\text{NPSH}_a=\dfrac{p_{atm}-p_v}{\rho g}-z_s-h_{fs}$</div><div class="why">substitute; it must exceed the value the maker requires</div></li>
+</ol>
+</details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+<li><b>Predict</b> the flow at 80 % speed. <b>Change</b> $N/N_0$. <b>Explain</b> why it is less than 80 % with a static head.</li>
+<li><b>Predict</b> which arrangement helps a steep system. <b>Compare</b> series and parallel. <b>Explain</b> from the curves.</li>
+<li><b>Predict</b> when no water flows. <b>Raise</b> $H_{st}$. <b>Explain</b> with the shut-off head.</li>
+</ol>
