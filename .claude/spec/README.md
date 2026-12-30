@@ -20,7 +20,7 @@ Status is `draft`, `approved`, `building` or `merged`. Update it in the pull req
 | 02 | [One shared kit](02-shared-kit.md) | 01 | merged |
 | 03 | [Course catalogue and Computer Science branch](03-course-catalogue.md) | 02 | merged |
 | 04 | [Put every lesson in learning order](04-lesson-order.md) | 02, 03 | merged |
-| 05 | [Lesson format and checker](05-lesson-format.md) | 02, 04 | draft |
+| 05 | [Lesson format and checker](05-lesson-format.md) | 02, 04, 07 | merged |
 | 06 | [3D lab kit](06-lab-3d-kit.md) | 02 | draft |
 | 07 | [Physics and browser tests](07-lab-tests.md) | 02 | merged |
 | 08 | [Home page, learning paths and search](08-home-and-search.md) | 03, 04 | draft |

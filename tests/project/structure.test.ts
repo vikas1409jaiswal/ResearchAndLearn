@@ -1,13 +1,18 @@
 // Rules of the repository (CLAUDE.md)
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
+import { PARTS } from '../../shared/src/lessonParts.ts'
 import { courses, filesIn, list, pageIds, read } from '../support/courses.ts'
 
-/** Links to a page of the course that does not exist. */
+/** Links to a page of the course that does not exist. What follows the id names a part of the page. */
 const brokenLinks = (files: { path: string; code: string }[], ids: string[]): string[] =>
   files.flatMap(({ path, code }) =>
     [...code.matchAll(/href="#\/([^"]*)"/g)]
-      .filter((m) => m[1] && !ids.includes(m[1]))
+      .filter((m) => {
+        const [id, part, ...more] = m[1].split('/')
+        const known = part === undefined || part === 'lab' || (PARTS as readonly string[]).includes(part)
+        return m[1] && (!ids.includes(id) || !known || more.length)
+      })
       .map((m) => `${path} -> ${m[1]}`),
   )
 
@@ -46,6 +51,12 @@ for (const course of courses) {
     assert.deepEqual(emptyPages(pageIds(course), files, read(`${course}/src/lessons.ts`)), [])
   })
 }
+
+test('a link to a part of a page must name a known part', () => {
+  const links = (href: string) => brokenLinks([{ path: 'a.html', code: `<a href="${href}">x</a>` }], ['07'])
+  assert.deepEqual([...links('#/07/derivation'), ...links('#/07/lab')], [])
+  for (const href of ['#/07/nothing', '#/09/lab', '#/07/lab/x']) assert.equal(links(href).length, 1, href)
+})
 
 test('the checks report a broken link and an empty page', () => {
   const code = '<a href="#/">Home</a> <a href="#/01">A</a> <a href="#/09">B</a>'

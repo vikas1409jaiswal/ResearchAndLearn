@@ -5,6 +5,8 @@ export interface Page {
   id: string
   title: string
   sub?: string
+  /** `1`: the lesson meets the lesson standard. `'exempt'`: it need not (reference, practice, progress). */
+  standard?: 1 | 'exempt'
 }
 export interface Group {
   name: string

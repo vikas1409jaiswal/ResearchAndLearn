@@ -14,7 +14,7 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
   (after), `labs/` (playgrounds), `lib/`
 - `shared/src/`: what two or more courses use (app shell, `components/`, `draw.ts`, `numeric.ts`, quiz)
 - `tests/`: the same folders as the source, plus `support/`, `project/` (rules of the repository) and `browser/`
-- `tools/`: `catalogue.cjs`, `new-course.cjs`, `content-lib.cjs`, `serve.cjs`, `typecheck.cjs`
+- `tools/`: `catalogue.cjs`, `new-course.cjs`, `content-lib.cjs`, `serve.cjs`, `typecheck.cjs`, `lessons.ts`
 - `.claude/spec/`: one spec per feature; `.claude/plans/`: its plan
 - `robotics-docs/`: the old static version; leave it alone
 
@@ -30,6 +30,8 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
 - `npm run format` (rewrites the code), `npm run format:check`
 - `npm run new -- <slug>` for a planned course; for one that is not in the catalogue,
   `npm run new -- <slug> "<Title>" "<subtitle>" [Mechanical|Electrical|Electronics|"Computer Science"]`
+- `npm run lessons` (how many lessons of each course meet the standard), or `npm run lessons -- <course>` for its
+  problems
 - `npm run catalogue` (writes the course names in the tables of `README.md` and `COURSES.md`)
 
 ## Conventions
@@ -41,6 +43,7 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
 - The equations of a new or upgraded lab are plain functions in `<course>/src/lib/` with tests in `tests/<course>/`.
 - A course imports no other course; `shared/` imports no course.
 - Components are `PascalCase`; other code is `camelCase.ts`.
+- A finished lesson follows `.claude/spec/LESSON-STANDARD.md` and is marked `standard: 1` in `lessons.ts`.
 - Each slider has a name and a definition for its symbol. Derivations go in `<details class="deriv">`.
 
 ## Rules

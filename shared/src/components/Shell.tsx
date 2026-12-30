@@ -28,7 +28,8 @@ export function Shell({ cfg }: { cfg: CourseConfig }) {
       <GroupsContext.Provider value={cfg.groups}>
         <Routes>
           <Route path="/" element={<Lesson cfg={cfg} />} />
-          <Route path="/:id" element={<Lesson cfg={cfg} />} />
+          {/* The rest of the address names a part of the page */}
+          <Route path="/:id/*" element={<Lesson cfg={cfg} />} />
         </Routes>
       </GroupsContext.Provider>
     </HashRouter>

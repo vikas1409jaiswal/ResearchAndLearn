@@ -152,3 +152,24 @@ details.deriv{border-left:4px solid var(--accent);background:var(--accent-soft)}
 details.deriv summary{color:var(--accent)}
 details.deriv[open] summary{margin-bottom:6px}
 .deriv-note{color:var(--muted);font-size:14px;margin-top:-4px}
+
+/* ---- lessons at the standard ---- */
+.onpage{border:1px solid var(--line);border-radius:10px;background:var(--panel);padding:10px 16px;margin:0 0 8px;font-size:14px}
+.onpage ul{list-style:none;margin:4px 0 0;padding:0;columns:2 220px}
+.theorem,.proof,.example{border:1px solid var(--line);border-left-width:4px;border-radius:0 8px 8px 0;padding:4px 16px;margin:16px 0;background:var(--panel)}
+.theorem{border-left-color:var(--accent)}
+.proof{border-left-color:var(--muted)}
+.example{border-left-color:var(--own-line)}
+.example h3{margin-top:8px}
+.steps{list-style:none;margin:8px 0;padding:0}
+.steps li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px);gap:16px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}
+.steps li > *{min-width:0}
+.steps .why{font-size:13.5px;color:var(--muted)}
+.problem{margin:14px 0}
+.problem details{margin:6px 0}
+.source{font-size:14px;color:var(--muted)}
+[data-part] .katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}
+@media (max-width:980px){
+  [data-part]{scroll-margin-top:52px}
+  .steps li{grid-template-columns:minmax(0,1fr);gap:0}
+}

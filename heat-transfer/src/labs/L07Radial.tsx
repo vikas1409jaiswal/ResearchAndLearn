@@ -2,14 +2,15 @@ import { Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plots } from '@shared/draw'
 import { fmt, lin, useVals } from '@shared/vals'
+import { criticalRadius, heatLoss } from '../lib/radial'
 
 export default function L07Radial() {
   const [v, set] = useVals({ r1: 10, r2: 20, k: 0.15, h: 10, dT: 60 })
   const R1 = v.r1 / 1000,
     r2 = Math.max(v.r2, v.r1) / 1000,
-    rc = v.k / v.h
-  const q = (r: number) => (2 * Math.PI * v.dT) / (Math.log(r / R1) / v.k + 1 / (v.h * r))
-  const qb = (2 * Math.PI * v.dT) / (1 / (v.h * R1)),
+    rc = criticalRadius('cylinder', v.k, v.h)
+  const q = (r: number) => heatLoss({ shape: 'cylinder', r1: R1, r2: r, k: v.k, h: v.h, dT: v.dT })
+  const qb = q(R1),
     qi = q(r2)
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     const rs = lin(v.r1, 80, 120)
@@ -22,7 +23,7 @@ export default function L07Radial() {
           xr: [v.r1, 80],
           yr: [0, Math.max(qb, q(rc > R1 ? rc : R1)) * 1.3],
         },
-        mark: [v.r2, qi],
+        mark: [r2 * 1000, qi],
       },
     ])
   }
@@ -31,7 +32,7 @@ export default function L07Radial() {
       title="Radial conduction and the critical radius"
       sub="insulating a pipe can increase heat loss when the radius is small"
       draw={draw}
-      readout={`r_c=\\dfrac kh=${fmt(rc * 1000, 1)}\\ \\text{mm}\\quad q'_{bare}=${fmt(qb, 1)}\\ \\text{W/m}\\quad q'(r_2)=\\dfrac{2\\pi\\Delta T}{\\ln(r_2/r_1)/k+1/(hr_2)}=${fmt(qi, 1)}\\ \\text{W/m}`}
+      readout={`${v.r2 < v.r1 ? '\\text{no insulation } (r_2\\lt r_1)\\quad ' : ''}r_c=\\dfrac kh=${fmt(rc * 1000, 1)}\\ \\text{mm}\\quad q'_{bare}=${fmt(qb, 1)}\\ \\text{W/m}\\quad q'(r_2)=\\dfrac{2\\pi\\Delta T}{\\ln(r_2/r_1)/k+1/(hr_2)}=${fmt(qi, 1)}\\ \\text{W/m}`}
       controls={
         <>
           <Sl
@@ -96,7 +97,7 @@ export default function L07Radial() {
           />
           <Note>
             {
-              'In a cylinder the area grows with radius, so adding insulation lowers the conduction resistance per metre less than it lowers the outside convection resistance 1/(h r). Heat loss peaks at the critical radius r_c = k/h. If the bare pipe is smaller than r_c, a thin layer of insulation INCREASES the loss; only beyond about r_c does it help. Large pipes (r1 above k/h) are always helped.'
+              'In a cylinder the outer area grows with radius. Adding insulation raises the conduction resistance but lowers the convection resistance 1/(2πrh). Heat loss peaks at the critical radius r_c = k/h. If the bare pipe is smaller than r_c, a thin layer of insulation INCREASES the loss. Beyond r_c the loss starts to fall, and it drops below that of the bare pipe only at a larger radius. If r1 is above k/h, every layer reduces the loss.'
             }
           </Note>
         </>
