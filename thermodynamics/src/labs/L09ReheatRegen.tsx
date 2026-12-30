@@ -2,7 +2,7 @@ import { Btn, Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
 import { fmt, lin, useVals } from '@shared/vals'
-import { heating, reheatRegen, type Water } from '../lib/plant.ts'
+import { desuperheating, heating, reheatRegen, type Water } from '../lib/plant.ts'
 import { Tsat, sf, sg, superheat } from '../lib/steam.ts'
 
 export default function L09ReheatRegen() {
@@ -71,7 +71,7 @@ export default function L09ReheatRegen() {
       line([point(c.two), ...(c.two.x < 1 ? [[sg(Ts), Ts] as [number, number]] : []), ...dry], C.orange, 3)
     }
     line([point(c.r), point(c.four)], C.red, 3)
-    line([point(c.four), point(c.five)], C.blue, 3)
+    line([point(c.four), ...desuperheating(v.pc, c.four.T), point(c.five)], C.blue, 3)
     line([point(c.five), point(c.six), point(c.seven), point(c.eight)], C.green, 3)
     line(heating(v.pb, c.eight.T, c.one.T), C.orange, 3)
     if (v.rg) line([point(c.two), point(c.seven)], C.cyan, 2, [5, 4])

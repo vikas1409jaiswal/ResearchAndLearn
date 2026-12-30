@@ -5,7 +5,7 @@ import { Box, Label, Path, Pt } from '@shared/three/parts/basic'
 import { add, scale, sub, type Vec3 } from '@shared/three/math/vec'
 import { useClock } from '@shared/three/useClock'
 import { fmt, lin, useVals } from '@shared/vals'
-import { heating, rankine } from '../lib/plant.ts'
+import { desuperheating, heating, rankine } from '../lib/plant.ts'
 import { sf, sg } from '../lib/steam.ts'
 import { tempColor } from './tempColor.ts'
 
@@ -59,10 +59,7 @@ export default function L03Rankine() {
       [one.s, one.T],
       [two.s, two.T],
     ],
-    [
-      [two.s, two.T],
-      [three.s, three.T],
-    ],
+    [[two.s, two.T], ...desuperheating(v.pc, two.T), [three.s, three.T]],
     [
       [three.s, three.T],
       [four.s, four.T],

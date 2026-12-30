@@ -13,7 +13,7 @@ export interface Station {
 
 /** `ok` is false when the turbine or the nozzle cannot do its work. */
 export function turbojet(M0: number, rc: number, T4: number, T0 = 216.65, p0 = 22.6) {
-  const V0 = M0 * Math.sqrt(G * 287 * T0)
+  const V0 = M0 * Math.sqrt((G - 1) * CP * T0)
   const T02 = T0 * (1 + ((G - 1) / 2) * M0 * M0),
     T03 = T02 * rc ** K,
     T05 = T4 - (T03 - T02)

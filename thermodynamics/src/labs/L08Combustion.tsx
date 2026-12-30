@@ -82,7 +82,7 @@ export default function L08Combustion() {
             value={T0}
             min={298}
             max={800}
-            step={10}
+            step={2}
             unit=" K"
             onChange={setT0}
           />

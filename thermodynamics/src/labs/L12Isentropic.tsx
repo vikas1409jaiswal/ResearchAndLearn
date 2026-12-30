@@ -42,7 +42,7 @@ export default function L12Isentropic() {
           dash: [5, 4],
         },
       ],
-      { xlabel: 's − s₀  [kJ/kg·K]', ylabel: 'T [1000 K]', xr, yr: [0.25, 1.5] },
+      { xlabel: 's − s₀  [kJ/kg·K]', ylabel: 'T [1000 K]', xr, yr: [0.1, 1.5] },
     )
     const P1 = [sx(T1, pA), T1],
       P2s = [sx(T2s, pB), T2s],

@@ -22,6 +22,7 @@
 <tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
 <tr><td>$y$</td><td>fraction of the flow bled to the heater</td><td>–</td></tr>
 <tr><td>$p_m$</td><td>intermediate pressure of reheater and bleed</td><td>MPa</td></tr>
+<tr><td>states 1, 2, 3, 4</td><td>turbine inlet, high-pressure exhaust, after reheat, low-pressure exhaust</td><td>–</td></tr>
 <tr><td>states 5, 6, 7, 8</td><td>condensate, after pump 1, heater exit, after pump 2</td><td>–</td></tr>
 <tr><td>open heater</td><td>a chamber where bled steam and feed water mix</td><td>–</td></tr>
 </table>
@@ -39,7 +40,7 @@
 
 <section data-part="derivation">
 <h2>The heater balance and the best intermediate pressure</h2>
-<details class="deriv"><summary>Derivation · Derivation · The feed-water heater</summary>
+<details class="deriv"><summary>Derivation · The feed-water heater</summary>
 <ol class="steps">
 <li><div>$y\,h_2+(1-y)\,h_6=1\cdot h_7$</div><div class="why">adiabatic mixing without work: enthalpy in equals out</div></li>
 <li><div>$y=\frac{h_7-h_6}{h_2-h_6}$</div><div class="why">solve</div></li>
@@ -53,7 +54,7 @@
 <p><b>Best reheat pressure for an ideal gas.</b> Two reversible turbines of an ideal gas with constant $c_p$, from $p_1$ to $p_2$, with reheat to the inlet temperature between them, give the most work when $p_m=\sqrt{p_1p_2}$.</p>
 </div>
 
-<details class="deriv"><summary>Derivation · Derivation · Proof</summary>
+<details class="deriv"><summary>Derivation · Proof</summary>
 <ol class="steps">
 <li><div>$w=c_pT_1\Big[2-\Big(\tfrac{p_m}{p_1}\Big)^k-\Big(\tfrac{p_2}{p_m}\Big)^k\Big],\quad k=\tfrac{\gamma-1}{\gamma}$</div><div class="why">add the two isentropic expansions</div></li>
 <li><div>$a=\Big(\tfrac{p_m}{p_1}\Big)^k,\ b=\Big(\tfrac{p_2}{p_m}\Big)^k,\quad ab=\Big(\tfrac{p_2}{p_1}\Big)^k$</div><div class="why">their product does not depend on $p_m$</div></li>

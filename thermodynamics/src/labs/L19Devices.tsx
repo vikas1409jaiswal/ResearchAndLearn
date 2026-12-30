@@ -3,7 +3,7 @@ import { Choice, Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, arrow, text } from '@shared/draw'
 import { fmt, useVals } from '@shared/vals'
-import { CP, mixedT, mixingEntropy, nozzleSpeed, throttleEntropy, turbinePower } from '../lib/devices.ts'
+import { CP, mixedT, streamEntropy, nozzleSpeed, throttleEntropy, turbinePower } from '../lib/devices.ts'
 
 type Device = 'nozzle' | 'turbine' | 'throttle' | 'mixer'
 
@@ -11,9 +11,12 @@ export default function L19Devices() {
   const [device, setDevice] = useState<Device>('nozzle')
   const [v, set] = useVals({ V1: 50, T1: 600, T2: 500, m: 2, Q: 0, p1: 1000, p2: 200, m2: 1, Tb: 300 })
 
+  // The exit of a nozzle or turbine is never hotter than its inlet
+  const T2 = Math.min(v.T2, v.T1)
+
   const out = {
-    nozzle: () => nozzleSpeed(v.V1, v.T1, v.T2),
-    turbine: () => turbinePower(v.m, v.T1, v.T2, v.Q),
+    nozzle: () => nozzleSpeed(v.V1, v.T1, T2),
+    turbine: () => turbinePower(v.m, v.T1, T2, v.Q),
     throttle: () => throttleEntropy(v.p1, v.p2),
     mixer: () => mixedT(v.m, v.T1, v.m2, v.Tb),
   }[device]()
@@ -69,7 +72,7 @@ export default function L19Devices() {
       flow(left - 62, cy, left - 4, C.red)
       flow(right + 4, cy, right + 62, C.blue)
       const inlet = device === 'throttle' ? [`${v.p1} kPa`, `${v.T1} K`] : [`1:  ${v.T1} K`]
-      const exit = device === 'throttle' ? [`${v.p2} kPa`, `${v.T1} K`] : [`2:  ${v.T2} K`]
+      const exit = device === 'throttle' ? [`${v.p2} kPa`, `${v.T1} K`] : [`2:  ${T2} K`]
       if (device === 'nozzle') {
         inlet.push(`${v.V1} m/s`)
         exit.push(`${fmt(out, 0)} m/s`)
@@ -91,7 +94,7 @@ export default function L19Devices() {
     nozzle: `V_2=\\sqrt{V_1^2+2c_p(T_1-T_2)}=${fmt(out, 1)}\\ \\text{m/s}`,
     turbine: `\\dot W=\\dot m\\,c_p(T_1-T_2)-\\dot Q_{out}=${fmt(out, 1)}\\ \\text{kW}`,
     throttle: `h_2=h_1\\Rightarrow T_2=T_1\\quad s_{gen}=-R\\ln\\dfrac{p_2}{p_1}=${fmt(out, 3)}\\ \\text{kJ/(kg K)}`,
-    mixer: `T_3=\\dfrac{\\dot m_1T_1+\\dot m_2T_2}{\\dot m_1+\\dot m_2}=${fmt(out, 1)}\\ \\text{K}\\quad \\dot S_{gen}=${fmt(mixingEntropy(v.m, v.T1, v.m2, v.Tb), 3)}\\ \\text{kW/K}`,
+    mixer: `T_3=\\dfrac{\\dot m_1T_1+\\dot m_2T_2}{\\dot m_1+\\dot m_2}=${fmt(out, 1)}\\ \\text{K}\\quad \\dot S_{gen}=${fmt(streamEntropy(v.m, v.T1, v.m2, v.Tb), 3)}\\ \\text{kW/K}`,
   }[device]
 
   return (
@@ -127,14 +130,14 @@ export default function L19Devices() {
           />
           {(device === 'nozzle' || device === 'turbine') && (
             <Sl
-              v={v}
+              v={{ ...v, T2 }}
               set={set}
               k="T2"
               label="T_2"
               name="exit temperature"
               def="Temperature at the exit."
               min={300}
-              max={400}
+              max={600}
               step={10}
               unit=" K"
             />

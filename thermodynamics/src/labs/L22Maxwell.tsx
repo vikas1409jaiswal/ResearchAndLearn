@@ -38,10 +38,7 @@ export default function L22Maxwell() {
     const box = plotBox(
       g,
       { x: 56, y: 24, w: W - 76, h: H - 74 },
-      [
-        { x: vs, y: pairs.map((p) => p.dTdv), color: C.blue, label: '(∂T/∂v)ₛ' },
-        { x: vs, y: pairs.map((p) => -p.minusDpds), color: C.blue },
-      ].slice(0, 1),
+      [{ x: vs, y: pairs.map((p) => p.dTdv), color: C.blue, label: '(∂T/∂v)ₛ' }],
       { xr: [0.5, 1.5], yr: [-500, 0], xlabel: 'v [m³/kg]', ylabel: 'K kg/m³' },
     )
     // The second derivative as dots, so that both can be seen on one curve

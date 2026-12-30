@@ -4,7 +4,7 @@ import { test } from 'node:test'
 import {
   filledT,
   mixedT,
-  mixingEntropy,
+  streamEntropy,
   nozzleSpeed,
   tankMass,
   throttleEntropy,
@@ -87,8 +87,8 @@ test('steady devices and tank filling', () => {
   near(nozzleSpeed(0, 500, 400), 448.33, 0.01)
   near(turbinePower(2, 800, 600), 402)
   near(mixedT(1, 300, 3, 500), 450)
-  near(mixingEntropy(1, 300, 1, 300), 0)
-  assert.ok(mixingEntropy(1, 300, 1, 600) > 0)
+  near(streamEntropy(1, 300, 1, 300), 0)
+  assert.ok(streamEntropy(1, 300, 1, 600) > 0)
   near(throttleEntropy(1000, 500), 0.287 * Math.LN2)
   near(filledT(0, 1, 300, 300), 300 * (1.005 / 0.718), 1e-9)
   near(filledT(1, 1, 300, 350), 300)

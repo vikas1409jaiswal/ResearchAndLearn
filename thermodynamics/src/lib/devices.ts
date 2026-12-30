@@ -14,7 +14,7 @@ export const turbinePower = (m: number, T1: number, T2: number, Qout = 0) => m *
 export const mixedT = (m1: number, T1: number, m2: number, T2: number) => (m1 * T1 + m2 * T2) / (m1 + m2)
 
 /** Entropy generated (kW/K) by mixing two streams of one gas at one pressure. */
-export const mixingEntropy = (m1: number, T1: number, m2: number, T2: number) => {
+export const streamEntropy = (m1: number, T1: number, m2: number, T2: number) => {
   const T = mixedT(m1, T1, m2, T2)
   return CP * (m1 * Math.log(T / T1) + m2 * Math.log(T / T2))
 }

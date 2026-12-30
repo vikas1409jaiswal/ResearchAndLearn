@@ -44,7 +44,7 @@ export function atEnthalpy(h: number, p: number): { T: number; x: number | null 
     if (h >= hf && h <= hg) return { T, x: (h - hf) / (hg - hf) }
   }
   let lo = 0.3,
-    hi = 10
+    hi = 20
   for (let i = 0; i < 50; i++) {
     const mid = (lo + hi) / 2
     if (enthalpy(mid, volume(mid, p)) < h) lo = mid

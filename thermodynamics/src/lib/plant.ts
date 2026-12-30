@@ -58,6 +58,19 @@ export function rankine(pb: number, pc: number, Tt: number, eta: number) {
 }
 
 /** (s, T) along an isobar from saturated liquid at Tfrom to the state at Tto. */
+/** The T–s path of exhaust cooling at p from T to saturated vapour; empty for a wet exhaust. */
+export function desuperheating(p: number, T: number): [number, number][] {
+  const Ts = Tsat(p)
+  if (T <= Ts) return []
+  const points: [number, number][] = []
+  for (let i = 1; i < 20; i++) {
+    const t = T - ((T - Ts) * i) / 20
+    points.push([superheat(p, t).s, t])
+  }
+  points.push([sg(Ts), Ts])
+  return points
+}
+
 export function heating(p: number, Tfrom: number, Tto: number): [number, number][] {
   const Ts = Tsat(p),
     points: [number, number][] = []

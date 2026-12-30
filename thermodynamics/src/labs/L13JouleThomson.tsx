@@ -5,6 +5,12 @@ import { fmt, lin, useVals } from '@shared/vals'
 import { atEnthalpy, enthalpy, inversionT, jouleThomson, volume } from '../lib/throttle.ts'
 import { pVdw } from '../lib/vdw.ts'
 
+const line = (h: number, from: number, to: number, n: number) =>
+  lin(from, to, n).map((p) => ({ p, T: atEnthalpy(h, p).T }))
+
+// Other lines of constant enthalpy, for the shape of the family
+const family = [1.5, 2.5, 3.5, 4.5, 5.5].map((T) => line(enthalpy(T, volume(T, 4)), 0.3, 11, 24))
+
 export default function L13JouleThomson() {
   const [v, set] = useVals({ T1: 2, p1: 4, p2: 0.2 })
   const p1 = Math.max(v.p1, v.p2 + 0.1)
@@ -15,11 +21,7 @@ export default function L13JouleThomson() {
     .map(Math.exp)
     .map((q) => ({ T: inversionT(q), p: pVdw(q, inversionT(q)) }))
     .filter((o) => o.p >= 0 && o.p < 12)
-  const line = (h: number, from: number, to: number, n: number) =>
-    lin(from, to, n).map((p) => ({ p, T: atEnthalpy(h, p).T }))
   const path = line(h1, v.p2, p1, 30)
-  // Other lines of constant enthalpy, for the shape of the family
-  const family = [1.5, 2.5, 3.5, 4.5, 5.5].map((T) => line(enthalpy(T, volume(T, 4)), 0.3, 11, 24))
 
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg

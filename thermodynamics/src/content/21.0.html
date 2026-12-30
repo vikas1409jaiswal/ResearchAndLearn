@@ -22,6 +22,7 @@
 <tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
 <tr><td>$T_0,\ p_0$</td><td>temperature and pressure of the surroundings (the dead state)</td><td>K, kPa</td></tr>
 <tr><td>$\Phi$</td><td>exergy of a closed system</td><td>kJ</td></tr>
+<tr><td>$\phi=\Phi/m$</td><td>specific closed-system exergy</td><td>kJ/kg</td></tr>
 <tr><td>$\psi$</td><td>specific flow exergy of a stream</td><td>kJ/kg</td></tr>
 <tr><td>$X_Q=Q(1-T_0/T)$</td><td>exergy carried by heat $Q$ at temperature $T$</td><td>kJ</td></tr>
 <tr><td>$I=T_0S_{gen}$</td><td>exergy destroyed</td><td>kJ</td></tr>
@@ -41,7 +42,7 @@
 
 <section data-part="derivation">
 <h2>Exergy of a system, of a stream, and its balance</h2>
-<details class="deriv"><summary>Derivation · Derivation · Exergy of a closed system</summary>
+<details class="deriv"><summary>Derivation · Exergy of a closed system</summary>
 <ol class="steps">
 <li><div>$\delta W=-dU+\delta Q_0$</div><div class="why">let the system move to the dead state, exchanging heat only with the surroundings</div></li>
 <li><div>$\delta Q_0\le T_0\,dS$</div><div class="why">entropy balance: the most heat is taken when the change is reversible</div></li>
@@ -51,7 +52,7 @@
 <p>At the dead state $\Phi=0$. A vacuum vessel has $U=S=0$ relative to nothing inside and $\Phi=p_0V$: work can be had by letting the air in.</p>
 </details>
 
-<details class="deriv"><summary>Derivation · Derivation · Flow exergy</summary>
+<details class="deriv"><summary>Derivation · Flow exergy</summary>
 <ol class="steps">
 <li><div>$\psi=\phi+(p-p_0)v$</div><div class="why">a stream can also deliver the net flow work</div></li>
 <li><div>$\psi=(h-h_0)-T_0(s-s_0)$</div><div class="why">insert $\phi$ and $h=u+pv$; add $V^2/2+gz$ if present</div></li>
@@ -60,11 +61,13 @@
 </details>
 
 <div class="theorem">
-<p><b>Exergy balance.</b> For any process, exergy in by heat, work and flow, less the increase stored, equals the exergy destroyed $T_0S_{gen}$, which is never negative.</p>
+<p><b>Exergy balance.</b> For a closed system, and for a control volume in steady flow, exergy in by heat, work and flow, less the increase stored, equals the exergy destroyed $T_0S_{gen}$, which is never negative.</p>
 </div>
 
-<details class="deriv"><summary>Derivation · Derivation · Proof for a control volume in steady flow</summary>
+<details class="deriv"><summary>Derivation · Proof</summary>
 <ol class="steps">
+<li><div>$U_2-U_1=\sum_jQ_j-W,\quad S_2-S_1=\sum_j\int\frac{\delta Q_j}{T_j}+S_{gen}$</div><div class="why">closed system: energy and entropy balances</div></li>
+<li><div>$\Phi_2-\Phi_1=\sum_j\int\Big(1-\frac{T_0}{T_j}\Big)\delta Q_j-\big[W-p_0(V_2-V_1)\big]-T_0S_{gen}$</div><div class="why">energy plus $p_0\,\Delta V$ less $T_0$ times entropy</div></li>
 <li><div>$0=\sum_j\dot Q_j-\dot W+\sum\dot m_ih_i-\sum\dot m_eh_e$</div><div class="why">energy balance</div></li>
 <li><div>$0=\sum_j\frac{\dot Q_j}{T_j}+\sum\dot m_is_i-\sum\dot m_es_e+\dot S_{gen}$</div><div class="why">entropy balance</div></li>
 <li><div>$0=\sum_j\Big(1-\frac{T_0}{T_j}\Big)\dot Q_j-\dot W+\sum\dot m_i\psi_i-\sum\dot m_e\psi_e-T_0\dot S_{gen}$</div><div class="why">energy less $T_0$ times entropy; the constants $h_0,\ s_0$ cancel since mass is conserved</div></li>

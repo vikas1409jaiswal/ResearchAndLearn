@@ -20,13 +20,15 @@ export default function L14Psychro() {
         y: Ts.map((T) => humidity(T, phi) * 1000),
         color: phi === 1 ? C.blue : C.grid,
       }))
+    // Hot humid air needs a taller chart
+    const top = Math.max(30, Math.ceil((w * 1000) / 10 + 0.5) * 10)
     const { X, Y } = plotBox(g, { x: 60, y: 24, w: Wd - 100, h: H - 80 }, curves, {
       xlabel: 'dry-bulb temperature [°C]',
       ylabel: 'humidity ratio ω [g/kg dry air]',
       xr: [0, 45],
-      yr: [0, 30],
+      yr: [0, top],
     })
-    text(g, '100 % RH', X(24), Y(27), C.blue, 11)
+    text(g, '100 % RH', X(24), Y(0.9 * top), C.blue, 11)
     ;[0.2, 0.4, 0.6, 0.8].forEach((phi) =>
       text(g, `${phi * 100}%`, X(44) - 24, Y(humidity(44, phi) * 1000) - 4, C.axis, 10),
     )

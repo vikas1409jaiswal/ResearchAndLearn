@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Btn, Choice, Note, Slider } from '@shared/components/Controls'
 import { LabSplit } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { Axes, Box, Label } from '@shared/three/parts/basic'
+import { Box, Label } from '@shared/three/parts/basic'
 import { useClock } from '@shared/three/useClock'
 import { fmt, lin } from '@shared/vals'
 import { AIR, pAt, process, type Gas, type Point } from '../lib/gas.ts'
@@ -159,7 +159,6 @@ export default function L01IdealGas() {
       <Box size={[0.2, 0.2, 0.9]} position={[0, 0, height + 0.6]} color="#c7d2ea" />
       <Label position={[0, 0, -0.3]}>{`gas ${fmt(now.two.T, 0)} K`}</Label>
       <Label position={[0, 0, height + 1.3]}>piston</Label>
-      <Axes len={0.001} labels={false} />
     </LabSplit>
   )
 }
