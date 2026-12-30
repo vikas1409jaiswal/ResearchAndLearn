@@ -1,1 +1,86 @@
-<span class="tag">Dynamics</span><h1 class="title">Projectile motion</h1><p class="lede">Two independent motions: constant velocity sideways, constant acceleration downwards.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Dynamics · Ch. 2 and 3 Projectile motion</span><h1 class="title">Projectile motion</h1><p class="lede">Without air a thrown body draws a parabola, all such parabolas of one speed fit under one larger parabola, and with air only a computer can follow the path.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>derive the path, range and highest point of a projectile;</li>
+<li>find the region that can be reached with a given launch speed;</li>
+<li>set up the motion with drag and wind for numerical solution.</li>
+</ul>
+<p>Nothing earlier in this course is needed.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Gravity pulls only downwards, so sideways the body carries on at the speed it had, while vertically it behaves like a ball thrown straight up. The two motions share nothing but the clock.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$v_0,\ \theta$</td><td>launch speed and elevation above the horizontal</td><td>m/s, rad</td></tr>
+<tr><td>$x,\ y$</td><td>horizontal distance and height above the launch point</td><td>m</td></tr>
+<tr><td>$g$</td><td>acceleration due to gravity, 9.81</td><td>m/s²</td></tr>
+<tr><td>$k$</td><td>drag constant: drag acceleration is $k$ times the air speed squared</td><td>1/m</td></tr>
+<tr><td>$\mathbf w$</td><td>wind velocity</td><td>m/s</td></tr>
+</table>
+<p>Upwards is positive, so the acceleration of gravity is $-g$.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Uniform gravity and flat ground.</b> Over hundreds of kilometres the Earth’s curve and the change of $g$ matter: see {{lesson:18}}.</li>
+<li><b>No air, until drag is added.</b> A real ball at 30 m/s loses a large part of the ideal range.</li>
+<li><b>Particle.</b> Spin makes a ball swerve (the Magnus effect), which is left out.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The parabola, its envelope and drag</h2>
+<details class="deriv"><summary>Derivation · The path</summary>
+<ol class="steps">
+<li><div>$\ddot x=0,\qquad\ddot y=-g$</div><div class="why">Newton’s second law; the mass cancels</div></li>
+<li><div>$x=v_0\cos\theta\,t,\qquad y=v_0\sin\theta\,t-\tfrac12gt^2$</div><div class="why">integrate twice from the launch point</div></li>
+<li><div>$t=\dfrac{x}{v_0\cos\theta}$</div><div class="why">from the first, for $\theta\lt90^\circ$</div></li>
+<li><div>$y=x\tan\theta-\dfrac{gx^2}{2v_0^2}(1+\tan^2\theta)$</div><div class="why">substitute; $1/\cos^2\theta=1+\tan^2\theta$</div></li>
+</ol>
+<p>Check: at small $x$ the path is the straight line $x\tan\theta$, the launch direction.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Level ground</summary>
+<ol class="steps">
+<li><div>$T=\dfrac{2v_0\sin\theta}{g}$</div><div class="why">the second root of $y=0$</div></li>
+<li><div>$R=v_0\cos\theta\,T=\dfrac{v_0^2\sin2\theta}{g}$</div><div class="why">double-angle formula</div></li>
+<li><div>$H=\dfrac{v_0^2\sin^2\theta}{2g}$</div><div class="why">height at $\dot y=0$</div></li>
+</ol>
+<p>Check: $R$ is largest at $45^\circ$, and $\theta$ and $90^\circ-\theta$ give the same range.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (envelope).</b> With speed $v_0$, a point $(x,y)$ with $x\gt0$ can be hit if and only if $y\le\dfrac{v_0^2}{2g}-\dfrac{gx^2}{2v_0^2}$. With air drag the statement fails: points just under this curve are then out of reach.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Which points can be reached</summary>
+<p>Write $q=\tan\theta$ and $c=gx^2/(2v_0^2)$.</p>
+<ol class="steps">
+<li><div>$cq^2-xq+(c+y)=0$</div><div class="why">the path equation as an equation for the angle</div></li>
+<li><div>$\text{real }q\iff x^2-4c(c+y)\ge0$</div><div class="why">discriminant of a quadratic</div></li>
+<li><div>$y\le\dfrac{x^2}{4c}-c=\dfrac{v_0^2}{2g}-\dfrac{gx^2}{2v_0^2}$</div><div class="why">solve for $y$ and insert $c$</div></li>
+</ol>
+<p>Check: at $x\to0$ the limit is $v_0^2/2g$, the height of a vertical throw. Points below the envelope have two angles, points on it one.</p>
+</details>
+
+<div class="key" data-label="Envelope of projectiles">$$y_{max}(x)=\dfrac{v_0^2}{2g}-\dfrac{gx^2}{2v_0^2}$$</div>
+
+<p>With quadratic drag and wind, $\dot{\mathbf v}=\mathbf g-k\,|\mathbf v-\mathbf w|(\mathbf v-\mathbf w)$. The three components are coupled through the speed, and there is no solution in elementary functions for a general launch (stated). The lab steps them with the Runge–Kutta method of {{lesson:engineering-mathematics-2/12}}.</p>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Set $k=0$. Predict what the wind does, then move it.</li>
+<li>Set $w=0$ and $k=0.01$. Find the elevation of longest range: is it above or below $45^\circ$?</li>
+<li>Reverse the wind and watch the drift change sign. Why is the range also a little different from calm air?</li>
+</ol>

@@ -1,1 +1,87 @@
-<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics · Dynamics Ch. 8 Vibration and time response</span><h1 class="title">Single-degree-of-freedom vibration: free decay and forced response</h1><p class="lede">Mass–spring–damper: the model behind suspensions, machine mounts and buildings.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Dynamics · Ch. 8 Vibration and time response</span><h1 class="title">Vibration with one degree of freedom</h1><p class="lede">A mass on a spring with a damper is the simplest thing that can ring, and it models car suspensions, machine mounts and swaying towers.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>derive the free response and read the damping from it;</li>
+<li>derive the steady response to harmonic forcing;</li>
+<li>choose a mount that isolates vibration.</li>
+</ul>
+<p>Read first: {{lesson:17}}. Differential equations are in {{lesson:engineering-mathematics-1/13}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Pull the mass aside and the spring pulls it back, too hard to stop, so it overshoots. The damper takes energy each swing and the swings die. Push it regularly at its own pace and each push adds to the last: the amplitude grows until the damper takes out as much as you put in.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$m,c,k$</td><td>mass, damping coefficient, stiffness</td><td>kg, N·s/m, N/m</td></tr>
+<tr><td>$\omega_n=\sqrt{k/m}$</td><td>undamped natural frequency</td><td>rad/s</td></tr>
+<tr><td>$\zeta=c/(2\sqrt{km})$</td><td>damping ratio</td><td>—</td></tr>
+<tr><td>$r=\omega/\omega_n$</td><td>forcing frequency over natural frequency</td><td>—</td></tr>
+<tr><td>$M$</td><td>magnification: amplitude over static deflection $F_0/k$</td><td>—</td></tr>
+</table>
+<p>$x$ is measured from the rest position, which already includes the sag under gravity.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Linear spring.</b> Rubber and large deflections stiffen, and resonance bends to one side.</li>
+<li><b>Viscous damping.</b> Dry friction makes the amplitude fall by equal steps, not in a fixed ratio.</li>
+<li><b>One degree of freedom.</b> A real structure has many resonances.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Free and forced response</h2>
+<details class="deriv"><summary>Derivation · Free vibration</summary>
+<ol class="steps">
+<li><div>$m\ddot x+c\dot x+kx=0$</div><div class="why">Newton’s law with spring and damper forces</div></li>
+<li><div>$s^2+2\zeta\omega_ns+\omega_n^2=0$</div><div class="why">try $x=e^{st}$ and divide by $m$</div></li>
+<li><div>$s=-\zeta\omega_n\pm\omega_n\sqrt{\zeta^2-1}$</div><div class="why">quadratic formula</div></li>
+<li><div>$\zeta\lt1:\ x=Xe^{-\zeta\omega_nt}\cos(\omega_dt-\psi),\ \ \omega_d=\omega_n\sqrt{1-\zeta^2}$</div><div class="why">complex roots</div></li>
+<li><div>$\delta=\ln\dfrac{x(t)}{x(t+2\pi/\omega_d)}=\dfrac{2\pi\zeta}{\sqrt{1-\zeta^2}}$</div><div class="why">one damped period apart the cosine repeats</div></li>
+</ol>
+<p>Check: $\zeta=0$ gives pure oscillation at $\omega_n$; for $\zeta\ge1$ there is no oscillation, and $\zeta=1$ returns fastest without it.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Steady forced response</summary>
+<ol class="steps">
+<li><div>$m\ddot x+c\dot x+kx=F_0\cos\omega t$</div><div class="why">a harmonic force</div></li>
+<li><div>$x=\operatorname{Re}\big(Ze^{i\omega t}\big):\ (k-m\omega^2+ic\omega)\,Z=F_0$</div><div class="why">a sinusoid at the forcing frequency</div></li>
+<li><div>$Z=\dfrac{F_0/k}{1-r^2+2i\zeta r}$</div><div class="why">divide by $k$</div></li>
+<li><div>$M=\dfrac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$</div><div class="why">modulus</div></li>
+<li><div>$\tan\varphi=\dfrac{2\zeta r}{1-r^2}$</div><div class="why">lag angle of the response</div></li>
+<li><div>$r_{peak}=\sqrt{1-2\zeta^2}$</div><div class="why">minimise the expression under the root, for $\zeta\lt1/\sqrt2$</div></li>
+</ol>
+<p>Check: $r=0$ gives $M=1$, the static deflection; at $r=1$, $M=1/(2\zeta)$ and the lag is $90^\circ$.</p>
+</details>
+
+<div class="key" data-label="Magnification factor">$$M=\dfrac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$$</div>
+
+<div class="theorem">
+<p><b>Theorem (isolation).</b> The force passed to the base, divided by the applied force, is less than 1 exactly when $r\gt\sqrt2$, whatever the damping.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Transmissibility</summary>
+<ol class="steps">
+<li><div>$F_{base}=(k+ic\omega)\,Z$</div><div class="why">spring and damper act on the base</div></li>
+<li><div>$TR=\dfrac{\sqrt{1+(2\zeta r)^2}}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}$</div><div class="why">divide by $F_0$ and take the modulus</div></li>
+<li><div>$TR\lt1\iff(1-r^2)^2\gt1\iff r\gt\sqrt2$</div><div class="why">compare numerator and denominator</div></li>
+</ol>
+<p>Above $\sqrt2$ more damping makes isolation worse, though it helps while passing through resonance.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>With the opening values predict $M$ at $r=1$, then move the marker there.</li>
+<li>Raise $c$ until $\zeta=1$. What changes in the left plot?</li>
+<li>Halve $k$. What happens to $\omega_n$ and to the decay?</li>
+</ol>

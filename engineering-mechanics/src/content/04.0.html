@@ -1,1 +1,87 @@
-<span class="tag">Statics</span><h1 class="title">Beams: reactions, shear and moment</h1><p class="lede">How a load is carried to the supports and what it does inside the beam.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Statics · Ch. 5 Distributed forces: beams</span><h1 class="title">Beams: reactions, shear and moment</h1><p class="lede">Cut a loaded beam anywhere and each side holds the other with a shear force and a bending moment; two short differential equations connect them to the load.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find the support reactions of a determinate beam;</li>
+<li>derive $dV/dx=-w$ and $dM/dx=V$;</li>
+<li>draw shear and moment diagrams and find the largest bending moment.</li>
+</ul>
+<p>Read first: {{lesson:07}} and {{lesson:16}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A plank across a stream sags most in the middle. At every section the material to the left must pass the load to the supports: it does so with a force along the cut, the <em>shear</em>, and a turning effect, the <em>bending moment</em>. Knowing how these vary along the beam tells where it is most likely to break.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$x$</td><td>distance from the left end</td><td>m</td></tr>
+<tr><td>$w(x)$</td><td>distributed load, positive downwards</td><td>N/m</td></tr>
+<tr><td>$V(x)$</td><td>shear force: on the left part, the upward sum of the external forces</td><td>N</td></tr>
+<tr><td>$M(x)$</td><td>bending moment, positive when the beam sags (top in compression)</td><td>N·m</td></tr>
+<tr><td>$R_A,R_B$</td><td>reactions at the left and right supports</td><td>N</td></tr>
+</table>
+<p>The sign convention matters: with these signs, a simply supported beam under downward loads has $M\ge0$.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Small deflections.</b> Lever arms are taken on the straight beam.</li>
+<li><b>Loads in one plane, across the beam.</b> Inclined loads add an axial force; loads off the plane twist it.</li>
+<li><b>Determinate supports.</b> A beam on three supports needs its stiffness to find the reactions.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Load, shear and moment</h2>
+<details class="deriv"><summary>Derivation · The differential relations</summary>
+<p>Cut out a slice between $x$ and $x+dx$ that carries no point load.</p>
+<ol class="steps">
+<li><div>$V-w\,dx-(V+dV)=0$</div><div class="why">vertical forces on the slice</div></li>
+<li><div>$\dfrac{dV}{dx}=-w$</div><div class="why">divide by $dx$</div></li>
+<li><div>$(M+dM)-M-V\,dx+w\,dx\,\dfrac{dx}{2}=0$</div><div class="why">moments about the right-hand face, counter-clockwise positive</div></li>
+<li><div>$\dfrac{dM}{dx}=V$</div><div class="why">divide by $dx$ and let $dx\to0$; the load term is of second order</div></li>
+</ol>
+<p>Check: for $w=0$ the shear is constant and the moment is a straight line.</p>
+</details>
+
+<div class="key" data-label="Beam equations">$$\dfrac{dV}{dx}=-w,\qquad\dfrac{dM}{dx}=V$$</div>
+
+<p>Integrated, they read as areas: $V_2-V_1=-\int w\,dx$ and $M_2-M_1=\int V\,dx$. A point load $P$ makes $V$ drop by $P$ and leaves a corner in $M$; an applied couple makes $M$ jump.</p>
+
+<div class="theorem">
+<p><b>Theorem.</b> Between point couples, where $M$ is largest or smallest inside the beam, $V$ is zero or changes sign at a point load.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Where the largest moment is</summary>
+<ol class="steps">
+<li><div>$M\ \text{is continuous between couples}$</div><div class="why">$M=\int V\,dx$</div></li>
+<li><div>$\text{where }V\text{ is continuous:}\ M'=V=0\text{ at an interior extremum}$</div><div class="why">Fermat’s condition for a smooth function</div></li>
+<li><div>$\text{at a point load:}\ V(x^-)\ge0\ge V(x^+)\text{ at a maximum}$</div><div class="why">$M$ must rise before it and fall after it</div></li>
+</ol>
+<p>Check: at the ends and beside applied couples the value of $M$ must be compared too; a cantilever has its largest moment at the wall.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Central load and uniform load</summary>
+<ol class="steps">
+<li><div>$P\ \text{at midspan:}\ R_A=\dfrac P2,\quad M_{max}=\dfrac P2\cdot\dfrac L2=\dfrac{PL}4$</div><div class="why">shear is $+P/2$ up to the middle</div></li>
+<li><div>$\text{uniform }w:\ V=\dfrac{wL}2-wx$</div><div class="why">reactions share the load $wL$</div></li>
+<li><div>$M=\dfrac{wx(L-x)}2$</div><div class="why">integrate, with $M(0)=0$</div></li>
+<li><div>$M_{max}=\dfrac{wL^2}8\ \text{at}\ x=\dfrac L2$</div><div class="why">where $V=0$</div></li>
+</ol>
+<p>Check: units N/m × m² = N·m.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Predict $M_{max}$ for $P=0$, $w=4$ kN/m, then compare with $wL^2/8=50$ kN·m.</li>
+<li>Move the point load from $a=3$ to $a=7$ m with the other settings unchanged. Why is $M_{max}$ the same?</li>
+<li>Find where the shear diagram crosses zero and confirm that the white dot is there.</li>
+</ol>

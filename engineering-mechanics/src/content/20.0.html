@@ -1,0 +1,87 @@
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Dynamics · Ch. 7 Three-dimensional dynamics of rigid bodies</span><h1 class="title">Rotation in space</h1><p class="lede">In three dimensions angular velocity and angular momentum need not point the same way, and a freely spinning box will not stay spinning about its middle axis.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>derive Euler’s equations;</li>
+<li>prove the intermediate-axis theorem;</li>
+<li>estimate gyroscopic precession.</li>
+</ul>
+<p>Read first: {{lesson:08}} and {{lesson:19}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Toss a phone spinning about its short or long axis: it spins cleanly. Toss it about the third axis and it flips over, again and again. Nothing pushes it. Its angular momentum stays put in space, and the body has to move so that both that and its energy stay the same.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$I_1,I_2,I_3$</td><td>principal moments of inertia at the centre of mass</td><td>kg·m²</td></tr>
+<tr><td>$\omega_1,\omega_2,\omega_3$</td><td>components of angular velocity along the principal body axes</td><td>rad/s</td></tr>
+<tr><td>$\mathbf H$</td><td>angular momentum about the centre of mass, components $I_i\omega_i$</td><td>kg·m²/s</td></tr>
+<tr><td>$\mathbf M$</td><td>moment of external forces about the centre of mass</td><td>N·m</td></tr>
+</table>
+<p>Body axes are fixed in the body and turn with it.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Rigid body.</b> A body that dissipates energy inside drifts to spin about its axis of largest inertia, as some early satellites did.</li>
+<li><b>Axes are principal.</b> Otherwise products of inertia couple the components.</li>
+<li><b>Moments about the centre of mass or a fixed point.</b> About other points extra terms appear.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Euler’s equations and stability of spin</h2>
+<details class="deriv"><summary>Derivation · Euler’s equations</summary>
+<ol class="steps">
+<li><div>$\Big(\dfrac{d\mathbf H}{dt}\Big)_{fixed}=\mathbf M$</div><div class="why">rotational equation of motion</div></li>
+<li><div>$\Big(\dfrac{d\mathbf H}{dt}\Big)_{body}+\boldsymbol\omega\times\mathbf H=\mathbf M$</div><div class="why">transport theorem</div></li>
+<li><div>$I_1\dot\omega_1-(I_2-I_3)\,\omega_2\omega_3=M_1$</div><div class="why">first component, with $H_i=I_i\omega_i$</div></li>
+<li><div>$I_2\dot\omega_2-(I_3-I_1)\,\omega_3\omega_1=M_2$</div><div class="why">cycle the indices</div></li>
+<li><div>$I_3\dot\omega_3-(I_1-I_2)\,\omega_1\omega_2=M_3$</div><div class="why">cycle again</div></li>
+</ol>
+<p>Check: with one component only and $\mathbf M=\mathbf 0$ it stays constant: spin about a principal axis is steady.</p>
+</details>
+
+<div class="key" data-label="Euler’s equations">$$I_1\dot\omega_1=(I_2-I_3)\omega_2\omega_3+M_1\ \ \text{(and cyclically)}$$</div>
+
+<div class="theorem">
+<p><b>Theorem (intermediate axis).</b> For $I_1\lt I_2\lt I_3$ and no moment, steady spin about axis 1 or 3 is stable, and about axis 2 unstable.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The middle axis is unstable</summary>
+<p>Spin $\Omega$ about axis 2 with small $\omega_1,\omega_3$.</p>
+<ol class="steps">
+<li><div>$\dot\omega_1=\dfrac{(I_2-I_3)\,\Omega}{I_1}\,\omega_3,\quad\dot\omega_3=\dfrac{(I_1-I_2)\,\Omega}{I_3}\,\omega_1$</div><div class="why">drop products of small terms; $\Omega$ is constant to this order</div></li>
+<li><div>$\ddot\omega_1=\lambda^2\omega_1,\quad\lambda^2=\dfrac{(I_2-I_3)(I_1-I_2)}{I_1I_3}\,\Omega^2$</div><div class="why">differentiate and substitute</div></li>
+<li><div>$\lambda^2\gt0$</div><div class="why">both brackets are negative</div></li>
+<li><div>$\omega_1\ \text{grows like}\ e^{\lambda t}$</div><div class="why">a disturbance grows until it is no longer small</div></li>
+</ol>
+<p>That the linearised growth means real instability is Lyapunov’s theorem (stated).</p>
+</details>
+
+<details class="deriv"><summary>Derivation · The extreme axes are stable</summary>
+<p>Take axis 1; axis 3 is the same with signs reversed.</p>
+<ol class="steps">
+<li><div>$2E=\sum I_i\omega_i^2,\quad H^2=\sum I_i^2\omega_i^2$</div><div class="why">both constant when $\mathbf M=\mathbf 0$</div></li>
+<li><div>$H^2-2EI_1=I_2(I_2-I_1)\,\omega_2^2+I_3(I_3-I_1)\,\omega_3^2$</div><div class="why">combine to remove $\omega_1$</div></li>
+<li><div>$\text{both coefficients}\gt0$</div><div class="why">$I_1$ is the smallest</div></li>
+<li><div>$\omega_2,\omega_3\ \text{stay small if they start small}$</div><div class="why">a sum of positive squares keeps its initial small value</div></li>
+</ol>
+<p>Check: for axis 2 the two coefficients have opposite signs, so both may grow together.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Predict the behaviour about each of the three axes, then try all three.</li>
+<li>About the middle axis, make $\varepsilon$ ten times smaller. Does the flip disappear or only come later?</li>
+<li>Watch the yellow arrow $\mathbf H$: it never moves. What does move?</li>
+</ol>

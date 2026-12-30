@@ -1,1 +1,91 @@
-<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics · Statics Ch. 2 Force systems</span><h1 class="title">Resultant of a force system, Varignon and couples</h1><p class="lede">Replace a whole system of forces by the simplest equivalent: one force and, if needed, one couple.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Statics · Ch. 2 Force systems</span><h1 class="title">Resultant of a force system</h1><p class="lede">Any set of forces and couples on a rigid body, however many, does exactly what one force and one couple along the same line would do.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find the resultant force and the moment about a point of a system of forces;</li>
+<li>prove Varignon’s theorem and use it to locate the line of a resultant;</li>
+<li>reduce a three-dimensional system to a wrench.</li>
+</ul>
+<p>Nothing earlier in this course is needed. You need the cross product of two vectors.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Push on a door near the hinge and it hardly moves; push at the handle and it swings. A force is not told by its size and direction alone: where its line runs matters too, and the <em>moment</em> records that. Two sets of forces are <b>equivalent</b> on a rigid body when they have the same total force and the same total moment. Reducing a system means finding the simplest member of its family.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\mathbf F_i,\ \mathbf r_i$</td><td>a force and the position of a point on its line, from the origin $O$</td><td>N, m</td></tr>
+<tr><td>$\mathbf R=\sum\mathbf F_i$</td><td>resultant force</td><td>N</td></tr>
+<tr><td>$\mathbf M_O$</td><td>moment about $O$, $\sum\mathbf r_i\times\mathbf F_i$ plus the couples</td><td>N·m</td></tr>
+<tr><td>$\mathbf C$</td><td>a couple: a moment with no resultant force</td><td>N·m</td></tr>
+<tr><td>$p$</td><td>pitch of a wrench: its couple divided by its force</td><td>m</td></tr>
+</table>
+<p>Moments are positive by the right-hand rule about each axis: counter-clockwise when the axis points towards you.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Rigid body.</b> A force may then slide along its line. In a deformable body, pulling an end and pushing the same line at the other end stress it differently.</li>
+<li><b>Equivalence means equal resultant and moment.</b> This settles the motion of a rigid body, not the internal forces.</li>
+<li><b>A wrench needs $\mathbf R\ne\mathbf 0$.</b> With no resultant there is no line: what is left is a couple.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Varignon’s theorem and the wrench</h2>
+<p>Forces that all pass through one point $A$ have the sum of their moments equal to the moment of their sum. A general system needs a force <em>and</em> a couple.</p>
+
+<div class="theorem">
+<p><b>Theorem (Varignon).</b> If forces $\mathbf F_1,\dots,\mathbf F_n$ all act along lines through a point $A$, the sum of their moments about any point equals the moment of their resultant acting at $A$. A couple shows why the lines must meet: its resultant is zero, its moment is not.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Varignon’s theorem</summary>
+<ol class="steps">
+<li><div>$\mathbf M_O=\sum\mathbf r_i\times\mathbf F_i$</div><div class="why">definition of the total moment</div></li>
+<li><div>$\mathbf r_i\times\mathbf F_i=\mathbf r_A\times\mathbf F_i$</div><div class="why">sliding $\mathbf F_i$ to $A$ adds to $\mathbf r_i$ a multiple of $\mathbf F_i$, whose cross product with $\mathbf F_i$ is zero</div></li>
+<li><div>$\mathbf M_O=\mathbf r_A\times\sum\mathbf F_i=\mathbf r_A\times\mathbf R$</div><div class="why">the cross product is linear</div></li>
+</ol>
+<p>Check: in a plane this says that the moment of a force equals the moments of its $x$ and $y$ components added, $xF_y-yF_x$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Moving the reference point</summary>
+<ol class="steps">
+<li><div>$\mathbf M_P=\sum(\mathbf r_i-\mathbf r_P)\times\mathbf F_i+\mathbf C$</div><div class="why">lever arms now start at $P$; a couple is the same everywhere</div></li>
+<li><div>$\mathbf M_P=\mathbf M_O-\mathbf r_P\times\mathbf R$</div><div class="why">split the bracket and take $\mathbf r_P$ out of the sum</div></li>
+</ol>
+<p>Check: if $\mathbf R=\mathbf 0$, then $\mathbf M_P=\mathbf M_O$ for every $P$: a couple has one moment about all points. So two systems with equal $\mathbf R$ and $\mathbf M_O$ have equal moments about every point.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (wrench).</b> A system with $\mathbf R\ne\mathbf 0$ is equivalent to the force $\mathbf R$ on a definite line, together with a couple $p\mathbf R$ parallel to that line, where $p=\mathbf R\cdot\mathbf M_O/R^2$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Reduction to a wrench</summary>
+<p>We look for a point $\mathbf r$ about which the moment is parallel to $\mathbf R$.</p>
+<ol class="steps">
+<li><div>$\mathbf M_O-\mathbf r\times\mathbf R=p\mathbf R$</div><div class="why">the condition wanted, by the result above</div></li>
+<li><div>$\mathbf R\cdot\mathbf M_O=pR^2$</div><div class="why">dot with $\mathbf R$; $\mathbf R\cdot(\mathbf r\times\mathbf R)=0$. This fixes $p$</div></li>
+<li><div>$\mathbf r\times\mathbf R=\mathbf M_O-p\mathbf R=\mathbf M_\perp$</div><div class="why">the part of $\mathbf M_O$ at right angles to $\mathbf R$</div></li>
+<li><div>$\mathbf r_0=\dfrac{\mathbf R\times\mathbf M_O}{R^2}$</div><div class="why">try this point, the one nearest to $O$</div></li>
+<li><div>$\mathbf r_0\times\mathbf R=\dfrac{\mathbf M_OR^2-\mathbf R(\mathbf R\cdot\mathbf M_O)}{R^2}=\mathbf M_\perp$</div><div class="why">the triple-product rule: it does satisfy the condition</div></li>
+<li><div>$\mathbf r=\mathbf r_0+\lambda\mathbf R$</div><div class="why">two solutions differ by a vector parallel to $\mathbf R$, so the solutions form exactly this line</div></li>
+</ol>
+<p>Check: for coplanar forces $\mathbf M_O$ is at right angles to $\mathbf R$, so $p=0$: a single force is enough.</p>
+</details>
+
+<div class="key" data-label="Wrench of a force system">$$p=\dfrac{\mathbf R\cdot\mathbf M_O}{R^2},\qquad \mathbf r=\dfrac{\mathbf R\times\mathbf M_O}{R^2}+\lambda\mathbf R$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Predict the readout when $C$ is raised: which of $\mathbf R$, $\mathbf M_O$ and $p$ change? Each newton-metre adds 0.04 m to the pitch here.</li>
+<li>Set $F_3=0$ and $C=-20$ N·m. The pitch becomes zero and the yellow couple vanishes: one force now replaces everything.</li>
+<li>Set all three forces to zero and $C$ to any value. Explain why no wrench axis can be drawn.</li>
+</ol>

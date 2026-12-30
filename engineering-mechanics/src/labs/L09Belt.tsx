@@ -1,109 +1,103 @@
-import { Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
-import { arrow, C, plotBox, text } from '@shared/draw'
+import { Choice, Note, Sl } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
+import { Seg } from '@shared/three/parts/basic'
+import { colorMap } from '@shared/three/math/color'
+import { type Vec3 } from '@shared/three/math/vec'
 import { fmt, lin, useVals } from '@shared/vals'
+import { beltRatio } from '../lib/statics'
+import { Vector } from './Vector'
+
+const RADIUS = 1.2
+const css = (t: number) =>
+  `rgb(${colorMap(t)
+    .map((c) => Math.round(c * 255))
+    .join(',')})`
 
 export default function L09Belt() {
-  const [v, set] = useVals({ mu: 0.3, turns: 1, T2: 100 })
-  const beta = v.turns * 2 * Math.PI,
-    ratio = Math.exp(v.mu * beta),
-    T1 = v.T2 * ratio
-  const bs = lin(0, 4, 100)
-  const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
-    g.fillStyle = C.bg
-    g.fillRect(0, 0, W, H)
-    const cx = 130,
-      cy = H / 2 - 10,
-      R = 50
-    g.fillStyle = '#2b3a5c'
-    g.beginPath()
-    g.arc(cx, cy, R, 0, 7)
-    g.fill()
-    g.strokeStyle = C.orange
-    g.lineWidth = 3
-    const n = Math.max(1, Math.ceil(v.turns))
-    for (let k = 0; k < n; k++) {
-      g.beginPath()
-      g.arc(cx, cy, R + 3 + k * 3, 0.5 * Math.PI, Math.PI * (0.5 + 2 * Math.min(1, v.turns - k)), false)
-      g.stroke()
-    }
-    arrow(g, cx - R, cy + 80, cx - R, cy + 8, C.red, 4, 11)
-    text(
-      g,
-      `T₁ = ${T1 >= 1e5 ? T1.toExponential(1) : T1.toFixed(0)} N (load side)`,
-      cx - R - 90,
-      cy + 98,
-      C.red,
-      12,
-    )
-    arrow(g, cx, cy + R + 5 + n * 3 + 40, cx, cy + R + 5 + n * 3 + 2, C.green, 3, 9)
-    text(g, `T₂ = ${v.T2} N (hold)`, cx + 14, cy + R + 28 + n * 3, C.green, 12)
-    const { X, Y } = plotBox(
-      g,
-      { x: 330, y: 24, w: W - 370, h: H - 80 },
-      [0.1, 0.2, 0.3, 0.5].map((m, i) => ({
-        x: bs,
-        y: bs.map((t) => Math.min(1e4, Math.exp(m * t * 2 * Math.PI))),
-        color: [C.cyan, C.blue, C.green, C.purple][i],
-        label: `μ=${m}`,
-      })),
-      { xlabel: 'turns of wrap', ylabel: 'T₁/T₂', logy: true, xr: [0, 4], yr: [1, 1e4] },
-    )
-    g.fillStyle = C.orange
-    g.beginPath()
-    g.arc(X(v.turns), Y(Math.min(1e4, ratio)), 6, 0, 7)
-    g.fill()
-  }
+  const [v, set] = useVals({ mu: 0.3, turns: 0.5, T2: 100, belt: 'flat' as 'flat' | 'vee' })
+  const beta = 2 * Math.PI * v.turns
+  const groove = v.belt === 'flat' ? Math.PI : (40 * Math.PI) / 180
+  const ratio = beltRatio(v.mu, beta, groove)
+  const climb = 0.35 // rise of the rope along the drum for each turn
+  const at = (t: number): Vec3 => [
+    RADIUS * Math.cos(t + Math.PI),
+    RADIUS * Math.sin(t + Math.PI),
+    (climb * t) / (2 * Math.PI),
+  ]
+  const n = Math.max(12, Math.round(v.turns * 60))
+  const path = lin(0, beta, n + 1)
+  // Colour and thickness follow the tension, from T2 at the start to T1 at the end
+  const level = (t: number) => (ratio > 1 ? (beltRatio(v.mu, t, groove) - 1) / (ratio - 1) : 0)
+  const tangent = (t: number): Vec3 => [Math.sin(t), -Math.cos(t), climb / (2 * Math.PI * RADIUS)]
+  const start = tangent(0),
+    end = tangent(beta)
   return (
-    <Lab2D
-      title="Belt (capstan) friction"
-      sub="T₁ = T₂ e^{μβ}: friction grows exponentially with the angle of wrap"
-      draw={draw}
-      readout={`\\dfrac{T_1}{T_2}=e^{\\mu\\beta}=e^{${fmt(v.mu, 2)}\\times${fmt(beta, 2)}}=${fmt(ratio, 1)}\\quad T_1=${fmt(T1, 0)}\\ \\text{N}\\quad \\beta=${fmt(v.turns * 360, 0)}^\\circ`}
+    <Lab
+      title="A rope round a drum"
+      sub="the tension grows exponentially with the angle of wrap"
+      cam={{ az: -55, el: 35, dist: 10, target: [0, 0, 0.4] }}
+      readout={`\\beta=${fmt(beta)}\\ \\text{rad}\\quad \\dfrac{T_1}{T_2}=e^{${v.belt === 'flat' ? '\\mu\\beta' : '\\mu\\beta/\\sin(\\gamma/2)'}}=${fmt(ratio)}\\quad T_1=${fmt(ratio * v.T2, 0)}\\ \\text{N}`}
       controls={
         <>
-          <Slider
+          <Choice
+            label="Belt"
+            value={v.belt}
+            options={[
+              ['flat', 'flat belt or rope'],
+              ['vee', 'V-belt, 40° groove'],
+            ]}
+            onChange={(b) => set('belt', b)}
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="mu"
             label="\mu"
-            name="friction coefficient"
-            def="Coefficient of friction between rope and drum."
-            value={v.mu}
-            min={0.05}
-            max={0.8}
+            name="coefficient of friction"
+            def="Between the rope and the drum."
+            min={0}
+            max={0.5}
             step={0.01}
-            unit=""
-            onChange={(q) => set('mu', q)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="turns"
             label="n"
-            name="turns of wrap"
-            def="Number of turns of rope around the drum (angle β = 2πn)."
-            value={v.turns}
+            name="turns round the drum"
+            def="The angle of wrap is 2π times this."
             min={0.25}
-            max={4}
-            step={0.25}
-            unit=""
-            onChange={(q) => set('turns', q)}
+            max={3}
+            step={0.05}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="T2"
             label="T_2"
-            name="holding force"
-            def="Tension applied by the person holding the free end."
-            value={v.T2}
+            name="slack-side tension"
+            def="The small force that holds the rope."
             min={10}
             max={500}
             step={10}
             unit=" N"
-            onChange={(q) => set('T2', q)}
           />
           <Note>
-            A rope wrapped around a rough fixed drum can hold a huge load with a small pull: just before
-            slipping, T₁/T₂ = e^(μβ). The ratio is independent of drum radius. One turn at μ = 0.3 already
-            gives 6.6; three turns give 286. This is why a sailor can hold a boat with a couple of turns round
-            a bollard. For a belt drive the same formula limits the power that can be transmitted before
-            slipping.
+            The rope is about to slip towards the T₁ side. Arrows show the two end tensions; the longer one is
+            drawn no longer than three units.
           </Note>
         </>
       }
-    />
+    >
+      <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, 0, 0.5]}>
+        <cylinderGeometry args={[RADIUS - 0.08, RADIUS - 0.08, 1.8, 48]} />
+        <meshLambertMaterial color="#56648a" transparent opacity={0.6} />
+      </mesh>
+      {path.slice(1).map((t, i) => (
+        <Seg key={i} a={at(path[i])} b={at(t)} r={0.04 + 0.05 * level(t)} color={css(level(t))} />
+      ))}
+      <Vector at={at(0)} v={[-start[0], -start[1], -start[2]]} color="#3ddc84" per={1} label="T2" />
+      <Vector at={at(beta)} v={end} color="#ff5560" per={Math.min(3, ratio)} label="T1" />
+    </Lab>
   )
 }

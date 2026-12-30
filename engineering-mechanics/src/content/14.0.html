@@ -1,1 +1,94 @@
-<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics · Dynamics Ch. 6 Plane kinetics of rigid bodies</span><h1 class="title">Rolling versus sliding on an incline</h1><p class="lede">Why a hoop loses to a block on a slope, and what friction has to supply.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Dynamics · Ch. 6 Plane kinetics of rigid bodies</span><h1 class="title">Rolling and sliding</h1><p class="lede">On a slope a body must share its energy between moving and turning, so shape alone decides the race, provided friction can keep up.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>write the equations of plane motion of a rigid body;</li>
+<li>derive the acceleration of a rolling body and the friction it needs;</li>
+<li>handle rolling with slipping.</li>
+</ul>
+<p>Read first: {{lesson:02}}, {{lesson:08}} and {{lesson:13}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A block that slides without friction turns all its fall into speed. A wheel must also spin, and spin costs energy. The further out its mass, the more it costs: a hoop loses to a disc, and a disc to a ball. Friction is what makes the spin happen, without taking any energy when there is no slip.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$G$</td><td>centre of mass</td><td>—</td></tr>
+<tr><td>$I_G=mk^2$</td><td>moment of inertia about the axis through $G$; $k$ is the radius of gyration</td><td>kg·m²</td></tr>
+<tr><td>$R$</td><td>rolling radius</td><td>m</td></tr>
+<tr><td>$a,\ \alpha$</td><td>acceleration of $G$ and angular acceleration</td><td>m/s², rad/s²</td></tr>
+<tr><td>$f,\ N$</td><td>friction and normal force at the contact</td><td>N</td></tr>
+</table>
+<p>Down the slope is positive for $a$; the spin sense that rolls down is positive for $\alpha$.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Rigid body and surface.</b> Soft tyres and sand give rolling resistance, which slows the body.</li>
+<li><b>Centre of mass at the geometric centre.</b> An off-centre wheel hops and its acceleration varies.</li>
+<li><b>Plane motion, released from rest.</b> A spinning or tilted body steers itself.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Equations of plane motion</h2>
+<details class="deriv"><summary>Derivation · Force and moment equations</summary>
+<ol class="steps">
+<li><div>$\sum\mathbf F=m\,\mathbf a_G$</div><div class="why">sum Newton’s law over the particles; internal forces cancel</div></li>
+<li><div>$\mathbf H_G=\sum\mathbf r_i'\times m_i\dot{\mathbf r}_i'$</div><div class="why">angular momentum about $G$, $\mathbf r'$ measured from $G$</div></li>
+<li><div>$\dot{\mathbf H}_G=\sum\mathbf M_G$</div><div class="why">differentiate; the terms with $\mathbf a_G$ vanish because $\sum m_i\mathbf r_i'=\mathbf 0$</div></li>
+<li><div>$I_G\,\alpha=\sum M_G$</div><div class="why">for a rigid body in plane motion with a symmetry plane, $H_G=I_G\omega$</div></li>
+</ol>
+<p>Check: with no moment about $G$ the spin stays constant, whatever $G$ does.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Rolling down a slope</summary>
+<ol class="steps">
+<li><div>$a=R\alpha$</div><div class="why">no slip: the contact point is the instantaneous centre</div></li>
+<li><div>$mg\sin\theta-f=ma$</div><div class="why">along the slope</div></li>
+<li><div>$fR=mk^2\alpha$</div><div class="why">moments about $G$; only friction has one</div></li>
+<li><div>$f=ma\,k^2/R^2$</div><div class="why">eliminate $\alpha$</div></li>
+<li><div>$a=\dfrac{g\sin\theta}{1+k^2/R^2}$</div><div class="why">substitute</div></li>
+<li><div>$\mu\ge\dfrac{k^2}{R^2+k^2}\tan\theta$</div><div class="why">require $f\le\mu N$ with $N=mg\cos\theta$</div></li>
+</ol>
+<p>Check by energy: $mgs\sin\theta=\tfrac12mv^2(1+k^2/R^2)$ gives the same $a$.</p>
+</details>
+
+<div class="key" data-label="Rolling down an incline">$$a=\dfrac{g\sin\theta}{1+k^2/R^2}$$</div>
+
+<details class="deriv"><summary>Derivation · The race of rolling shapes</summary>
+<p>Sphere, solid cylinder and hoop, each of mass $m$ and radius $R$.</p>
+<ol class="steps">
+<li><div>$I_{hoop}=mR^2$</div><div class="why">all the mass is at distance $R$</div></li>
+<li><div>$I_{cyl}=\int_0^Rr^2\,\dfrac{2mr}{R^2}\,dr=\tfrac12mR^2$</div><div class="why">thin rings</div></li>
+<li><div>$I_{sph}=\int_{-R}^{R}\tfrac12\rho\pi(R^2-z^2)^2dz=\tfrac25mR^2$</div><div class="why">stack of thin discs of radius squared $R^2-z^2$, with $m=\tfrac43\pi\rho R^3$</div></li>
+<li><div>$\dfrac{a}{g\sin\theta}=\tfrac57,\ \tfrac23,\ \tfrac12$</div><div class="why">sphere, cylinder, hoop: put $k^2/R^2=\tfrac25,\tfrac12,1$ in the result above</div></li>
+<li><div>$t=\sqrt{2s/a}$</div><div class="why">equal distance $s$ from rest: the order of arrival is sphere, cylinder, hoop</div></li>
+</ol>
+<p>Neither $m$ nor $R$ is left, so every solid sphere beats every solid cylinder, and every cylinder every hoop.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · When it slips</summary>
+<ol class="steps">
+<li><div>$f=\mu_kN=\mu_kmg\cos\theta$</div><div class="why">friction is at its sliding value</div></li>
+<li><div>$a=g(\sin\theta-\mu_k\cos\theta)$</div><div class="why">along the slope</div></li>
+<li><div>$R\alpha=\mu_kg\cos\theta\,\dfrac{R^2}{k^2}$</div><div class="why">moments about $G$; now $a\ne R\alpha$</div></li>
+</ol>
+<p>Check: $\mu_k=0$: it slides without turning at all.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Predict the order of arrival, then run it.</li>
+<li>Raise $\theta$ to $55^\circ$ with $\mu=0.4$. Which body slips first and what happens to its place?</li>
+<li>Set $\mu=0$. Why do all four now arrive together?</li>
+</ol>

@@ -1,1 +1,77 @@
-<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics · Statics Ch. 6 Friction — belts and flexible members</span><h1 class="title">Belt (capstan) friction: $T_1/T_2=e^{\mu\beta}$</h1><p class="lede">Why a few turns round a bollard let one person hold a ship.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Statics · Ch. 6 Friction: flexible belts</span><h1 class="title">Belt and rope friction</h1><p class="lede">Friction on a curved surface compounds like interest, so a few turns of rope round a post let one hand hold a ship.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>derive $T_1/T_2=e^{\mu\beta}$;</li>
+<li>extend it to a V-belt;</li>
+<li>find the power a belt drive can carry.</li>
+</ul>
+<p>Read first: {{lesson:02}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Each short arc of rope is pressed against the drum by the tension in it, and that pressure allows a little friction, which raises the tension in the next arc. More tension means more pressure and still more friction: growth in proportion to the amount present, which is exponential growth.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$T_1,\ T_2$</td><td>tensions on the tight and slack sides; impending slip is towards $T_1$</td><td>N</td></tr>
+<tr><td>$\beta$</td><td>angle of wrap</td><td>rad</td></tr>
+<tr><td>$\mu$</td><td>coefficient of static friction between belt and drum</td><td>—</td></tr>
+<tr><td>$\gamma$</td><td>included angle of the groove of a V-belt</td><td>rad</td></tr>
+<tr><td>$v$</td><td>belt speed</td><td>m/s</td></tr>
+</table>
+<p>The angle of wrap must be in radians: one turn is $2\pi$.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Perfectly flexible belt.</b> A stiff one does not follow the drum, so the true arc is shorter.</li>
+<li><b>Light belt.</b> At high speed the belt’s inertia lifts it off and less friction is available.</li>
+<li><b>Slip impending everywhere along the arc.</b> Below the limit the ratio is smaller and the formula is only an upper bound.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The capstan equation</h2>
+<details class="deriv"><summary>Derivation · One element of belt</summary>
+<p>An arc $d\theta$ with tensions $T$ and $T+dT$, normal force $dN$ and friction $\mu\,dN$.</p>
+<ol class="steps">
+<li><div>$dN=(2T+dT)\sin\dfrac{d\theta}2$</div><div class="why">radial balance</div></li>
+<li><div>$dN=T\,d\theta$</div><div class="why">keep first-order terms</div></li>
+<li><div>$dT\cos\dfrac{d\theta}2=\mu\,dN$</div><div class="why">tangential balance at impending slip</div></li>
+<li><div>$dT=\mu T\,d\theta$</div><div class="why">first order</div></li>
+<li><div>$\displaystyle\int_{T_2}^{T_1}\dfrac{dT}{T}=\int_0^\beta\mu\,d\theta$</div><div class="why">separate and integrate along the arc</div></li>
+<li><div>$\dfrac{T_1}{T_2}=e^{\mu\beta}$</div><div class="why">solve the logarithm</div></li>
+</ol>
+<p>Check: $\beta=0$ or $\mu=0$ gives $T_1=T_2$, a frictionless pulley. The drum radius has dropped out.</p>
+</details>
+
+<div class="key" data-label="Capstan equation">$$T_1=T_2\,e^{\mu\beta}$$</div>
+
+<details class="deriv"><summary>Derivation · V-belt</summary>
+<p>The belt wedges in the groove and touches both flanks, each giving a normal force $dN'$.</p>
+<ol class="steps">
+<li><div>$2\,dN'\sin\dfrac\gamma2=T\,d\theta$</div><div class="why">radial balance: only part of each normal force points outwards</div></li>
+<li><div>$dT=2\mu\,dN'$</div><div class="why">friction on two faces</div></li>
+<li><div>$dT=\dfrac{\mu}{\sin(\gamma/2)}\,T\,d\theta$</div><div class="why">eliminate $dN'$</div></li>
+<li><div>$\dfrac{T_1}{T_2}=e^{\mu\beta/\sin(\gamma/2)}$</div><div class="why">integrate as before</div></li>
+</ol>
+<p>Check: $\gamma=180^\circ$ is a flat pulley. A $40^\circ$ groove multiplies the effective $\mu$ by 2.9.</p>
+</details>
+
+<p>For a drive, the net pull is $T_1-T_2$ and the power is $(T_1-T_2)v$.</p>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Predict the ratio for one full turn at $\mu=0.3$, then set it: about 6.6.</li>
+<li>Set three turns. Compare the ratio with the cube of the one-turn ratio and explain.</li>
+<li>Switch to the V-belt and find how many turns of flat belt it takes to match half a turn of V-belt.</li>
+</ol>

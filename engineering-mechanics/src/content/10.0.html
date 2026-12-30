@@ -1,1 +1,90 @@
-<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics · Statics Ch. 7 Virtual work</span><h1 class="title">Virtual work and the scissor lift</h1><p class="lede">Skip the free-body diagrams of every link: move the mechanism a little and balance the work.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Statics · Ch. 7 Virtual work</span><h1 class="title">Virtual work and stability</h1><p class="lede">Imagine a tiny movement that the supports allow: in equilibrium the loads do no work in it, and the sign of the next term says whether the balance will last.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>use virtual work to find forces in mechanisms without their internal reactions;</li>
+<li>find equilibrium positions from a potential energy;</li>
+<li>test stability with the second derivative.</li>
+</ul>
+<p>Read first: {{lesson:16}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A see-saw balances when tipping it a little raises one rider by exactly the work the other gives up. Looking at work instead of force, every pin and guide that does no work drops out. For springs and weights the work is the loss of an energy, so equilibrium is a flat point of the energy curve: a valley holds, a hilltop does not.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\delta\mathbf r$</td><td>virtual displacement: a small imagined movement allowed by the constraints</td><td>m</td></tr>
+<tr><td>$\delta U$</td><td>virtual work of the forces in it</td><td>J</td></tr>
+<tr><td>$\theta$</td><td>coordinate of a system with one degree of freedom</td><td>rad</td></tr>
+<tr><td>$V(\theta)$</td><td>potential energy of weights and springs</td><td>J</td></tr>
+</table>
+<p>For a couple $M$ turning through $\delta\theta$ the work is $M\,\delta\theta$.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Ideal constraints.</b> Smooth pins and guides do no net virtual work. Friction must otherwise be counted as an active force.</li>
+<li><b>Fixed constraints.</b> The supports do not move by themselves.</li>
+<li><b>Conservative forces, for the energy form.</b> Friction and follower forces have no potential.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The principle and the energy test</h2>
+<div class="theorem">
+<p><b>Principle of virtual work.</b> A system at rest with ideal, fixed constraints is in equilibrium if and only if the active forces do zero work in every virtual displacement. With rough guides this fails: a block can rest on a slope although its weight would do work in a virtual slide.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Zero work is necessary</summary>
+<ol class="steps">
+<li><div>$\mathbf F_i+\mathbf N_i=\mathbf 0$</div><div class="why">each particle: active force plus constraint force</div></li>
+<li><div>$\sum\mathbf F_i\cdot\delta\mathbf r_i+\sum\mathbf N_i\cdot\delta\mathbf r_i=0$</div><div class="why">dot with its virtual displacement and add</div></li>
+<li><div>$\sum\mathbf N_i\cdot\delta\mathbf r_i=0$</div><div class="why">ideal constraints</div></li>
+<li><div>$\delta U=\sum\mathbf F_i\cdot\delta\mathbf r_i=0$</div><div class="why">what remains</div></li>
+</ol>
+<p>The converse, that zero virtual work keeps a system at rest, follows from the equations of motion of {{lesson:21}} (stated here).</p>
+</details>
+
+<div class="key" data-label="Equilibrium from energy">$$\dfrac{dV}{d\theta}=0,\qquad\text{stable if}\ \dfrac{d^2V}{d\theta^2}\gt0$$</div>
+
+<details class="deriv"><summary>Derivation · A minimum of V is stable</summary>
+<p>Let $\theta_0$ be a strict minimum, and $T\ge0$ the kinetic energy.</p>
+<ol class="steps">
+<li><div>$\delta U=-dV$</div><div class="why">conservative forces</div></li>
+<li><div>$T+V(\theta)=E$</div><div class="why">energy is conserved</div></li>
+<li><div>$V(\theta_0\pm\varepsilon)\ge V(\theta_0)+c,\quad c\gt0$</div><div class="why">strict minimum</div></li>
+<li><div>$\text{start near }\theta_0\text{ with }E\lt V(\theta_0)+c$</div><div class="why">a small disturbance</div></li>
+<li><div>$V(\theta(t))\le E\lt V(\theta_0)+c$</div><div class="why">since $T\ge0$</div></li>
+<li><div>$|\theta-\theta_0|\lt\varepsilon\ \text{for all time}$</div><div class="why">$\theta$ cannot pass the points where $V$ is higher than it can reach</div></li>
+</ol>
+<p>At a maximum with $V''\lt0$ the force pushes away from $\theta_0$ and a small disturbance grows: unstable (stated). If $V''=0$, higher derivatives decide.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · The scissor lift of the lab</summary>
+<p>Links of length $2L$, so $h=2L\sin\theta$ and foot separation $s=2L\cos\theta$. A spring of free length $L$ joins the feet.</p>
+<ol class="steps">
+<li><div>$V=2WL\sin\theta+\tfrac k2(2L\cos\theta-L)^2$</div><div class="why">weight plus stretched spring, while $s\gt L$</div></li>
+<li><div>$\dfrac{dV}{d\theta}=2L\cos\theta\,\big[W-k(2L\sin\theta-L\tan\theta)\big]$</div><div class="why">differentiate and factor</div></li>
+<li><div>$W=k(2L\sin\theta-L\tan\theta)$</div><div class="why">equilibrium</div></li>
+<li><div>$\cos^3\theta\lt\tfrac12$</div><div class="why">stable where $2L\sin\theta-L\tan\theta$ falls as $\theta$ grows, for then $V''\gt0$ at the equilibrium</div></li>
+</ol>
+<p>So a stable position needs $\theta\gt37.5^\circ$, and none exists if $W\gt0.450\,kL$.</p>
+</details>
+
+<p>Without the spring, a push $P$ on the sliding foot balances when $W\,\delta h+P\,\delta s=0$, that is $P=W\cot\theta$. With the spring the push needed is $P=W\cot\theta-T$.</p>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>With the opening values, find the two angles where $P=0$ (near $21^\circ$ and $50^\circ$). Which is a valley of the curve?</li>
+<li>Raise $W$ towards 1350 N and watch the two merge and vanish.</li>
+<li>Set $k=0$. What is left of $P$, and is there any equilibrium?</li>
+</ol>

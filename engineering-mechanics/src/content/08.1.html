@@ -1,19 +1,60 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A torus by Pappus</h3>
+<p>A circle of radius $a=3$ cm with centre $R_0=10$ cm from the axis.</p><p>Volume $=2\pi(10)(\pi\cdot3^2)=1777$ cm³. Area $=2\pi(10)(2\pi\cdot3)=1184$ cm².</p>
+</div>
 
-<h2>1. Centroid of a composite area</h2>
-$$ \bar x=\frac{\sum A_i\bar x_i}{\sum A_i},\qquad \bar y=\frac{\sum A_i\bar y_i}{\sum A_i}. $$
-<p>A hole is a piece with <em>negative</em> area. The centroid of the whole is pulled away from the hole. A symmetry axis always contains the centroid.</p>
-<h2>2. Area moment of inertia</h2>
-$$ I_x=\int y^2\,dA,\qquad I_y=\int x^2\,dA. $$
-<p>Standard results: rectangle $\bar I_x=bh^3/12$; circle $\bar I=\pi d^4/64$. About a parallel axis a distance $d$ away,</p>
-$$ I=\bar I+Ad^2 \qquad(\text{parallel-axis theorem}). $$
-<p>For a composite shape, add each piece’s $\bar I+Ad^2$ about the common axis and <em>subtract</em> the hole’s.</p>
-<h3>Try this</h3>
-<ol><li>Set the hole diameter $d=0$: the centroid is the rectangle’s own centre.</li>
-<li>Grow the hole: the centroid moves away from the hole’s side; with the hole on the centreline of the plate, the coordinate along that axis does not change.</li>
-<li>Move the hole away from the centroid: $\bar I$ about the shape’s centroid drops by the hole’s $\bar I+Ad^2$ term, which grows with distance squared.</li></ol>
-<details><summary>Check yourself · why is $\bar I_x$ for a rectangle $bh^3/12$?</summary>$\int_{-h/2}^{h/2}y^2\,b\,dy=b\,\tfrac23(h/2)^3=bh^3/12$.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · A plate with a hole</h3>
+<p>A 120 mm by 80 mm plate with a 40 mm hole centred at $(85,40)$ mm. Find $\bar x$ and the second moment of area about the vertical centroidal axis.</p>
+<p>$A=9600-1257=8343$ mm². $\bar x=(9600\times60-1257\times85)/8343=56.23$ mm.</p>
+<p>Plate: $80(120^3)/12+9600(3.766)^2=11.656\times10^6$ mm⁴. Hole: $\pi(40^4)/64+1257(28.77)^2=1.166\times10^6$ mm⁴.</p>
+<p>$I_y=11.656\times10^6-1.166\times10^6=10.49\times10^6$ mm⁴.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Centroid by moments</summary><p>The weight of an area $A$ is $\propto A$ and acts at the centroid. The moment of the whole equals the sum of the pieces’ moments: $A\bar x=\sum A_i\bar x_i$. A hole removes its moment, hence a negative $A_i$.</p></details>
-<details class="deriv"><summary>Derivation · Parallel-axis theorem</summary><p>With $y=\bar y+d$: $I=\int(\bar y+d)^2dA=\int\bar y^2dA+2d\int\bar y\,dA+d^2A$. The middle integral is zero about a centroidal axis, leaving $I=\bar I+Ad^2$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>All mass at distance $d$ from a far axis: $I\approx md^2$, the parallel-axis term alone.</li>
+<li>A body with three equal principal values, such as a cube about its centre, has every axis principal.</li>
+<li>In use: wheels and rotors are balanced so that the spin axis passes through the centroid and is principal; otherwise the bearings are shaken.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using the parallel-axis theorem between two axes neither of which is centroidal.</b> Go through the centroidal axis: subtract one $md^2$, then add the other.</li>
+<li><b>Adding the term for a hole.</b> Its whole moment, own and shift, is subtracted.</li>
+<li><b>Averaging centroids without weighting.</b> Each piece counts by its area or mass.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Use Pappus to find the centroid of a semicircular wire of radius $a$.
+<details class="answer"><summary>Answer</summary>$2a/\pi$ from the diameter</details>
+<details class="solution"><summary>Solution</summary>It sweeps a sphere: $4\pi a^2=2\pi\bar y(\pi a)$.</details></li>
+<li class="problem">An L-shaped area: a 10 by 60 mm upright at the left and a 40 by 10 mm foot to its right. Find the centroid from the outer corner.
+<details class="answer"><summary>Answer</summary>$(15,20)$ mm</details>
+<details class="solution"><summary>Solution</summary>Upright: 600 mm² at $(5,30)$; foot: 400 mm² at $(30,5)$.</details></li>
+<li class="problem">Find the second moment of area of a $b\times h$ rectangle about its base.
+<details class="answer"><summary>Answer</summary>$bh^3/3$</details>
+<details class="solution"><summary>Solution</summary>$bh^3/12+bh(h/2)^2$.</details></li>
+<li class="problem">Find the principal values of the matrix with rows $(5,0,0)$, $(0,3,1)$, $(0,1,3)$.
+<details class="answer"><summary>Answer</summary>5, 4, 2</details>
+<details class="solution"><summary>Solution</summary>$x$ is principal; the other block has eigenvalues $3\pm1$.</details></li>
+<li class="problem">A thin ring and a disc have equal mass and radius. Compare their moments about the central axis.
+<details class="answer"><summary>Answer</summary>The ring’s is twice the disc’s</details>
+<details class="solution"><summary>Solution</summary>$mr^2$ against $mr^2/2$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>The surface $\mathbf x^{\mathsf T}\mathsf I\,\mathbf x=1$ is the <b>inertia ellipsoid</b>: the distance from the centre to it along $\mathbf n$ is $1/\sqrt{I_n}$. Poinsot’s construction rolls this ellipsoid on a fixed plane to picture the free spin of any body.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Statics, Ch. 5 and Appendix A.</p>
+</section>

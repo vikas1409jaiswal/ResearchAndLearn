@@ -1,8 +1,59 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A kick on level ground</h3>
+<p>$v_0=20$ m/s at $30^\circ$: $T=2(20)(0.5)/9.81=2.04$ s, $H=(10)^2/19.62=5.10$ m, $R=400\sin60^\circ/9.81=35.3$ m.</p>
+</div>
 
-<h2>Key ideas</h2><ul>
-<li>$x=v_0\cos\theta\,t$ and $y=h_0+v_0\sin\theta\,t-\tfrac12gt^2$.</li>
-<li>From level ground: $T=\dfrac{2v_0\sin\theta}{g}$, $H=\dfrac{v_0^2\sin^2\theta}{2g}$, $R=\dfrac{v_0^2\sin2\theta}{g}$.</li>
-<li>Complementary angles give the same range; $45^\circ$ gives the maximum.</li>
-<li>The path is a parabola: $y=x\tan\theta-\dfrac{gx^2}{2v_0^2\cos^2\theta}$.</li></ul>
-<h2>Derivations</h2><details class="deriv"><summary>Derivation · Range formula</summary><p>Landing when $y=0$ from ground: $t(v_0\sin\theta-\tfrac12gt)=0\Rightarrow T=2v_0\sin\theta/g$. Then $R=v_0\cos\theta\cdot T=\dfrac{2v_0^2\sin\theta\cos\theta}{g}=\dfrac{v_0^2\sin2\theta}{g}$.</p></details>
-<h2>Try this</h2><ul><li>Same $v_0$ and $\theta$ on the Moon: how much farther does it go? (ratio of $g$)</li><li>With $h_0=50$ m, find the best angle by eye — below $45^\circ$.</li></ul>
+<div class="example">
+<h3>2 · Longest throw from a cliff</h3>
+<p>$v_0=20$ m/s from 20 m above the sea. Find the best angle and the distance.</p>
+<p>The farthest point lies on the envelope at $y=-20$ m: $-20=20.39-x^2/81.55$, so $x=57.4$ m.</p>
+<p>On the envelope the double root is $q=x/(2c)=v_0^2/(gx)=0.711$, so $\theta=35.4^\circ$.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>$g\to0$: the path becomes a straight line.</li>
+<li>With drag a falling body approaches the terminal speed $\sqrt{g/k}$.</li>
+<li>In use: ballistics tables, sports analysis and the guidance of a robot throwing parts into bins.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using $R=v_0^2\sin2\theta/g$ from a height.</b> It holds only when landing at the launch level.</li>
+<li><b>Setting the velocity to zero at the top.</b> Only the vertical part is zero; the horizontal part remains.</li>
+<li><b>Adding the wind to the velocity as a constant drift.</b> Wind acts through drag; its effect builds up with time.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find the range for $v_0=30$ m/s at $45^\circ$ on level ground.
+<details class="answer"><summary>Answer</summary>91.7 m</details>
+<details class="solution"><summary>Solution</summary>$900/9.81$.</details></li>
+<li class="problem">At what two angles does a 20 m/s throw land 35.3 m away?
+<details class="answer"><summary>Answer</summary>$30^\circ$ and $60^\circ$</details>
+<details class="solution"><summary>Solution</summary>$\sin2\theta=0.866$.</details></li>
+<li class="problem">With $v_0=20$ m/s, how high can a wall 20 m away be cleared?
+<details class="answer"><summary>Answer</summary>15.5 m</details>
+<details class="solution"><summary>Solution</summary>$400/19.62-9.81(400)/800$.</details></li>
+<li class="problem">Find the terminal speed for $k=0.01$ per metre.
+<details class="answer"><summary>Answer</summary>31.3 m/s</details>
+<details class="solution"><summary>Solution</summary>Drag equals weight: $kv^2=g$.</details></li>
+<li class="problem">Show that on level ground $H=(R/4)\tan\theta$.
+<details class="answer"><summary>Answer</summary>True for every angle below $90^\circ$</details>
+<details class="solution"><summary>Solution</summary>Divide $H$ by $R$: $\sin^2\theta/(2\sin2\theta)=\tan\theta/4$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>For linear drag, $\dot{\mathbf v}=\mathbf g-c\mathbf v$, the equations separate and give exponentials. That law fits tiny droplets in air; a thrown ball is in the quadratic range, where its drag coefficient itself changes with speed.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Dynamics, Ch. 2 and 3.</p>
+</section>

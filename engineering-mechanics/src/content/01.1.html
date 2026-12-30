@@ -1,8 +1,58 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A lamp on two cables</h3>
+<p>A 100 N lamp hangs from two cables at $30^\circ$ and $60^\circ$ to the horizontal, on opposite sides.</p>
+<p>The angle between the cables is $90^\circ$. Opposite the first cable, the other cable and the weight make $90^\circ+60^\circ=150^\circ$; opposite the second, $90^\circ+30^\circ=120^\circ$.</p>
+<p>$\dfrac{T_{30}}{\sin150^\circ}=\dfrac{T_{60}}{\sin120^\circ}=\dfrac{100}{\sin90^\circ}$, so $T_{30}=50$ N and $T_{60}=86.6$ N.</p>
+</div>
 
-<h2>Key ideas</h2><ul>
-<li>A particle is in equilibrium if $\sum F_x=0$ and $\sum F_y=0$.</li>
-<li>Free-body diagram first: draw the particle alone with <i>every</i> force acting on it.</li>
-<li>Lami: for three concurrent forces, $\dfrac{F_1}{\sin\theta_1}=\dfrac{F_2}{\sin\theta_2}=\dfrac{F_3}{\sin\theta_3}$ where $\theta_i$ is the angle opposite $F_i$ in the force triangle.</li>
-<li>Cables carry tension only; a symmetric pair at angle $\alpha$ each carries $T=\dfrac{W}{2\sin\alpha}$.</li></ul>
-<h2>Derivations</h2><details class="deriv"><summary>Derivation · Cable tensions</summary><p>Horizontal: $T_1\cos\alpha=T_2\cos\beta$. Vertical: $T_1\sin\alpha+T_2\sin\beta=W$. Substituting $T_2=T_1\cos\alpha/\cos\beta$ gives $T_1(\sin\alpha\cos\beta+\cos\alpha\sin\beta)/\cos\beta=W$, i.e. $T_1=\dfrac{W\cos\beta}{\sin(\alpha+\beta)}$ and $T_2=\dfrac{W\cos\alpha}{\sin(\alpha+\beta)}$.</p></details>
-<h2>Try this</h2><ul><li>Set $\alpha=\beta$ and shrink it to $10^\circ$. How many times the weight is each tension?</li><li>Make one cable vertical-ish ($80^\circ$) and the other shallow. Which cable is overloaded?</li></ul>
+<div class="example">
+<h3>2 · Three cables in space</h3>
+<p>A 700 N load at $O$ is held by cables to $A(2,2,1)$, $B(-2,1,2)$ and $C(0,-3,4)$ m.</p>
+<p>The lengths are 3, 3 and 5 m. Write $t_i=T_i/L_i$. Then $x$: $2t_1-2t_2=0$. $y$: $2t_1+t_2-3t_3=0$. $z$: $t_1+2t_2+4t_3=700$.</p>
+<p>The first two give $t_1=t_2=t_3=t$, and the third $7t=700$, so $t=100$ N/m. Hence $T_A=300$ N, $T_B=300$ N, $T_C=500$ N.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Two equal cables at angle $\alpha$ to the horizontal carry $W/(2\sin\alpha)$ each, which grows without limit as $\alpha\to0$: no taut rope can be perfectly level under a load.</li>
+<li>A cable cannot push. A negative tension means that the cable goes slack and the problem must be solved again without it.</li>
+<li>In use: cable-driven camera rigs over stadiums solve these equations continuously to move the camera.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Putting forces exerted by the particle on the diagram.</b> Only forces <em>on</em> the body belong there.</li>
+<li><b>Using Lami’s theorem for four forces.</b> It rests on a triangle. With more forces use components.</li>
+<li><b>Using the angle inside the force triangle for $\alpha_i$ without care.</b> $\alpha_i$ is between the other two forces drawn from one point; its sine equals that of the inside angle, its cosine does not.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Two cables, each at $10^\circ$ to the horizontal, hold a weight $W$. Find each tension.
+<details class="answer"><summary>Answer</summary>$2.88\,W$</details>
+<details class="solution"><summary>Solution</summary>$T=W/(2\sin10^\circ)$.</details></li>
+<li class="problem">A smooth 200 N sphere rests in a V-shaped groove whose faces are at $45^\circ$ to the horizontal. Find each normal force.
+<details class="answer"><summary>Answer</summary>141.4 N</details>
+<details class="solution"><summary>Solution</summary>The vertical parts add to the weight: $2N\cos45^\circ=200$.</details></li>
+<li class="problem">A uniform ladder leans at $60^\circ$ on a smooth wall, its foot on rough ground. At what angle to the horizontal is the ground force?
+<details class="answer"><summary>Answer</summary>$73.9^\circ$</details>
+<details class="solution"><summary>Solution</summary>The wall force and the weight meet above the middle of the ladder, at height $L\sin60^\circ$ and horizontal distance $(L/2)\cos60^\circ$ from the foot. So $\tan\phi=2\tan60^\circ$.</details></li>
+<li class="problem">In the lab, with $W=300$ N and the knot at $(0,0,2)$ m, find each tension. The anchors are 3 m up on a circle of radius 2 m.
+<details class="answer"><summary>Answer</summary>223.6 N</details>
+<details class="solution"><summary>Solution</summary>Each cable has vertical part $1/\sqrt5$, and $3T/\sqrt5=300$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>With more than three cables the three equations have many solutions. Which one occurs depends on how much each cable stretches: the problem is <b>statically indeterminate</b>, and cable robots use the freedom to keep every cable taut.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Statics, Ch. 3.</p>
+</section>

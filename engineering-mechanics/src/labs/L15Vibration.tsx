@@ -2,26 +2,16 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
 import { fmt, lin, useVals } from '@shared/vals'
+import { freeResponse, magnification } from '../lib/rigid'
 
 export default function L15Vibration() {
   const [v, set] = useVals({ m: 2, k: 800, c: 12, r: 0.8 })
   const wn = Math.sqrt(v.k / v.m),
-    z = v.c / (2 * Math.sqrt(v.k * v.m)),
-    wd = wn * Math.sqrt(Math.max(0, 1 - z * z))
-  const x = (t: number) =>
-    z < 1
-      ? Math.exp(-z * wn * t) * (Math.cos(wd * t) + ((z * wn) / wd) * Math.sin(wd * t))
-      : z === 1
-        ? (1 + wn * t) * Math.exp(-wn * t)
-        : (() => {
-            const s = Math.sqrt(z * z - 1),
-              a = -wn * (z - s),
-              b = -wn * (z + s)
-            return (a * Math.exp(b * t) - b * Math.exp(a * t)) / (a - b)
-          })()
+    z = v.c / (2 * Math.sqrt(v.k * v.m))
+  const x = (t: number) => freeResponse(t, wn, z)
   const Tmax = Math.min(4, 6 / Math.max(z * wn, 0.5)),
     ts = lin(0, Tmax, 500)
-  const M = (r: number) => 1 / Math.sqrt((1 - r * r) ** 2 + (2 * z * r) ** 2)
+  const M = (r: number) => magnification(r, z)
   const rs = lin(0, 3, 300)
   const dec = z < 1 ? (2 * Math.PI * z) / Math.sqrt(1 - z * z) : NaN
   const regime = z < 1 ? 'underdamped' : z === 1 ? 'critically damped' : 'overdamped'

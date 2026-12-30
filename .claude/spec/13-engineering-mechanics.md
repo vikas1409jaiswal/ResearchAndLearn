@@ -72,13 +72,13 @@ None.
 
 ## Out of scope
 - Topics not in the tables. Suggestions go in the pull request as a possible later spec.
-- Randomised numeric problems, until spec 09 is merged.
+- Randomised numeric problems, the course test and the revision pages of spec 09, beyond what the course already has.
 
 ## Definition of done
-- [ ] All 20 pages are present in the order above, and the lesson checker passes for each that is not exempt
-- [ ] Every item under "Derive or prove" is present, step by step, and was checked by a second reading
-- [ ] 16 pages have a working 3D lab
-- [ ] Lab functions are tested, including one limiting case each
-- [ ] The browser test passes for this course: sliders at both ends, no console errors, no `NaN`
-- [ ] Worked examples and practice answers were recomputed independently
-- [ ] Typecheck, all tests and the build pass
+- [x] All 20 pages are present in the order above, and the lesson checker passes for each that is not exempt
+- [x] Every item under "Derive or prove" is present, step by step, and was checked by a second reading
+- [x] 16 pages have a working 3D lab
+- [x] Lab functions are tested, including one limiting case each
+- [x] The browser test passes for this course: sliders at both ends, no console errors, no `NaN`
+- [x] Worked examples and practice answers were recomputed independently
+- [x] Typecheck, all tests and the build pass

@@ -1,1 +1,82 @@
-<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics · Dynamics Ch. 5 Plane kinematics of rigid bodies</span><h1 class="title">Slider–crank mechanism</h1><p class="lede">The engine mechanism: rotation in, reciprocation out.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Dynamics · Ch. 5 Plane kinematics of rigid bodies</span><h1 class="title">Plane motion and the slider–crank</h1><p class="lede">Any two points of a rigid body are tied by one rotation, and that single fact gives the velocity of every part of a mechanism.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>use the relative velocity and acceleration of two points of a rigid body;</li>
+<li>find the instantaneous centre of zero velocity;</li>
+<li>solve the slider–crank.</li>
+</ul>
+<p>Read first: {{lesson:11}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Two points of a rigid body keep their distance. So, seen from one of them, the other can only go round it: its relative velocity is at right angles to the line joining them. A mechanism is a chain of such statements, and solving it is drawing a small polygon of arrows.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$r,\ l$</td><td>crank radius and connecting-rod length, $l\gt r$</td><td>m</td></tr>
+<tr><td>$\theta,\ \omega$</td><td>crank angle from the line of stroke, and its rate</td><td>rad, rad/s</td></tr>
+<tr><td>$x$</td><td>distance of the slider from the crank centre</td><td>m</td></tr>
+<tr><td>$\boldsymbol\omega_b=\omega_b\mathbf k$</td><td>angular velocity of a body, here the rod; counter-clockwise positive</td><td>rad/s</td></tr>
+<tr><td>$\mathbf r_{P/A}=\mathbf r_P-\mathbf r_A$</td><td>position of $P$ relative to $A$</td><td>m</td></tr>
+</table>
+<p>Convert crank speed from rev/min to rad/s by multiplying by $2\pi/60$.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Rigid links.</b> At high speed rods stretch and bend, and the pistons then move differently.</li>
+<li><b>Plane motion, no play in the joints.</b> Clearances let parts move freely for an instant and knock.</li>
+<li><b>Constant crank speed, for the acceleration formulas.</b> Otherwise a term in $\dot\omega$ is added.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Relative motion and the instantaneous centre</h2>
+<details class="deriv"><summary>Derivation · Relative velocity and acceleration</summary>
+<ol class="steps">
+<li><div>$\dot{\mathbf r}_{P/A}=\omega_b\,\mathbf k\times\mathbf r_{P/A}$</div><div class="why">$\mathbf r_{P/A}$ has fixed length, so it only turns</div></li>
+<li><div>$\mathbf v_P=\mathbf v_A+\omega_b\,\mathbf k\times\mathbf r_{P/A}$</div><div class="why">differentiate $\mathbf r_P=\mathbf r_A+\mathbf r_{P/A}$</div></li>
+<li><div>$\mathbf a_P=\mathbf a_A+\dot\omega_b\,\mathbf k\times\mathbf r_{P/A}-\omega_b^2\,\mathbf r_{P/A}$</div><div class="why">differentiate again; $\mathbf k\times(\mathbf k\times\mathbf r)=-\mathbf r$ in the plane</div></li>
+</ol>
+<p>Check: dot the velocity equation with $\mathbf r_{P/A}$: both points have the same velocity component along the line joining them.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (instantaneous centre).</b> A body in plane motion with $\omega_b\ne0$ has, at each instant, exactly one point (of the body extended) with zero velocity, and the velocity of every point is that of a rotation about it.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Finding the centre</summary>
+<ol class="steps">
+<li><div>$\mathbf v_A+\omega_b\,\mathbf k\times\mathbf r_{C/A}=\mathbf 0$</div><div class="why">the condition on $C$</div></li>
+<li><div>$\mathbf r_{C/A}=\dfrac{\mathbf k\times\mathbf v_A}{\omega_b}$</div><div class="why">cross with $\mathbf k$: one solution, and only one</div></li>
+<li><div>$\mathbf v_P=\omega_b\,\mathbf k\times\mathbf r_{P/C}$</div><div class="why">apply the relative velocity formula from $C$</div></li>
+</ol>
+<p>So $C$ lies on the perpendicular to each velocity. Its acceleration is generally not zero.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Slider–crank</summary>
+<ol class="steps">
+<li><div>$x=r\cos\theta+\sqrt{l^2-r^2\sin^2\theta}$</div><div class="why">project crank and rod on the line of stroke</div></li>
+<li><div>$v=-r\omega\sin\theta\Big(1+\dfrac{r\cos\theta}{\sqrt{l^2-r^2\sin^2\theta}}\Big)$</div><div class="why">differentiate with $\dot\theta=\omega$</div></li>
+<li><div>$\omega_b=-\dfrac{\omega r\cos\theta}{\sqrt{l^2-r^2\sin^2\theta}}$</div><div class="why">differentiate $l\sin\beta=r\sin\theta$, where the rod slopes at $\beta$</div></li>
+<li><div>$x\approx r\cos\theta+\dfrac{r^2}{4l}\cos2\theta+\text{const}$</div><div class="why">for $l\gg r$, expand the root</div></li>
+<li><div>$a\approx-r\omega^2\Big(\cos\theta+\dfrac rl\cos2\theta\Big)$</div><div class="why">differentiate twice</div></li>
+</ol>
+<p>Check: at $\theta=0$, $v=0$ and $a=-r\omega^2(1+r/l)$, which is exact there.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Predict where in the velocity polygon the relative arrow (orange) is zero, then watch.</li>
+<li>Make the rod short and the crank long ($l=0.2$, $r=0.15$) and compare the acceleration curve with a cosine.</li>
+<li>Follow the point IC: where is it when the rod is not turning?</li>
+</ol>

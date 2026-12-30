@@ -1,0 +1,97 @@
+<span class="tag">Textbook · Goldstein, Classical Mechanics · Ch. 1 and 2 Lagrange’s equations</span><h1 class="title">Lagrange’s equations</h1><p class="lede">Describe a system by any coordinates that fit its freedom, write one scalar, and its equations of motion follow with no constraint force in sight.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>derive Lagrange’s equations from D’Alembert’s principle;</li>
+<li>recognise ignorable coordinates and conserved momenta;</li>
+<li>set up the equations of spherical and double pendulums.</li>
+</ul>
+<p>Read first: {{lesson:10}} and {{lesson:17}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A double pendulum has two freedoms but its bobs have four coordinates and two rods pulling with unknown tensions. Use the two angles instead. The rods then cannot be violated, their tensions do no virtual work, and all that is needed is the kinetic and potential energy written in the angles.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$q_j$</td><td>generalised coordinates, one for each degree of freedom</td><td>any</td></tr>
+<tr><td>$T,\ V$</td><td>kinetic and potential energy</td><td>J</td></tr>
+<tr><td>$L=T-V$</td><td>the Lagrangian</td><td>J</td></tr>
+<tr><td>$Q_j$</td><td>generalised force, $\sum\mathbf F_i\cdot\partial\mathbf r_i/\partial q_j$</td><td>J per unit of $q_j$</td></tr>
+<tr><td>$p_j=\partial L/\partial\dot q_j$</td><td>generalised momentum</td><td>—</td></tr>
+</table>
+<p>If $q_j$ is an angle, $p_j$ is an angular momentum and $Q_j$ a moment.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Holonomic constraints.</b> The positions are functions $\mathbf r_i(q,t)$. Rolling without slipping on a plane in two directions is not of this kind.</li>
+<li><b>Ideal constraints.</b> Constraint forces do no virtual work; friction must be added as a generalised force.</li>
+<li><b>Conservative active forces, for $L=T-V$.</b> Others stay on the right-hand side as $Q_j$.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>From D’Alembert to Lagrange</h2>
+<p><b>D’Alembert’s principle</b> extends virtual work to motion: $\sum(\mathbf F_i-m_i\mathbf a_i)\cdot\delta\mathbf r_i=0$, with $\delta\mathbf r_i=\sum_j(\partial\mathbf r_i/\partial q_j)\,\delta q_j$.</p>
+
+<details class="deriv"><summary>Derivation · Two identities</summary>
+<ol class="steps">
+<li><div>$\mathbf v_i=\sum_j\dfrac{\partial\mathbf r_i}{\partial q_j}\dot q_j+\dfrac{\partial\mathbf r_i}{\partial t}$</div><div class="why">chain rule</div></li>
+<li><div>$\dfrac{\partial\mathbf v_i}{\partial\dot q_j}=\dfrac{\partial\mathbf r_i}{\partial q_j}$</div><div class="why">$\mathbf v_i$ is linear in the $\dot q_j$</div></li>
+<li><div>$\dfrac{d}{dt}\dfrac{\partial\mathbf r_i}{\partial q_j}=\dfrac{\partial\mathbf v_i}{\partial q_j}$</div><div class="why">exchange the order of differentiation</div></li>
+</ol>
+<p>Check: for $\mathbf r=l(\sin q,-\cos q)$, $\mathbf v=l\dot q(\cos q,\sin q)$ and both identities hold.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Lagrange’s equations</summary>
+<ol class="steps">
+<li><div>$\sum_im_i\mathbf a_i\cdot\dfrac{\partial\mathbf r_i}{\partial q_j}=Q_j$</div><div class="why">the $\delta q_j$ are independent, so each coefficient vanishes</div></li>
+<li><div>$=\dfrac{d}{dt}\Big(\sum m_i\mathbf v_i\cdot\dfrac{\partial\mathbf r_i}{\partial q_j}\Big)-\sum m_i\mathbf v_i\cdot\dfrac{d}{dt}\dfrac{\partial\mathbf r_i}{\partial q_j}$</div><div class="why">product rule, backwards</div></li>
+<li><div>$=\dfrac{d}{dt}\dfrac{\partial T}{\partial\dot q_j}-\dfrac{\partial T}{\partial q_j}$</div><div class="why">use the two identities</div></li>
+<li><div>$Q_j=-\dfrac{\partial V}{\partial q_j}$</div><div class="why">conservative forces</div></li>
+<li><div>$\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q_j}-\dfrac{\partial L}{\partial q_j}=0$</div><div class="why">$V$ does not depend on $\dot q$</div></li>
+</ol>
+<p>Check: $L=\tfrac12m\dot x^2-\tfrac12kx^2$ gives $m\ddot x+kx=0$.</p>
+</details>
+
+<div class="key" data-label="Lagrange’s equations">$$\dfrac{d}{dt}\dfrac{\partial L}{\partial\dot q_j}-\dfrac{\partial L}{\partial q_j}=0$$</div>
+
+<div class="theorem">
+<p><b>Theorem (conservation).</b> If $L$ does not contain $q_k$, then $p_k$ is constant. If $L$ does not contain $t$, then $h=\sum\dot q_j p_j-L$ is constant.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Conserved quantities</summary>
+<ol class="steps">
+<li><div>$\dot p_k=\partial L/\partial q_k=0$</div><div class="why">Lagrange’s equation for an ignorable coordinate</div></li>
+<li><div>$\dot h=\sum_j(\ddot q_jp_j+\dot q_j\dot p_j)-\sum_j\Big(\dfrac{\partial L}{\partial q_j}\dot q_j+\dfrac{\partial L}{\partial\dot q_j}\ddot q_j\Big)$</div><div class="why">differentiate, $L$ having no explicit $t$</div></li>
+<li><div>$\dot h=0$</div><div class="why">$p_j=\partial L/\partial\dot q_j$ and $\dot p_j=\partial L/\partial q_j$</div></li>
+</ol>
+<p>When the constraints do not move, $T$ is quadratic in $\dot q$ and $h=T+V$, the energy.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Spherical and double pendulums</summary>
+<ol class="steps">
+<li><div>$L=\tfrac12ml^2(\dot\theta^2+\sin^2\theta\,\dot\phi^2)+mgl\cos\theta$</div><div class="why">spherical pendulum, $\theta$ from the downward vertical</div></li>
+<li><div>$p_\phi=ml^2\sin^2\theta\,\dot\phi=\text{constant}$</div><div class="why">$\phi$ is ignorable</div></li>
+<li><div>$\ddot\theta=\sin\theta\cos\theta\,\dot\phi^2-\dfrac gl\sin\theta$</div><div class="why">the $\theta$ equation</div></li>
+<li><div>$2\ddot\theta_1+\ddot\theta_2\cos\Delta+\dot\theta_2^2\sin\Delta+\dfrac{2g}{l}\sin\theta_1=0$</div><div class="why">double pendulum, equal masses and lengths, $\Delta=\theta_1-\theta_2$</div></li>
+<li><div>$\ddot\theta_2+\ddot\theta_1\cos\Delta-\dot\theta_1^2\sin\Delta+\dfrac gl\sin\theta_2=0$</div><div class="why">its second equation</div></li>
+</ol>
+<p>Check: steady $\theta$ in the spherical case needs $\cos\theta=g/(l\dot\phi^2)$, the conical pendulum.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>In the double pendulum, predict whether the twins separate at small starting angles, say $10^\circ$ each, then compare with $120^\circ$ and $150^\circ$.</li>
+<li>In the spherical pendulum watch $p_\phi$ while the bob swings in and out.</li>
+<li>Set $\dot\phi_0=0$. What kind of pendulum is left?</li>
+</ol>

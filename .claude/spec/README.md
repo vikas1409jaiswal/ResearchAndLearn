@@ -42,7 +42,7 @@ All need specs 01 to 07.
 
 | # | Course | Pages | New pages | 3D labs | Status |
 |---|---|---|---|---|---|
-| 13 | [Engineering Mechanics](13-engineering-mechanics.md) | 20 | 6 | 16 | draft |
+| 13 | [Engineering Mechanics](13-engineering-mechanics.md) | 20 | 6 | 16 | merged |
 | 14 | [Strength of Materials](14-strength-of-materials.md) | 16 | 4 | 13 | draft |
 | 15 | [Thermodynamics](15-thermodynamics.md) | 21 | 4 | 10 | draft |
 | 16 | [Fluid Mechanics](16-fluid-mechanics.md) | 26 | 4 | 21 | draft |
