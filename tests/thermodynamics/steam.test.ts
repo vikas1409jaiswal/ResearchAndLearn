@@ -15,10 +15,10 @@ import {
 } from '../../thermodynamics/src/lib/steam.ts'
 import { near } from '../support/near.ts'
 
-/** The course calls the properties "fitted approximations (a few % accurate)". */
-const FEW_PERCENT = 0.03
-const close = (actual: number, table: number, what: string) =>
-  near(actual, table, FEW_PERCENT * table, `${what}:`)
+/** Spec 15: properties are within 1 % of the steam tables. */
+const close = (actual: number, table: number, what: string) => near(actual, table, 0.01 * table, `${what}:`)
+/** A secant slope depends on where it ends, so cp is compared more loosely. */
+const roughly = (actual: number, table: number, what: string) => near(actual, table, 0.03 * table, `${what}:`)
 
 test('saturation line: 100 °C at 1 atm, and the check values of IF97', () => {
   near(Tsat(0.101325), 100, 0.05)
@@ -81,12 +81,17 @@ for (const { p, T, h, s } of superheated)
     close(steam.s, s, 's')
   })
 
-// cp = 2.1 + 0.14 p is far too small close to saturation at high pressure. By hand at 15 MPa: Tsat = 342.2,
-// hg = 2582, h = 2582 + 4.2·57.8 = 2825 (5 % low); at 20 MPa: h = 2325 + 4.9·34.3 = 2493 (12 % low).
-// Both states are in reach of the sliders of the Rankine and reheat labs.
-test('superheated steam at 400 °C and 15 or 20 MPa', { todo: 'the fit is off by 5 % and 12 %' }, () => {
+// The states where the earlier fit was 5 % and 12 % low, and saturated water near the critical point
+test('superheated steam at 400 °C and 15 or 20 MPa', () => {
   close(superheat(15, 400).h, 2975.7, 'h at 15 MPa')
   close(superheat(20, 400).h, 2816.9, 'h at 20 MPa')
+})
+
+test('saturated water at 360 and 370 °C', () => {
+  close(hf(360), 1761.5, 'hf at 360 °C')
+  close(hg(360), 2481.0, 'hg at 360 °C')
+  close(hf(370), 1891.2, 'hf at 370 °C')
+  close(hg(370), 2334.5, 'hg at 370 °C')
 })
 
 test('superheated steam starts from saturated vapour', () => {
@@ -96,10 +101,10 @@ test('superheated steam starts from saturated vapour', () => {
 })
 
 test('cp of steam is the mean slope of h from saturation', () => {
-  close(cpSteam(1), (3051.6 - 2777.1) / (300 - 179.9), 'cp at 1 MPa')
-  close(cpSteam(10), (3375.1 - 2725.5) / (500 - 311), 'cp at 10 MPa')
+  roughly(cpSteam(1), (3051.6 - 2777.1) / (300 - 179.9), 'cp at 1 MPa')
+  roughly(cpSteam(10), (3375.1 - 2725.5) / (500 - 311), 'cp at 10 MPa')
 })
 
-test('the tolerance is a few per cent, not more', () => {
-  assert.throws(() => close(1.04, 1, 'x'))
+test('the tolerance is one per cent, not more', () => {
+  assert.throws(() => close(1.02, 1, 'x'))
 })

@@ -1,1 +1,87 @@
-<span class="tag">First law</span><h1 class="title">Ideal-gas processes &amp; the first law</h1><p class="lede">Every process is a path on the P–V plane; the area under it is the work.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 2 and 3 Energy and properties of ideal gases</span><h1 class="title">Ideal-gas processes</h1><p class="lede">A gas in a cylinder can be taken from one state to another along many paths. The change of energy depends only on the two ends; the work and the heat depend on the path.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>compute the work, heat and energy change of the standard processes;</li>
+<li>treat them all as one family $pV^n=C$;</li>
+<li>use $c_p-c_v=R$.</li>
+</ul>
+<p>This lesson uses the property ideas of {{lesson:10}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Draw the pressure against the volume while the piston moves. The area under the line is the work the gas does on the piston. A different line between the same two points encloses a different area, so work is not a property of the gas. The energy stored in an ideal gas depends on its temperature alone.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$p,\ V,\ T$</td><td>pressure, volume, temperature of the gas</td><td>kPa, m³, K</td></tr>
+<tr><td>$W,\ Q$</td><td>boundary work done by the gas, heat added to the gas</td><td>kJ</td></tr>
+<tr><td>$\Delta U=mc_v\Delta T$</td><td>change of internal energy</td><td>kJ</td></tr>
+<tr><td>$R$</td><td>gas constant of the gas (0.287 for air)</td><td>kJ/(kg K)</td></tr>
+<tr><td>$c_v,\ c_p,\ \gamma=c_p/c_v$</td><td>specific heats at constant volume and pressure, and their ratio</td><td>kJ/(kg K), –</td></tr>
+<tr><td>$n$</td><td>polytropic index of the path $pV^n=C$</td><td>–</td></tr>
+</table>
+<p>kPa × m³ = kJ. Work done by the gas and heat added to it are positive.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Ideal gas.</b> Near the saturation line or the critical point the molecules attract each other and $pv=RT$ fails.</li>
+<li><b>Quasi-equilibrium process.</b> A sudden expansion has no single pressure in the gas, and $\int p\,dV$ does not give the work.</li>
+<li><b>Constant specific heats.</b> Over several hundred kelvin $c_p$ of air rises by about 10 %.</li>
+<li><b>No change of kinetic or potential energy.</b> Otherwise they enter the balance.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Boundary work, the polytropic family and the specific heats</h2>
+<p>For a closed system the first law is $Q=\Delta U+W$.</p>
+
+<details class="deriv"><summary>Derivation · Derivation · Boundary work</summary>
+<ol class="steps">
+<li><div>$\delta W=F\,dx=pA\,dx=p\,dV$</div><div class="why">the gas pushes on a piston of area $A$ that moves $dx$</div></li>
+<li><div>$W=\int_1^2p\,dV$</div><div class="why">add up along the path, which needs $p$ to be defined at each stage</div></li>
+<li><div>$W=\frac{p_1V_1-p_2V_2}{n-1}\quad(n\ne1)$</div><div class="why">insert $p=p_1V_1^n/V^n$ and integrate</div></li>
+<li><div>$W=p_1V_1\ln\frac{V_2}{V_1}\quad(n=1)$</div><div class="why">the integral of $1/V$</div></li>
+</ol>
+<p>As $n\to1$ the first form tends to the second. For a constant volume $W=0$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Derivation · One family, pVⁿ = C</summary>
+<ol class="steps">
+<li><div>$n=0:\ p=C,\qquad n=1:\ T=C$</div><div class="why">for the isotherm use $pV=mRT$</div></li>
+<li><div>$\delta q=c_v\,dT+p\,dv,\quad\delta q=0$</div><div class="why">the adiabatic, reversible path</div></li>
+<li><div>$c_v\,\frac{p\,dv+v\,dp}{R}+p\,dv=0$</div><div class="why">use $T=pv/R$</div></li>
+<li><div>$\frac{dp}{p}+\gamma\frac{dv}{v}=0\ \Rightarrow\ pv^\gamma=C$</div><div class="why">use $c_v+R=c_p$ and integrate: $n=\gamma$</div></li>
+<li><div>$q=c_v\,\frac{n-\gamma}{n-1}\,\Delta T$</div><div class="why">for any $n\ne1$, from $q=\Delta u+w$</div></li>
+</ol>
+<p>$n=\gamma$ gives $q=0$; $n=0$ gives $q=c_p\Delta T$; $n\to\infty$ gives $q=c_v\Delta T$, the constant-volume path.</p>
+</details>
+
+<div class="theorem">
+<p><b>Mayer relation.</b> For an ideal gas, $pv=RT$ with $u$ a function of $T$ only, the specific heats differ by the gas constant: $c_p-c_v=R$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Derivation · cp − cv = R</summary>
+<ol class="steps">
+<li><div>$h=u+pv=u(T)+RT$</div><div class="why">definition of enthalpy and the gas law: $h$ too depends on $T$ only</div></li>
+<li><div>$c_p=\frac{dh}{dT}=\frac{du}{dT}+R$</div><div class="why">differentiate</div></li>
+<li><div>$c_p=c_v+R,\quad c_v=\frac{R}{\gamma-1}$</div><div class="why">with $c_v=du/dT$</div></li>
+</ol>
+<p>Air: $c_v=0.287/0.4=0.718$ and $c_p=1.005$ kJ/(kg K). The gas law is needed: liquid water near 4 °C has $c_p=c_v$, not a difference of 0.46.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Adiabatic, air, $r=0.4$: the gas heats to 577 K and the work is negative.</li>
+<li>Change to isothermal: the temperature stays at 400 K and $Q=W$.</li>
+<li>Isochoric: the piston stays still, the readout shows $W=0$ and only the temperature changes.</li>
+</ol>

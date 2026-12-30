@@ -1,1 +1,52 @@
-<h2>Key ideas</h2><ul><li>$Pv=RT$, $c_p-c_v=R$, $\gamma=c_p/c_v$.</li><li>Closed system: $Q=\Delta U+W$, with $\Delta U=mc_v\Delta T$ for an ideal gas, whatever the process.</li><li>Polytropic $PV^n=C$ contains the others: $n=0$ isobaric, $1$ isothermal, $\gamma$ adiabatic, $\infty$ isochoric.</li></ul><h2>Derivations</h2><details class="deriv"><summary>Derivation · Adiabatic work</summary><p>With $PV^\gamma=C$: $W=\int_1^2 P\,dV=\dfrac{P_1V_1-P_2V_2}{\gamma-1}=mc_v(T_1-T_2)$, consistent with $Q=0\Rightarrow W=-\Delta U$.</p></details><details class="deriv"><summary>Derivation · Isothermal work</summary><p>$W=\int\dfrac{mRT}{V}dV=mRT\ln\dfrac{V_2}{V_1}$; $\Delta U=0$ so $Q=W$.</p></details>
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Isothermal expansion</h3>
+<p>1 kg of air at 500 kPa and 400 K doubles its volume at constant temperature. $W=mRT\ln2=1\times0.287\times400\times0.693=79.6$ kJ. $\Delta U=0$, so $Q=79.6$ kJ.</p>
+</div>
+
+<div class="example">
+<h3>2 · Adiabatic compression</h3>
+<p>The same air is compressed to $0.4V_1$. $T_2=400\times2.5^{0.4}=577$ K, $p_2=500\times2.5^{1.4}=1803$ kPa, $W=mc_v(T_1-T_2)=0.7175\times(400-577)=-127$ kJ: work is done on the gas and all of it is stored.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>A free expansion into a vacuum has $W=0$ although the volume grows: it is not quasi-equilibrium.</li>
+<li>Real compressions are polytropic with $n$ between 1 (very slow, cooled) and $\gamma$ (fast, insulated).</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using $\Delta U=mc_p\Delta T$.</b> $c_v$ belongs to the internal energy on every path, not only at constant volume; $c_p$ belongs to enthalpy.</li>
+<li><b>Calling an isothermal process adiabatic.</b> At constant temperature heat must flow in or out to balance the work.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Air at 100 kPa, 300 K is compressed with $n=1.3$ to 800 kPa. Find $T_2$.
+<details class="answer"><summary>Answer</summary>485 K</details>
+<details class="solution"><summary>Solution</summary>$T_2=300\times8^{0.3/1.3}=485$ K.</details></li>
+<li class="problem">For that compression find the work and heat per kg.
+<details class="answer"><summary>Answer</summary>$w=-177$, $q=-44$ kJ/kg</details>
+<details class="solution"><summary>Solution</summary>$w=R(T_1-T_2)/(n-1)=0.287\times(-184.8)/0.3=-177$; $q=c_v\Delta T+w=132.6-176.8=-44$ kJ/kg.</details></li>
+<li class="problem">100 kJ is added to 2 kg of air at constant volume. Find the rise of temperature.
+<details class="answer"><summary>Answer</summary>69.7 K</details>
+<details class="solution"><summary>Solution</summary>$\Delta T=Q/(mc_v)=100/(2\times0.7175)=69.7$ K.</details></li>
+<li class="problem">The same heat at constant pressure: find $\Delta T$ and the work.
+<details class="answer"><summary>Answer</summary>49.8 K, 28.6 kJ</details>
+<details class="solution"><summary>Solution</summary>$\Delta T=100/(2\times1.0045)=49.8$ K, $W=mR\Delta T=2\times0.287\times49.8=28.6$ kJ.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+With specific heats that vary with temperature, tables of $u(T)$ and relative pressure replace the power laws.
+<p class="source">Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 2 and 3.</p>
+</section>

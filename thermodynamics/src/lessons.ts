@@ -4,10 +4,16 @@ export const groups: Group[] = [
   {
     name: 'A · Properties and the first law',
     pages: [
-      { id: '10', title: 'Phase change & quality', sub: 'T–h plateau, x, v' },
-      { id: '01', title: 'Ideal-gas processes', sub: 'P–V diagram, Q = ΔU + W' },
-      { id: '07', title: 'Real gas: van der Waals', sub: 'Maxwell construction, Z' },
-      { id: '15', title: 'Filling a rigid tank', sub: 'transient control volume' },
+      { id: '10', title: 'Phase change & quality', sub: 'T–h plateau, x, v', standard: 1 },
+      { id: '01', title: 'Ideal-gas processes', sub: 'P–V diagram, Q = ΔU + W', standard: 1 },
+      { id: '07', title: 'Real gas: van der Waals', sub: 'Maxwell construction, Z', standard: 1 },
+      {
+        id: '19',
+        title: 'First law for control volumes',
+        sub: 'nozzle, turbine, throttle, mixer',
+        standard: 1,
+      },
+      { id: '15', title: 'Filling a rigid tank', sub: 'transient control volume', standard: 1 },
     ],
   },
   {
@@ -61,6 +67,7 @@ export const cfg = {
     '16': lazy(() => import('./labs/L16Mixtures')),
     '17': lazy(() => import('./labs/L17Equilibrium')),
     '18': lazy(() => import('./labs/L18Turbojet')),
+    '19': lazy(() => import('./labs/L19Devices')),
     '04': lazy(() => import('./labs/L04Quiz')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

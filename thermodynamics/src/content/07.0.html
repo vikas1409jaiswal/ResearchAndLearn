@@ -1,1 +1,77 @@
-<span class="tag">Textbook extra · Çengel Ch. 3, 12 · Nag Ch. 5</span><h1 class="title">Real gases: van der Waals & the critical point</h1><p class="lede">The ideal-gas law ignores molecular size and attraction. Adding both explains condensation.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 11 Thermodynamic relations</span><h1 class="title">Real gas: the van der Waals equation</h1><p class="lede">Add two corrections to the gas law, one for the size of molecules and one for their attraction, and a gas that can condense appears.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find the critical constants of the van der Waals gas;</li>
+<li>locate the saturation pressure by equal areas;</li>
+<li>read the compressibility factor.</li>
+</ul>
+<p>This lesson uses the saturation dome of {{lesson:10}} and the isotherms of {{lesson:01}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Molecules take up room, so the space left to move in is less than the volume. They also attract each other, which lowers the push on the wall. Below a certain temperature the corrected equation gives an isotherm with a dip and a hump. A real fluid does not follow that loop: it splits into liquid and vapour at one pressure.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$a,\ b$</td><td>constants of attraction and of molecular volume</td><td>Pa m⁶/mol², m³/mol</td></tr>
+<tr><td>$p_c,\ v_c,\ T_c$</td><td>pressure, volume and temperature at the critical point</td><td>Pa, m³/mol, K</td></tr>
+<tr><td>$p_r,\ v_r,\ T_r$</td><td>each property divided by its critical value</td><td>–</td></tr>
+<tr><td>$Z=pv/RT$</td><td>compressibility factor, 1 for an ideal gas</td><td>–</td></tr>
+<tr><td>$g=h-Ts$</td><td>Gibbs function, equal in two phases at equilibrium</td><td>J/mol</td></tr>
+</table>
+<p>Here $v$ is the volume per mole and $R=8.314$ J/(mol K).</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Attraction is a mean effect, proportional to density squared.</b> Near the critical point fluctuations are large and the model is only qualitative.</li>
+<li><b>Molecules are hard spheres with a fixed excluded volume $b$.</b> At very high pressure they can be squeezed.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Critical constants and the equal-area rule</h2>
+<p>The equation is $$\Big(p+\frac{a}{v^2}\Big)(v-b)=RT.$$ Above $T_c$ pressure falls steadily as the volume grows. Below $T_c$ an isotherm has a minimum and a maximum; between them $(\partial p/\partial v)_T\gt0$, which is unstable.</p>
+
+<details class="deriv"><summary>Derivation · Derivation · Critical constants</summary>
+<ol class="steps">
+<li><div>$p=\frac{RT}{v-b}-\frac{a}{v^2}$</div><div class="why">solve for $p$</div></li>
+<li><div>$-\frac{RT}{(v-b)^2}+\frac{2a}{v^3}=0,\qquad\frac{2RT}{(v-b)^3}-\frac{6a}{v^4}=0$</div><div class="why">at the critical point the minimum and maximum merge into a flat inflection</div></li>
+<li><div>$\frac{v-b}{2}=\frac{v}{3}\ \Rightarrow\ v_c=3b$</div><div class="why">divide the first equation by the second</div></li>
+<li><div>$T_c=\frac{8a}{27Rb},\qquad p_c=\frac{a}{27b^2}$</div><div class="why">substitute $v_c$ back</div></li>
+<li><div>$Z_c=\frac{p_cv_c}{RT_c}=\frac38$</div><div class="why">the same for every van der Waals gas</div></li>
+<li><div>$p_r=\frac{8T_r}{3v_r-1}-\frac{3}{v_r^2}$</div><div class="why">rewrite in reduced variables; $a$ and $b$ disappear</div></li>
+</ol>
+<p>$p_r=1$ at $v_r=T_r=1$. Measured $Z_c$ is about 0.23 to 0.31, so the model is not exact.</p>
+</details>
+
+<div class="theorem">
+<p><b>Maxwell equal-area rule.</b> Let liquid and vapour at $T\lt T_c$ be two points of one continuous isotherm $p(v)$. They coexist at the pressure $p_s$ for which $\int_{v_f}^{v_g}\big(p(v)-p_s\big)\,dv=0$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Derivation · Proof of the equal-area rule</summary>
+<ol class="steps">
+<li><div>$g_f=g_g$</div><div class="why">equilibrium of two phases at one $T$ and $p$</div></li>
+<li><div>$dg=v\,dp\quad(T\text{ constant})$</div><div class="why">from $dg=-s\,dT+v\,dp$</div></li>
+<li><div>$\int_f^gv\,dp=0$</div><div class="why">$g$ is a property, so integrate along the isotherm of the equation from liquid to vapour</div></li>
+<li><div>$\int_f^gv\,dp=p_s(v_g-v_f)-\int_{v_f}^{v_g}p\,dv$</div><div class="why">integrate by parts, with $p=p_s$ at both ends</div></li>
+<li><div>$\int_{v_f}^{v_g}(p-p_s)\,dv=0$</div><div class="why">the areas above and below the line are equal</div></li>
+</ol>
+<p>At $T\to T_c$ the two ends meet at $v_r=1$ and $p_s\to p_c$. The path runs through unstable states; it is allowed only because the equation is continuous there. A model with separate formulas for liquid and vapour has no such path, and the two Gibbs functions must be compared directly.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>At $T_r=0.90$ read $p_{sat}=0.647$, then move $v_r$ across the flat line and watch the quality.</li>
+<li>Raise $T_r$ to 1.00: the flat part shrinks to a point on the surface.</li>
+<li>At $T_r=1.20$ raise $v_r$ towards 4: $Z$ climbs towards 1.</li>
+</ol>
