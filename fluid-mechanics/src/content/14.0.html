@@ -1,1 +1,181 @@
-<span class="tag">Textbook · White, Fluid Mechanics · Ch. 5 Dimensional analysis & similarity</span><h1 class="title">Dimensional analysis and model testing</h1><p class="lede">Group the variables into dimensionless numbers, then test a small model and scale the result to full size.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 5 Dimensional analysis</span>
+<h1 class="title">Dimensional analysis and similarity</h1>
+<p class="lede">
+  Physics does not care about your units. That alone cuts the number of variables, and it tells you how to
+  test a ship with a model.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>prove the Buckingham pi theorem and use it;</li>
+    <li>name the main dimensionless groups;</li>
+    <li>scale speeds and forces from a model to a prototype.</li>
+  </ul>
+  <p>It uses the fluid properties of {{lesson:01}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    If drag depends on density, speed, size and viscosity, then changing units must not change the law. So the
+    law can only connect combinations without units. Five variables collapse into two, and one curve replaces
+    a book of graphs.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$n$</td>
+      <td>number of variables</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$r$</td>
+      <td>rank of the dimensional matrix</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$\Pi$</td>
+      <td>a dimensionless product of the variables</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$Re=\rho VL/\mu$</td>
+      <td>inertia over viscous force</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$Fr=V/\sqrt{gL}$</td>
+      <td>inertia over gravity</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$\lambda=L_m/L_p$</td>
+      <td>length scale of the model</td>
+      <td>–</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>The list of variables is complete.</b> A missing one (roughness, say) gives a wrong law with no
+      warning.
+    </li>
+    <li><b>The relation does not depend on the units</b> used.</li>
+    <li><b>Geometric similarity</b> of model and prototype.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>The pi theorem and similarity</h2>
+  <div class="theorem">
+    <p>
+      (Buckingham) A relation between $n$ variables whose dimensional matrix has rank $r$ can be written as a
+      relation between $n-r$ independent dimensionless groups.
+    </p>
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Proof from matrix rank</summary>
+    <ol class="steps">
+      <li>
+        <div>$[q_j]=M^{a_{1j}}L^{a_{2j}}T^{a_{3j}}$</div>
+        <div class="why">each variable has exponents, the columns of the matrix A</div>
+      </li>
+      <li>
+        <div>$[\prod q_j^{x_j}]=M^{(Ax)_1}L^{(Ax)_2}T^{(Ax)_3}$</div>
+        <div class="why">a product adds exponents</div>
+      </li>
+      <li>
+        <div>$\prod q_j^{x_j}$ is dimensionless $\iff Ax=0$</div>
+        <div class="why">every exponent must vanish</div>
+      </li>
+      <li>
+        <div>$\dim\ker A=n-r$</div>
+        <div class="why">rank–nullity theorem: there are exactly n − r independent groups</div>
+      </li>
+      <li>
+        <div>$f(q_1,\dots,q_n)=0\Rightarrow F(q_1,\dots,q_r,\Pi_1,\dots,\Pi_{n-r})=0$</div>
+        <div class="why">
+          take r variables of independent dimensions, say the first r, and write every other variable as a
+          group times a product of them
+        </div>
+      </li>
+      <li>
+        <div>$F$ does not depend on $q_1,\dots,q_r$</div>
+        <div class="why">
+          changing units scales each of them freely while the groups stay fixed, so F cannot depend on their
+          values
+        </div>
+      </li>
+    </ol>
+    <p>The relation is therefore between the groups alone.</p>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · Drag on a body</summary>
+    <ol class="steps">
+      <li>
+        <div>$F,\rho,V,L,\mu;\ n=5$</div>
+        <div class="why">list the variables</div>
+      </li>
+      <li>
+        <div>$r=3$</div>
+        <div class="why">mass, length and time are all independent</div>
+      </li>
+      <li>
+        <div>$\Pi_1=\dfrac{F}{\rho V^2L^2},\quad\Pi_2=\dfrac{\rho VL}{\mu}$</div>
+        <div class="why">two groups, repeating ρ, V, L</div>
+      </li>
+      <li>
+        <div>$\dfrac{F}{\rho V^2L^2}=\varphi(Re)$</div>
+        <div class="why">the law</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Similarity">
+    $\Pi_{model}=\Pi_{prototype}\Rightarrow\dfrac{F_m}{\rho_mV_m^2L_m^2}=\dfrac{F_p}{\rho_pV_p^2L_p^2}$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Froude scaling</summary>
+    <ol class="steps">
+      <li>
+        <div>$V_m=V_p\sqrt\lambda$</div>
+        <div class="why">equal Fr with the same g</div>
+      </li>
+      <li>
+        <div>$F_m/F_p=(\rho_m/\rho_p)\lambda^3$</div>
+        <div class="why">force goes as ρV²L²</div>
+      </li>
+      <li>
+        <div>$P_m/P_p=(\rho_m/\rho_p)\lambda^{7/2}$</div>
+        <div class="why">power is force times speed</div>
+      </li>
+    </ol>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> the model speed for $\lambda=0.04$ under Froude matching. <b>Set</b> it.
+    <b>Explain</b> $\sqrt\lambda$.
+  </li>
+  <li>
+    <b>Predict</b> the speed for Reynolds matching in water. <b>Read</b> it. <b>Explain</b> why it is
+    impractical.
+  </li>
+  <li>
+    <b>Predict</b> the viscosity ratio that would allow both. <b>Change</b> $\nu_m/\nu_p$.
+    <b>Explain</b> $\lambda^{3/2}$.
+  </li>
+</ol>

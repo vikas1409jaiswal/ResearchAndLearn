@@ -1,1 +1,150 @@
-<span class="tag">Textbook extra · White Ch. 7 · Çengel Ch. 11</span><h1 class="title">Drag on a sphere & terminal velocity</h1><p class="lede">Drag depends on Reynolds number in three regimes. Setting weight − buoyancy = drag gives the falling speed.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 7 Flow past bodies</span>
+<h1 class="title">Drag on a sphere</h1>
+<p class="lede">
+  The simplest body shows every kind of drag: pure viscous pull at low speed, a wake at high speed, and a
+  sudden fall in between.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>derive Stokes' law;</li>
+    <li>use the drag coefficient over the whole range of Reynolds number;</li>
+    <li>find terminal speeds and explain the drag crisis.</li>
+  </ul>
+  <p>It uses {{lesson:26}} and {{lesson:09}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    A creeping sphere drags fluid with it far around; the force is viscous and proportional to speed. A fast
+    sphere leaves a wake of low pressure behind, and the force grows with the square of speed. When the
+    boundary layer turns turbulent it clings farther round, the wake narrows and the drag drops.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$a,\ d$</td>
+      <td>radius and diameter</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$U$</td>
+      <td>speed relative to the fluid</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$C_d=F_D/(\tfrac12\rho U^2\pi a^2)$</td>
+      <td>drag coefficient</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$Re=\rho Ud/\mu$</td>
+      <td>Reynolds number on the diameter</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$v_t$</td>
+      <td>terminal speed</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$\psi$</td>
+      <td>Stokes stream function</td>
+      <td>m³/s</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Creeping flow, $Re\ll1$</b>, for Stokes: inertia neglected.</li>
+    <li><b>Unbounded fluid at rest far away.</b> A nearby wall raises the drag.</li>
+    <li><b>Smooth rigid sphere.</b> Roughness moves the drag crisis to lower $Re$.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Stokes drag</h2>
+  <div class="key" data-label="Stokes' law">$F_D=6\pi\mu aU,\qquad C_d=\dfrac{24}{Re}$</div>
+  <details class="deriv">
+    <summary>Derivation · Solution of the creeping-flow equations</summary>
+    <ol class="steps">
+      <li>
+        <div>$\nabla p=\mu\nabla^2\vec V,\quad\nabla\cdot\vec V=0$</div>
+        <div class="why">Navier–Stokes without inertia</div>
+      </li>
+      <li>
+        <div>
+          $E^2(E^2\psi)=0,\quad E^2=\dfrac{\partial^2}{\partial
+          r^2}+\dfrac{\sin\theta}{r^2}\dfrac{\partial}{\partial\theta}\Big(\dfrac{1}{\sin\theta}\dfrac{\partial}{\partial\theta}\Big)$
+        </div>
+        <div class="why">eliminate p, using the stream function of axisymmetric flow</div>
+      </li>
+      <li>
+        <div>$\psi=f(r)\sin^2\theta$</div>
+        <div class="why">the far stream ψ = ½Ur² sin²θ fixes the angle dependence</div>
+      </li>
+      <li>
+        <div>$f=\dfrac U2\Big(r^2-\dfrac{3ar}{2}+\dfrac{a^3}{2r}\Big)$</div>
+        <div class="why">solve the equidimensional equation with f(a) = f′(a) = 0 and f → Ur²/2</div>
+      </li>
+      <li>
+        <div>$p=p_\infty-\dfrac{3\mu Ua}{2r^2}\cos\theta$</div>
+        <div class="why">integrate the momentum equation</div>
+      </li>
+      <li>
+        <div>$F_p=\oint(-p\cos\theta)\,dA=2\pi\mu aU$</div>
+        <div class="why">pressure drag</div>
+      </li>
+      <li>
+        <div>
+          $F_v=\oint(-\tau_{r\theta}\sin\theta)\,dA=4\pi\mu aU,\quad\tau_{r\theta}=-\dfrac{3\mu
+          U}{2a}\sin\theta$
+        </div>
+        <div class="why">friction drag on r = a</div>
+      </li>
+      <li>
+        <div>$F_D=6\pi\mu aU$</div>
+        <div class="why">add: one third pressure, two thirds friction</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Terminal speed">$v_t=\dfrac{(\rho_s-\rho)gd^2}{18\mu}\quad(Re\lt1)$</div>
+  <details class="deriv">
+    <summary>Derivation · Terminal speed</summary>
+    <ol class="steps">
+      <li>
+        <div>$(\rho_s-\rho)g\dfrac{\pi d^3}{6}=3\pi\mu dv_t$</div>
+        <div class="why">weight minus buoyancy equals drag</div>
+      </li>
+      <li>
+        <div>$v_t=(\rho_s-\rho)gd^2/18\mu$</div>
+        <div class="why">solve, then check that Re is small</div>
+      </li>
+    </ol>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> how $v_t$ of a small sphere changes when $d$ doubles. <b>Change</b> it. <b>Explain</b> with
+    $d^2$.
+  </li>
+  <li><b>Predict</b> where the wake appears. <b>Raise</b> $Re$. <b>Explain</b> by separation.</li>
+  <li>
+    <b>Predict</b> the dip in $C_d$. <b>Go</b> past $Re=3\times10^5$. <b>Explain</b> why a turbulent layer
+    separates later.
+  </li>
+</ol>

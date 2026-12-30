@@ -1,0 +1,179 @@
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 4 Differential relations</span>
+<h1 class="title">Navier–Stokes equations</h1>
+<p class="lede">
+  Newton's second law written for every point of a viscous fluid: the one set of equations behind almost
+  everything in this course.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>derive Cauchy's equation of motion;</li>
+    <li>state the Newtonian stress law and obtain the Navier–Stokes equations;</li>
+    <li>name each term and say when it can be dropped.</li>
+  </ul>
+  <p>It uses {{lesson:04}} for strain rate and {{lesson:25}} for continuity.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Cut a tiny cube of fluid. Its neighbours push and rub on its six faces. If the stresses were the same on
+    opposite faces they would cancel; only their <b>change</b> across the cube leaves a net force. For a
+    simple fluid the rubbing part is proportional to how fast the cube is being deformed.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\sigma_{ij}$</td>
+      <td>force per area in direction $i$ on a face with normal $j$</td>
+      <td>Pa</td>
+    </tr>
+    <tr>
+      <td>$p$</td>
+      <td>pressure</td>
+      <td>Pa</td>
+    </tr>
+    <tr>
+      <td>$\tau_{ij}$</td>
+      <td>viscous stress</td>
+      <td>Pa</td>
+    </tr>
+    <tr>
+      <td>$\varepsilon_{ij}$</td>
+      <td>rate of strain</td>
+      <td>1/s</td>
+    </tr>
+    <tr>
+      <td>$\vec g$</td>
+      <td>gravitational acceleration</td>
+      <td>m/s²</td>
+    </tr>
+    <tr>
+      <td>$\nabla^2$</td>
+      <td>Laplacian</td>
+      <td>1/m²</td>
+    </tr>
+  </table>
+  <p>Positive $\sigma_{xx}$ is tension, so pressure appears as $-p$.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Continuum</b> with smooth fields.</li>
+    <li>
+      <b>Newtonian, isotropic fluid:</b> viscous stress linear in the strain rate, the same in all directions.
+      Polymers break this.
+    </li>
+    <li>
+      <b>Incompressible with constant $\mu$</b>, for the final form. With density changes a term in
+      $\nabla\cdot\vec V$ remains.
+    </li>
+    <li><b>No couple stresses</b>, so the stress is symmetric.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>From Cauchy to Navier–Stokes</h2>
+  <div class="key" data-label="Cauchy's equation">
+    $\rho\dfrac{Du_i}{Dt}=\rho g_i+\dfrac{\partial\sigma_{ij}}{\partial x_j}$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Force balance on a cube</summary>
+    <ol class="steps">
+      <li>
+        <div>
+          $\Big(\sigma_{ix}+\dfrac{\partial\sigma_{ix}}{\partial
+          x}dx\Big)dy\,dz-\sigma_{ix}\,dy\,dz=\dfrac{\partial\sigma_{ix}}{\partial x}dV$
+        </div>
+        <div class="why">net force in direction i from the pair of x faces</div>
+      </li>
+      <li>
+        <div>
+          $F_i=\Big(\dfrac{\partial\sigma_{ix}}{\partial x}+\dfrac{\partial\sigma_{iy}}{\partial
+          y}+\dfrac{\partial\sigma_{iz}}{\partial z}\Big)dV+\rho g_i\,dV$
+        </div>
+        <div class="why">add the other two pairs and the weight</div>
+      </li>
+      <li>
+        <div>$\rho\,dV\,\dfrac{Du_i}{Dt}=F_i$</div>
+        <div class="why">Newton's second law</div>
+      </li>
+    </ol>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · Symmetry of the stress</summary>
+    <ol class="steps">
+      <li>
+        <div>$T_z=(\sigma_{yx}-\sigma_{xy})\,dV$</div>
+        <div class="why">moment of the shear stresses about the centre of the cube</div>
+      </li>
+      <li>
+        <div>$I_z\sim\rho\,dV\,dx^2$</div>
+        <div class="why">moment of inertia is smaller by two powers of length</div>
+      </li>
+      <li>
+        <div>$\sigma_{xy}=\sigma_{yx}$</div>
+        <div class="why">otherwise the angular acceleration would be unbounded as dx → 0</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Newtonian stress">
+    $\sigma_{ij}=-p\,\delta_{ij}+\mu\Big(\dfrac{\partial u_i}{\partial x_j}+\dfrac{\partial u_j}{\partial
+    x_i}\Big)$
+  </div>
+  <p>
+    This law is an assumption about the material, checked by experiment. It reduces to $\tau=\mu\,du/dy$ in
+    Couette flow.
+  </p>
+  <div class="key" data-label="Navier–Stokes">
+    $\rho\Big(\dfrac{\partial\vec V}{\partial t}+(\vec V\cdot\nabla)\vec V\Big)=-\nabla p+\rho\vec
+    g+\mu\nabla^2\vec V$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Substitution</summary>
+    <ol class="steps">
+      <li>
+        <div>
+          $\dfrac{\partial\sigma_{ij}}{\partial x_j}=-\dfrac{\partial p}{\partial
+          x_i}+\mu\dfrac{\partial^2u_i}{\partial x_j\partial x_j}+\mu\dfrac{\partial}{\partial
+          x_i}\Big(\dfrac{\partial u_j}{\partial x_j}\Big)$
+        </div>
+        <div class="why">differentiate, μ constant, order of derivatives exchanged</div>
+      </li>
+      <li>
+        <div>$\dfrac{\partial u_j}{\partial x_j}=0$</div>
+        <div class="why">continuity for constant density</div>
+      </li>
+      <li>
+        <div>$\rho\dfrac{Du_i}{Dt}=-\dfrac{\partial p}{\partial x_i}+\rho g_i+\mu\nabla^2u_i$</div>
+        <div class="why">insert in Cauchy's equation</div>
+      </li>
+    </ol>
+    <p>Check: μ = 0 gives Euler's equation, and V = 0 gives the hydrostatic law.</p>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> which arrows remain when $\mu=0$. <b>Set</b> it. <b>Explain</b> why only normal ones.
+  </li>
+  <li>
+    <b>Predict</b> the shear for $\partial u/\partial y=-\partial v/\partial x$. <b>Set</b> them.
+    <b>Explain</b> with rotation.
+  </li>
+  <li>
+    <b>Predict</b> $\sigma_{xx}+\sigma_{yy}+\sigma_{zz}$ when you stretch. <b>Change</b> $\partial u/\partial
+    x$. <b>Explain</b> why it stays $-3p$.
+  </li>
+</ol>

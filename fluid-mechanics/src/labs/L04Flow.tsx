@@ -1,20 +1,126 @@
+import { Btn, Note, Sl, Slider } from '@shared/components/Controls'
+import { Lab, Lab2D } from '@shared/components/Lab'
+import { AxisFrame } from '@shared/three/parts/AxisFrame'
+import { Path, Pt } from '@shared/three/parts/basic'
+import { GridSurface } from '@shared/three/parts/GridSurface'
+import { type Vec3 } from '@shared/three/math/vec'
+import { useClock } from '@shared/three/useClock'
+import { fmt, lin, useVals } from '@shared/vals'
+import { element, cylinderFlow } from '../lib/motion.ts'
+import { Vector } from './Vector.tsx'
 import { useState } from 'react'
-import { Btn, Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
 import { arrow, C, line, text } from '@shared/draw'
 
+function ElementLab() {
+  const [v, set] = useVals({ e: 0, a: 1, b: -1, U: 0.5 })
+  // Stop before the stretching carries the element out of view
+  const growth = Math.sqrt(Math.max(0, v.e * v.e + v.a * v.b))
+  const span = growth > 0 ? Math.min(3, 1.2 / growth) : 3
+  const clock = useClock(span)
+  const t = Math.min(clock.t, span)
+  const el = element(v.e, v.a, v.b)
+  const shift = v.U * (t - span / 2)
+  const at = (x: number, y: number, z: number): Vec3 => {
+    const [px, py] = el.move(x, y, t)
+    return [px + shift, py, z]
+  }
+  const half = 0.6
+  const square = [
+    [-half, -half],
+    [half, -half],
+    [half, half],
+    [-half, half],
+    [-half, -half],
+  ]
+  const face = lin(-half, half, 4).map((y) => lin(-half, half, 4).map((x) => at(x, y, 0.35)))
+
+  return (
+    <Lab
+      title="A fluid element that moves, spins and deforms"
+      sub="an element of a flow with a constant velocity gradient, followed from a square"
+      cam={{ dist: 5.2, az: -90, el: 62, target: [0, 0, 0] }}
+      readout={`\\omega_z=\\dfrac{\\partial v}{\\partial x}-\\dfrac{\\partial u}{\\partial y}=${fmt(el.vorticity)}\\ \\text{s}^{-1}\\quad \\varepsilon_{xy}=\\tfrac12\\left(\\dfrac{\\partial u}{\\partial y}+\\dfrac{\\partial v}{\\partial x}\\right)=${fmt(el.shear)}\\quad \\varepsilon_{xx}=-\\varepsilon_{yy}=${fmt(el.stretch)}\\quad t=${fmt(t, 1)}\\ \\text{s}`}
+      controls={
+        <>
+          <Sl
+            v={v}
+            set={set}
+            k="a"
+            label="\partial u/\partial y"
+            name="shear of u"
+            def="Rate at which the x velocity grows with y."
+            min={-1}
+            max={1}
+            step={0.1}
+            unit=" s⁻¹"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="b"
+            label="\partial v/\partial x"
+            name="shear of v"
+            def="Rate at which the y velocity grows with x."
+            min={-1}
+            max={1}
+            step={0.1}
+            unit=" s⁻¹"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="e"
+            label="\partial u/\partial x"
+            name="stretching rate"
+            def="Rate of stretching along x. The flow is incompressible, so y shrinks at the same rate."
+            min={-0.5}
+            max={0.5}
+            step={0.05}
+            unit=" s⁻¹"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="U"
+            label="U"
+            name="translation speed"
+            def="Speed at which the whole element is carried along x."
+            min={0}
+            max={1}
+            step={0.1}
+            unit=" m/s"
+          />
+          <Btn on={clock.playing} onClick={clock.toggle}>
+            {clock.playing ? 'Pause' : 'Play'}
+          </Btn>
+          <Btn onClick={clock.step}>Step</Btn>
+          <Note>
+            The dashed square is the element at the start. With the two shears equal and opposite it spins
+            without changing shape; with them equal it deforms without spinning.
+          </Note>
+        </>
+      }
+    >
+      <GridSurface rows={face} color={(j, i) => ((i + j) % 2 ? '#4da3ff' : '#7fe0ff')} opacity={0.85} />
+      <Path points={square.map(([x, y]): Vec3 => [x + shift, y, 0.3])} dashed />
+      <Path points={square.map(([x, y]) => at(x, y, 0.37))} width={3} color="#ffb347" />
+      {/* A cross fixed in the fluid: its mean turning is the spin */}
+      <Path points={[at(-half, 0, 0.38), at(half, 0, 0.38)]} color="#ff5560" width={3} />
+      <Path points={[at(0, -half, 0.38), at(0, half, 0.38)]} color="#3ddc84" width={3} />
+      <Pt p={at(half, 0, 0.4)} r={0.08} color="#ff5560" />
+      <Vector at={[shift, 0, 0.45]} v={[v.U, 0, 0]} color="#c58bff" />
+      <AxisFrame from={[-2.4, -1.8, 0]} to={[2.4, 1.8, 1]} names={['x', 'y', 'z']} />
+    </Lab>
+  )
+}
+
 /** Potential flow past a cylinder: uniform stream + doublet + free vortex (circulation Γ). */
-export default function L04Flow() {
+function CylinderLab() {
   const [U, setU] = useState(2)
   const [R, setR] = useState(0.8)
   const [G, setG] = useState(0)
   const [show, setShow] = useState<'stream' | 'cp'>('stream')
-  const vel = (x: number, y: number): [number, number] => {
-    const r2 = x * x + y * y
-    const u = U * (1 - (R * R * (x * x - y * y)) / (r2 * r2)) + (G / (2 * Math.PI)) * (y / r2)
-    const v = (-U * (2 * R * R * x * y)) / (r2 * r2) - (G / (2 * Math.PI)) * (x / r2)
-    return [u, v]
-  }
+  const vel = cylinderFlow(U, R, G)
   const lift = 1.2 * U * G // rho = 1.2 kg/m^3 (air)
   const arg = G / (4 * Math.PI * U * R)
   const stag =
@@ -88,7 +194,7 @@ export default function L04Flow() {
       sub="uniform stream + doublet + vortex"
       animate
       draw={draw}
-      readout={`\\psi=Ur\\sin\\theta\\Big(1-\\dfrac{R^2}{r^2}\\Big)-\\dfrac{\\Gamma}{2\\pi}\\ln r\\qquad \\text{Lift per metre: } L'=\\rho U\\Gamma=${lift.toFixed(1)}\\ \\text{N/m (air)}\\qquad ${stag}`}
+      readout={`\\psi=Ur\\sin\\theta\\Big(1-\\dfrac{R^2}{r^2}\\Big)+\\dfrac{\\Gamma}{2\\pi}\\ln r\\qquad \\text{Lift per metre: } L'=\\rho U\\Gamma=${lift.toFixed(1)}\\ \\text{N/m (air)}\\qquad ${stag}`}
       controls={
         <>
           <Slider
@@ -138,5 +244,14 @@ export default function L04Flow() {
         </>
       }
     />
+  )
+}
+
+export default function L04Flow() {
+  return (
+    <>
+      <ElementLab />
+      <CylinderLab />
+    </>
   )
 }

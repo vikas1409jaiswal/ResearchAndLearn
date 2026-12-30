@@ -1,19 +1,97 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · A half-body</h3>
+    <p>
+      $U=5$ m/s, $m=10$ m²/s: the stagnation point is $m/2\pi U=0.318$ m ahead of the source, and the body
+      tends to a width $m/U=2$ m.
+    </p>
+  </div>
 
-<h2>1. Stream function</h2>
-<p>In 2-D incompressible flow, $u=\partial\psi/\partial y$, $v=-\partial\psi/\partial x$ automatically satisfy continuity, and $\psi=$ const are streamlines; the difference in $\psi$ between two streamlines is the volume flow between them. Irrotational flow also has $\vec V=\nabla\phi$ and $\nabla^2\psi=\nabla^2\phi=0$.</p>
-<table><tr><th>element</th><th>$\psi$</th><th>velocity</th></tr>
-<tr><td>uniform</td><td>$Uy$</td><td>$u=U$</td></tr>
-<tr><td>source $m$</td><td>$\dfrac{m}{2\pi}\theta$</td><td>$v_r=\dfrac{m}{2\pi r}$</td></tr>
-<tr><td>vortex $\Gamma$</td><td>$-\dfrac{\Gamma}{2\pi}\ln r$</td><td>$v_\theta=\dfrac{\Gamma}{2\pi r}$</td></tr></table>
-<h2>2. Two classic bodies</h2>
-<p><b>Half-body:</b> uniform + source: stagnation point at $x=-m/(2\pi U)$, body asymptotes to a width $m/U$. <b>Rankine oval:</b> uniform + source + sink at $\mp a$: closed body of half-length $L=a\sqrt{1+\dfrac{m}{\pi Ua}}$.</p>
-<h3>Try this</h3>
-<ol><li>Switch between oval and half-body; the orange (source) fluid is trapped inside the oval but escapes to $+\infty$ for the half-body.</li>
-<li>Increase $m$: the body fattens and the stagnation point moves upstream.</li>
-<li>Check $L/a=\sqrt{1+m/(\pi Ua)}$ against the readout.</li></ol>
-<details><summary>Check yourself · why can any streamline be replaced by a wall?</summary>No fluid crosses a streamline, so a solid boundary along it leaves the outer flow unchanged (inviscid, so slip is allowed).</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+  <div class="example">
+    <h3>2 · Length of an oval (exam level)</h3>
+    <p>$U=1$, $m=3$, $a=1$: $L=\sqrt{1+3/\pi}=1.40$ m, so the body is 2.80 m long.</p>
+  </div>
+</section>
 
-<details class="deriv"><summary>Derivation · Stagnation points of the oval</summary><p>On the axis, $u=U+\dfrac{m}{2\pi}\Big[\dfrac{1}{x+a}-\dfrac{1}{x-a}\Big]=U-\dfrac{m}{2\pi}\dfrac{2a}{x^2-a^2}\cdot(-1)$. Setting $u=0$ gives $x^2-a^2=\dfrac{ma}{\pi U}$, so $x=\pm a\sqrt{1+\dfrac{m}{\pi Ua}}$.</p></details>
-<details class="deriv"><summary>Derivation · Why $psi$ gives streamlines</summary><p>Along $\psi=$ const, $d\psi=\psi_xdx+\psi_ydy=-v\,dx+u\,dy=0\Rightarrow dy/dx=v/u$, the slope of the velocity vector.</p></details>
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      As $U\to0$ the oval grows without bound; as $U\to\infty$ it shrinks to the segment between the
+      singularities.
+    </li>
+    <li>A doublet in a stream gives the cylinder of {{lesson:04}}.</li>
+    <li>Panel methods in aerodynamics add thousands of such elements.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Adding speeds instead of velocity components.</b></li>
+    <li>
+      <b>Superposing pressures.</b> Pressure follows from Bernoulli with the total velocity, which is not
+      linear.
+    </li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      $\psi=3xy$. Find $u$ and $v$.
+      <details class="answer">
+        <summary>Answer</summary>
+        $u=3x$, $v=-3y$
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Differentiate.
+      </details>
+    </li>
+    <li class="problem">
+      What is the flow between streamlines $\psi=2$ and $\psi=5$ m²/s?
+      <details class="answer">
+        <summary>Answer</summary>
+        3 m²/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        The difference.
+      </details>
+    </li>
+    <li class="problem">
+      Find the velocity 2 m from a source of $m=4\pi$ m²/s.
+      <details class="answer">
+        <summary>Answer</summary>
+        1 m/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $m/2\pi r$.
+      </details>
+    </li>
+    <li class="problem">
+      Does $\phi=x^2-y^2$ satisfy Laplace's equation, and what is $\psi$?
+      <details class="answer">
+        <summary>Answer</summary>
+        yes; $\psi=2xy$
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $2-2=0$, and $\psi_y=2x$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    Conformal mapping carries the cylinder flow into flow past other shapes, such as the Joukowski airfoil of
+    {{lesson:11}}.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 8.</p>
+</section>

@@ -1,20 +1,91 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Operating point</h3>
+    <p>$H_p=40(1-(Q/0.06)^2)$, system $10+4000Q^2$: $30=15111Q^2$, so $Q=0.0446$ m³/s at $H=17.9$ m.</p>
+  </div>
 
-<h2>1. Operating point</h2>
-<p>System head $H_s=H_{st}+KQ^2$ (static lift plus friction $\propto Q^2$). The pump delivers $H_p(Q)$. They intersect at the operating point; efficiency and power follow: $P=\dfrac{\rho gQH}{\eta}$.</p>
-<h2>2. Affinity laws</h2>
-$$ \frac{Q_2}{Q_1}=\frac{N_2}{N_1},\qquad \frac{H_2}{H_1}=\Big(\frac{N_2}{N_1}\Big)^2,\qquad \frac{P_2}{P_1}=\Big(\frac{N_2}{N_1}\Big)^3. $$
-<h2>3. Combinations</h2>
-<table><tr><th>arrangement</th><th>combined curve</th></tr>
-<tr><td>parallel (same head)</td><td>add flows at each $H$</td></tr>
-<tr><td>series (same flow)</td><td>add heads at each $Q$</td></tr></table>
-<p>Also: cavitation limits suction; the available NPSH must exceed the pump's required NPSH.</p>
-<h3>Try this</h3>
-<ol><li>One pump, speed ratio 1: note $Q_{op}$ and $H_{op}$. Lower speed to 0.8 and verify $Q$ falls by about 20% only if the system is all friction ($H_{st}=0$).</li>
-<li>Large $H_{st}$: a speed drop can make the pump unable to lift at all.</li>
-<li>Compare parallel vs series pumps for low-$K$ and high-$K$ systems.</li></ol>
-<details><summary>Check yourself · why does a second parallel pump not double the flow?</summary>The system curve rises with $Q$, so the intersection moves up the curve: both pumps then operate at a higher head and each delivers less than it would alone.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+  <div class="example">
+    <h3>2 · Suction limit (exam level)</h3>
+    <p>
+      Water at 20 °C ($p_v=2.34$ kPa), sump open to 101.3 kPa, pump 3 m above it, suction loss 0.5 m. The pump
+      needs NPSH 4 m. Is it safe, and what is the largest lift?
+    </p>
+    <p>$\text{NPSH}_a=(101300-2340)/9810-3-0.5=6.59$ m, safe. The largest lift is $10.09-0.5-4=5.59$ m.</p>
+  </div>
+</section>
 
-<details class="deriv"><summary>Derivation · Affinity laws</summary><p>Geometric and dynamic similarity means $\dfrac{Q}{ND^3}$, $\dfrac{gH}{N^2D^2}$ and $\dfrac{P}{\rho N^3D^5}$ are constant for the same pump at different speeds. Fix $D$ and the scalings follow.</p></details>
-<details class="deriv"><summary>Derivation · Operating point of the quadratic model</summary><p>$H_0(1-Q^2/Q_{max}^2)=H_{st}+KQ^2\Rightarrow Q=\sqrt{\dfrac{H_0-H_{st}}{H_0/Q_{max}^2+K}}$ (speed ratio 1).</p></details>
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>Affinity laws fail for large speed changes, where efficiency shifts, and with viscous liquids.</li>
+    <li>Variable-speed drives save much power compared with throttling a valve.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Adding flows of pumps in series.</b> They add head.</li>
+    <li><b>Ignoring the static head</b> when applying affinity laws to the operating point.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      A pump gives 30 m at 1500 rpm. What head at 1000 rpm at the similar point?
+      <details class="answer">
+        <summary>Answer</summary>
+        13.3 m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $(2/3)^2\times30$.
+      </details>
+    </li>
+    <li class="problem">
+      By what factor does power change if speed rises 10 %?
+      <details class="answer">
+        <summary>Answer</summary>
+        1.33
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1.1^3$.
+      </details>
+    </li>
+    <li class="problem">
+      Water at 20 °C, lift 4 m, loss 1 m. Find NPSH available.
+      <details class="answer">
+        <summary>Answer</summary>
+        5.09 m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $10.09-5$.
+      </details>
+    </li>
+    <li class="problem">
+      Two identical pumps in series each give 20 m at a flow. Total head?
+      <details class="answer">
+        <summary>Answer</summary>
+        40 m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Heads add.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    Cavitation bubbles collapse with local pressures of hundreds of bars and pit hard steel; the noise is like
+    gravel in the pump.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 11.</p>
+</section>

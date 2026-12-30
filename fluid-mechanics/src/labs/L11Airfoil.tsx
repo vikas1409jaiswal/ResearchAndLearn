@@ -1,73 +1,111 @@
+import { Btn, Note, Sl, Slider } from '@shared/components/Controls'
+import { Lab, Lab2D } from '@shared/components/Lab'
+import { Label, Path } from '@shared/three/parts/basic'
+import { GridSurface } from '@shared/three/parts/GridSurface'
+import { cssColor } from '@shared/three/math/color'
+import { type Vec3 } from '@shared/three/math/vec'
+import { useClock } from '@shared/three/useClock'
+import { fmt, lin, useVals } from '@shared/vals'
+import { joukowski, wing } from '../lib/viscous.ts'
+import { Vector } from './Vector.tsx'
 import { useMemo, useState } from 'react'
-import { Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { cdiv, cmul, type Cx } from '@shared/numeric'
+import { type Cx } from '@shared/numeric'
 
-const sqrtc = (a: Cx): Cx => {
-  const r = Math.hypot(...a),
-    th = Math.atan2(a[1], a[0])
-  return [Math.sqrt(r) * Math.cos(th / 2), Math.sqrt(r) * Math.sin(th / 2)]
+function WingLab() {
+  const [v, set] = useVals({ al: 6, AR: 6 })
+  const clock = useClock(4)
+  const section = joukowski(v.al, 0.1, 0.06)
+  const w = wing(section.CL, v.AR)
+  const chord = 1.4
+  const half = (v.AR * chord) / 2
+  const al = (v.al * Math.PI) / 180
+  // The section, turned to the angle of attack; the stream is along x
+  const profile = section.surf
+    .filter((_, i) => i % 6 === 0)
+    .map((p) => {
+      const x = (p.s[0] / section.chord) * chord,
+        z = (p.s[1] / section.chord) * chord
+      return {
+        x: x * Math.cos(al) + z * Math.sin(al),
+        z: -x * Math.sin(al) + z * Math.cos(al),
+        i: section.surf.indexOf(p),
+      }
+    })
+  const stations = lin(-half, half, 24)
+  // An elliptic planform
+  const local = (y: number) => Math.sqrt(Math.max(0, 1 - (y / half) ** 2)) * (4 / Math.PI)
+  const skin: Vec3[][] = stations.map((y) => profile.map((p): Vec3 => [p.x * local(y), y, p.z * local(y)]))
+  // Trailing vortices: helices from near the tips, turning faster for more lift
+  const tip = (side: number): Vec3[] =>
+    lin(0, 5, 160).map((x): Vec3 => {
+      const grow = 0.12 + 0.08 * x
+      const a = side * Math.sign(w.CL) * (x * 6 - (clock.t * Math.PI) / 2)
+      return [x + 0.3, side * (half * 0.82) + grow * Math.cos(a), grow * Math.sin(a) - w.downwash * x * 2]
+    })
+
+  return (
+    <Lab
+      title="A finite wing with its bound and trailing vortices"
+      sub="elliptic wing; the lift comes with a vortex along the span that leaves at the tips"
+      cam={{ dist: 14, az: -48, el: 26, target: [1, 0, 0] }}
+      grid={false}
+      readout={`C_{L,section}=${fmt(section.CL)}\\quad C_L=C_{L,section}\\dfrac{AR}{AR+2}=${fmt(w.CL)}\\quad C_{D,i}=\\dfrac{C_L^2}{\\pi AR}=${fmt(w.CDi, 4)}\\quad \\epsilon=\\dfrac{C_L}{\\pi AR}=${fmt((w.downwash * 180) / Math.PI)}^\\circ`}
+      controls={
+        <>
+          <Sl
+            v={v}
+            set={set}
+            k="al"
+            label="\alpha"
+            name="angle of attack"
+            def="Angle between the chord and the stream. The theory holds until the flow separates, near 15°."
+            min={-6}
+            max={15}
+            step={1}
+            unit="°"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="AR"
+            label="AR"
+            name="aspect ratio"
+            def="Span squared divided by wing area. Gliders have long thin wings with a large value."
+            min={3}
+            max={12}
+            step={1}
+          />
+          <Btn on={clock.playing} onClick={clock.toggle}>
+            {clock.playing ? 'Pause' : 'Play'}
+          </Btn>
+          <Note>
+            The white line is the bound vortex; the coloured spirals are the trailing vortices. They push the
+            air behind the wing downwards, which tilts the lift back: that is induced drag.
+          </Note>
+        </>
+      }
+    >
+      <GridSurface rows={skin} color={(_, i) => cssColor((2 - section.cp[profile[i].i]) / 5)} />
+      <Path points={stations.map((y): Vec3 => [0, y, 0.25])} width={4} />
+      <Path points={tip(1)} color="#ffb347" width={2} />
+      <Path points={tip(-1)} color="#7fe0ff" width={2} />
+      <Vector at={[0, 0, 0.4]} v={[0, 0, w.CL * 1.6]} color="#3ddc84" th={0.05} />
+      <Vector at={[0.3, 0, 0.4]} v={[w.CDi * 8, 0, 0]} color="#ff5560" th={0.04} />
+      <Vector at={[-3.2, 0, 0]} v={[1.4, 0, 0]} color="#ffb347" th={0.04} />
+      <Label position={[-3.2, 0, 0.35]}>stream</Label>
+      <Label position={[0, 0, 0.6 + Math.max(0, w.CL) * 1.6]}>lift</Label>
+      <Label position={[0, -half - 0.3, 0.3]}>bound vortex</Label>
+      <Label position={[4.6, half * 0.82, 0.7]}>trailing vortex</Label>
+    </Lab>
+  )
 }
 
-/** Joukowski airfoil: circle centre zc=(-ex,ey) through z=1, ζ = z + 1/z. Flow of unit speed at angle α with Kutta circulation. */
-function setup(alphaDeg: number, ex: number, ey: number) {
-  const al = (alphaDeg * Math.PI) / 180,
-    zc: Cx = [-ex, ey],
-    R = Math.hypot(1 + ex, ey),
-    beta = Math.atan2(ey, 1 + ex)
-  const G = 4 * Math.PI * R * Math.sin(al + beta) // clockwise circulation
-  const dwdz = (z: Cx): Cx => {
-    // dw/dz = e^{-iα} − R² e^{iα}/(z−zc)² + iG/(2π(z−zc))
-    const d: Cx = [z[0] - zc[0], z[1] - zc[1]],
-      d2 = cmul(d, d)
-    const t1: Cx = [Math.cos(-al), Math.sin(-al)],
-      t2 = cdiv([R * R * Math.cos(al), R * R * Math.sin(al)], d2),
-      t3 = cdiv([0, G / (2 * Math.PI)], d)
-    return [t1[0] - t2[0] + t3[0], t1[1] - t2[1] + t3[1]]
-  }
-  const zeta = (z: Cx): Cx => {
-    const i = cdiv([1, 0], z)
-    return [z[0] + i[0], z[1] + i[1]]
-  }
-  const inv = (s: Cx): Cx => {
-    // outer root of z² − ζ z + 1 = 0
-    const q = sqrtc([s[0] * s[0] - s[1] * s[1] - 4, 2 * s[0] * s[1]]),
-      a: Cx = [(s[0] + q[0]) / 2, (s[1] + q[1]) / 2],
-      b: Cx = [(s[0] - q[0]) / 2, (s[1] - q[1]) / 2]
-    return Math.hypot(a[0] - zc[0], a[1] - zc[1]) > Math.hypot(b[0] - zc[0], b[1] - zc[1]) ? a : b
-  }
-  const vel = (s: Cx): Cx => {
-    // velocity (u,v) in ζ-plane
-    const z = inv(s),
-      w = dwdz(z),
-      dz: Cx = [1 - cdiv([1, 0], cmul(z, z))[0], -cdiv([1, 0], cmul(z, z))[1]]
-    const c = cdiv(w, dz)
-    return [c[0], -c[1]]
-  }
-  const surf = Array.from({ length: 241 }, (_, i) => {
-    const th = (i / 240) * 2 * Math.PI,
-      z: Cx = [zc[0] + R * Math.cos(th), zc[1] + R * Math.sin(th)]
-    return { th, z, s: zeta(z) }
-  })
-  const cp = surf.map((p) => {
-    const w = dwdz(p.z),
-      dz = 1 - 0,
-      d1 = cdiv([1, 0], cmul(p.z, p.z)),
-      m = Math.hypot(1 - d1[0], -d1[1])
-    void dz
-    const V = Math.hypot(w[0], w[1]) / Math.max(m, 1e-6)
-    return 1 - V * V
-  })
-  const xs = surf.map((p) => p.s[0]),
-    chord = Math.max(...xs) - Math.min(...xs)
-  return { vel, inv, zc, R, surf, cp, CL: (2 * G) / chord, chord }
-}
-export default function L11Airfoil() {
+function SectionLab() {
   const [al, setAl] = useState(6),
     [ex, setEx] = useState(0.1),
     [ey, setEy] = useState(0.06)
-  const A = useMemo(() => setup(al, ex, ey), [al, ex, ey])
+  const A = useMemo(() => joukowski(al, ex, ey), [al, ex, ey])
   const lines = useMemo(() => {
     const out: Cx[][] = []
     for (let k = -14; k <= 14; k++) {
@@ -211,5 +249,14 @@ export default function L11Airfoil() {
         </>
       }
     />
+  )
+}
+
+export default function L11Airfoil() {
+  return (
+    <>
+      <WingLab />
+      <SectionLab />
+    </>
   )
 }

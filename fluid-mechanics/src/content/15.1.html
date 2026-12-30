@@ -1,16 +1,93 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Oil in a tube</h3>
+    <p>
+      $R=5$ mm, $\mu=0.1$ Pa·s, $G=2000$ Pa/m: $u_{max}=GR^2/4\mu=0.125$ m/s and $Q=\pi
+      GR^4/8\mu=4.9\times10^{-6}$ m³/s.
+    </p>
+  </div>
 
-<h2>1. The solution</h2>
-<p>Steady, fully developed, incompressible flow between a fixed plate ($y=0$) and a plate at $y=h$ moving at $U$, with a constant pressure gradient $dp/dx$:</p>
-$$ u(y)=\frac{U}{h}y+\frac{G}{2\mu}\,y(h-y),\qquad G=-\frac{dp}{dx}. $$
-$$ \tau(y)=\mu\frac{du}{dy},\qquad q=\int_0^hu\,dy=\frac{Uh}{2}+\frac{Gh^3}{12\mu}. $$
-<p>$U=0$: parabolic Poiseuille profile, $u_{max}=Gh^2/(8\mu)$ at mid-gap. $G=0$: linear Couette flow. The equation is linear, so they superpose. For a circular pipe the same idea gives the Hagen–Poiseuille result $u=\dfrac{G}{4\mu}(R^2-r^2)$, $Q=\dfrac{\pi GR^4}{8\mu}$.</p>
-<h3>Try this</h3>
-<ol><li>$U=0$, $G=200$ Pa/m: check $u_{max}=Gh^2/8\mu$ against the readout.</li>
-<li>$G=0$, $U=1$: straight-line profile and constant shear stress.</li>
-<li>$U=1$ with $G$ negative (pressure rising downstream): the profile can reverse near the fixed wall.</li></ol>
-<details><summary>Check yourself · why is the exact solution possible here?</summary>With $v=w=0$ and $\partial/\partial x=0$ the convective term $\vec V\cdot\nabla\vec V$ vanishes identically, leaving a linear equation.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+  <div class="example">
+    <h3>2 · When does the plane flow reverse? (exam level)</h3>
+    <p>
+      $h=5$ mm, $U=0.5$ m/s, $\mu=0.1$ Pa·s. The slope at the fixed wall is $U/h+Gh/2\mu$. It is zero when
+      $G=-2\mu U/h^2=-4000$ Pa/m.
+    </p>
+  </div>
+</section>
 
-<details class="deriv"><summary>Derivation · Reduction of Navier–Stokes</summary><p>Parallel flow $u=u(y)$, $v=w=0$: continuity holds automatically; the $x$-momentum equation becomes $0=-\dfrac{dp}{dx}+\mu\dfrac{d^2u}{dy^2}$, and the $y$-momentum equation shows $p$ depends on $x$ only. Integrate twice: $u=\dfrac{1}{2\mu}\dfrac{dp}{dx}y^2+c_1y+c_2$.</p></details>
-<details class="deriv"><summary>Derivation · Boundary conditions</summary><p>No-slip: $u(0)=0\Rightarrow c_2=0$; $u(h)=U\Rightarrow c_1=\dfrac{U}{h}-\dfrac{h}{2\mu}\dfrac{dp}{dx}$. Substituting gives the profile above.</p></details>
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>The penetration depth of the suddenly moved plate is about $3.6\sqrt{\nu t}$, where $u=0.01U$.</li>
+    <li>Capillary viscometers and lubrication films rest on these solutions.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Using Hagen–Poiseuille in turbulent flow.</b> The loss is then several times larger.</li>
+    <li><b>Taking the mean speed as the largest.</b> In a pipe it is half.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      A pipe flow has $u_{max}=2$ m/s. Find the mean speed.
+      <details class="answer">
+        <summary>Answer</summary>
+        1 m/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Parabola: half.
+      </details>
+    </li>
+    <li class="problem">
+      Where in a laminar pipe is the speed equal to the mean?
+      <details class="answer">
+        <summary>Answer</summary>
+        $r=R/\sqrt2$
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $2(1-r^2/R^2)=1$.
+      </details>
+    </li>
+    <li class="problem">
+      Water, $\nu=10^{-6}$ m²/s. Roughly how thick is the moving layer 100 s after a plate starts?
+      <details class="answer">
+        <summary>Answer</summary>
+        36 mm
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $3.6\sqrt{10^{-4}}$ m.
+      </details>
+    </li>
+    <li class="problem">
+      By what factor does $Q$ change if the radius halves at the same $G$?
+      <details class="answer">
+        <summary>Answer</summary>
+        1/16
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $Q\propto R^4$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    Stokes' second problem, an oscillating plate, gives a damped wave of viscosity with depth
+    $\sqrt{2\nu/\omega}$.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 4.</p>
+</section>

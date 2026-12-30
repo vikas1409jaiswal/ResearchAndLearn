@@ -1,0 +1,100 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Intensity from samples</h3>
+    <p>
+      Readings of $u$: 2.2, 1.8, 2.1, 1.9 m/s. Mean 2.0, $u'$: 0.2, −0.2, 0.1, −0.1, rms $=\sqrt{0.025}=0.158$
+      m/s, $I=7.9$ %.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Mixing-length stress (exam level)</h3>
+    <p>Water, at $y=10$ mm from a wall $d\bar u/dy=25$ s⁻¹. Find the turbulent stress and eddy viscosity.</p>
+    <p>
+      $l_m=0.41\times0.01=4.1$ mm. $\tau_t=1000\times(0.0041\times25)^2=10.5$ Pa.
+      $\nu_t=l_m^2\,du/dy=4.2\times10^{-4}$ m²/s, four hundred times the viscosity of water.
+    </p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>At the wall the fluctuations vanish and only the viscous stress remains.</li>
+    <li>
+      The smallest eddies have size $(\nu^3/\epsilon)^{1/4}$; resolving them costs about $Re^{9/4}$ grid
+      points, so engineers use models such as $k$–$\varepsilon$.
+    </li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>Assuming $\overline{u'v'}=0$ because each averages to zero.</b> A product of correlated signals need
+      not.
+    </li>
+    <li><b>Treating eddy viscosity as a fluid property.</b> It belongs to the flow.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Find $\overline{u'}$ by definition.
+      <details class="answer">
+        <summary>Answer</summary>
+        0
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\overline{u-\bar u}$.
+      </details>
+    </li>
+    <li class="problem">
+      $u'=\pm0.3$ and $v'=\mp0.2$ m/s always opposed, water. Find $-\rho\overline{u'v'}$.
+      <details class="answer">
+        <summary>Answer</summary>
+        60 Pa
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $-1000\times(-0.06)$.
+      </details>
+    </li>
+    <li class="problem">
+      How many independent Reynolds stresses are there?
+      <details class="answer">
+        <summary>Answer</summary>
+        6
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Symmetric 3 by 3.
+      </details>
+    </li>
+    <li class="problem">
+      If $\tau_w=4$ Pa in water, find $u_*$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.063 m/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\sqrt{4/1000}$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    Kolmogorov's theory says that in the middle range of eddy sizes the energy spectrum is
+    $E(k)=C\epsilon^{2/3}k^{-5/3}$, whatever the flow that made it.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 6.</p>
+</section>

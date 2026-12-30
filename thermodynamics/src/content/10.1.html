@@ -1,53 +1,110 @@
 <section data-part="examples">
-<h2>Worked examples</h2>
-<div class="example">
-<h3>1 · A mixture from p and v</h3>
-<p>Water at 1 MPa has $v=0.1$ m³/kg. Tables: $v_f=0.001127$, $v_g=0.19436$ m³/kg, $h_f=762.5$, $h_{fg}=2014.6$ kJ/kg. Since $v_f\lt v\lt v_g$ it is a mixture, at $T_{sat}=179.9$ °C.</p><p>$$x=\frac{0.1-0.001127}{0.19436-0.001127}=0.512,\qquad h=762.5+0.512\times2014.6=1793\ \text{kJ/kg}.$$</p>
-</div>
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · A mixture from p and v</h3>
+    <p>
+      Water at 1 MPa has $v=0.1$ m³/kg. Tables: $v_f=0.001127$, $v_g=0.19436$ m³/kg, $h_f=762.5$,
+      $h_{fg}=2014.6$ kJ/kg. Since $v_f\lt v\lt v_g$ it is a mixture, at $T_{sat}=179.9$ °C.
+    </p>
+    <p>
+      $$x=\frac{0.1-0.001127}{0.19436-0.001127}=0.512,\qquad h=762.5+0.512\times2014.6=1793\ \text{kJ/kg}.$$
+    </p>
+  </div>
 
-<div class="example">
-<h3>2 · A rigid vessel</h3>
-<p>2 kg of water fill 0.5 m³ at 100 °C. Then $v=0.25$ m³/kg, with $v_f=0.001043$, $v_g=1.672$: $x=0.149$. The vapour has mass $0.298$ kg but takes $0.298\times1.672=0.498$ m³, nearly the whole vessel. The pressure is the saturation pressure, 101.4 kPa.</p>
-</div>
+  <div class="example">
+    <h3>2 · A rigid vessel</h3>
+    <p>
+      2 kg of water fill 0.5 m³ at 100 °C. Then $v=0.25$ m³/kg, with $v_f=0.001043$, $v_g=1.672$: $x=0.149$.
+      The vapour has mass $0.298$ kg but takes $0.298\times1.672=0.498$ m³, nearly the whole vessel. The
+      pressure is the saturation pressure, 101.4 kPa.
+    </p>
+  </div>
 </section>
 
 <section data-part="limits">
-<h2>Limits and uses</h2>
-<ul>
-<li>At the critical point $v_{fg}$, $h_{fg}$ and $s_{fg}$ are all zero and quality has no meaning.</li>
-<li>A rigid vessel heated with $v$ above the critical volume (0.0031 m³/kg) ends full of vapour; below it, full of liquid.</li>
-<li>How $T_{sat}$ changes with pressure is given by the Clapeyron equation, proved with the Maxwell relations later in the course.</li>
-</ul>
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>At the critical point $v_{fg}$, $h_{fg}$ and $s_{fg}$ are all zero and quality has no meaning.</li>
+    <li>
+      A rigid vessel heated with $v$ above the critical volume (0.0031 m³/kg) ends full of vapour; below it,
+      full of liquid.
+    </li>
+    <li>
+      How $T_{sat}$ changes with pressure is given by the Clapeyron equation, proved with the Maxwell
+      relations later in the course.
+    </li>
+  </ul>
 </section>
 
 <section data-part="mistakes">
-<h2>Common mistakes</h2>
-<ul>
-<li><b>Using quality outside the dome.</b> $x$ is a mass fraction of a two-phase mixture. A superheated state has no quality.</li>
-<li><b>Averaging with volume fraction.</b> $v=v_f+xv_{fg}$ needs the mass fraction. In the second example the vapour is 15 % of the mass and 99.6 % of the volume.</li>
-</ul>
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>Using quality outside the dome.</b> $x$ is a mass fraction of a two-phase mixture. A superheated
+      state has no quality.
+    </li>
+    <li>
+      <b>Averaging with volume fraction.</b> $v=v_f+xv_{fg}$ needs the mass fraction. In the second example
+      the vapour is 15 % of the mass and 99.6 % of the volume.
+    </li>
+  </ul>
 </section>
 
 <section data-part="practice">
-<h2>Practice problems</h2>
-<ol>
-<li class="problem">Find the quality of water at 200 °C with $v=0.05$ m³/kg ($v_f=0.001157$, $v_g=0.12721$).
-<details class="answer"><summary>Answer</summary>0.388</details>
-<details class="solution"><summary>Solution</summary>$x=(0.05-0.001157)/(0.12721-0.001157)=0.388$.</details></li>
-<li class="problem">Find $h$ at 0.1 MPa and $x=0.8$ ($h_f=417.4$, $h_{fg}=2257.5$ kJ/kg).
-<details class="answer"><summary>Answer</summary>2223 kJ/kg</details>
-<details class="solution"><summary>Solution</summary>$h=417.4+0.8\times2257.5=2223$ kJ/kg.</details></li>
-<li class="problem">How many intensive properties can be chosen for ice, water and vapour together?
-<details class="answer"><summary>Answer</summary>none</details>
-<details class="solution"><summary>Solution</summary>$F=1-3+2=0$: the triple point is one state, 0.01 °C and 0.612 kPa.</details></li>
-<li class="problem">A vapour and liquid mixture of ammonia and water: how many degrees of freedom?
-<details class="answer"><summary>Answer</summary>2</details>
-<details class="solution"><summary>Solution</summary>$C=2$, $P=2$: $F=2-2+2=2$, for example $T$ and $p$; the compositions of both phases then follow.</details></li>
-</ol>
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Find the quality of water at 200 °C with $v=0.05$ m³/kg ($v_f=0.001157$, $v_g=0.12721$).
+      <details class="answer">
+        <summary>Answer</summary>
+        0.388
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $x=(0.05-0.001157)/(0.12721-0.001157)=0.388$.
+      </details>
+    </li>
+    <li class="problem">
+      Find $h$ at 0.1 MPa and $x=0.8$ ($h_f=417.4$, $h_{fg}=2257.5$ kJ/kg).
+      <details class="answer">
+        <summary>Answer</summary>
+        2223 kJ/kg
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $h=417.4+0.8\times2257.5=2223$ kJ/kg.
+      </details>
+    </li>
+    <li class="problem">
+      How many intensive properties can be chosen for ice, water and vapour together?
+      <details class="answer">
+        <summary>Answer</summary>
+        none
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $F=1-3+2=0$: the triple point is one state, 0.01 °C and 0.612 kPa.
+      </details>
+    </li>
+    <li class="problem">
+      A vapour and liquid mixture of ammonia and water: how many degrees of freedom?
+      <details class="answer">
+        <summary>Answer</summary>
+        2
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $C=2$, $P=2$: $F=2-2+2=2$, for example $T$ and $p$; the compositions of both phases then follow.
+      </details>
+    </li>
+  </ol>
 </section>
 
 <section data-part="further">
-<h2>Going further</h2>
-Real property tables are computed from fitted equations of state; this lab uses the IAPWS-IF97 equations for water.
-<p class="source">Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 3.</p>
+  <h2>Going further</h2>
+  Real property tables are computed from fitted equations of state; this lab uses the IAPWS-IF97 equations for
+  water.
+  <p class="source">
+    Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 3.
+  </p>
 </section>

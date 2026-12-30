@@ -1,1 +1,95 @@
-<h2>Key ideas</h2><ul><li>$Re=\rho vD/\mu$ decides the regime: laminar ($&lt;2300$), transitional, turbulent ($&gt;4000$).</li><li>Laminar: parabolic profile, $f=64/Re$. Turbulent: flatter profile, $f=f(Re,\varepsilon/D)$ from Colebrook–White.</li><li>Head loss $h_f=f\dfrac LD\dfrac{v^2}{2g}$; minor losses $h_m=K\dfrac{v^2}{2g}$.</li><li>Energy equation with loss: $\dfrac{p_1}{\rho g}+\dfrac{v_1^2}{2g}+z_1=\dfrac{p_2}{\rho g}+\dfrac{v_2^2}{2g}+z_2+h_L$.</li></ul><h2>Derivations</h2><details class="deriv"><summary>Derivation · Hagen–Poiseuille</summary><p>Force balance on a fluid cylinder of radius $r$: $\tau\,2\pi rL=\Delta p\,\pi r^2$ with $\tau=-\mu\,du/dr$ ⇒ $du/dr=-\dfrac{\Delta p}{2\mu L}r$. Integrate with $u(R)=0$: $u=\dfrac{\Delta p}{4\mu L}(R^2-r^2)$. Mean speed $v=\dfrac{\Delta pR^2}{8\mu L}$, so $\Delta p=\dfrac{32\mu Lv}{D^2}$. Compare with $\Delta p=f\dfrac LD\dfrac{\rho v^2}2$: $f=\dfrac{64\mu}{\rho vD}=\dfrac{64}{Re}$.</p></details>
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Laminar oil line</h3>
+    <p>
+      $D=50$ mm, $L=100$ m, $V=0.5$ m/s, $\rho=880$, $\mu=0.03$ Pa·s. $Re=733$, $f=64/733=0.0873$,
+      $h_f=0.0873\times2000\times0.25/19.62=2.23$ m.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Turbulent water main (exam level)</h3>
+    <p>$D=0.2$ m, $L=500$ m, $Q=0.05$ m³/s, $\varepsilon=0.2$ mm, $\nu=10^{-6}$. Find $h_f$.</p>
+    <p>
+      $V=1.59$ m/s, $Re=3.18\times10^5$, $\varepsilon/D=0.001$. Colebrook by iteration gives $f=0.0206$.
+      $h_f=0.0206\times2500\times1.59^2/19.62=6.63$ m.
+    </p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>Old pipes grow rougher and narrower; design allows for it.</li>
+    <li>Fittings add $KV^2/2g$ each: a sharp entrance about 0.5, an exit 1.0.</li>
+    <li>Water supply, oil pipelines and cooling circuits are sized with these formulas.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Using the Fanning factor in the Darcy formula.</b> It is four times smaller.</li>
+    <li><b>Using $f=64/Re$ in turbulent flow.</b></li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Water, $\nu=10^{-6}$, flows at 0.1 m/s in a 10 mm tube. Which regime?
+      <details class="answer">
+        <summary>Answer</summary>
+        laminar, $Re=1000$
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $VD/\nu$.
+      </details>
+    </li>
+    <li class="problem">
+      Find $f$ at $Re=1600$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.04
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $64/Re$.
+      </details>
+    </li>
+    <li class="problem">
+      A pipe has $f=0.02$, $L/D=1000$, $V=2$ m/s. Find $h_f$.
+      <details class="answer">
+        <summary>Answer</summary>
+        4.08 m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $0.02\times1000\times4/19.62$.
+      </details>
+    </li>
+    <li class="problem">
+      At fixed $Q$ and fully rough flow ($f$ constant), how does $h_f$ depend on $D$?
+      <details class="answer">
+        <summary>Answer</summary>
+        $D^{-5}$
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $V\propto D^{-2}$, so $V^2/D\propto D^{-5}$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    Polymer additives at a few parts per million can cut turbulent friction by half or more, by damping the
+    small eddies near the wall.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 6.</p>
+</section>

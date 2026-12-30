@@ -1,17 +1,105 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Water in a 1 mm tube</h3>
+    <p>$h=4\times0.073\times1/(1000\times9.81\times0.001)=0.0298$ m $=29.8$ mm.</p>
+  </div>
 
-<h2>1. Surface tension</h2>
-<p>Molecules at a free surface are pulled inward, so the surface behaves like a stretched membrane with a tension $\sigma$ (N/m): water–air $\approx0.073$, mercury $\approx0.48$. Across a curved interface there is a pressure jump:</p>
-$$ \Delta p_{droplet}=\frac{2\sigma}{R},\qquad \Delta p_{bubble}=\frac{4\sigma}{R}\ (\text{two surfaces}),\qquad \Delta p_{cylinder}=\frac{\sigma}{R}. $$
-<h2>2. Capillary rise</h2>
-$$ h=\frac{2\sigma\cos\theta}{\rho g R}=\frac{4\sigma\cos\theta}{\rho g d}. $$
-<p>Water wets clean glass ($\theta\approx0^\circ$) and rises; mercury has $\theta\approx140^\circ$ and is depressed. Rise is significant for $d\lesssim1$ cm.</p>
-<h3>Try this</h3>
-<ol><li>Water in a 1 mm tube: about 30 mm rise.</li>
-<li>Switch to mercury: negative $h$.</li>
-<li>Halve the diameter: the rise doubles ($h\propto1/d$).</li></ol>
-<details><summary>Check yourself · why is a soap bubble's excess pressure $4\sigma/R$?</summary>A soap film has two surfaces (inside and outside), each contributing $2\sigma/R$.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+  <div class="example">
+    <h3>2 · Error of a mercury manometer (exam level)</h3>
+    <p>
+      A mercury column is read in a 2 mm tube: $\sigma=0.48$ N/m, $\theta=140^\circ$, $\rho=13600$ kg/m³. Find
+      the correction.
+    </p>
+    <p>
+      $h=4\times0.48\times\cos140^\circ/(13600\times9.81\times0.002)=-5.5$ mm. The column reads 5.5 mm low, so
+      add 5.5 mm.
+    </p>
+  </div>
+</section>
 
-<details class="deriv"><summary>Derivation · Capillary rise from force balance</summary><p>Vertical component of surface tension around the circumference supports the weight of the raised column: $\sigma\cos\theta\,(\pi d)=\rho g\dfrac{\pi d^2}{4}h\Rightarrow h=\dfrac{4\sigma\cos\theta}{\rho gd}$.</p></details>
-<details class="deriv"><summary>Derivation · Droplet pressure</summary><p>Cut a hemisphere: pressure force $\Delta p\,\pi R^2$ balances surface-tension force $\sigma\,2\pi R$, so $\Delta p=2\sigma/R$.</p></details>
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      For water $l_c=2.7$ mm. Tubes much wider than this show almost no rise; a manometer should have $d$ of
+      10 mm or more.
+    </li>
+    <li>
+      As $d\to0$ the formula predicts enormous rise; below a few nanometres the liquid is no longer a
+      continuum.
+    </li>
+    <li>Capillarity feeds wicks, inkjet nozzles, heat pipes and the water in soil.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Using $2\sigma/R$ for a soap bubble.</b> A film has two surfaces.</li>
+    <li>
+      <b>Using the radius where the diameter is meant.</b> $h=2\sigma\cos\theta/(\rho g
+      r)=4\sigma\cos\theta/(\rho g d)$; mixing them gives a factor of two.
+    </li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Find the excess pressure in a water drop 2 mm across, $\sigma=0.073$ N/m.
+      <details class="answer">
+        <summary>Answer</summary>
+        146 Pa
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $2\sigma/R=2\times0.073/0.001$.
+      </details>
+    </li>
+    <li class="problem">
+      Find the excess pressure in a soap bubble of radius 2 cm, $\sigma=0.025$ N/m.
+      <details class="answer">
+        <summary>Answer</summary>
+        5 Pa
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $4\sigma/R$.
+      </details>
+    </li>
+    <li class="problem">
+      How high does water rise between two clean glass plates 1 mm apart?
+      <details class="answer">
+        <summary>Answer</summary>
+        14.9 mm
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Only one radius is finite, the half gap: $\rho gh=2\sigma/t$, so
+        $h=2\times0.073/(1000\times9.81\times0.001)$.
+      </details>
+    </li>
+    <li class="problem">
+      How much work is needed to break 1 litre of water into drops 10 µm across?
+      <details class="answer">
+        <summary>Answer</summary>
+        44 J
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        The area is $6V/d=600$ m², and $W=\sigma A=0.073\times600$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    A falling jet breaks into drops because a long liquid cylinder can lower its area by beading: ripples
+    longer than the jet's circumference grow (the Plateau–Rayleigh instability).
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 1.</p>
+</section>

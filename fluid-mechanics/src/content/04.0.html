@@ -1,1 +1,206 @@
-<span class="tag">Fluid in motion</span><h1 class="title">Kinematics &amp; potential flow</h1><p class="lede">Describe how fluid moves, before asking what forces make it move.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 4 and Ch. 8</span>
+<h1 class="title">Kinematics and potential flow</h1>
+<p class="lede">
+  Before asking which forces act, describe the motion: where particles go, how fast a property changes as one
+  rides along, and how a small blob is turned and stretched.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>derive the material derivative;</li>
+    <li>split the motion of an element into translation, rotation and strain;</li>
+    <li>relate vorticity to circulation and describe flow past a cylinder.</li>
+  </ul>
+  <p>It uses the fluid properties of {{lesson:01}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    A velocity field gives the velocity at each fixed point, but the laws of motion speak about particles. A
+    particle feels a change for two reasons: the field changes with time, and the particle moves to a place
+    where the field is different. A small square of fluid can do four things as it goes: move, turn, stretch
+    and shear.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\vec V=(u,v,w)$</td>
+      <td>velocity field $\vec V(\vec x,t)$</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$D/Dt$</td>
+      <td>rate of change following a particle</td>
+      <td>1/s</td>
+    </tr>
+    <tr>
+      <td>$\vec\omega=\nabla\times\vec V$</td>
+      <td>vorticity, twice the angular velocity of an element</td>
+      <td>1/s</td>
+    </tr>
+    <tr>
+      <td>$\varepsilon_{ij}=\tfrac12(\partial u_i/\partial x_j+\partial u_j/\partial x_i)$</td>
+      <td>rate of strain</td>
+      <td>1/s</td>
+    </tr>
+    <tr>
+      <td>$\Gamma=\oint\vec V\cdot d\vec s$</td>
+      <td>circulation around a closed curve</td>
+      <td>m²/s</td>
+    </tr>
+    <tr>
+      <td>$\phi,\ \psi$</td>
+      <td>velocity potential and stream function</td>
+      <td>m²/s</td>
+    </tr>
+  </table>
+  <p>
+    A <b>streamline</b> is tangent to the velocity at one instant; a <b>pathline</b> is the track of one
+    particle. In steady flow they coincide.
+  </p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>Smooth velocity field.</b> Shocks and free-shear sheets are jumps where derivatives do not exist.
+    </li>
+    <li>
+      <b>Incompressible</b>, $\nabla\cdot\vec V=0$, for the cylinder flow. It fails near and above Mach 0.3.
+    </li>
+    <li>
+      <b>Irrotational and inviscid</b> for potential flow. It misses the boundary layer and separation
+      completely.
+    </li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Material derivative, strain, rotation and circulation</h2>
+  <div class="key" data-label="Material derivative">
+    $\dfrac{D}{Dt}=\dfrac{\partial}{\partial t}+\vec V\cdot\nabla$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Following a particle</summary>
+    <ol class="steps">
+      <li>
+        <div>$b=b(x(t),y(t),z(t),t)$</div>
+        <div class="why">a property seen by a particle at its own position</div>
+      </li>
+      <li>
+        <div>
+          $\dfrac{db}{dt}=\dfrac{\partial b}{\partial t}+\dfrac{\partial b}{\partial
+          x}\dfrac{dx}{dt}+\dfrac{\partial b}{\partial y}\dfrac{dy}{dt}+\dfrac{\partial b}{\partial
+          z}\dfrac{dz}{dt}$
+        </div>
+        <div class="why">chain rule</div>
+      </li>
+      <li>
+        <div>$\dfrac{dx}{dt}=u,\ \dfrac{dy}{dt}=v,\ \dfrac{dz}{dt}=w$</div>
+        <div class="why">the particle moves with the fluid</div>
+      </li>
+      <li>
+        <div>$\dfrac{Db}{Dt}=\dfrac{\partial b}{\partial t}+(\vec V\cdot\nabla)b$</div>
+        <div class="why">collect the terms</div>
+      </li>
+    </ol>
+  </details>
+  <div class="theorem">
+    <p>
+      Near a point, the motion is a translation, plus a rigid rotation at $\tfrac12\vec\omega$, plus a pure
+      strain $\varepsilon_{ij}$.
+    </p>
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Splitting the motion</summary>
+    <ol class="steps">
+      <li>
+        <div>$du_i=\dfrac{\partial u_i}{\partial x_j}dx_j$</div>
+        <div class="why">velocity of a neighbour relative to the point</div>
+      </li>
+      <li>
+        <div>$\dfrac{\partial u_i}{\partial x_j}=\varepsilon_{ij}+\Omega_{ij}$</div>
+        <div class="why">every matrix is a symmetric plus an antisymmetric one</div>
+      </li>
+      <li>
+        <div>$\Omega_{ij}dx_j=\tfrac12(\vec\omega\times d\vec x)_i$</div>
+        <div class="why">the antisymmetric part has three components, those of the curl</div>
+      </li>
+      <li>
+        <div>$\varepsilon_{ij}$: stretching on the diagonal, shearing off it</div>
+        <div class="why">the diagonal changes lengths, the rest changes right angles</div>
+      </li>
+    </ol>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · Circulation and vorticity</summary>
+    <ol class="steps">
+      <li>
+        <div>
+          $\Gamma=u\,dx+(v+\tfrac{\partial v}{\partial x}dx)dy-(u+\tfrac{\partial u}{\partial y}dy)dx-v\,dy$
+        </div>
+        <div class="why">walk anticlockwise round a small rectangle</div>
+      </li>
+      <li>
+        <div>$\Gamma=\Big(\dfrac{\partial v}{\partial x}-\dfrac{\partial u}{\partial y}\Big)dx\,dy$</div>
+        <div class="why">cancel</div>
+      </li>
+      <li>
+        <div>$\Gamma=\oint\vec V\cdot d\vec s=\int_A\vec\omega\cdot d\vec A$</div>
+        <div class="why">adding the rectangles of a surface: the inner sides cancel (Stokes' theorem)</div>
+      </li>
+    </ol>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · Flow past a cylinder</summary>
+    <ol class="steps">
+      <li>
+        <div>$\psi=Ur\sin\theta$</div>
+        <div class="why">uniform stream</div>
+      </li>
+      <li>
+        <div>$\psi=Ur\sin\theta\Big(1-\dfrac{R^2}{r^2}\Big)+\dfrac{\Gamma}{2\pi}\ln r$</div>
+        <div class="why">add a doublet and a clockwise vortex; Laplace's equation is linear</div>
+      </li>
+      <li>
+        <div>$V_r=0$ on $r=R$</div>
+        <div class="why">so the circle is a streamline and may be a solid wall</div>
+      </li>
+      <li>
+        <div>$V_\theta=-2U\sin\theta-\dfrac{\Gamma}{2\pi R}$</div>
+        <div class="why">on the surface, with Γ positive clockwise</div>
+      </li>
+      <li>
+        <div>$\sin\theta_s=-\dfrac{\Gamma}{4\pi UR}$</div>
+        <div class="why">stagnation points, where Vθ = 0</div>
+      </li>
+    </ol>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> what the element does when $\partial u/\partial y=-\partial v/\partial x$. <b>Set</b> it.
+    <b>Explain</b> with the vorticity.
+  </li>
+  <li>
+    <b>Predict</b> the shape when the two shears are equal. <b>Set</b> it. <b>Explain</b> why the red and
+    green arms do not turn on average.
+  </li>
+  <li>
+    <b>Predict</b> where the stagnation points go when $\Gamma$ grows. <b>Change</b> it. <b>Explain</b> with
+    $\sin\theta_s$.
+  </li>
+</ol>

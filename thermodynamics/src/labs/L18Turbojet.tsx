@@ -8,7 +8,7 @@ import type { Vec3 } from '@shared/three/math/vec'
 import { useClock } from '@shared/three/useClock'
 import { fmt, lin, useVals } from '@shared/vals'
 import { turbojet } from '../lib/jet.ts'
-import { GridSurface } from './GridSurface.tsx'
+import { GridSurface } from '@shared/three/parts/GridSurface'
 
 // The casing: position along the engine and radius, with the station it belongs to
 const PROFILE: [number, number, number][] = [

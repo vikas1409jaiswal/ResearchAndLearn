@@ -1,71 +1,141 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 11 Joule–Thomson coefficient</span><h1 class="title">Joule–Thomson throttling</h1><p class="lede">Let a gas leak through a valve and it may cool or warm. Which it does decides whether it can be liquefied that way.</p>
+<span class="tag"
+  >Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 11 Joule–Thomson
+  coefficient</span
+>
+<h1 class="title">Joule–Thomson throttling</h1>
+<p class="lede">
+  Let a gas leak through a valve and it may cool or warm. Which it does decides whether it can be liquefied
+  that way.
+</p>
 
 <section data-part="goals">
-<h2>Goals</h2>
-<p>After this lesson you can:</p>
-<ul>
-<li>express $\mu_{JT}$ through measurable properties;</li>
-<li>find the inversion curve of the van der Waals gas;</li>
-<li>follow a throttle along a line of constant enthalpy.</li>
-</ul>
-<p>This lesson uses the throttle of {{lesson:19}}, the gas of {{lesson:07}} and the relations of {{lesson:22}}.</p>
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>express $\mu_{JT}$ through measurable properties;</li>
+    <li>find the inversion curve of the van der Waals gas;</li>
+    <li>follow a throttle along a line of constant enthalpy.</li>
+  </ul>
+  <p>
+    This lesson uses the throttle of {{lesson:19}}, the gas of {{lesson:07}} and the relations of
+    {{lesson:22}}.
+  </p>
 </section>
 
 <section data-part="idea">
-<h2>The idea</h2>
-<p>A throttle leaves the enthalpy unchanged. For an ideal gas that fixes the temperature. In a real gas the molecules attract, so pulling them apart costs energy and the gas cools; but at high temperature the crowding of their volumes wins and the gas warms.</p>
+  <h2>The idea</h2>
+  <p>
+    A throttle leaves the enthalpy unchanged. For an ideal gas that fixes the temperature. In a real gas the
+    molecules attract, so pulling them apart costs energy and the gas cools; but at high temperature the
+    crowding of their volumes wins and the gas warms.
+  </p>
 </section>
 
 <section data-part="definitions">
-<h2>Symbols and conventions</h2>
-<table>
-<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
-<tr><td>$\mu_{JT}=(\partial T/\partial p)_h$</td><td>Joule–Thomson coefficient: positive means cooling on a pressure drop</td><td>K/kPa</td></tr>
-<tr><td>inversion curve</td><td>states where $\mu_{JT}=0$</td><td>–</td></tr>
-<tr><td>$T_r,\ p_r,\ v_r$</td><td>temperature, pressure and volume over their critical values</td><td>–</td></tr>
-<tr><td>$x$</td><td>quality of a two-phase outlet</td><td>–</td></tr>
-</table>
-<p>The lab works in reduced variables, with $c_v=2.5R$ for the dilute gas.</p>
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\mu_{JT}=(\partial T/\partial p)_h$</td>
+      <td>Joule–Thomson coefficient: positive means cooling on a pressure drop</td>
+      <td>K/kPa</td>
+    </tr>
+    <tr>
+      <td>inversion curve</td>
+      <td>states where $\mu_{JT}=0$</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$T_r,\ p_r,\ v_r$</td>
+      <td>temperature, pressure and volume over their critical values</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$x$</td>
+      <td>quality of a two-phase outlet</td>
+      <td>–</td>
+    </tr>
+  </table>
+  <p>The lab works in reduced variables, with $c_v=2.5R$ for the dilute gas.</p>
 </section>
 
 <section data-part="assumptions">
-<h2>Assumptions</h2>
-<ol>
-<li><b>Adiabatic valve with negligible change of speed.</b> At very high velocity the kinetic energy must be kept.</li>
-<li><b>Van der Waals gas.</b> Real inversion temperatures differ by tens of per cent.</li>
-</ol>
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>Adiabatic valve with negligible change of speed.</b> At very high velocity the kinetic energy must be
+      kept.
+    </li>
+    <li><b>Van der Waals gas.</b> Real inversion temperatures differ by tens of per cent.</li>
+  </ol>
 </section>
 
 <section data-part="derivation">
-<h2>The coefficient and the inversion curve</h2>
-<details class="deriv"><summary>Derivation · μ from measurable properties</summary>
-<ol class="steps">
-<li><div>$dh=T\,ds+v\,dp$</div><div class="why">property relation</div></li>
-<li><div>$ds=\frac{c_p}{T}dT-\Big(\frac{\partial v}{\partial T}\Big)_pdp$</div><div class="why">uses the Maxwell relation $(\partial s/\partial p)_T=-(\partial v/\partial T)_p$</div></li>
-<li><div>$dh=c_p\,dT+\Big[v-T\Big(\frac{\partial v}{\partial T}\Big)_p\Big]dp$</div><div class="why">substitute</div></li>
-<li><div>$\mu_{JT}=\frac1{c_p}\Big[T\Big(\frac{\partial v}{\partial T}\Big)_p-v\Big]$</div><div class="why">set $dh=0$</div></li>
-</ol>
-<p>Ideal gas: $(\partial v/\partial T)_p=v/T$, so $\mu_{JT}=0$.</p>
-</details>
+  <h2>The coefficient and the inversion curve</h2>
+  <details class="deriv">
+    <summary>Derivation · μ from measurable properties</summary>
+    <ol class="steps">
+      <li>
+        <div>$dh=T\,ds+v\,dp$</div>
+        <div class="why">property relation</div>
+      </li>
+      <li>
+        <div>$ds=\frac{c_p}{T}dT-\Big(\frac{\partial v}{\partial T}\Big)_pdp$</div>
+        <div class="why">
+          uses the Maxwell relation $(\partial s/\partial p)_T=-(\partial v/\partial T)_p$
+        </div>
+      </li>
+      <li>
+        <div>$dh=c_p\,dT+\Big[v-T\Big(\frac{\partial v}{\partial T}\Big)_p\Big]dp$</div>
+        <div class="why">substitute</div>
+      </li>
+      <li>
+        <div>$\mu_{JT}=\frac1{c_p}\Big[T\Big(\frac{\partial v}{\partial T}\Big)_p-v\Big]$</div>
+        <div class="why">set $dh=0$</div>
+      </li>
+    </ol>
+    <p>Ideal gas: $(\partial v/\partial T)_p=v/T$, so $\mu_{JT}=0$.</p>
+  </details>
 
-<div class="theorem">
-<p><b>Inversion curve of the van der Waals gas.</b> $\mu_{JT}=0$ where $T_r=\frac{27}{4}\big(1-\frac1{3v_r}\big)^2$. No state above $T_r=6.75$ cools.</p>
-</div>
+  <div class="theorem">
+    <p>
+      <b>Inversion curve of the van der Waals gas.</b> $\mu_{JT}=0$ where
+      $T_r=\frac{27}{4}\big(1-\frac1{3v_r}\big)^2$. No state above $T_r=6.75$ cools.
+    </p>
+  </div>
 
-<details class="deriv"><summary>Derivation · Proof</summary>
-<ol class="steps">
-<li><div>$T\Big(\frac{\partial p}{\partial T}\Big)_v+v\Big(\frac{\partial p}{\partial v}\Big)_T=0$</div><div class="why">$\mu=0$ means $(\partial v/\partial T)_p=v/T$; use the cyclic rule</div></li>
-<li><div>$\frac{8T_r}{3v_r-1}+v_r\Big[-\frac{24T_r}{(3v_r-1)^2}+\frac{6}{v_r^3}\Big]=0$</div><div class="why">differentiate the reduced equation</div></li>
-<li><div>$-\frac{8T_r}{(3v_r-1)^2}+\frac{6}{v_r^2}=0$</div><div class="why">collect the terms in $T_r$</div></li>
-<li><div>$T_r=\frac{3(3v_r-1)^2}{4v_r^2}=\frac{27}{4}\Big(1-\frac{1}{3v_r}\Big)^2$</div><div class="why">solve</div></li>
-</ol>
-<p>As $v_r\to\infty$, $T_r\to6.75$. At $T_r=3$, $v_r=1$ and $p_r=9$, the highest pressure on the curve.</p>
-</details>
-
+  <details class="deriv">
+    <summary>Derivation · Proof</summary>
+    <ol class="steps">
+      <li>
+        <div>$T\Big(\frac{\partial p}{\partial T}\Big)_v+v\Big(\frac{\partial p}{\partial v}\Big)_T=0$</div>
+        <div class="why">$\mu=0$ means $(\partial v/\partial T)_p=v/T$; use the cyclic rule</div>
+      </li>
+      <li>
+        <div>$\frac{8T_r}{3v_r-1}+v_r\Big[-\frac{24T_r}{(3v_r-1)^2}+\frac{6}{v_r^3}\Big]=0$</div>
+        <div class="why">differentiate the reduced equation</div>
+      </li>
+      <li>
+        <div>$-\frac{8T_r}{(3v_r-1)^2}+\frac{6}{v_r^2}=0$</div>
+        <div class="why">collect the terms in $T_r$</div>
+      </li>
+      <li>
+        <div>$T_r=\frac{3(3v_r-1)^2}{4v_r^2}=\frac{27}{4}\Big(1-\frac{1}{3v_r}\Big)^2$</div>
+        <div class="why">solve</div>
+      </li>
+    </ol>
+    <p>
+      As $v_r\to\infty$, $T_r\to6.75$. At $T_r=3$, $v_r=1$ and $p_r=9$, the highest pressure on the curve.
+    </p>
+  </details>
 </section>
 <h3>Try this</h3>
 <ol>
-<li>At $T_1=2$, $p_1=4$ the gas cools on the way to low pressure.</li>
-<li>Raise $T_1$ to 6 and lower $p_1$: the slope changes sign.</li>
-<li>Set $T_1=1.1$, $p_1=4$, $p_2=0.1$: the outlet is a mixture, with $x$ in the readout.</li>
+  <li>At $T_1=2$, $p_1=4$ the gas cools on the way to low pressure.</li>
+  <li>Raise $T_1$ to 6 and lower $p_1$: the slope changes sign.</li>
+  <li>Set $T_1=1.1$, $p_1=4$, $p_2=0.1$: the outlet is a mixture, with $x$ in the readout.</li>
 </ol>

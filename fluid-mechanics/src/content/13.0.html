@@ -1,1 +1,142 @@
-<span class="tag">Textbook extra · Chow (Open-Channel Hydraulics) · White Ch. 10</span><h1 class="title">Open-channel flow & the hydraulic jump</h1><p class="lede">With a free surface, the speed of surface waves $\sqrt{gy}$ plays the role of the speed of sound.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 10 Open-channel flow</span>
+<h1 class="title">Specific energy and the hydraulic jump</h1>
+<p class="lede">
+  Fast shallow water cannot slow down gently. It jumps to a deep slow flow, throwing away energy in a churning
+  roller.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>use specific energy and the Froude number;</li>
+    <li>derive the conjugate depths of a jump;</li>
+    <li>find the energy lost.</li>
+  </ul>
+  <p>It uses the momentum equation, {{lesson:06}}, and {{lesson:21}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    A given energy can carry a given flow in two ways: shallow and fast, or deep and slow. Ripples travel at
+    $\sqrt{gy}$, so in the fast state news cannot travel upstream. The change from fast to slow happens
+    abruptly, like a shock.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$q$</td>
+      <td>flow per unit width, $Vy$</td>
+      <td>m²/s</td>
+    </tr>
+    <tr>
+      <td>$E=y+V^2/2g$</td>
+      <td>specific energy</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$Fr=V/\sqrt{gy}$</td>
+      <td>Froude number</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$y_c$</td>
+      <td>critical depth</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$y_1,\ y_2$</td>
+      <td>depths before and after the jump</td>
+      <td>m</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Rectangular, level channel</b> across the jump.</li>
+    <li><b>Hydrostatic pressure</b> at sections 1 and 2.</li>
+    <li><b>Bed friction neglected</b> over the short jump.</li>
+    <li><b>Uniform velocity</b> at both sections.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Specific energy and conjugate depths</h2>
+  <div class="key" data-label="Critical depth">$y_c=(q^2/g)^{1/3},\qquad E_{min}=\tfrac32y_c$</div>
+  <details class="deriv">
+    <summary>Derivation · Minimum specific energy</summary>
+    <ol class="steps">
+      <li>
+        <div>$E=y+\dfrac{q^2}{2gy^2}$</div>
+        <div class="why">V = q/y</div>
+      </li>
+      <li>
+        <div>$\dfrac{dE}{dy}=1-\dfrac{q^2}{gy^3}=1-Fr^2$</div>
+        <div class="why">differentiate</div>
+      </li>
+      <li>
+        <div>$y_c^3=q^2/g,\quad Fr=1$</div>
+        <div class="why">set to zero</div>
+      </li>
+      <li>
+        <div>$E_{min}=y_c+y_c/2$</div>
+        <div class="why">substitute</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Conjugate depths">
+    $\dfrac{y_2}{y_1}=\tfrac12\Big(\sqrt{1+8Fr_1^2}-1\Big),\qquad\Delta E=\dfrac{(y_2-y_1)^3}{4y_1y_2}$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · The jump</summary>
+    <ol class="steps">
+      <li>
+        <div>$\tfrac12\rho gy_1^2-\tfrac12\rho gy_2^2=\rho q(V_2-V_1)$</div>
+        <div class="why">momentum per unit width</div>
+      </li>
+      <li>
+        <div>$\tfrac g2(y_1^2-y_2^2)=q^2\Big(\dfrac1{y_2}-\dfrac1{y_1}\Big)$</div>
+        <div class="why">V = q/y</div>
+      </li>
+      <li>
+        <div>$y_1y_2(y_1+y_2)=2q^2/g$</div>
+        <div class="why">cancel the factor (y₁ − y₂), which is the no-jump solution</div>
+      </li>
+      <li>
+        <div>$\Big(\dfrac{y_2}{y_1}\Big)^2+\dfrac{y_2}{y_1}-2Fr_1^2=0$</div>
+        <div class="why">divide by y₁³</div>
+      </li>
+      <li>
+        <div>$\dfrac{y_2}{y_1}=\tfrac12\big(\sqrt{1+8Fr_1^2}-1\big)$</div>
+        <div class="why">positive root</div>
+      </li>
+      <li>
+        <div>$\Delta E=E_1-E_2=\dfrac{(y_2-y_1)^3}{4y_1y_2}$</div>
+        <div class="why">substitute q² from the third line</div>
+      </li>
+    </ol>
+    <p>ΔE is positive only if y₂ > y₁: a jump can only go up.</p>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> $y_2$ when the upstream stream is thinner. <b>Lower</b> $y_1$. <b>Explain</b> with $Fr_1$.
+  </li>
+  <li><b>Predict</b> what happens for $y_1>y_c$. <b>Set</b> it. <b>Explain</b> why no jump forms.</li>
+  <li>
+    <b>Predict</b> the share of head lost in a strong jump. <b>Read</b> it. <b>Explain</b> the use below a
+    spillway.
+  </li>
+</ol>

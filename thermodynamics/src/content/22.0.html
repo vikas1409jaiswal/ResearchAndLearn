@@ -1,84 +1,201 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 11 Thermodynamic relations</span><h1 class="title">Maxwell relations</h1><p class="lede">Entropy cannot be measured with any instrument. Four identities turn its derivatives into things that can.</p>
+<span class="tag"
+  >Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 11 Thermodynamic
+  relations</span
+>
+<h1 class="title">Maxwell relations</h1>
+<p class="lede">
+  Entropy cannot be measured with any instrument. Four identities turn its derivatives into things that can.
+</p>
 
 <section data-part="goals">
-<h2>Goals</h2>
-<p>After this lesson you can:</p>
-<ul>
-<li>derive the four Maxwell relations;</li>
-<li>use the Clapeyron equation for a change of phase;</li>
-<li>find $c_p-c_v$ for any substance from measurable coefficients.</li>
-</ul>
-<p>This lesson uses the entropy of {{lesson:05}} and the saturation states of {{lesson:10}}.</p>
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>derive the four Maxwell relations;</li>
+    <li>use the Clapeyron equation for a change of phase;</li>
+    <li>find $c_p-c_v$ for any substance from measurable coefficients.</li>
+  </ul>
+  <p>This lesson uses the entropy of {{lesson:05}} and the saturation states of {{lesson:10}}.</p>
 </section>
 
 <section data-part="idea">
-<h2>The idea</h2>
-<p>The internal energy of a simple substance is a smooth surface over entropy and volume. Its two slopes are temperature and minus pressure. A smooth surface has one curvature whichever direction is differentiated first, and that alone ties the change of temperature with volume to the change of pressure with entropy.</p>
+  <h2>The idea</h2>
+  <p>
+    The internal energy of a simple substance is a smooth surface over entropy and volume. Its two slopes are
+    temperature and minus pressure. A smooth surface has one curvature whichever direction is differentiated
+    first, and that alone ties the change of temperature with volume to the change of pressure with entropy.
+  </p>
 </section>
 
 <section data-part="definitions">
-<h2>Symbols and conventions</h2>
-<table>
-<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
-<tr><td>$u,\ h,\ a=u-Ts,\ g=h-Ts$</td><td>internal energy, enthalpy, Helmholtz and Gibbs functions per kg</td><td>kJ/kg</td></tr>
-<tr><td>$\beta=\frac1v(\partial v/\partial T)_p$</td><td>volume expansivity</td><td>1/K</td></tr>
-<tr><td>$\kappa=-\frac1v(\partial v/\partial p)_T$</td><td>isothermal compressibility</td><td>1/kPa</td></tr>
-<tr><td>$h_{fg},\ v_{fg}$</td><td>latent heat and volume change of a phase change</td><td>kJ/kg, m³/kg</td></tr>
-<tr><td>$(\partial x/\partial y)_z$</td><td>derivative of $x$ with respect to $y$ holding $z$ fixed</td><td>–</td></tr>
-</table>
-<p>With $p$ in kPa and energies in kJ/kg the relations are consistent: kPa m³ = kJ.</p>
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$u,\ h,\ a=u-Ts,\ g=h-Ts$</td>
+      <td>internal energy, enthalpy, Helmholtz and Gibbs functions per kg</td>
+      <td>kJ/kg</td>
+    </tr>
+    <tr>
+      <td>$\beta=\frac1v(\partial v/\partial T)_p$</td>
+      <td>volume expansivity</td>
+      <td>1/K</td>
+    </tr>
+    <tr>
+      <td>$\kappa=-\frac1v(\partial v/\partial p)_T$</td>
+      <td>isothermal compressibility</td>
+      <td>1/kPa</td>
+    </tr>
+    <tr>
+      <td>$h_{fg},\ v_{fg}$</td>
+      <td>latent heat and volume change of a phase change</td>
+      <td>kJ/kg, m³/kg</td>
+    </tr>
+    <tr>
+      <td>$(\partial x/\partial y)_z$</td>
+      <td>derivative of $x$ with respect to $y$ holding $z$ fixed</td>
+      <td>–</td>
+    </tr>
+  </table>
+  <p>With $p$ in kPa and energies in kJ/kg the relations are consistent: kPa m³ = kJ.</p>
 </section>
 
 <section data-part="assumptions">
-<h2>Assumptions</h2>
-<ol>
-<li><b>A simple compressible substance.</b> Electric, magnetic or surface work adds variables and further relations.</li>
-<li><b>Second derivatives exist and are continuous.</b> At a phase change some are not: use the Clapeyron equation there.</li>
-<li><b>Fixed composition.</b> For mixtures the chemical potentials join in.</li>
-</ol>
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>A simple compressible substance.</b> Electric, magnetic or surface work adds variables and further
+      relations.
+    </li>
+    <li>
+      <b>Second derivatives exist and are continuous.</b> At a phase change some are not: use the Clapeyron
+      equation there.
+    </li>
+    <li><b>Fixed composition.</b> For mixtures the chemical potentials join in.</li>
+  </ol>
 </section>
 
 <section data-part="derivation">
-<h2>Exact differentials and what follows</h2>
-<div class="theorem">
-<p><b>Test for an exact differential.</b> If $dz=M\,dx+N\,dy$ is the differential of a function $z(x,y)$ with continuous second derivatives, then $(\partial M/\partial y)_x=(\partial N/\partial x)_y$.</p>
-</div>
+  <h2>Exact differentials and what follows</h2>
+  <div class="theorem">
+    <p>
+      <b>Test for an exact differential.</b> If $dz=M\,dx+N\,dy$ is the differential of a function $z(x,y)$
+      with continuous second derivatives, then $(\partial M/\partial y)_x=(\partial N/\partial x)_y$.
+    </p>
+  </div>
 
-<details class="deriv"><summary>Derivation · Proof and the four relations</summary>
-<ol class="steps">
-<li><div>$M=\frac{\partial z}{\partial x},\quad N=\frac{\partial z}{\partial y}\ \Rightarrow\ \frac{\partial M}{\partial y}=\frac{\partial^2z}{\partial y\,\partial x}=\frac{\partial N}{\partial x}$</div><div class="why">the mixed derivatives are equal</div></li>
-<li><div>$du=T\,ds-p\,dv\ \Rightarrow\ \Big(\frac{\partial T}{\partial v}\Big)_s=-\Big(\frac{\partial p}{\partial s}\Big)_v$</div><div class="why">the first law and second law for a reversible change</div></li>
-<li><div>$dh=T\,ds+v\,dp\ \Rightarrow\ \Big(\frac{\partial T}{\partial p}\Big)_s=\Big(\frac{\partial v}{\partial s}\Big)_p$</div><div class="why">$h=u+pv$</div></li>
-<li><div>$da=-s\,dT-p\,dv\ \Rightarrow\ \Big(\frac{\partial s}{\partial v}\Big)_T=\Big(\frac{\partial p}{\partial T}\Big)_v$</div><div class="why">$a=u-Ts$</div></li>
-<li><div>$dg=-s\,dT+v\,dp\ \Rightarrow\ \Big(\frac{\partial s}{\partial p}\Big)_T=-\Big(\frac{\partial v}{\partial T}\Big)_p$</div><div class="why">$g=h-Ts$</div></li>
-</ol>
-<p>Heat is not a property: for an ideal gas $\delta q=c_v\,dT+(RT/v)\,dv$ has $\partial c_v/\partial v=0$ but $\partial(RT/v)/\partial T=R/v$. The test fails, as it must.</p>
-</details>
+  <details class="deriv">
+    <summary>Derivation · Proof and the four relations</summary>
+    <ol class="steps">
+      <li>
+        <div>
+          $M=\frac{\partial z}{\partial x},\quad N=\frac{\partial z}{\partial y}\ \Rightarrow\ \frac{\partial
+          M}{\partial y}=\frac{\partial^2z}{\partial y\,\partial x}=\frac{\partial N}{\partial x}$
+        </div>
+        <div class="why">the mixed derivatives are equal</div>
+      </li>
+      <li>
+        <div>
+          $du=T\,ds-p\,dv\ \Rightarrow\ \Big(\frac{\partial T}{\partial v}\Big)_s=-\Big(\frac{\partial
+          p}{\partial s}\Big)_v$
+        </div>
+        <div class="why">the first law and second law for a reversible change</div>
+      </li>
+      <li>
+        <div>
+          $dh=T\,ds+v\,dp\ \Rightarrow\ \Big(\frac{\partial T}{\partial p}\Big)_s=\Big(\frac{\partial
+          v}{\partial s}\Big)_p$
+        </div>
+        <div class="why">$h=u+pv$</div>
+      </li>
+      <li>
+        <div>
+          $da=-s\,dT-p\,dv\ \Rightarrow\ \Big(\frac{\partial s}{\partial v}\Big)_T=\Big(\frac{\partial
+          p}{\partial T}\Big)_v$
+        </div>
+        <div class="why">$a=u-Ts$</div>
+      </li>
+      <li>
+        <div>
+          $dg=-s\,dT+v\,dp\ \Rightarrow\ \Big(\frac{\partial s}{\partial p}\Big)_T=-\Big(\frac{\partial
+          v}{\partial T}\Big)_p$
+        </div>
+        <div class="why">$g=h-Ts$</div>
+      </li>
+    </ol>
+    <p>
+      Heat is not a property: for an ideal gas $\delta q=c_v\,dT+(RT/v)\,dv$ has $\partial c_v/\partial v=0$
+      but $\partial(RT/v)/\partial T=R/v$. The test fails, as it must.
+    </p>
+  </details>
 
-<details class="deriv"><summary>Derivation · The Clapeyron equation</summary>
-<ol class="steps">
-<li><div>$\Big(\frac{\partial p}{\partial T}\Big)_v=\Big(\frac{\partial s}{\partial v}\Big)_T$</div><div class="why">third relation</div></li>
-<li><div>$\frac{dp_{sat}}{dT}=\frac{s_{fg}}{v_{fg}}$</div><div class="why">during a phase change $p$ depends on $T$ only, and $s$ and $v$ move from one saturated value to the other</div></li>
-<li><div>$\frac{dp_{sat}}{dT}=\frac{h_{fg}}{T\,v_{fg}}$</div><div class="why">$h_{fg}=T\,s_{fg}$ at constant $p$ and $T$</div></li>
-<li><div>$\ln\frac{p_2}{p_1}=\frac{h_{fg}}{R}\Big(\frac1{T_1}-\frac1{T_2}\Big)$</div><div class="why">if $v_g\gg v_f$, the vapour is ideal and $h_{fg}$ constant (Clausius–Clapeyron)</div></li>
-</ol>
-<p>Ice has $v_{fg}\lt0$ on melting, so pressure lowers the melting point.</p>
-</details>
+  <details class="deriv">
+    <summary>Derivation · The Clapeyron equation</summary>
+    <ol class="steps">
+      <li>
+        <div>$\Big(\frac{\partial p}{\partial T}\Big)_v=\Big(\frac{\partial s}{\partial v}\Big)_T$</div>
+        <div class="why">third relation</div>
+      </li>
+      <li>
+        <div>$\frac{dp_{sat}}{dT}=\frac{s_{fg}}{v_{fg}}$</div>
+        <div class="why">
+          during a phase change $p$ depends on $T$ only, and $s$ and $v$ move from one saturated value to the
+          other
+        </div>
+      </li>
+      <li>
+        <div>$\frac{dp_{sat}}{dT}=\frac{h_{fg}}{T\,v_{fg}}$</div>
+        <div class="why">$h_{fg}=T\,s_{fg}$ at constant $p$ and $T$</div>
+      </li>
+      <li>
+        <div>$\ln\frac{p_2}{p_1}=\frac{h_{fg}}{R}\Big(\frac1{T_1}-\frac1{T_2}\Big)$</div>
+        <div class="why">if $v_g\gg v_f$, the vapour is ideal and $h_{fg}$ constant (Clausius–Clapeyron)</div>
+      </li>
+    </ol>
+    <p>Ice has $v_{fg}\lt0$ on melting, so pressure lowers the melting point.</p>
+  </details>
 
-<details class="deriv"><summary>Derivation · cp − cv for any substance</summary>
-<ol class="steps">
-<li><div>$ds=\frac{c_v}{T}dT+\Big(\frac{\partial p}{\partial T}\Big)_vdv=\frac{c_p}{T}dT-\Big(\frac{\partial v}{\partial T}\Big)_pdp$</div><div class="why">write $ds$ in two pairs of variables, using the third and fourth relations</div></li>
-<li><div>$(c_p-c_v)\,dT=T\Big(\frac{\partial p}{\partial T}\Big)_vdv+T\Big(\frac{\partial v}{\partial T}\Big)_pdp$</div><div class="why">subtract</div></li>
-<li><div>$c_p-c_v=T\Big(\frac{\partial p}{\partial T}\Big)_v\Big(\frac{\partial v}{\partial T}\Big)_p$</div><div class="why">take $dp=0$</div></li>
-<li><div>$c_p-c_v=\frac{Tv\beta^2}{\kappa}$</div><div class="why">with $(\partial p/\partial T)_v=\beta/\kappa$</div></li>
-</ol>
-<p>Ideal gas: $\beta=1/T$, $\kappa=1/p$ give $pv/T=R$. Since $\kappa\gt0$ for a stable substance, $c_p\ge c_v$ always, equal where $\beta=0$.</p>
-</details>
-
+  <details class="deriv">
+    <summary>Derivation · cp − cv for any substance</summary>
+    <ol class="steps">
+      <li>
+        <div>
+          $ds=\frac{c_v}{T}dT+\Big(\frac{\partial p}{\partial T}\Big)_vdv=\frac{c_p}{T}dT-\Big(\frac{\partial
+          v}{\partial T}\Big)_pdp$
+        </div>
+        <div class="why">write $ds$ in two pairs of variables, using the third and fourth relations</div>
+      </li>
+      <li>
+        <div>
+          $(c_p-c_v)\,dT=T\Big(\frac{\partial p}{\partial T}\Big)_vdv+T\Big(\frac{\partial v}{\partial
+          T}\Big)_pdp$
+        </div>
+        <div class="why">subtract</div>
+      </li>
+      <li>
+        <div>
+          $c_p-c_v=T\Big(\frac{\partial p}{\partial T}\Big)_v\Big(\frac{\partial v}{\partial T}\Big)_p$
+        </div>
+        <div class="why">take $dp=0$</div>
+      </li>
+      <li>
+        <div>$c_p-c_v=\frac{Tv\beta^2}{\kappa}$</div>
+        <div class="why">with $(\partial p/\partial T)_v=\beta/\kappa$</div>
+      </li>
+    </ol>
+    <p>
+      Ideal gas: $\beta=1/T$, $\kappa=1/p$ give $pv/T=R$. Since $\kappa\gt0$ for a stable substance, $c_p\ge
+      c_v$ always, equal where $\beta=0$.
+    </p>
+  </details>
 </section>
 <h3>Try this</h3>
 <ol>
-<li>Move $v$: the dots stay on the curve, so the two derivatives agree everywhere.</li>
-<li>Raise the entropy: the surface is higher and steeper, $T$ and $p$ both rise.</li>
-<li>Turn the view and check that the white plane touches the surface along both coloured lines.</li>
+  <li>Move $v$: the dots stay on the curve, so the two derivatives agree everywhere.</li>
+  <li>Raise the entropy: the surface is higher and steeper, $T$ and $p$ both rise.</li>
+  <li>Turn the view and check that the white plane touches the surface along both coloured lines.</li>
 </ol>

@@ -1,1 +1,100 @@
-<h2>Key ideas</h2><ul><li>Archimedes: $F_B=\rho_f gV_{disp}$ acts at B.</li><li>Floating: $F_B=W$ → submerged fraction $=\rho_{body}/\rho_{fluid}$.</li><li>Small heel: the metacentre M is where the new line of buoyancy crosses the old axis. Stable if $GM=BM-BG>0$, with $BM=I_{wp}/V_{disp}$.</li></ul><h2>Derivations</h2><details class="deriv"><summary>Derivation · BM = I/V</summary><p>A small heel $\varphi$ moves a wedge of volume from one side to the other; the sideways shift of the centre of buoyancy is $BB_1=\dfrac1V\int x\,(x\varphi)\,dA=\dfrac{I\varphi}{V}$, with $I$ the second moment of the waterplane area. Since $BB_1=BM\,\varphi$, $BM=I/V$.</p></details><details class="deriv"><summary>Derivation · Box: draft and GM</summary><p>Box width $b$, height $h$, density ratio $s$: draft $d=sh$, $I=b^3L/12$, $V=bdL$ ⇒ $BM=b^2/(12d)$; $BG=(h-d)/2$ ⇒ $GM=\dfrac{b^2}{12sh}-\dfrac{h(1-s)}2$.</p></details>
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Will a cube of wood float flat?</h3>
+    <p>
+      Side 1 m, $s=0.6$: draft 0.6 m, $BM=1/(12\times0.6)=0.139$ m, $BG=0.5-0.3=0.2$ m, so $GM=-0.061$ m. It
+      will not; it floats at an angle.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Floating cylinder (exam level)</h3>
+    <p>
+      A uniform cylinder of diameter $D$, length $L$ and density ratio 0.6 floats with its axis upright. Find
+      the smallest $D/L$ for stability.
+    </p>
+    <p>
+      $I=\pi D^4/64$, $V=\pi D^2sL/4$, so $BM=D^2/(16sL)$ and $BG=L(1-s)/2$. $GM>0$ needs
+      $D/L>\sqrt{8s(1-s)}=\sqrt{1.92}=1.39$.
+    </p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>For a fully submerged body $I=0$: it is stable only if B is above G, as in a submarine.</li>
+    <li>$GM$ that is too large gives a short, violent roll; ships are designed with a moderate value.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Using the body's density in $F_B$.</b> The force is the weight of displaced <b>liquid</b>.</li>
+    <li>
+      <b>Saying a body is stable only if G is below B.</b> A floating hull is usually stable with G above B,
+      because B moves when it rolls.
+    </li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Ice of density 917 floats in sea water of density 1025. What fraction is under water?
+      <details class="answer">
+        <summary>Answer</summary>
+        89.5 %
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $917/1025$.
+      </details>
+    </li>
+    <li class="problem">
+      A barge 10 m by 4 m floats with a draft of 1 m in sea water. Find its weight.
+      <details class="answer">
+        <summary>Answer</summary>
+        402 kN
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1025\times9.81\times40$.
+      </details>
+    </li>
+    <li class="problem">
+      Find $GM$ for a box with $b=2$ m, $h=1$ m, $s=0.5$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.42 m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $4/(12\times0.5)-1\times0.5/2$.
+      </details>
+    </li>
+    <li class="problem">
+      That box has a radius of gyration of 0.6 m about the roll axis. Estimate its roll period.
+      <details class="answer">
+        <summary>Answer</summary>
+        1.86 s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $T=2\pi k/\sqrt{g\,GM}=2\pi\times0.6/\sqrt{9.81\times0.417}$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    For a hull with vertical sides the formula $GZ=\sin\varphi\,(GM+\tfrac12BM\tan^2\varphi)$ holds until the
+    deck edge dips or the bilge leaves the water.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 2.</p>
+</section>

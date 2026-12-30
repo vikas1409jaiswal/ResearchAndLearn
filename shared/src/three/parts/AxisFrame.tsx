@@ -1,8 +1,8 @@
-import { Label, Path } from '@shared/three/parts/basic'
-import type { Vec3 } from '@shared/three/math/vec'
+import { Label, Path } from './basic.tsx'
+import type { Vec3 } from '../math/vec.ts'
 
 /** Three axis lines from a corner of the picture, each with its name at the far end. */
-export function Frame({ from, to, names }: { from: Vec3; to: Vec3; names: [string, string, string] }) {
+export function AxisFrame({ from, to, names }: { from: Vec3; to: Vec3; names: [string, string, string] }) {
   return (
     <group>
       {names.map((name, k) => {

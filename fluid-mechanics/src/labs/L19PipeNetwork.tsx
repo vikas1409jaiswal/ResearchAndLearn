@@ -2,42 +2,14 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
 import { fmt, useVals } from '@shared/vals'
-
-const g0 = 9.81,
-  nu = 1e-6
-const ff = (Re: number, rr: number) =>
-  Re < 2300 ? 64 / Math.max(Re, 1) : 0.25 / Math.log10(rr / 3.7 + 5.74 / Re ** 0.9) ** 2 // Swamee–Jain
-const hOf = (Q: number, D: number, L: number, e: number) => {
-  const V = Q / ((Math.PI * D * D) / 4),
-    Re = (V * D) / nu
-  return (ff(Re, e / D) * (L / D) * (V * V)) / (2 * g0)
-}
-const QOf = (h: number, D: number, L: number, e: number) => {
-  let lo = 0,
-    hi = 1
-  for (let i = 0; i < 60; i++) {
-    const m = (lo + hi) / 2
-    if (hOf(m, D, L, e) < h) lo = m
-    else hi = m
-  }
-  return (lo + hi) / 2
-}
+import { flowFor, headLoss, parallel } from '../lib/viscous.ts'
 
 export default function L19PipeNetwork() {
   const [v, set] = useVals({ Q: 0.05, D1: 150, L1: 200, D2: 100, L2: 150, e: 0.15 })
   const D1 = v.D1 / 1000,
     D2 = v.D2 / 1000,
     e = v.e / 1000
-  let lo = 0,
-    hi = 500
-  for (let i = 0; i < 60; i++) {
-    const m = (lo + hi) / 2
-    if (QOf(m, D1, v.L1, e) + QOf(m, D2, v.L2, e) < v.Q) lo = m
-    else hi = m
-  }
-  const h = (lo + hi) / 2,
-    Q1 = QOf(h, D1, v.L1, e),
-    Q2 = QOf(h, D2, v.L2, e)
+  const { h, Q1, Q2 } = parallel(v.Q, [D1, v.L1], [D2, v.L2], e)
   const V1 = Q1 / ((Math.PI * D1 * D1) / 4),
     V2 = Q2 / ((Math.PI * D2 * D2) / 4)
   const Qs = Array.from({ length: 60 }, (_, i) => ((i + 1) / 60) * 2 * v.Q)
@@ -49,10 +21,10 @@ export default function L19PipeNetwork() {
       g,
       { x: 60, y: 24, w: W - 80, h: H - 70 },
       [
-        { x: Qs, y: Qs.map((q) => hOf(q, D1, v.L1, e)), color: C.blue, label: 'pipe 1 alone' },
-        { x: Qs, y: Qs.map((q) => hOf(q, D2, v.L2, e)), color: C.orange, label: 'pipe 2 alone' },
+        { x: Qs, y: Qs.map((q) => headLoss(q, D1, v.L1, e)), color: C.blue, label: 'pipe 1 alone' },
+        { x: Qs, y: Qs.map((q) => headLoss(q, D2, v.L2, e)), color: C.orange, label: 'pipe 2 alone' },
         {
-          x: hs.map((hh) => QOf(hh, D1, v.L1, e) + QOf(hh, D2, v.L2, e)),
+          x: hs.map((hh) => flowFor(hh, D1, v.L1, e) + flowFor(hh, D2, v.L2, e)),
           y: hs,
           color: C.green,
           label: 'parallel combination',

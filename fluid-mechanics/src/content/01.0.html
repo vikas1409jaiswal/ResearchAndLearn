@@ -1,1 +1,178 @@
-<span class="tag">Fluid basics</span><h1 class="title">Properties of fluids &amp; viscosity</h1><p class="lede">A fluid deforms continuously under any shear stress. How fast it deforms for a given stress is the viscosity.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 1 Introduction</span>
+<h1 class="title">Properties of fluids and viscosity</h1>
+<p class="lede">
+  A solid resists a shear stress with a fixed strain. A fluid keeps deforming for as long as the stress acts,
+  and viscosity says how fast.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>use density, specific weight, specific gravity and the two viscosities with correct units;</li>
+    <li>state Newton's law of viscosity and find the shear stress on a wall;</li>
+    <li>find the velocity profile between a fixed and a moving plate.</li>
+  </ul>
+  <p>This is the first lesson of the course; it needs only force balance and differentiation.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Put a film of oil between two plates and drag the top one. The oil touching each plate moves with that
+    plate: this is the <b>no-slip condition</b>. In between, layers slide over one another, and each drags on
+    the next. A thick oil needs a large force to keep the same sliding rate. That ratio of shear stress to
+    sliding rate is the viscosity.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\rho$</td>
+      <td>density, mass per volume</td>
+      <td>kg/m³</td>
+    </tr>
+    <tr>
+      <td>$\gamma=\rho g$</td>
+      <td>specific weight</td>
+      <td>N/m³</td>
+    </tr>
+    <tr>
+      <td>$s=\rho/\rho_{water}$</td>
+      <td>specific gravity</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$\tau$</td>
+      <td>shear stress, force along a surface per area</td>
+      <td>Pa</td>
+    </tr>
+    <tr>
+      <td>$\mu$</td>
+      <td>dynamic viscosity</td>
+      <td>Pa·s</td>
+    </tr>
+    <tr>
+      <td>$\nu=\mu/\rho$</td>
+      <td>kinematic viscosity</td>
+      <td>m²/s</td>
+    </tr>
+    <tr>
+      <td>$u(y)$</td>
+      <td>velocity along the plates at height $y$</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$U,\ h$</td>
+      <td>speed of the top plate and width of the gap</td>
+      <td>m/s, m</td>
+    </tr>
+  </table>
+  <p>The stress $\tau_{yx}$ is positive when the fluid above pulls the fluid below in the $+x$ direction.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>Continuum.</b> Properties are defined at a point. This fails for a rarefied gas whose mean free path
+      is comparable with the gap.
+    </li>
+    <li>
+      <b>Newtonian fluid.</b> Stress is proportional to strain rate. Paint, blood and pastes break this.
+    </li>
+    <li>
+      <b>Parallel, steady, laminar flow with no pressure gradient.</b> At high $Uh/\nu$ the flow becomes
+      turbulent and the profile is no longer straight.
+    </li>
+    <li>
+      <b>Constant viscosity.</b> If friction heats a thick oil, $\mu$ varies across the gap and the profile
+      bends.
+    </li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Shear rate, Newton's law and the Couette profile</h2>
+  <p>
+    A small square of fluid of height $dy$ is sheared: its top moves faster than its bottom by $du$. The right
+    angle at its corner closes at the rate $du/dy$. Newton's law states, as a property of many fluids found by
+    experiment, that the shear stress is proportional to that rate:
+  </p>
+  <div class="key" data-label="Newton's law of viscosity">$\tau=\mu\,\dfrac{du}{dy}$</div>
+  <div class="theorem">
+    <p>
+      Between a fixed plate at $y=0$ and a plate moving at $U$ at $y=h$, with no pressure gradient, the
+      velocity is $u=Uy/h$ and the stress is $\mu U/h$ everywhere.
+    </p>
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Why the angle closes at du/dy</summary>
+    <ol class="steps">
+      <li>
+        <div>$\delta x=du\,\delta t$</div>
+        <div class="why">in time δt the top of the square slides this far past the bottom</div>
+      </li>
+      <li>
+        <div>$\delta\theta\approx\delta x/dy=(du/dy)\,\delta t$</div>
+        <div class="why">small angle</div>
+      </li>
+      <li>
+        <div>$\dfrac{d\theta}{dt}=\dfrac{du}{dy}$</div>
+        <div class="why">divide by δt and take the limit</div>
+      </li>
+    </ol>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · The linear profile</summary>
+    <ol class="steps">
+      <li>
+        <div>$\tau(y+dy)\,A-\tau(y)\,A=0$</div>
+        <div class="why">a slab of fluid does not accelerate and has no pressure difference on its ends</div>
+      </li>
+      <li>
+        <div>$\dfrac{d\tau}{dy}=0\ \Rightarrow\ \tau=\tau_0$</div>
+        <div class="why">divide by A dy</div>
+      </li>
+      <li>
+        <div>$\mu\,\dfrac{du}{dy}=\tau_0$</div>
+        <div class="why">Newton's law</div>
+      </li>
+      <li>
+        <div>$u=\tau_0y/\mu+C$</div>
+        <div class="why">integrate, μ constant</div>
+      </li>
+      <li>
+        <div>$C=0$</div>
+        <div class="why">no slip at the fixed plate, u(0) = 0</div>
+      </li>
+      <li>
+        <div>$\tau_0=\mu U/h,\quad u=Uy/h$</div>
+        <div class="why">no slip at the moving plate, u(h) = U</div>
+      </li>
+    </ol>
+    <p>Check: $\mu U/h$ has units Pa·s × (m/s)/m = Pa.</p>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> the force when the gap is halved. <b>Change</b> $h$. <b>Explain</b> the factor of two with
+    $du/dy$.
+  </li>
+  <li>
+    <b>Predict</b> which needs more force, water or oil at the same speed. <b>Change</b> the fluid.
+    <b>Explain</b> using the ratio of viscosities.
+  </li>
+  <li>
+    <b>Predict</b> whether the markers half-way up move at half the plate speed. <b>Watch</b> them.
+    <b>Explain</b> from the profile.
+  </li>
+</ol>

@@ -1,1 +1,128 @@
-<span class="tag">Textbook · White, Fluid Mechanics · Ch. 6 Viscous flow in ducts</span><h1 class="title">Pipes in parallel and flow split</h1><p class="lede">Branches between the same two junctions see the same head loss; the flow divides to make that true.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 6 Multiple-pipe systems</span>
+<h1 class="title">Parallel pipes</h1>
+<p class="lede">
+  Pipes joined at both ends must lose the same head, and the flow divides to make it so. Networks of loops are
+  solved by correcting a guess.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>solve series and parallel pipe problems;</li>
+    <li>derive the Hardy Cross correction as a step of Newton's method;</li>
+    <li>apply it to a loop.</li>
+  </ul>
+  <p>It uses pipe losses, {{lesson:07}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Two junctions have one pressure each, so every path between them loses the same head. The wide, short path
+    takes more of the flow. In a network the same holds round every loop: the losses, counted with sign, add
+    to zero.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$Q_i$</td>
+      <td>flow in pipe $i$, positive clockwise round the loop</td>
+      <td>m³/s</td>
+    </tr>
+    <tr>
+      <td>$h_i=K_iQ_i|Q_i|$</td>
+      <td>head loss with sign</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$K_i=8f_iL_i/(\pi^2gD_i^5)$</td>
+      <td>resistance of pipe $i$</td>
+      <td>s²/m⁵</td>
+    </tr>
+    <tr>
+      <td>$\Delta Q$</td>
+      <td>correction added to every flow in a loop</td>
+      <td>m³/s</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Continuity is satisfied by the first guess</b> at every junction.</li>
+    <li><b>$K$ constant during a step.</b> In fact $f$ changes slowly with $Q$.</li>
+    <li><b>Junction losses neglected.</b></li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Series, parallel and Hardy Cross</h2>
+  <div class="key" data-label="Series and parallel">
+    $\text{series: same }Q,\ h=\sum h_i;\qquad\text{parallel: same }h,\ Q=\sum Q_i$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Two parallel pipes with fixed f</summary>
+    <ol class="steps">
+      <li>
+        <div>$h=K_1Q_1^2=K_2Q_2^2$</div>
+        <div class="why">equal head between the junctions</div>
+      </li>
+      <li>
+        <div>$Q_1/Q_2=\sqrt{K_2/K_1}$</div>
+        <div class="why">take the ratio</div>
+      </li>
+      <li>
+        <div>$Q=Q_1+Q_2\ \Rightarrow\ Q_1=\dfrac{Q}{1+\sqrt{K_1/K_2}}$</div>
+        <div class="why">continuity</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Hardy Cross">$\Delta Q=-\dfrac{\sum K Q|Q|}{2\sum K|Q|}$</div>
+  <details class="deriv">
+    <summary>Derivation · The correction as Newton's method</summary>
+    <ol class="steps">
+      <li>
+        <div>$F(\Delta Q)=\sum K_i(Q_i+\Delta Q)|Q_i+\Delta Q|=0$</div>
+        <div class="why">the loop equation; adding ΔQ to all pipes keeps continuity</div>
+      </li>
+      <li>
+        <div>$F'(\Delta Q)=\sum 2K_i|Q_i+\Delta Q|$</div>
+        <div class="why">derivative of x|x| is 2|x|</div>
+      </li>
+      <li>
+        <div>$\Delta Q\approx-F(0)/F'(0)$</div>
+        <div class="why">one Newton step from zero</div>
+      </li>
+      <li>
+        <div>$\Delta Q=-\dfrac{\sum K_iQ_i|Q_i|}{2\sum K_i|Q_i|}$</div>
+        <div class="why">substitute</div>
+      </li>
+    </ol>
+    <p>
+      Check: when the loop already balances, the numerator and so the correction are zero. Newton's method
+      converges quadratically near the root.
+    </p>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> the share when the diameters are equal and one pipe is four times longer. <b>Set</b> it.
+    <b>Explain</b> with $\sqrt{K}$.
+  </li>
+  <li><b>Predict</b> what a 50 % wider pipe carries. <b>Change</b> $D_1$. <b>Explain</b> with $D^{2.5}$.</li>
+  <li>
+    <b>Predict</b> the green curve from the other two. <b>Read</b> the plot. <b>Explain</b> adding flows at
+    equal head.
+  </li>
+</ol>

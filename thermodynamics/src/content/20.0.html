@@ -1,92 +1,205 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 5 The second law of thermodynamics</span><h1 class="title">Carnot’s theorem and absolute temperature</h1><p class="lede">No engine working between two temperatures can beat a reversible one. That single statement also defines a temperature scale that belongs to no substance.</p>
+<span class="tag"
+  >Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 5 The second law of
+  thermodynamics</span
+>
+<h1 class="title">Carnot’s theorem and absolute temperature</h1>
+<p class="lede">
+  No engine working between two temperatures can beat a reversible one. That single statement also defines a
+  temperature scale that belongs to no substance.
+</p>
 
 <section data-part="goals">
-<h2>Goals</h2>
-<p>After this lesson you can:</p>
-<ul>
-<li>use the Kelvin–Planck and Clausius statements and show that they say the same;</li>
-<li>bound the efficiency of engines, refrigerators and heat pumps;</li>
-<li>say what the kelvin scale rests on.</li>
-</ul>
-<p>This lesson uses the processes of {{lesson:01}}.</p>
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>use the Kelvin–Planck and Clausius statements and show that they say the same;</li>
+    <li>bound the efficiency of engines, refrigerators and heat pumps;</li>
+    <li>say what the kelvin scale rests on.</li>
+  </ul>
+  <p>This lesson uses the processes of {{lesson:01}}.</p>
 </section>
 
 <section data-part="idea">
-<h2>The idea</h2>
-<p>Heat runs from hot to cold on its own, never the other way. An engine uses part of that fall to do work. A reversible engine wastes nothing on the way: run it backwards and every flow of heat and work reverses exactly. If any engine did better, it could drive the reversible one backwards and pump heat uphill for free.</p>
+  <h2>The idea</h2>
+  <p>
+    Heat runs from hot to cold on its own, never the other way. An engine uses part of that fall to do work. A
+    reversible engine wastes nothing on the way: run it backwards and every flow of heat and work reverses
+    exactly. If any engine did better, it could drive the reversible one backwards and pump heat uphill for
+    free.
+  </p>
 </section>
 
 <section data-part="definitions">
-<h2>Symbols and conventions</h2>
-<table>
-<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
-<tr><td>$Q_h,\ Q_c$</td><td>heat exchanged with the hot and the cold reservoir, both taken positive</td><td>kJ</td></tr>
-<tr><td>$T_h,\ T_c$</td><td>absolute temperatures of the reservoirs</td><td>K</td></tr>
-<tr><td>$\eta=W/Q_h$</td><td>thermal efficiency of an engine</td><td>–</td></tr>
-<tr><td>$\mathrm{COP}$</td><td>useful heat moved divided by the work used</td><td>–</td></tr>
-<tr><td>reservoir</td><td>a body so large that its temperature does not change when heat is taken or added</td><td>–</td></tr>
-</table>
-<p>All temperature ratios need kelvin.</p>
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$Q_h,\ Q_c$</td>
+      <td>heat exchanged with the hot and the cold reservoir, both taken positive</td>
+      <td>kJ</td>
+    </tr>
+    <tr>
+      <td>$T_h,\ T_c$</td>
+      <td>absolute temperatures of the reservoirs</td>
+      <td>K</td>
+    </tr>
+    <tr>
+      <td>$\eta=W/Q_h$</td>
+      <td>thermal efficiency of an engine</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$\mathrm{COP}$</td>
+      <td>useful heat moved divided by the work used</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>reservoir</td>
+      <td>a body so large that its temperature does not change when heat is taken or added</td>
+      <td>–</td>
+    </tr>
+  </table>
+  <p>All temperature ratios need kelvin.</p>
 </section>
 
 <section data-part="assumptions">
-<h2>Assumptions</h2>
-<ol>
-<li><b>Exactly two reservoirs.</b> With heat taken over a range of temperatures, compare with the mean temperature instead.</li>
-<li><b>The engine works in a cycle.</b> A single expansion can turn all the heat into work, but the engine does not return to its start.</li>
-</ol>
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>Exactly two reservoirs.</b> With heat taken over a range of temperatures, compare with the mean
+      temperature instead.
+    </li>
+    <li>
+      <b>The engine works in a cycle.</b> A single expansion can turn all the heat into work, but the engine
+      does not return to its start.
+    </li>
+  </ol>
 </section>
 
 <section data-part="derivation">
-<h2>The two statements, Carnot’s theorem and the temperature scale</h2>
-<p><b>Kelvin–Planck:</b> no cycle can take heat from one reservoir and turn all of it into work with no other effect. <b>Clausius:</b> no cycle can move heat from a colder to a hotter body with no other effect. These are laws of experience, not proved.</p>
+  <h2>The two statements, Carnot’s theorem and the temperature scale</h2>
+  <p>
+    <b>Kelvin–Planck:</b> no cycle can take heat from one reservoir and turn all of it into work with no other
+    effect. <b>Clausius:</b> no cycle can move heat from a colder to a hotter body with no other effect. These
+    are laws of experience, not proved.
+  </p>
 
-<div class="theorem">
-<p><b>The two statements are equivalent.</b> A device that breaks the Clausius statement can be used to break the Kelvin–Planck statement, and the reverse.</p>
-</div>
+  <div class="theorem">
+    <p>
+      <b>The two statements are equivalent.</b> A device that breaks the Clausius statement can be used to
+      break the Kelvin–Planck statement, and the reverse.
+    </p>
+  </div>
 
-<details class="deriv"><summary>Derivation · Proof of the equivalence</summary>
-<ol class="steps">
-<li><div>$\text{cold}\xrightarrow{\ Q_c\ }\text{hot},\quad W=0$</div><div class="why">suppose a device breaks Clausius</div></li>
-<li><div>$\text{engine: }Q_h\ \text{from hot},\ Q_c\ \text{to cold},\ W=Q_h-Q_c$</div><div class="why">add an ordinary engine that rejects the same $Q_c$</div></li>
-<li><div>$\text{together: }Q_h-Q_c\ \text{from hot}\to W$</div><div class="why">the cold reservoir is unchanged, so Kelvin–Planck is broken</div></li>
-<li><div>$\text{engine: }Q\ \text{from hot}\to W=Q$</div><div class="why">now suppose a device breaks Kelvin–Planck</div></li>
-<li><div>$\text{heat pump: }Q_c\ \text{from cold},\ Q_c+W\ \text{to hot}$</div><div class="why">drive an ordinary heat pump with that work</div></li>
-<li><div>$\text{together: }Q_c\ \text{from cold to hot}$</div><div class="why">the hot reservoir gains $Q_c+Q-Q=Q_c$, so Clausius is broken</div></li>
-</ol>
-<p>Each statement false makes the other false, so each true makes the other true.</p>
-</details>
+  <details class="deriv">
+    <summary>Derivation · Proof of the equivalence</summary>
+    <ol class="steps">
+      <li>
+        <div>$\text{cold}\xrightarrow{\ Q_c\ }\text{hot},\quad W=0$</div>
+        <div class="why">suppose a device breaks Clausius</div>
+      </li>
+      <li>
+        <div>$\text{engine: }Q_h\ \text{from hot},\ Q_c\ \text{to cold},\ W=Q_h-Q_c$</div>
+        <div class="why">add an ordinary engine that rejects the same $Q_c$</div>
+      </li>
+      <li>
+        <div>$\text{together: }Q_h-Q_c\ \text{from hot}\to W$</div>
+        <div class="why">the cold reservoir is unchanged, so Kelvin–Planck is broken</div>
+      </li>
+      <li>
+        <div>$\text{engine: }Q\ \text{from hot}\to W=Q$</div>
+        <div class="why">now suppose a device breaks Kelvin–Planck</div>
+      </li>
+      <li>
+        <div>$\text{heat pump: }Q_c\ \text{from cold},\ Q_c+W\ \text{to hot}$</div>
+        <div class="why">drive an ordinary heat pump with that work</div>
+      </li>
+      <li>
+        <div>$\text{together: }Q_c\ \text{from cold to hot}$</div>
+        <div class="why">the hot reservoir gains $Q_c+Q-Q=Q_c$, so Clausius is broken</div>
+      </li>
+    </ol>
+    <p>Each statement false makes the other false, so each true makes the other true.</p>
+  </details>
 
-<div class="theorem">
-<p><b>Carnot’s theorem.</b> No engine operating between two given reservoirs is more efficient than a reversible engine between the same reservoirs; all reversible engines between them have the same efficiency.</p>
-</div>
+  <div class="theorem">
+    <p>
+      <b>Carnot’s theorem.</b> No engine operating between two given reservoirs is more efficient than a
+      reversible engine between the same reservoirs; all reversible engines between them have the same
+      efficiency.
+    </p>
+  </div>
 
-<details class="deriv"><summary>Derivation · Proof of Carnot’s theorem</summary>
-<ol class="steps">
-<li><div>$\eta_X>\eta_R$</div><div class="why">suppose engine X beats the reversible engine R</div></li>
-<li><div>$W=\eta_RQ_h, \quad W_X=\eta_XQ_h>W$</div><div class="why">give both the same $Q_h$</div></li>
-<li><div>$W\text{ in},\ Q_h\text{ to hot}$</div><div class="why">R is reversible, so it can be run backwards: it takes $W$ and returns $Q_h$ to the hot reservoir</div></li>
-<li><div>$\text{net: work }W_X-W>0\text{ from the cold reservoir alone}$</div><div class="why">the hot reservoir is unchanged: Kelvin–Planck is broken</div></li>
-<li><div>$\eta_X\le\eta_R;\quad\text{if X is reversible also }\eta_R\le\eta_X$</div><div class="why">swap the roles</div></li>
-</ol>
-<p>Reversibility of R was essential: an irreversible engine cannot be run backwards with the same heats.</p>
-</details>
+  <details class="deriv">
+    <summary>Derivation · Proof of Carnot’s theorem</summary>
+    <ol class="steps">
+      <li>
+        <div>$\eta_X>\eta_R$</div>
+        <div class="why">suppose engine X beats the reversible engine R</div>
+      </li>
+      <li>
+        <div>$W=\eta_RQ_h, \quad W_X=\eta_XQ_h>W$</div>
+        <div class="why">give both the same $Q_h$</div>
+      </li>
+      <li>
+        <div>$W\text{ in},\ Q_h\text{ to hot}$</div>
+        <div class="why">
+          R is reversible, so it can be run backwards: it takes $W$ and returns $Q_h$ to the hot reservoir
+        </div>
+      </li>
+      <li>
+        <div>$\text{net: work }W_X-W>0\text{ from the cold reservoir alone}$</div>
+        <div class="why">the hot reservoir is unchanged: Kelvin–Planck is broken</div>
+      </li>
+      <li>
+        <div>$\eta_X\le\eta_R;\quad\text{if X is reversible also }\eta_R\le\eta_X$</div>
+        <div class="why">swap the roles</div>
+      </li>
+    </ol>
+    <p>
+      Reversibility of R was essential: an irreversible engine cannot be run backwards with the same heats.
+    </p>
+  </details>
 
-<details class="deriv"><summary>Derivation · The thermodynamic temperature scale</summary>
-<ol class="steps">
-<li><div>$\frac{Q_1}{Q_2}=f(\theta_1,\theta_2)$</div><div class="why">by Carnot’s theorem the ratio depends only on the two temperatures, on any scale $\theta$</div></li>
-<li><div>$f(\theta_1,\theta_3)=f(\theta_1,\theta_2)\,f(\theta_2,\theta_3)$</div><div class="why">one engine from 1 to 3 equals two in series through 2</div></li>
-<li><div>$f(\theta_1,\theta_2)=\frac{\phi(\theta_1)}{\phi(\theta_2)}$</div><div class="why">the left side does not contain $\theta_2$: fix $\theta_3$ and divide</div></li>
-<li><div>$\frac{Q_h}{Q_c}=\frac{T_h}{T_c},\qquad T=\phi(\theta)$</div><div class="why">Kelvin’s choice; the size of the unit is fixed by one reference value</div></li>
-<li><div>$\eta_{rev}=1-\frac{T_c}{T_h}$</div><div class="why">from $\eta=1-Q_c/Q_h$</div></li>
-</ol>
-<p>A Carnot cycle of an ideal gas gives $Q_h=RT_h\ln r$ and $Q_c=RT_c\ln r$, so the gas-thermometer scale is the same as the thermodynamic one.</p>
-</details>
-
+  <details class="deriv">
+    <summary>Derivation · The thermodynamic temperature scale</summary>
+    <ol class="steps">
+      <li>
+        <div>$\frac{Q_1}{Q_2}=f(\theta_1,\theta_2)$</div>
+        <div class="why">
+          by Carnot’s theorem the ratio depends only on the two temperatures, on any scale $\theta$
+        </div>
+      </li>
+      <li>
+        <div>$f(\theta_1,\theta_3)=f(\theta_1,\theta_2)\,f(\theta_2,\theta_3)$</div>
+        <div class="why">one engine from 1 to 3 equals two in series through 2</div>
+      </li>
+      <li>
+        <div>$f(\theta_1,\theta_2)=\frac{\phi(\theta_1)}{\phi(\theta_2)}$</div>
+        <div class="why">the left side does not contain $\theta_2$: fix $\theta_3$ and divide</div>
+      </li>
+      <li>
+        <div>$\frac{Q_h}{Q_c}=\frac{T_h}{T_c},\qquad T=\phi(\theta)$</div>
+        <div class="why">Kelvin’s choice; the size of the unit is fixed by one reference value</div>
+      </li>
+      <li>
+        <div>$\eta_{rev}=1-\frac{T_c}{T_h}$</div>
+        <div class="why">from $\eta=1-Q_c/Q_h$</div>
+      </li>
+    </ol>
+    <p>
+      A Carnot cycle of an ideal gas gives $Q_h=RT_h\ln r$ and $Q_c=RT_c\ln r$, so the gas-thermometer scale
+      is the same as the thermodynamic one.
+    </p>
+  </details>
 </section>
 <h3>Try this</h3>
 <ol>
-<li>Press play and follow the four stages on the surface and on the p–v plot.</li>
-<li>Change $v_2/v_1$: the work changes, the efficiency does not.</li>
-<li>Bring $T_c$ up towards $T_h$: the area of the cycle and the efficiency shrink.</li>
+  <li>Press play and follow the four stages on the surface and on the p–v plot.</li>
+  <li>Change $v_2/v_1$: the work changes, the efficiency does not.</li>
+  <li>Bring $T_c$ up towards $T_h$: the area of the cycle and the efficiency shrink.</li>
 </ol>

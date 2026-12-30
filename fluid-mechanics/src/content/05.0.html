@@ -1,1 +1,158 @@
-<span class="tag">Fluid in motion</span><h1 class="title">Bernoulli &amp; energy</h1><p class="lede">Along a streamline of steady, frictionless, incompressible flow, pressure, speed and height trade off against each other.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 3 Integral relations</span>
+<h1 class="title">Bernoulli and the energy equation</h1>
+<p class="lede">
+  Along a streamline of an ideal steady flow, pressure, speed and height trade with one another at a fixed
+  total.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>derive Bernoulli's equation from Euler's equation and state its conditions;</li>
+    <li>apply it to a Venturi meter and to a jet from a tank;</li>
+    <li>add losses through the energy equation.</li>
+  </ul>
+  <p>It uses continuity, {{lesson:25}}, and the material derivative, {{lesson:04}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    A particle speeds up only if something pushes it: a higher pressure behind than ahead, or a fall in
+    height. So where the flow runs faster, the pressure or the height must be lower. Bernoulli's equation is
+    the energy bookkeeping of that push.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$s$</td>
+      <td>distance along a streamline</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$p/\rho g$</td>
+      <td>pressure head</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$V^2/2g$</td>
+      <td>velocity head</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$z$</td>
+      <td>elevation head</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$H$</td>
+      <td>total head, the sum of the three</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$h_L,\ C_d$</td>
+      <td>head lost to friction; discharge coefficient</td>
+      <td>m, –</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Inviscid.</b> With friction the total head falls along the stream.</li>
+    <li><b>Steady.</b> Unsteady flow adds $\int\partial V/\partial t\,ds$.</li>
+    <li><b>Constant density.</b> Above about Mach 0.3 use the compressible form.</li>
+    <li>
+      <b>Along one streamline.</b> Across streamlines the constant may differ unless the flow is irrotational.
+    </li>
+    <li><b>No shaft work or heat</b> between the two points. A pump or turbine changes the total head.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Bernoulli from Euler's equation</h2>
+  <details class="deriv">
+    <summary>Derivation · Euler's equation along a streamline</summary>
+    <ol class="steps">
+      <li>
+        <div>$-\dfrac{\partial p}{\partial s}ds\,dA-\rho g\,dA\,ds\,\dfrac{dz}{ds}=\rho\,dA\,ds\,a_s$</div>
+        <div class="why">Newton's law for a small cylinder along s, pressure and weight only</div>
+      </li>
+      <li>
+        <div>$a_s=\dfrac{\partial V}{\partial t}+V\dfrac{\partial V}{\partial s}$</div>
+        <div class="why">material derivative</div>
+      </li>
+      <li>
+        <div>
+          $\dfrac{\partial V}{\partial t}+V\dfrac{\partial V}{\partial s}+\dfrac1\rho\dfrac{\partial
+          p}{\partial s}+g\dfrac{dz}{ds}=0$
+        </div>
+        <div class="why">Euler's equation</div>
+      </li>
+    </ol>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · Integration</summary>
+    <ol class="steps">
+      <li>
+        <div>$V\,dV+\dfrac{dp}{\rho}+g\,dz=0$</div>
+        <div class="why">steady flow: along s every change is a total differential</div>
+      </li>
+      <li>
+        <div>$\dfrac{V^2}{2}+\int\dfrac{dp}{\rho}+gz=C$</div>
+        <div class="why">integrate along the streamline</div>
+      </li>
+      <li>
+        <div>$\dfrac{p}{\rho g}+\dfrac{V^2}{2g}+z=H$</div>
+        <div class="why">constant density, divide by g</div>
+      </li>
+    </ol>
+    <p>Check: every term is a length. With V = 0 it is the hydrostatic law.</p>
+  </details>
+  <div class="key" data-label="Bernoulli">$\dfrac{p}{\rho g}+\dfrac{V^2}{2g}+z=\text{const}$</div>
+  <p>For pipes with friction, pumps and turbines: $H_1+h_{pump}=H_2+h_{turbine}+h_L$.</p>
+  <div class="key" data-label="Venturi meter">$Q=C_dA_2\sqrt{\dfrac{2(p_1-p_2)/\rho}{1-(A_2/A_1)^2}}$</div>
+  <details class="deriv">
+    <summary>Derivation · Flow rate from a Venturi meter</summary>
+    <ol class="steps">
+      <li>
+        <div>$p_1-p_2=\tfrac12\rho(V_2^2-V_1^2)$</div>
+        <div class="why">Bernoulli on the centre line, level meter</div>
+      </li>
+      <li>
+        <div>$V_1=V_2A_2/A_1$</div>
+        <div class="why">continuity</div>
+      </li>
+      <li>
+        <div>$V_2=\sqrt{\dfrac{2(p_1-p_2)/\rho}{1-(A_2/A_1)^2}}$</div>
+        <div class="why">solve</div>
+      </li>
+      <li>
+        <div>$Q=C_dA_2V_2$</div>
+        <div class="why">C_d ≈ 0.98 allows for losses</div>
+      </li>
+    </ol>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li><b>Predict</b> $p_1-p_2$ when $Q$ doubles. <b>Change</b> it. <b>Explain</b> with $V^2$.</li>
+  <li>
+    <b>Predict</b> what a narrower throat does to the throat pressure. <b>Lower</b> $D_2$. <b>Explain</b> when
+    it falls below zero gauge.
+  </li>
+  <li>
+    <b>Predict</b> the orifice height that throws the tank jet farthest. <b>Move</b> it. <b>Explain</b> with
+    $y(H-y)$.
+  </li>
+</ol>

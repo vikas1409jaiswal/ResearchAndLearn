@@ -1,1 +1,145 @@
-<span class="tag">Fluid in motion</span><h1 class="title">Momentum equation</h1><p class="lede">Newton's second law for a control volume: forces equal the net rate at which momentum leaves it.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 3 Integral relations</span>
+<h1 class="title">Momentum equation</h1>
+<p class="lede">
+  The force on a control volume equals the momentum it sends out per second minus what it takes in.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>derive the momentum equation from the transport theorem;</li>
+    <li>find the force on bends and vanes;</li>
+    <li>derive the best bucket speed of a Pelton wheel.</li>
+  </ul>
+  <p>It uses {{lesson:25}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    To turn a jet or to slow it you must push it, and it pushes back. You need not know what happens inside
+    the nozzle or bucket: only the momentum of what goes in and what comes out.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\sum\vec F$</td>
+      <td>all forces on the fluid in the CV: pressure, weight, walls</td>
+      <td>N</td>
+    </tr>
+    <tr>
+      <td>$\dot m$</td>
+      <td>mass flow rate $\rho Q$</td>
+      <td>kg/s</td>
+    </tr>
+    <tr>
+      <td>$V,\ u$</td>
+      <td>jet speed; bucket speed</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$\theta$</td>
+      <td>angle through which the jet is turned, relative to the bucket</td>
+      <td>degrees</td>
+    </tr>
+    <tr>
+      <td>$\eta$</td>
+      <td>power delivered divided by the jet's kinetic power</td>
+      <td>–</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Steady flow</b> seen from the frame of the analysis.</li>
+    <li><b>Uniform velocity at each opening</b>; else use the momentum-flux factor.</li>
+    <li><b>No friction on the bucket</b>, so the relative speed is unchanged. Real buckets lose some.</li>
+    <li>
+      <b>A full wheel</b> catches the whole jet. A single moving vane catches only $\rho A(V-u)$ per second.
+    </li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>The equation and the Pelton optimum</h2>
+  <div class="key" data-label="Momentum equation">
+    $\sum\vec F=\dfrac{\partial}{\partial t}\int_{CV}\rho\vec V\,dV+\oint_{CS}\rho\vec V(\vec V\cdot d\vec A)$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · From Newton's law</summary>
+    <ol class="steps">
+      <li>
+        <div>$\sum\vec F=\dfrac{d(m\vec V)_{sys}}{dt}$</div>
+        <div class="why">Newton's second law for the system</div>
+      </li>
+      <li>
+        <div>$B=m\vec V,\ b=\vec V$</div>
+        <div class="why">choose the property</div>
+      </li>
+      <li>
+        <div>$\sum\vec F=\sum\dot m\vec V_{out}-\sum\dot m\vec V_{in}$</div>
+        <div class="why">transport theorem, steady, uniform openings</div>
+      </li>
+    </ol>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · Force on moving buckets</summary>
+    <ol class="steps">
+      <li>
+        <div>$V_r=V-u$</div>
+        <div class="why">speed of the jet seen by a bucket, along x</div>
+      </li>
+      <li>
+        <div>$V_{x,out}=u+V_r\cos\theta$</div>
+        <div class="why">turned by θ in the bucket frame, then add u</div>
+      </li>
+      <li>
+        <div>$F=\dot m(V-V_{x,out})=\rho Q(V-u)(1-\cos\theta)$</div>
+        <div class="why">force on the wheel is minus the force on the water</div>
+      </li>
+      <li>
+        <div>$P=Fu=\rho Q(V-u)u(1-\cos\theta)$</div>
+        <div class="why">power</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Pelton optimum">$u=\dfrac V2,\quad\eta_{max}=\dfrac{1-\cos\theta}{2}$</div>
+  <details class="deriv">
+    <summary>Derivation · Best speed</summary>
+    <ol class="steps">
+      <li>
+        <div>$\dfrac{dP}{du}=\rho Q(1-\cos\theta)(V-2u)=0$</div>
+        <div class="why">maximum</div>
+      </li>
+      <li>
+        <div>$u=V/2$</div>
+        <div class="why">solve</div>
+      </li>
+      <li>
+        <div>$\eta_{max}=\dfrac{\rho Q(V/2)^2(1-\cos\theta)}{\tfrac12\rho QV^2}=\dfrac{1-\cos\theta}{2}$</div>
+        <div class="why">divide by the jet power</div>
+      </li>
+    </ol>
+    <p>Check: θ = 180° gives 100 %: the water is left at rest in the ground frame.</p>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li><b>Predict</b> the power at $u=0$ and $u=V$. <b>Set</b> them. <b>Explain</b> each zero.</li>
+  <li>
+    <b>Predict</b> the effect of turning from 90° to 165°. <b>Change</b> $\theta$. <b>Explain</b> with
+    $1-\cos\theta$.
+  </li>
+  <li><b>Predict</b> the force when $d$ doubles. <b>Change</b> it. <b>Explain</b> with $Q$.</li>
+</ol>

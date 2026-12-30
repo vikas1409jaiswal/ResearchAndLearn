@@ -1,139 +1,71 @@
-import { useMemo, useState } from 'react'
-import { Choice, Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
-import { C, arrow, plotBox, text } from '@shared/draw'
+import { useState } from 'react'
+import { Choice, Note, Sl } from '@shared/components/Controls'
+import { LabSplit } from '@shared/components/Lab'
+import { C, plotBox, text } from '@shared/draw'
+import { Box, Label, Path } from '@shared/three/parts/basic'
+import { GridSurface } from '@shared/three/parts/GridSurface'
+import type { Vec3 } from '@shared/three/math/vec'
+import { fmt, lin, useVals } from '@shared/vals'
+import { blasius, boundaryLayer, plateCf, RE_TRANSITION } from '../lib/viscous.ts'
+import { Vector } from './Vector.tsx'
 
-/** Blasius: f''' + ½ f f'' = 0, f(0)=f'(0)=0, f''(0)=0.33206. Returns tables η → f'(η). */
-const BL = (() => {
-  const h = 0.01,
-    eta: number[] = [],
-    fp: number[] = []
-  let y = [0, 0, 0.33206]
-  const F = (s: number[]) => [s[1], s[2], -0.5 * s[0] * s[2]]
-  for (let i = 0; i <= 800; i++) {
-    eta.push(i * h)
-    fp.push(y[1])
-    const k1 = F(y),
-      k2 = F(y.map((v, j) => v + (h / 2) * k1[j])),
-      k3 = F(y.map((v, j) => v + (h / 2) * k2[j])),
-      k4 = F(y.map((v, j) => v + h * k3[j]))
-    y = y.map((v, j) => v + (h / 6) * (k1[j] + 2 * k2[j] + 2 * k3[j] + k4[j]))
-  }
-  return { eta, fp }
-})()
 const FLUIDS = {
-  air: { nu: 1.5e-5, rho: 1.2, name: 'air' },
-  water: { nu: 1e-6, rho: 1000, name: 'water' },
-  oil: { nu: 1e-4, rho: 880, name: 'light oil' },
+  air: { nu: 1.5e-5, rho: 1.2 },
+  water: { nu: 1e-6, rho: 1000 },
+  oil: { nu: 1e-4, rho: 880 },
 } as const
 type Fl = keyof typeof FLUIDS
-const REC = 5e5
-const g3 = (x: number, d = 3) => (x >= 1e4 || (x < 0.01 && x > 0) ? x.toExponential(2) : x.toFixed(d))
 
 export default function L09BoundaryLayer() {
-  const [fl, setFl] = useState<Fl>('air'),
-    [U, setU] = useState(10),
-    [L, setL] = useState(2),
-    [xf, setXf] = useState(0.7)
+  const [fl, setFl] = useState<Fl>('air')
+  const [v, set] = useVals({ U: 5, L: 2, x: 0.7 })
   const { nu, rho } = FLUIDS[fl]
-  const xcr = (REC * nu) / U,
-    ReL = (U * L) / nu,
-    x = xf * L,
-    Rex = (U * x) / nu
-  const lam = Rex < REC
-  const dl = (xx: number) =>
-    xx <= xcr ? (4.91 * xx) / Math.sqrt((U * xx) / nu) : (0.37 * xx) / ((U * xx) / nu) ** 0.2 // turbulent beyond xcr (abrupt)
-  const Cf = ReL < REC ? 1.328 / Math.sqrt(ReL) : 0.074 / ReL ** 0.2 - 1742 / ReL
-  const D = 0.5 * rho * U * U * L * Cf
-  const prof = useMemo(() => {
-    if (lam) return { eta: BL.eta.map((e) => e / 4.91), u: BL.fp }
-    const e = Array.from({ length: 101 }, (_, i) => i / 100)
-    return { eta: e, u: e.map((v) => v ** (1 / 7)) }
-  }, [lam])
+  const bl = boundaryLayer(v.U, nu)
+  const probe = v.x * v.L
+  const Rex = (v.U * probe) / nu,
+    ReL = (v.U * v.L) / nu
+  const lam = bl.laminar(probe)
+  const Cf = plateCf(ReL)
+  const D = 0.5 * rho * v.U * v.U * v.L * Cf
+  // The plate is 5 units long; heights are drawn so that the thickest layer is 1.6 units
+  const X = (x: number) => (x / v.L) * 5 - 2.5
+  const zScale = 1.6 / Math.max(bl.delta(v.L), bl.delta(Math.min(bl.xcr, v.L)), 1e-9)
+  const xs = lin(0, v.L, 60)
+  const sheet: Vec3[][] = [-1, 1].map((y) => xs.map((x): Vec3 => [X(x), y, bl.delta(x) * zScale]))
+  const profiles = [0.15, 0.4, v.x, 1].map((share) => {
+    const x = share * v.L,
+      d = bl.delta(x),
+      isLam = bl.laminar(x)
+    return lin(0, 1.25, 10).map((h) => ({
+      at: [X(x), -1.05, h * d * zScale] as Vec3,
+      u: bl.profile(h, isLam),
+    }))
+  })
+
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, W, H)
-    const px = 40,
-      pw = W * 0.58 - px,
-      base = H * 0.72,
-      sx = pw / L
-    const dmax = dl(L),
-      sy = Math.min((H * 0.5) / Math.max(dmax, 1e-9), sx * 40) // exaggerated vertical scale
-    g.strokeStyle = C.axis
-    g.lineWidth = 6
-    g.beginPath()
-    g.moveTo(px, base)
-    g.lineTo(px + pw, base)
-    g.stroke()
-    // boundary layer thickness curve
-    g.strokeStyle = C.orange
-    g.lineWidth = 2
-    g.beginPath()
-    for (let i = 0; i <= 200; i++) {
-      const xx = (i / 200) * L,
-        X = px + xx * sx,
-        Y = base - dl(Math.max(xx, 1e-6)) * sy
-      if (xx > xcr && (i === 0 || ((i - 1) / 200) * L <= xcr)) {
-        g.stroke()
-        g.beginPath()
-      }
-      i ? g.lineTo(X, Y) : g.moveTo(X, Y)
-    }
-    g.stroke()
-    if (xcr < L) {
-      g.setLineDash([4, 4])
-      g.strokeStyle = C.red
-      g.beginPath()
-      g.moveTo(px + xcr * sx, base + 6)
-      g.lineTo(px + xcr * sx, base - H * 0.5)
-      g.stroke()
-      g.setLineDash([])
-      text(g, 'transition Re=5×10⁵', px + xcr * sx + 4, base + 22, C.red, 11)
-    }
-    for (let k = 0; k <= 6; k++)
-      arrow(g, px - 36, base - 18 - k * (H * 0.09), px - 6, base - 18 - k * (H * 0.09), C.cyan, 1.5, 6)
-    // velocity profile at x
-    const X0 = px + x * sx,
-      dd = dl(x) * sy
-    g.strokeStyle = C.green
-    g.lineWidth = 2
-    g.beginPath()
-    prof.eta.forEach((e, i) => {
-      const Y = base - e * dd,
-        X = X0 + prof.u[i] * 55
-      i ? g.lineTo(X, Y) : g.moveTo(X, Y)
-    })
-    g.stroke()
-    for (let k = 1; k <= 5; k++) {
-      const e = k / 5.5,
-        i = prof.eta.findIndex((v) => v >= e)
-      if (i > 0)
-        arrow(g, X0, base - prof.eta[i] * dd, X0 + prof.u[i] * 55, base - prof.eta[i] * dd, C.green, 1, 5)
-    }
-    text(g, `δ(x) at probe = ${g3(dl(x) * 1000, 2)} mm (vertical scale exaggerated)`, px, 24, C.text, 12)
-    text(g, lam ? 'laminar (Blasius)' : 'turbulent (1/7 power law)', px, 44, lam ? C.green : C.red, 13)
+    const eta = lin(0, 1.2, 60)
     plotBox(
       g,
-      { x: W * 0.66, y: 40, w: W * 0.31, h: H - 110 },
+      { x: 52, y: 36, w: W - 72, h: H - 90 },
       [
-        { x: prof.u, y: prof.eta, color: lam ? C.green : C.red },
-        { x: BL.fp, y: BL.eta.map((e) => e / 4.91), color: C.grid, dash: [4, 4] },
-        {
-          x: BL.eta.map((_, i) => (i / 100) ** (1 / 7)),
-          y: BL.eta.map((_, i) => i / 100),
-          color: C.grid,
-          dash: [4, 4],
-        },
+        { x: blasius.fp, y: blasius.eta.map((e) => e / 4.91), color: C.grid, dash: [4, 4] },
+        { x: eta.map((s) => bl.profile(s, lam)), y: eta, color: lam ? C.green : C.red },
       ],
-      { xlabel: 'u / U', ylabel: 'y / δ', xr: [0, 1], yr: [0, 1.2] },
+      { xlabel: 'u / U at the probe', ylabel: 'y / δ', xr: [0, 1], yr: [0, 1.2] },
     )
+    text(g, lam ? 'laminar (Blasius)' : 'turbulent (1/7 power law)', 60, 22, lam ? C.green : C.red, 13)
   }
+
   return (
-    <Lab2D
-      title="Flat-plate boundary layer: laminar → turbulent"
-      sub="Blasius solution, δ(x), skin friction, drag"
+    <LabSplit
+      title="A boundary layer growing on a flat plate"
+      sub="the sheet is the edge of the layer, drawn much taller than it is"
+      cam={{ dist: 9, az: -72, el: 18, target: [0, 0, 0.6] }}
+      grid={false}
       draw={draw}
-      readout={`Re_x=${g3(Rex, 0)}\\ \\text{at probe}\\qquad \\delta=${g3(dl(x) * 1000, 2)}\\ \\text{mm}\\qquad Re_L=${g3(ReL, 0)},\\ \\bar C_f=${g3(Cf, 4)},\\ D'=\\tfrac12\\rho U^2L\\bar C_f=${g3(D, 3)}\\ \\text{N/m}\\qquad x_{cr}=${xcr < L ? g3(xcr, 3) + '\\ \\text{m}' : '>L'}`}
+      readout={`Re_x=${fmt(Rex, 0)}\\quad \\delta=${fmt(bl.delta(probe) * 1000, 1)}\\ \\text{mm}\\quad \\bar C_f=${fmt(Cf, 4)}\\quad D'=\\tfrac12\\rho U^2L\\bar C_f=${fmt(D)}\\ \\text{N per m width}\\quad x_{cr}=${bl.xcr < v.L ? `${fmt(bl.xcr)}\\ \\text{m}` : '>L'}`}
       controls={
         <>
           <Choice
@@ -146,47 +78,72 @@ export default function L09BoundaryLayer() {
             ]}
             onChange={setFl}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="U"
             label="U"
             name="free-stream speed"
-            def="Speed of the undisturbed stream. Higher U makes the boundary layer thinner but brings transition forward."
-            value={U}
-            min={0.1}
+            def="Speed of the stream far from the plate."
+            min={0.5}
             max={30}
-            step={0.1}
+            step={0.5}
             unit=" m/s"
-            onChange={setU}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="L"
             label="L"
             name="plate length"
-            def="Length of the plate in the flow direction."
-            value={L}
+            def="Length of the plate along the flow."
             min={0.2}
             max={5}
             step={0.1}
             unit=" m"
-            onChange={setL}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="x"
             label="x/L"
             name="probe position"
-            def="Where along the plate the velocity profile is drawn (right-hand plot)."
-            value={xf}
+            def="Where the profile in the plot is taken, as a share of the length."
             min={0.05}
             max={1}
-            step={0.01}
-            unit=""
-            onChange={setXf}
+            step={0.05}
           />
           <Note>
-            Laminar: δ ∝ √x (grows slowly), C<sub>f</sub> ∝ Re<sup>−1/2</sup>. After transition (Re
-            <sub>x</sub> ≈ 5×10⁵) the layer thickens as x<sup>0.8</sup>, the profile becomes fuller (grey
-            dashed = the other regime) and wall shear jumps. Try water at 10 m/s: transition occurs only 5 cm
-            from the leading edge.
+            The change to turbulence is drawn as a jump at Re = {RE_TRANSITION.toExponential(0)}. In a real
+            flow it takes some length and depends on how disturbed the stream is.
           </Note>
         </>
       }
-    />
+    >
+      <Box size={[5, 2.2, 0.08]} position={[0, 0, -0.04]} color="#8fa3c7" />
+      <GridSurface
+        rows={sheet}
+        color={(_, i) => (bl.laminar(xs[i]) ? '#3ddc84' : '#ff5560')}
+        opacity={0.35}
+      />
+      {profiles.map((arrows, k) => (
+        <group key={k}>
+          {arrows.map((a, i) => (
+            <Vector
+              key={i}
+              at={a.at}
+              v={[a.u * 0.7, 0, 0]}
+              color={k === 2 ? '#ffb347' : '#7fe0ff'}
+              th={0.012}
+            />
+          ))}
+          <Path points={arrows.map((a): Vec3 => [a.at[0] + a.u * 0.7, a.at[1], a.at[2]])} width={2} />
+        </group>
+      ))}
+      <Vector at={[-3.8, 0, 1]} v={[0.9, 0, 0]} color="#ffb347" th={0.04} />
+      <Label position={[-3.6, 0, 1.3]}>U</Label>
+      <Label position={[-2.5, 0, -0.35]}>leading edge</Label>
+      <Label position={[2.5, 1, bl.delta(v.L) * zScale + 0.3]}>edge of layer δ(x)</Label>
+    </LabSplit>
   )
 }

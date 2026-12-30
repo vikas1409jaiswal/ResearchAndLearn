@@ -1,0 +1,95 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Stress in simple shear</h3>
+    <p>$\mu=0.5$ Pa·s, $u=200y$ m/s: $\sigma_{xy}=0.5\times200=100$ Pa, and the normal stresses are $-p$.</p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Pressure gradient from a velocity field (exam level)</h3>
+    <p>$u=ax$, $v=-ay$ with $a=2$ s⁻¹, water, gravity along $z$. Find $\partial p/\partial x$ at $x=1$ m.</p>
+    <p>
+      The viscous term vanishes because $\nabla^2u=0$. $\rho u\,\partial u/\partial x=-\partial p/\partial x$,
+      so $\partial p/\partial x=-\rho a^2x=-4000$ Pa/m.
+    </p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>At small Reynolds number the convective term is negligible: Stokes flow.</li>
+    <li>At large Reynolds number viscosity matters only in thin layers, but never drops out at a wall.</li>
+    <li>Whether smooth solutions always exist in three dimensions is an open problem.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Dropping the convective term because the flow is steady.</b></li>
+    <li>
+      <b>Writing $\tau=\mu\,\partial u/\partial y$ in a two-dimensional flow.</b> The other derivative belongs
+      there too.
+    </li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Which term balances the pressure gradient in fully developed pipe flow?
+      <details class="answer">
+        <summary>Answer</summary>
+        the viscous term
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        The acceleration is zero.
+      </details>
+    </li>
+    <li class="problem">
+      For $u=3y$, $v=3x$, $\mu=1$, find $\sigma_{xy}$.
+      <details class="answer">
+        <summary>Answer</summary>
+        6 Pa
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\mu(3+3)$.
+      </details>
+    </li>
+    <li class="problem">
+      For $u=-\omega y$, $v=\omega x$, find the viscous stress.
+      <details class="answer">
+        <summary>Answer</summary>
+        zero
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Solid rotation has no strain.
+      </details>
+    </li>
+    <li class="problem">
+      Water flows with $u=2x$ m/s, $v=-2y$. Find the convective acceleration at (1, 1).
+      <details class="answer">
+        <summary>Answer</summary>
+        (4, 4) m/s²
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $u\,\partial u/\partial x=2\times2$, $v\,\partial v/\partial y=(-2)(-2)$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    For compressible flow Stokes' hypothesis adds $-\tfrac23\mu(\nabla\cdot\vec V)\delta_{ij}$ to the stress;
+    it is exact for monatomic gases only.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 4.</p>
+</section>

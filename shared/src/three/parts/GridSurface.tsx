@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import * as THREE from 'three'
-import type { Vec3 } from '@shared/three/math/vec'
-import { useDispose } from '@shared/three/useDispose'
+import type { Vec3 } from '../math/vec.ts'
+import { useDispose } from '../useDispose.ts'
 
 /** A sheet through rows of points, all of one length, with a colour for each point. */
 export function GridSurface({

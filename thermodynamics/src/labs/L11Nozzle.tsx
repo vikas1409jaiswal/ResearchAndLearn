@@ -7,7 +7,7 @@ import { cssColor } from '@shared/three/math/color'
 import type { Vec3 } from '@shared/three/math/vec'
 import { fmt, lin, useVals } from '@shared/vals'
 import { THROAT, area, nozzle } from '../lib/nozzle.ts'
-import { GridSurface } from './GridSurface.tsx'
+import { GridSurface } from '@shared/three/parts/GridSurface'
 
 /** Position along the axis in the picture for x from 0 to 1. */
 const along = (x: number) => -2.2 + 4.4 * x

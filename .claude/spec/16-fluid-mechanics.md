@@ -49,7 +49,7 @@ Reference: White, Fluid Mechanics.
 
 | Page | Lesson | Derive or prove | Lab |
 |---|---|---|---|
-| `07` | Pipe flow & losses | Darcy–Weisbach; log law and Colebrook equation | 3D: laminar and turbulent profile in a pipe |
+| `07` | Pipe flow & losses | Darcy–Weisbach; log law; Colebrook equation (an empirical fit, stated) | 3D: laminar and turbulent profile in a pipe |
 | `19` | Parallel pipes | Hardy Cross correction as Newton's method | 2D: pipe network solver |
 | `09` | Boundary layer | Prandtl's equations by order of magnitude; Blasius; von Kármán integral | 3D: growing layer on a plate |
 | new | Turbulence | Reynolds averaging; closure problem; mixing length | 3D: fluctuating velocity field and its mean |
@@ -86,10 +86,10 @@ None.
 - Randomised numeric problems, until spec 09 is merged.
 
 ## Definition of done
-- [ ] All 26 pages are present in the order above, and the lesson checker passes for each that is not exempt
-- [ ] Every item under "Derive or prove" is present, step by step, and was checked by a second reading
-- [ ] 21 pages have a working 3D lab
-- [ ] Lab functions are tested, including one limiting case each
-- [ ] The browser test passes for this course: sliders at both ends, no console errors, no `NaN`
-- [ ] Worked examples and practice answers were recomputed independently
-- [ ] Typecheck, all tests and the build pass
+- [x] All 26 pages are present in the order above, and the lesson checker passes for each that is not exempt
+- [x] Every item under "Derive or prove" is present, step by step, and was checked by a second reading
+- [x] 21 pages have a working 3D lab
+- [x] Lab functions are tested, including one limiting case each
+- [x] The browser test passes for this course: sliders at both ends, no console errors, no `NaN`
+- [x] Worked examples and practice answers were recomputed independently
+- [x] Typecheck, all tests and the build pass

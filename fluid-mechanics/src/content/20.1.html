@@ -1,16 +1,94 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · A weak shock</h3>
+    <p>
+      $M_1=2.5$, $\theta=15^\circ$: $\beta=36.9^\circ$, $M_{n1}=1.50$, $p_2/p_1=1+1.167(2.25-1)=2.47$,
+      $M_2=1.87$.
+    </p>
+  </div>
 
-<h2>1. Normal-component analysis</h2>
-<p>An oblique shock at angle $\beta$ to the flow is a normal shock acting on the normal component $M_{n1}=M_1\sin\beta$; the tangential velocity is unchanged. So the normal-shock formulas apply with $M_{n1}$:</p>
-$$ \frac{p_2}{p_1}=1+\frac{2\gamma}{\gamma+1}(M_{n1}^2-1),\qquad M_{n2}^2=\frac{(\gamma-1)M_{n1}^2+2}{2\gamma M_{n1}^2-(\gamma-1)},\qquad M_2=\frac{M_{n2}}{\sin(\beta-\theta)}. $$
-$$ \tan\theta=\frac{2\cot\beta\,(M_1^2\sin^2\beta-1)}{M_1^2(\gamma+\cos2\beta)+2}. $$
-<h2>2. What the chart shows</h2>
-<p>For each $M_1$ there is a maximum deflection $\theta_{max}$. Below it, two solutions: <b>weak</b> (small $\beta$, $M_2>1$ nearly always; occurs in practice) and <b>strong</b> ($M_2<1$). Above it, the shock detaches and curves ahead of the body. Expansion around a convex corner is by the isentropic Prandtl–Meyer fan, with no loss in total pressure.</p>
-<h3>Try this</h3>
-<ol><li>$M_1=2.5$, $\theta=15^\circ$: weak shock near $\beta=36^\circ$.</li>
-<li>Raise $\theta$ until it exceeds $\theta_{max}$ (about 29° at $M_1=2.5$): the shock detaches.</li>
-<li>Note the total-pressure ratio falls more for the strong solution.</li></ol>
-<details><summary>Check yourself · what is the minimum possible shock angle?</summary>The Mach angle $\mu=\sin^{-1}(1/M_1)$, reached when $\theta\to0$ (an infinitely weak shock is a Mach wave).</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+  <div class="example">
+    <h3>2 · An expansion corner (exam level)</h3>
+    <p>Air at $M_1=2$ turns 10° away from itself. Find $M_2$ and $p_2/p_1$.</p>
+    <p>
+      $\nu(2)=26.4^\circ$, so $\nu_2=36.4^\circ$ and $M_2=2.38$. Isentropic:
+      $p_2/p_1=(1+0.2\times4)^{3.5}/(1+0.2\times5.68)^{3.5}=0.55$.
+    </p>
+  </div>
+</section>
 
-<details class="deriv"><summary>Derivation · Why the tangential velocity is preserved</summary><p>Momentum balance parallel to the shock: no pressure gradient acts along the shock plane, so $V_{t1}=V_{t2}$. With $V_{n2}\lt V_{n1}$ the flow turns toward the shock. The geometry gives $\tan(\beta-\theta)=V_{n2}/V_{t}$ and $\tan\beta=V_{n1}/V_t$, so $\tan(\beta-\theta)/\tan\beta=V_{n2}/V_{n1}=\rho_1/\rho_2$ — the source of the $\theta$–$\beta$–$M$ relation.</p></details>
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>A very weak shock is a Mach wave at angle $\mu$.</li>
+    <li>The largest turn an expansion can give is $\nu(\infty)-\nu(1)=130^\circ$ in air.</li>
+    <li>Supersonic intakes use several weak shocks to lose less pressure than one normal shock.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Using $M_1$ instead of $M_1\sin\beta$</b> in the shock relations.</li>
+    <li><b>Treating an expansion as a shock in reverse.</b> It is isentropic and spread out.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Find the Mach angle at $M=2$.
+      <details class="answer">
+        <summary>Answer</summary>
+        30°
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\sin^{-1}0.5$.
+      </details>
+    </li>
+    <li class="problem">
+      A shock at $\beta=40^\circ$ with $M_1=3$: find $M_{n1}$.
+      <details class="answer">
+        <summary>Answer</summary>
+        1.93
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $3\sin40^\circ$.
+      </details>
+    </li>
+    <li class="problem">
+      Find $\nu$ at $M=1$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        By definition.
+      </details>
+    </li>
+    <li class="problem">
+      Which solution is seen on a sharp wedge in free flight?
+      <details class="answer">
+        <summary>Answer</summary>
+        the weak one
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        The strong one needs a high back pressure.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    Reflected from a wall, an oblique shock must turn the flow back. If that is impossible a Mach stem forms.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 9.</p>
+</section>

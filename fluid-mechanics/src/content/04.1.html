@@ -1,1 +1,102 @@
-<h2>Key ideas</h2><ul><li>Eulerian description: velocity field $\vec V(x,y,t)$. Streamline: tangent to $\vec V$; pathline: the trace of one particle.</li><li>Continuity (incompressible): $\nabla\cdot\vec V=0$. Vorticity $\omega=\partial v/\partial x-\partial u/\partial y$; irrotational flow has a velocity potential $\phi$.</li><li>Stream function: $u=\partial\psi/\partial y,\ v=-\partial\psi/\partial x$; curves of constant $\psi$ are streamlines.</li><li>Superposition: uniform + doublet = flow past a cylinder; adding a vortex gives lift $L'=\rho U\Gamma$.</li></ul><h2>Derivations</h2><details class="deriv"><summary>Derivation · Stream function of flow past a cylinder</summary><p>Uniform flow: $\psi=Ur\sin\theta$. Doublet: $\psi=-\kappa\sin\theta/r$. Sum: $\psi=U\sin\theta\,(r-\kappa/(Ur))$, which is zero on $r=R=\sqrt{\kappa/U}$, so that circle is a streamline and can be replaced by a solid cylinder: $\psi=Ur\sin\theta\,(1-R^2/r^2)$. Velocities: $V_r=\frac1r\frac{\partial\psi}{\partial\theta}$, $V_\theta=-\frac{\partial\psi}{\partial r}$.</p></details><details class="deriv"><summary>Derivation · Surface pressure and lift</summary><p>On $r=R$: $V_\theta=-2U\sin\theta-\Gamma/(2\pi R)$. Bernoulli gives $C_p=1-V_\theta^2/U^2$. The vertical force is $L'=-\oint p\sin\theta\,R\,d\theta$; only the cross term proportional to $U\Gamma\sin^2\theta$ survives, yielding $L'=\rho U\Gamma$ and zero drag.</p></details>
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Acceleration in a steady nozzle flow</h3>
+    <p>
+      $u=U(1+x/L)$ with $U=2$ m/s and $L=0.5$ m. Although the flow is steady, at $x=L$ a particle accelerates
+      at $u\,\partial u/\partial x=4\times 4=16$ m/s².
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Vorticity and strain (exam level)</h3>
+    <p>$u=3x+4y$, $v=2x-3y$. Is it incompressible and irrotational?</p>
+    <p>
+      $\partial u/\partial x+\partial v/\partial y=3-3=0$: incompressible. $\omega_z=2-4=-2$ s⁻¹: rotational,
+      so there is no velocity potential. $\varepsilon_{xy}=(4+2)/2=3$ s⁻¹.
+    </p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      In simple shear $u=ky$ the streamlines are straight, yet every element rotates: vorticity is about the
+      element, not about curved paths.
+    </li>
+    <li>A free vortex $v_\theta=\Gamma/2\pi r$ has circular paths but no vorticity away from its centre.</li>
+    <li>Potential flow gives good pressures over the front of streamlined bodies.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Setting acceleration to zero because the flow is steady.</b> The convective part remains.</li>
+    <li>
+      <b>Calling any swirling flow rotational.</b> Rotation is measured on an element, not on the orbit.
+    </li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      For $u=x$, $v=-y$, find the vorticity and the strain rate $\varepsilon_{xx}$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0 and 1 s⁻¹
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\partial v/\partial x-\partial u/\partial y=0$; $\partial u/\partial x=1$.
+      </details>
+    </li>
+    <li class="problem">
+      Temperature $T=20+2x$ °C in a steady flow of $u=3$ m/s along $x$. Find $DT/Dt$.
+      <details class="answer">
+        <summary>Answer</summary>
+        6 °C/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $u\,\partial T/\partial x=3\times2$.
+      </details>
+    </li>
+    <li class="problem">
+      Fluid rotates as a solid body at $\omega_0=5$ rad/s. Find the circulation round a circle of radius 0.2
+      m.
+      <details class="answer">
+        <summary>Answer</summary>
+        1.26 m²/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\Gamma=2\omega_0\times\pi R^2=10\times0.1257$.
+      </details>
+    </li>
+    <li class="problem">
+      A cylinder of radius 1 m in a 10 m/s stream has $\Gamma=40\pi$ m²/s. Where are the stagnation points?
+      <details class="answer">
+        <summary>Answer</summary>
+        one, at the bottom, $\theta=-90^\circ$
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\sin\theta_s=-40\pi/(4\pi\times10\times1)=-1$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    Kelvin's theorem says the circulation round a material loop stays constant in an inviscid, barotropic flow
+    with conservative forces. Flow that starts from rest therefore stays irrotational outside the shear
+    layers.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 4.</p>
+</section>

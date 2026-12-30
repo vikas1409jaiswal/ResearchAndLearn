@@ -1,1 +1,106 @@
-<h2>Key ideas</h2><ul><li>Hydrostatic law: $dp/dz=-\rho g$ → $p=p_0+\rho g h$. Pascal: pressure applied to a confined fluid is transmitted undiminished.</li><li>Manometer: pressure differences are $\Delta p=\rho g\,\Delta h$ across a column.</li><li>Force on a plane surface: $F=\rho g h_c A$, acting at $y_{cp}=\bar y+\dfrac{I_{xx}}{A\bar y}$ (measured along the slope).</li></ul><h2>Derivations</h2><details class="deriv"><summary>Derivation · Force and centre of pressure</summary><p>An element $dA$ at slope-distance $y$ lies at depth $y\sin\theta$, so $dF=\rho g\,y\sin\theta\,dA$. Integrating, $F=\rho g\sin\theta\,\bar yA=\rho g h_cA$. The moment about the free-surface line is $\int y\,dF=\rho g\sin\theta\,I_O$ with $I_O=I_{xx}+A\bar y^2$ (parallel-axis theorem). Dividing by $F$: $y_{cp}=I_O/(A\bar y)=\bar y+I_{xx}/(A\bar y)$.</p></details><details class="deriv"><summary>Derivation · Hydrostatic law</summary><p>Force balance on a thin vertical column of area $A$: $pA-(p+dp)A-\rho gA\,dz=0\Rightarrow dp/dz=-\rho g$.</p></details>
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Vertical gate with its top at the surface</h3>
+    <p>
+      3 m high and 2 m wide: $F=1000\times9.81\times1.5\times6=88.3$ kN.
+      $y_{cp}=1.5+(2\times3^3/12)/(6\times1.5)=2.0$ m, two thirds of the depth.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Inclined gate (exam level)</h3>
+    <p>
+      A gate 3 m long and 2 m wide slopes at 60°, its top edge 2 m deep. Find the force and the centre of
+      pressure.
+    </p>
+    <p>$h_c=2+1.5\sin60^\circ=3.299$ m and $F=9810\times3.299\times6=194$ kN.</p>
+    <p>
+      $\bar y=h_c/\sin60^\circ=3.809$ m, $I=2\times27/12=4.5$ m⁴, so $y_{cp}-\bar y=4.5/(6\times3.809)=0.197$
+      m.
+    </p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      On a horizontal plate the pressure is uniform and the force acts at the centroid; the formula with
+      $\theta\to0$ agrees because $\bar y\to\infty$.
+    </li>
+    <li>Sea water is slightly compressible: at 4 km the density is about 2 % higher.</li>
+    <li>Dam faces, lock gates and tank walls are designed with these two formulas.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Putting the resultant at the centroid.</b> The force is $p_c A$, but it acts lower.</li>
+    <li>
+      <b>Using the depth where the slope distance is needed.</b> $y_{cp}=\bar y+I/(A\bar y)$ is measured along
+      the plane; multiply by $\sin\theta$ for the depth.
+    </li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Find the gauge pressure 10 m below a water surface.
+      <details class="answer">
+        <summary>Answer</summary>
+        98.1 kPa
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\rho gh=1000\times9.81\times10$.
+      </details>
+    </li>
+    <li class="problem">
+      A mercury manometer on a water pipe shows a level difference of 0.2 m. Find the pressure difference.
+      <details class="answer">
+        <summary>Answer</summary>
+        24.7 kPa
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $(13600-1000)\times9.81\times0.2$, allowing for the water in the other leg.
+      </details>
+    </li>
+    <li class="problem">
+      A round window 1 m across in a vertical wall has its centre 3 m deep. Find the force and how far below
+      the centre it acts.
+      <details class="answer">
+        <summary>Answer</summary>
+        23.1 kN, 21 mm
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $F=9810\times3\times0.785$. $I/(A\bar y)=(\pi/64)/(0.785\times3)=0.0208$ m.
+      </details>
+    </li>
+    <li class="problem">
+      A vertical flap 4 m high and 1 m wide is hinged at the water surface. Find the moment about the hinge.
+      <details class="answer">
+        <summary>Answer</summary>
+        209 kN·m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $F=\tfrac12\rho gH^2=78.5$ kN acting $2H/3=2.67$ m down.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    The force equals the volume of the pressure prism, and it acts through the centroid of that volume. This
+    picture also handles layered liquids, where the prism has a kink at each interface.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 2.</p>
+</section>

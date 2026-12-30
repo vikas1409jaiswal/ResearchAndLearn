@@ -1,18 +1,97 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Flow of a rectangular channel</h3>
+    <p>
+      $b=3$ m, $y=1$ m, $n=0.015$, $S_0=0.001$: $R=3/5=0.6$ m, $V=0.6^{2/3}\sqrt{0.001}/0.015=1.50$ m/s,
+      $Q=4.50$ m³/s.
+    </p>
+  </div>
 
-<h2>1. Manning equation</h2>
-$$ Q=\frac{1}{n}AR_h^{2/3}S_0^{1/2},\qquad R_h=\frac{A}{P_w},\quad A=(b+my)y,\quad P_w=b+2y\sqrt{1+m^2}. $$
-<p>Solve for the normal depth $y_n$ given $Q$ (numerically, as there is no closed form for a trapezoid). Critical depth: $\dfrac{Q^2T}{gA^3}=1$ (Froude number $=1$).</p>
-<table><tr><th>$y_n$ vs $y_c$</th><th>slope</th><th>flow</th></tr>
-<tr><td>$y_n&gt;y_c$</td><td>mild</td><td>subcritical, $Fr&lt;1$</td></tr>
-<tr><td>$y_n&lt;y_c$</td><td>steep</td><td>supercritical, $Fr&gt;1$</td></tr></table>
-<p>The <b>best hydraulic section</b> carries the most flow for a given area: for a rectangle $b=2y$; for a trapezoid half a regular hexagon ($m=1/\sqrt3$).</p>
-<h3>Try this</h3>
-<ol><li>Rectangular ($m=0$), $b=3$: find $y_n$ for $Q=10$.</li>
-<li>Steepen $S_0$ until the flow turns supercritical ($y_n&lt;y_c$).</li>
-<li>Double $n$: roughness raises the depth; check the shape of the $Q(y)$ curve.</li></ol>
-<details><summary>Check yourself · why does $Q(y)$ keep increasing with depth in a trapezoid?</summary>Both area and hydraulic radius grow with depth in this section, so discharge increases. (In a closed circular pipe it peaks near 94% full.)</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+  <div class="example">
+    <h3>2 · The best section for a given flow (exam level)</h3>
+    <p>
+      A rectangular concrete channel, $n=0.013$, $S_0=0.0016$, must carry 6 m³/s. Find the most economical
+      size.
+    </p>
+    <p>
+      $b=2y$, $A=2y^2$, $R=y/2$. $6=(1/0.013)\,2y^2(y/2)^{2/3}(0.04)$ gives $y^{8/3}=1.548$, so $y=1.18$ m and
+      $b=2.36$ m.
+    </p>
+  </div>
+</section>
 
-<details class="deriv"><summary>Derivation · Manning from force balance</summary><p>Uniform flow: weight component along the slope equals wall shear: $\rho gAS_0=\tau_0P_w\Rightarrow\tau_0=\rho gR_hS_0$. With a rough-wall friction law $\tau_0=\dfrac{\rho gn^2V^2}{R_h^{1/3}}$ (Manning), $V=\dfrac{1}{n}R_h^{2/3}S_0^{1/2}$.</p></details>
-<details class="deriv"><summary>Derivation · Critical depth condition</summary><p>Specific energy $E=y+\dfrac{Q^2}{2gA^2}$. $dE/dy=0$ with $dA=T\,dy$ gives $1-\dfrac{Q^2T}{gA^3}=0$.</p></details>
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>For a very wide channel $R\approx y$.</li>
+    <li>Real rivers have compound sections; each part is computed with its own $n$.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Counting the free surface in $P$.</b> Air gives almost no shear.</li>
+    <li><b>Using the depth instead of $R$</b> in a narrow channel.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Find $R$ of a channel 4 m wide with water 1 m deep.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.667 m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $4/6$.
+      </details>
+    </li>
+    <li class="problem">
+      By what factor does $Q$ change if only $S_0$ is quadrupled?
+      <details class="answer">
+        <summary>Answer</summary>
+        2
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\sqrt4$.
+      </details>
+    </li>
+    <li class="problem">
+      Find the best width of a rectangle 2 m deep.
+      <details class="answer">
+        <summary>Answer</summary>
+        4 m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $b=2y$.
+      </details>
+    </li>
+    <li class="problem">
+      A wide river, depth 2 m, $n=0.03$, $S_0=0.0004$. Find $V$.
+      <details class="answer">
+        <summary>Answer</summary>
+        1.06 m/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $2^{2/3}\times0.02/0.03$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    Where the depth changes slowly, $dy/dx=(S_0-S_f)/(1-Fr^2)$, which classifies the water-surface profiles
+    M1, S2 and the rest.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 10.</p>
+</section>

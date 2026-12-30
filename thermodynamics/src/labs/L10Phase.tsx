@@ -7,8 +7,8 @@ import type { Vec3 } from '@shared/three/math/vec'
 import { fmt, lin, useVals } from '@shared/vals'
 import { isotherm, saturatedVolumes, waterState } from '../lib/phase.ts'
 import { Psat, TCRIT, Tsat, hf, hg } from '../lib/steam.ts'
-import { Frame } from './Frame.tsx'
-import { GridSurface } from './GridSurface.tsx'
+import { AxisFrame } from '@shared/three/parts/AxisFrame'
+import { GridSurface } from '@shared/three/parts/GridSurface'
 
 // The box of the picture: v and p on logarithmic scales, T linear
 const X = (v: number) => (Math.log10(v) + 3) * 0.8 - 2
@@ -109,7 +109,7 @@ export default function L10Phase() {
       <Path points={dome} color="#ffffff" width={2} />
       <Path points={here} color="#ff5560" width={3} />
       <Pt p={point} r={0.08} color="#ffffff" />
-      <Frame from={[-2, -1.6, 0]} to={[2.2, 1.7, 2.5]} names={['log v', 'T', 'log p']} />
+      <AxisFrame from={[-2, -1.6, 0]} to={[2.2, 1.7, 2.5]} names={['log v', 'T', 'log p']} />
     </LabSplit>
   )
 }

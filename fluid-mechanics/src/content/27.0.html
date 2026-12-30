@@ -1,0 +1,159 @@
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 6 Turbulent flow</span>
+<h1 class="title">Turbulence</h1>
+<p class="lede">
+  Fast flows fluctuate without pattern. Averaging the equations gives equations for the mean, but leaves a new
+  unknown that has to be modelled.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>split a signal into mean and fluctuation and use the averaging rules;</li>
+    <li>derive the Reynolds-averaged equations and state the closure problem;</li>
+    <li>use the mixing-length model.</li>
+  </ul>
+  <p>It uses {{lesson:26}} and the wall law of {{lesson:07}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Eddies of many sizes carry lumps of fluid across the mean flow. A lump moving away from the wall brings
+    low momentum into a faster layer, and the reverse. On average this exchange acts like a large extra shear
+    stress.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\bar u,\ u'$</td>
+      <td>mean and fluctuating parts, $u=\bar u+u'$</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$-\rho\overline{u_i'u_j'}$</td>
+      <td>Reynolds stress</td>
+      <td>Pa</td>
+    </tr>
+    <tr>
+      <td>$I=u'_{rms}/U$</td>
+      <td>turbulence intensity</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$l_m=\kappa y$</td>
+      <td>mixing length near a wall</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$\nu_t$</td>
+      <td>eddy viscosity</td>
+      <td>m²/s</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>A mean exists:</b> averaging over a time long against the eddies and short against changes of the
+      mean, or over many repeats.
+    </li>
+    <li><b>Incompressible flow</b> with constant properties.</li>
+    <li><b>Local equilibrium</b> for the mixing length. It fails in separated and rotating flows.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Reynolds averaging and the mixing length</h2>
+  <div class="key" data-label="Averaging rules">
+    $\overline{u'}=0,\quad\overline{\bar u\,v'}=0,\quad\overline{uv}=\bar u\,\bar v+\overline{u'v'}$
+  </div>
+  <div class="key" data-label="Reynolds-averaged equations">
+    $\rho\dfrac{D\bar u_i}{Dt}=-\dfrac{\partial\bar p}{\partial x_i}+\dfrac{\partial}{\partial
+    x_j}\Big(\mu\dfrac{\partial\bar u_i}{\partial x_j}-\rho\overline{u_i'u_j'}\Big)$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Averaging Navier–Stokes</summary>
+    <ol class="steps">
+      <li>
+        <div>$u_i=\bar u_i+u_i',\quad p=\bar p+p'$</div>
+        <div class="why">split every variable</div>
+      </li>
+      <li>
+        <div>$\partial\bar u_j/\partial x_j=0,\ \partial u_j'/\partial x_j=0$</div>
+        <div class="why">average continuity and subtract: it is linear</div>
+      </li>
+      <li>
+        <div>$u_j\dfrac{\partial u_i}{\partial x_j}=\dfrac{\partial(u_iu_j)}{\partial x_j}$</div>
+        <div class="why">use continuity</div>
+      </li>
+      <li>
+        <div>$\overline{u_iu_j}=\bar u_i\bar u_j+\overline{u_i'u_j'}$</div>
+        <div class="why">averaging rules</div>
+      </li>
+      <li>
+        <div>
+          $\rho\Big(\dfrac{\partial\bar u_i}{\partial t}+\bar u_j\dfrac{\partial\bar u_i}{\partial
+          x_j}\Big)=-\dfrac{\partial\bar p}{\partial x_i}+\mu\nabla^2\bar
+          u_i-\rho\dfrac{\partial\overline{u_i'u_j'}}{\partial x_j}$
+        </div>
+        <div class="why">average the whole equation; the linear terms keep their form</div>
+      </li>
+    </ol>
+  </details>
+  <p>
+    <b>The closure problem.</b> There are four equations (continuity and three momentum) but ten unknowns:
+    $\bar p$, three velocities and six Reynolds stresses. Writing equations for the stresses brings in triple
+    averages, and so on without end. A model must close the set.
+  </p>
+  <div class="key" data-label="Mixing length">
+    $\tau_t=\rho l_m^2\Big|\dfrac{d\bar u}{dy}\Big|\dfrac{d\bar u}{dy},\quad l_m=\kappa y$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Prandtl's argument</summary>
+    <ol class="steps">
+      <li>
+        <div>$u'\approx-l_m\,d\bar u/dy$</div>
+        <div class="why">a lump keeps its momentum while moving a distance l_m across the flow</div>
+      </li>
+      <li>
+        <div>$v'\sim|u'|$</div>
+        <div class="why">what is pushed away must be replaced</div>
+      </li>
+      <li>
+        <div>$-\rho\overline{u'v'}=\rho l_m^2|d\bar u/dy|\,d\bar u/dy$</div>
+        <div class="why">lumps moving out carry a deficit, so the sign follows the gradient</div>
+      </li>
+      <li>
+        <div>$\tau_w=\rho(\kappa y\,d\bar u/dy)^2$</div>
+        <div class="why">near the wall the stress is nearly constant and mostly turbulent</div>
+      </li>
+      <li>
+        <div>$d\bar u/dy=u_*/\kappa y$</div>
+        <div class="why">take the root: the log law follows</div>
+      </li>
+    </ol>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li><b>Predict</b> the plot when $I=0$. <b>Set</b> it. <b>Explain</b> what remains.</li>
+  <li>
+    <b>Predict</b> how the Reynolds stress changes when $I$ doubles. <b>Change</b> it. <b>Explain</b> with a
+    product of two fluctuations.
+  </li>
+  <li>
+    <b>Predict</b> what averaging removes. <b>Press</b> "Mean only". <b>Explain</b> why the eddies still
+    matter to the mean.
+  </li>
+</ol>

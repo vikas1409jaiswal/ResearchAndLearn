@@ -39,7 +39,9 @@ export function Slider({
     const r = e.currentTarget.getBoundingClientRect()
     setTip({ x: Math.max(8, r.left - 278), y: Math.min(r.top, window.innerHeight - 140) })
   }
-  const shown = step < 1 ? value.toFixed(2) : value
+  // Two decimals, or as many as a finer step has
+  const places = Math.max(2, String(step).split('.')[1]?.length ?? 0)
+  const shown = step < 1 ? value.toFixed(places) : value
   return (
     <div className="row" onMouseEnter={g ? show : undefined} onMouseLeave={() => setTip(null)}>
       <label>

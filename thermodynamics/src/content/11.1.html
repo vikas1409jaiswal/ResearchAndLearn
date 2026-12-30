@@ -1,52 +1,101 @@
 <section data-part="examples">
-<h2>Worked examples</h2>
-<div class="example">
-<h3>1 · Choked mass flow</h3>
-<p>Air at $p_0=500$ kPa, $T_0=500$ K, throat 10 cm²: $\dot m=0.001\times5\times10^5\times\sqrt{1.4/(287\times500)}\times0.5787=0.904$ kg/s.</p>
-</div>
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Choked mass flow</h3>
+    <p>
+      Air at $p_0=500$ kPa, $T_0=500$ K, throat 10 cm²: $\dot
+      m=0.001\times5\times10^5\times\sqrt{1.4/(287\times500)}\times0.5787=0.904$ kg/s.
+    </p>
+  </div>
 
-<div class="example">
-<h3>2 · Two Mach numbers for one area</h3>
-<p>At $A/A^*=2$ air has $M=0.306$ with $p/p_0=0.937$, or $M=2.197$ with $p/p_0=0.0939$. Which one occurs is decided by the back pressure.</p>
-</div>
+  <div class="example">
+    <h3>2 · Two Mach numbers for one area</h3>
+    <p>
+      At $A/A^*=2$ air has $M=0.306$ with $p/p_0=0.937$, or $M=2.197$ with $p/p_0=0.0939$. Which one occurs is
+      decided by the back pressure.
+    </p>
+  </div>
 </section>
 
 <section data-part="limits">
-<h2>Limits and uses</h2>
-<ul>
-<li>A converging nozzle alone cannot exceed $M=1$; at back pressures below $p^*$ the gas expands further outside.</li>
-<li>Over- and under-expanded jets adjust through oblique shocks and expansion fans, beyond one-dimensional theory.</li>
-</ul>
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      A converging nozzle alone cannot exceed $M=1$; at back pressures below $p^*$ the gas expands further
+      outside.
+    </li>
+    <li>
+      Over- and under-expanded jets adjust through oblique shocks and expansion fans, beyond one-dimensional
+      theory.
+    </li>
+  </ul>
 </section>
 
 <section data-part="mistakes">
-<h2>Common mistakes</h2>
-<ul>
-<li><b>Thinking a converging duct always speeds flow up.</b> A supersonic flow slows down in it.</li>
-<li><b>Using the isentropic relations across a shock with the same $p_0$.</b> Stagnation pressure falls across the shock; stagnation temperature does not.</li>
-</ul>
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Thinking a converging duct always speeds flow up.</b> A supersonic flow slows down in it.</li>
+    <li>
+      <b>Using the isentropic relations across a shock with the same $p_0$.</b> Stagnation pressure falls
+      across the shock; stagnation temperature does not.
+    </li>
+  </ul>
 </section>
 
 <section data-part="practice">
-<h2>Practice problems</h2>
-<ol>
-<li class="problem">Air at $p_0=500$ kPa: what exit pressure just chokes a converging nozzle?
-<details class="answer"><summary>Answer</summary>264 kPa</details>
-<details class="solution"><summary>Solution</summary>$0.528\times500=264$ kPa.</details></li>
-<li class="problem">Find the speed at the throat of a choked air nozzle with $T_0=300$ K.
-<details class="answer"><summary>Answer</summary>317 m/s</details>
-<details class="solution"><summary>Solution</summary>$T^*=250$ K, $a=\sqrt{1.4\times287\times250}=317$ m/s.</details></li>
-<li class="problem">Find $A/A^*$ at $M=2$ for air.
-<details class="answer"><summary>Answer</summary>1.69</details>
-<details class="solution"><summary>Solution</summary>$\tfrac12[(2/2.4)(1.8)]^3=0.5\times1.5^3=1.6875$.</details></li>
-<li class="problem">The upstream pressure of a choked nozzle doubles. What happens to the mass flow?
-<details class="answer"><summary>Answer</summary>it doubles</details>
-<details class="solution"><summary>Solution</summary>$\dot m_{max}\propto p_0$ at fixed $T_0$.</details></li>
-</ol>
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Air at $p_0=500$ kPa: what exit pressure just chokes a converging nozzle?
+      <details class="answer">
+        <summary>Answer</summary>
+        264 kPa
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $0.528\times500=264$ kPa.
+      </details>
+    </li>
+    <li class="problem">
+      Find the speed at the throat of a choked air nozzle with $T_0=300$ K.
+      <details class="answer">
+        <summary>Answer</summary>
+        317 m/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $T^*=250$ K, $a=\sqrt{1.4\times287\times250}=317$ m/s.
+      </details>
+    </li>
+    <li class="problem">
+      Find $A/A^*$ at $M=2$ for air.
+      <details class="answer">
+        <summary>Answer</summary>
+        1.69
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\tfrac12[(2/2.4)(1.8)]^3=0.5\times1.5^3=1.6875$.
+      </details>
+    </li>
+    <li class="problem">
+      The upstream pressure of a choked nozzle doubles. What happens to the mass flow?
+      <details class="answer">
+        <summary>Answer</summary>
+        it doubles
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\dot m_{max}\propto p_0$ at fixed $T_0$.
+      </details>
+    </li>
+  </ol>
 </section>
 
 <section data-part="further">
-<h2>Going further</h2>
-Rocket nozzles choose the area ratio for the altitude at which the design back pressure occurs.
-<p class="source">Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 9.</p>
+  <h2>Going further</h2>
+  Rocket nozzles choose the area ratio for the altitude at which the design back pressure occurs.
+  <p class="source">
+    Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 9.
+  </p>
 </section>
