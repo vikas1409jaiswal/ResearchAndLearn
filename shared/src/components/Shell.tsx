@@ -4,6 +4,7 @@ import type { CourseConfig } from '../course'
 import { Lesson } from './Lesson'
 import { GroupsContext } from './LessonLink'
 import { Sidebar } from './Sidebar'
+import { Search } from '../search/Search'
 
 const Kit = lazy(() => import('../three/kit/Kit'))
 
@@ -27,6 +28,7 @@ export function Shell({ cfg }: { cfg: CourseConfig }) {
         ☰ Menu
       </button>
       <Sidebar cfg={cfg} open={open} close={() => setOpen(false)} />
+      <Search root="../" course={cfg.slug} />
       <GroupsContext.Provider value={cfg.groups}>
         <Routes>
           <Route path="/" element={<Lesson cfg={cfg} />} />

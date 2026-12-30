@@ -127,3 +127,40 @@ export async function visit(browser: Browser, url: string, course: string, ids: 
   await page.close()
   return { failures: tab.failures, counts, visited }
 }
+
+/** The home page: every branch, as cards and as a path, and the search window with a result. */
+export async function visitHome(browser: Browser, url: string, branches: string[]): Promise<Result> {
+  const tab = await openTab(browser)
+  const { page } = tab
+  const counts: Counts = { sliders: 0, options: 0, buttons: 0 }
+  const visited: string[] = []
+  const views = [
+    ['all', '#/'],
+    ...branches.flatMap((b) => [
+      [b, `#/${encodeURIComponent(b)}`],
+      [`${b}-path`, `#/${encodeURIComponent(b)}/path`],
+    ]),
+  ]
+  for (const [name, hash] of views) {
+    tab.current = `home/${name}`
+    try {
+      await page.goto('about:blank')
+      await page.goto(`${url}index.html${hash}`)
+      await page.waitForSelector('.home .card, .home .node')
+      const added = await within(checkPage(tab))
+      for (const key of Object.keys(counts) as (keyof Counts)[]) counts[key] += added[key]
+      await page.goto('about:blank')
+      await page.goto(`${url}index.html${hash}`)
+      await page.locator('#find').click()
+      await page.keyboard.type('bending')
+      await page.locator('dialog.search li a').first().waitFor()
+      visited.push(tab.current)
+    } catch (error) {
+      await tab.report(`${error}`.split('\n')[0], 'opening the home page')
+    }
+    const problems = await page.evaluate(() => (window as unknown as { problems?: string[] }).problems ?? [])
+    for (const message of new Set(problems)) await tab.report(message, 'on the home page')
+  }
+  await page.close()
+  return { failures: tab.failures, counts, visited }
+}

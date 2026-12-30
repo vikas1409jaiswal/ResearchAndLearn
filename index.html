@@ -1,88 +1,13 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Research &amp; Learn — B.Tech interactive notes</title>
-<style>
-:root{--bg:#0f141d;--panel:#171f2d;--line:#2b3750;--ink:#e6ecf7;--muted:#9db0d4;--accent:#5b8cff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
-main{max-width:1100px;margin:0 auto;padding:44px 20px 80px}
-h1{font-size:34px;margin:0 0 6px;letter-spacing:-.5px}p.sub{color:var(--muted);margin:0 0 22px;max-width:720px}
-.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 8px}
-.bar button,.bar input{font:inherit;font-size:14px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink)}
-.bar button{cursor:pointer}.bar button.on{background:var(--accent);border-color:var(--accent);color:#fff}
-.bar input{min-width:220px;border-radius:10px}
-h2{font-size:15px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:30px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
-a.card,div.card{display:block;padding:16px 16px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:inherit;text-decoration:none;position:relative}
-a.card:hover{border-color:var(--accent);transform:translateY(-1px)}
-.card b{display:block;font-size:17px;margin-bottom:2px}.card span{color:var(--muted);font-size:13.5px;display:block}
-.pill{display:inline-block;margin-top:10px;font-size:11.5px;padding:2px 9px;border-radius:999px;background:#22304b;color:#9bb7ff}
-.soon{opacity:.6}.soon .pill{background:#2a2f3a;color:#9aa3b5}
-.card.mech{border-top:3px solid #ff9f43}.card.elec{border-top:3px solid #5b8cff}.card.eln{border-top:3px solid #3ddc84}.card.cs{border-top:3px solid #b18cff}.card.common{border-top:3px solid #9db0d4}
-.pill+.pill{margin-left:6px}
-</style></head>
-<body><main>
-<h1>Research &amp; Learn</h1>
-<p class="sub">Interactive notes, playgrounds, worked derivations and quizzes for B.Tech Mechanical, Electrical, Electronics and Computer Science — following NPTEL lecture series. Every topic has something you can drag.</p>
-<div class="bar" id="bar"></div>
-<div id="out"></div>
-<script>
-const { orders, courses } = /*CATALOGUE*/ null
-const CLASS = { Mechanical: 'mech', Electrical: 'elec', Electronics: 'eln', 'Computer Science': 'cs', Common: 'common' }
-const HEADING = { Mechanical: 'Mechanical engineering', Electrical: 'Electrical engineering', Electronics: 'Electronics engineering', 'Computer Science': 'Computer Science', Common: 'Common to all branches' }
-const bySlug = Object.fromEntries(courses.map((c) => [c.slug, c]))
-let branch = 'All', query = ''
-
-function add(parent, tag, className, text) {
-  const e = document.createElement(tag)
-  if (className) e.className = className
-  if (text) e.textContent = text
-  return parent.appendChild(e)
-}
-// The courses under one heading: a whole branch in study order, or only the courses at home there
-function coursesOf(name) {
-  if (branch !== 'All') return orders[name].map((slug) => bySlug[slug])
-  const order = [...new Set(Object.values(orders).flatMap((o) => o))]
-  const at = (c) => (orders[name] ?? order).indexOf(c.slug)
-  return courses.filter((c) => c.home === name).sort((a, b) => at(a) - at(b))
-}
-function addCard(grid, c, number) {
-  const card = add(grid, c.live ? 'a' : 'div', `card ${CLASS[c.home]}${c.live ? '' : ' soon'}`)
-  if (c.live) card.href = `./${c.slug}/`
-  add(card, 'b', '', number ? `${number}. ${c.title}` : c.title)
-  add(card, 'span', '', c.subtitle)
-  add(card, 'i', 'pill', c.live ? `${c.lessons} lessons · playgrounds` : 'planned')
-  if (number && c.home !== branch) add(card, 'i', 'pill', c.home === 'Common' ? 'all branches' : `from ${c.home}`)
-}
-function renderList() {
-  const out = document.getElementById('out')
-  out.textContent = ''
-  for (const name of branch === 'All' ? ['Common', ...Object.keys(orders)] : [branch]) {
-    const found = coursesOf(name)
-      .map((c, i) => [c, branch === 'All' ? 0 : i + 1])
-      .filter(([c]) => `${c.title} ${c.subtitle}`.toLowerCase().includes(query.toLowerCase()))
-    if (!found.length) continue
-    add(out, 'h2', '', HEADING[name])
-    const grid = add(out, 'div', 'grid')
-    for (const [c, number] of found) addCard(grid, c, number)
-  }
-}
-function renderBar() {
-  const bar = document.getElementById('bar')
-  for (const name of ['All', ...Object.keys(orders)]) {
-    const button = add(bar, 'button', name === branch ? 'on' : '', name)
-    button.onclick = () => {
-      branch = name
-      for (const b of bar.querySelectorAll('button')) b.className = b === button ? 'on' : ''
-      renderList()
-    }
-  }
-  const search = add(bar, 'input')
-  search.placeholder = 'Search courses…'
-  search.oninput = () => {
-    query = search.value
-    renderList()
-  }
-}
-renderBar()
-renderList()
-</script>
-</main></body></html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="data:,">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Research &amp; Learn — B.Tech interactive notes</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./home/src/main.tsx"></script>
+  </body>
+</html>
