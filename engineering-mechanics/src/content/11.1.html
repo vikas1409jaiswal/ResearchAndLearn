@@ -1,14 +1,59 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A car on a bend</h3>
+<p>$v=15$ m/s, speeding up at 2 m/s², $\rho=100$ m: $a_n=225/100=2.25$ m/s² and $a=\sqrt{2^2+2.25^2}=3.01$ m/s².</p>
+</div>
 
-<h2>1. The components</h2>
-$$ \vec a=\dot v\,\hat e_t+\frac{v^2}{\rho}\,\hat e_n,\qquad a_t=\dot v,\quad a_n=\frac{v^2}{\rho}=\rho\dot\beta^2. $$
-<p>$\hat e_n$ points toward the centre of curvature (radius $\rho$). $a_n$ is never negative: any particle on a curve at nonzero speed accelerates toward the centre, even at constant speed.</p>
-<p>Total magnitude $a=\sqrt{a_t^2+a_n^2}$.</p>
-<h3>Try this</h3>
-<ol><li>Defaults: $v_0=15$ m/s, $\rho=100$ m: $a_n=2.25$ m/s², $a_t=2$ m/s².</li>
-<li>Set $a_t=0$: speed is constant, $a_n$ is still $v^2/\rho$.</li>
-<li>After 8 s with $a_t=2$: $v=15+16=31$ m/s, so $a_n=9.6$ m/s². Speeding up on a curve increases the sideways demand quickly.</li></ol>
-<details><summary>Check yourself · max speed on a flat bend $\rho=50$ m, $\mu=0.6$</summary>$\mu mg=mv^2/\rho\Rightarrow v=\sqrt{0.6\cdot9.81\cdot50}=17.2$ m/s ≈ 62 km/h.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · A collar on a turning arm</h3>
+<p>$r=0.5+0.2t$ m and $\theta=2t$ rad. Find the acceleration at $t=1$ s.</p>
+<p>$r=0.7$ m, $\dot r=0.2$ m/s, $\ddot r=0$, $\dot\theta=2$ rad/s, $\ddot\theta=0$.</p>
+<p>$a_r=0-0.7(4)=-2.8$ m/s², $a_\theta=0+2(0.2)(2)=0.8$ m/s², so $a=2.91$ m/s².</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Deriving $a_n=v^2/ho$</summary><p>$\vec v=v\hat e_t$, so $\vec a=\dot v\hat e_t+v\,\dot{\hat e}_t$. As the particle moves $ds$, the tangent turns by $d\beta=ds/\rho$, and $\dot{\hat e}_t=\dot\beta\,\hat e_n=(v/\rho)\hat e_n$. Hence $a_n=v^2/\rho$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>$\rho\to\infty$: straight-line motion with $a=\dot v$.</li>
+<li>Spherical coordinates fail on the $z$ axis, where $\theta$ is not defined.</li>
+<li>In use: road and rail designers join straights to curves with clothoids, so that $v^2/\rho$ grows gradually.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Taking $a=\dot v$ on a curve.</b> At constant speed there is still $v^2/\rho$.</li>
+<li><b>Writing $a_r=\ddot r$.</b> The turning of $\mathbf e_r$ adds $-r\dot\theta^2$.</li>
+<li><b>Dropping the factor 2 in $2\dot r\dot\theta$.</b> It arises twice: from turning $\mathbf e_r$ and from the growing lever arm.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A flat bend has $\rho=50$ m and $\mu=0.6$. Find the largest steady speed.
+<details class="answer"><summary>Answer</summary>17.2 m/s</details>
+<details class="solution"><summary>Solution</summary>$v^2/\rho=\mu g$.</details></li>
+<li class="problem">A projectile is launched at 20 m/s and $60^\circ$. Find $\rho$ at the top.
+<details class="answer"><summary>Answer</summary>10.2 m</details>
+<details class="solution"><summary>Solution</summary>There $v=10$ m/s and $a_n=g$.</details></li>
+<li class="problem">Find the radius of curvature of a circular helix of radius 2 m climbing 1 m per radian.
+<details class="answer"><summary>Answer</summary>2.5 m</details>
+<details class="solution"><summary>Solution</summary>$\kappa=a/(a^2+c^2)=2/5$.</details></li>
+<li class="problem">In the lab, $a=2.5$, $b=1.5$, $c=0.25$, $\omega=1$. Find $\rho$ at $t=0$.
+<details class="answer"><summary>Answer</summary>0.93 m</details>
+<details class="solution"><summary>Solution</summary>$\mathbf v=(0,1.5,0.25)$ is at right angles to $\mathbf a=(-2.5,0,0)$, so $\rho=v^2/2.5=2.31/2.5$.</details></li>
+<li class="problem">A particle moves on $r=2$ m with $\theta=t^2$ rad. Find $|a|$ at $t=1$ s.
+<details class="answer"><summary>Answer</summary>8.9 m/s²</details>
+<details class="solution"><summary>Solution</summary>$a_r=-2(4)=-8$, $a_\theta=2(2)=4$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>The <b>Frenet–Serret formulas</b> give all three derivatives: $\mathbf e_t'=\kappa\mathbf e_n$, $\mathbf e_n'=-\kappa\mathbf e_t+\tau\mathbf e_b$, $\mathbf e_b'=-\tau\mathbf e_n$. Curvature $\kappa$ and torsion $\tau$ fix a space curve up to its position (stated).</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Dynamics, Ch. 2.</p>
+</section>

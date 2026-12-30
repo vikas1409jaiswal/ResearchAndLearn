@@ -1,16 +1,57 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Direct impact</h3>
+<p>2 kg at 4 m/s meets 1 kg at $-1$ m/s, $e=0.8$.</p><p>$u=5$, $\mu=2/3$, $J=1.8(2/3)(5)=6$ N·s. $v_1=4-3=1$ m/s, $v_2=-1+6=5$ m/s. Energy falls from 16.5 J to 13.5 J.</p>
+</div>
 
-<h2>1. Equations</h2>
-<p>For two bodies colliding along the line of centres, with no external impulse:</p>
-$$ m_1u_1+m_2u_2=m_1v_1+m_2v_2,\qquad e=\frac{v_2-v_1}{u_1-u_2}. $$
-<p>Solving,</p>
-$$ v_1=\frac{m_1u_1+m_2u_2-m_2e(u_1-u_2)}{m_1+m_2},\qquad v_2=\frac{m_1u_1+m_2u_2+m_1e(u_1-u_2)}{m_1+m_2}. $$
-<p>$e=1$: elastic, kinetic energy conserved. $e=0$: plastic, bodies move together. Energy lost: $\Delta T=\tfrac12\mu_r(1-e^2)(u_1-u_2)^2$ with $\mu_r=m_1m_2/(m_1+m_2)$.</p>
-<h3>Try this</h3>
-<ol><li>Defaults ($2$ kg at $4$, $1$ kg at $-1$, $e=0.8$): $v_1=1$ m/s, $v_2=5$ m/s. Energy goes from 16.5 J to 13.5 J.</li>
-<li>Set $e=1$: the energy is unchanged; $e=0$: both leave at 2.33 m/s.</li>
-<li>Equal masses with $e=1$: they exchange velocities.</li></ol>
-<details><summary>Check yourself · a ball dropped from $h$ rebounds to $h'$</summary>Speed at the floor $\sqrt{2gh}$, leaving $e\sqrt{2gh}$, so $h'=e^2h$ and $e=\sqrt{h'/h}$.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · Oblique impact</h3>
+<p>A ball at 5 m/s strikes an identical ball at rest; the line of centres is $30^\circ$ from its path, $e=1$.</p><p>Along $\mathbf n$ the speed $5\cos30^\circ=4.33$ m/s passes to the second ball. The first keeps $5\sin30^\circ=2.5$ m/s at right angles to $\mathbf n$.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Energy lost in impact</summary><p>Use relative velocity: the kinetic energy in the centre-of-mass frame is $\tfrac12\mu_r u_{rel}^2$ before and $\tfrac12\mu_r(e\,u_{rel})^2$ after; the centre-of-mass part is unchanged. The difference is $\tfrac12\mu_r(1-e^2)u_{rel}^2$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>$m_2\to\infty$: a wall. The normal component reverses and is multiplied by $e$.</li>
+<li>$e=0$: no separation along $\mathbf n$; head on, the two move together.</li>
+<li>In use: crash structures are made to have low $e$; forensic engineers work speeds back from the paths after a collision.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Applying restitution to the full velocities.</b> Only the components along the line of centres.</li>
+<li><b>Conserving kinetic energy without $e=1$.</b> Momentum is conserved; energy usually is not.</li>
+<li><b>Sign errors in velocities.</b> Choose a positive direction and keep it for all four.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A ball dropped from 2 m rebounds to 1.28 m. Find $e$.
+<details class="answer"><summary>Answer</summary>0.8</details>
+<details class="solution"><summary>Solution</summary>$e=\sqrt{h'/h}$.</details></li>
+<li class="problem">A ball hits a smooth floor at $45^\circ$ with $e=0.5$. At what angle to the floor does it leave?
+<details class="answer"><summary>Answer</summary>$26.6^\circ$</details>
+<details class="solution"><summary>Solution</summary>The tangential part is kept, the normal part halved: $\tan\beta=0.5$.</details></li>
+<li class="problem">2 kg at 3 m/s strikes 1 kg at rest and they stick. Find the speed and the energy lost.
+<details class="answer"><summary>Answer</summary>2 m/s, 3 J</details>
+<details class="solution"><summary>Solution</summary>Momentum 6 over 3 kg; energy falls from 9 J to 6 J.</details></li>
+<li class="problem">In the lab’s opening state, find the two speeds after impact.
+<details class="answer"><summary>Answer</summary>1.01 m/s and 2.31 m/s</details>
+<details class="solution"><summary>Solution</summary>$\cos$ between $x$ and $\mathbf n$ is 0.866, $u=2.60$, $J=1.8(2/3)(2.60)=3.12$ N·s.</details></li>
+<li class="problem">Find the energy lost in that impact.
+<details class="answer"><summary>Answer</summary>0.81 J</details>
+<details class="solution"><summary>Solution</summary>$\tfrac12(2/3)(2.60^2)(1-0.64)$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Newton’s law can create energy in frictional oblique impacts of rough bodies. Poisson’s and Stronge’s definitions of $e$, using impulse or work in the two phases of contact, avoid this and are used in multibody simulation.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Dynamics, Ch. 3.</p>
+</section>

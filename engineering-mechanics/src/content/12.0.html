@@ -1,1 +1,95 @@
-<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics · Dynamics Ch. 3 Kinetics of particles — impact</span><h1 class="title">Direct central impact and the coefficient of restitution</h1><p class="lede">Momentum is always conserved in a collision; energy is not.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Dynamics · Ch. 3 Impact</span><h1 class="title">Impact and restitution</h1><p class="lede">A collision is over too quickly to follow, but its whole effect is fixed by momentum and one measured number.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>use the impulse–momentum principle;</li>
+<li>solve direct and oblique impact of two smooth spheres;</li>
+<li>derive the energy lost.</li>
+</ul>
+<p>Read first: {{lesson:17}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>During the few thousandths of a second of contact the forces are enormous and everything else hardly matters. What one body gains in momentum the other loses. How lively the rebound is depends on the materials, and one number, the coefficient of restitution, records it.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\int\mathbf F\,dt$</td><td>impulse</td><td>N·s</td></tr>
+<tr><td>$\mathbf u_1,\mathbf u_2;\ \mathbf v_1,\mathbf v_2$</td><td>velocities before and after</td><td>m/s</td></tr>
+<tr><td>$\mathbf n$</td><td>unit vector along the line of centres, from 1 to 2</td><td>—</td></tr>
+<tr><td>$e$</td><td>coefficient of restitution</td><td>—</td></tr>
+<tr><td>$\mu=m_1m_2/(m_1+m_2)$</td><td>reduced mass</td><td>kg</td></tr>
+</table>
+<p>The approach speed is $(\mathbf u_1-\mathbf u_2)\cdot\mathbf n\gt0$; without it there is no collision.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Impulsive contact.</b> Gravity and other ordinary forces have no time to act. A spring-mounted impact of long duration breaks this.</li>
+<li><b>Smooth spheres.</b> Friction would change the tangential velocities and set the spheres spinning.</li>
+<li><b>Constant $e$.</b> In reality $e$ falls as the impact speed rises.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Momentum, restitution and energy</h2>
+<details class="deriv"><summary>Derivation · Impulse and momentum</summary>
+<ol class="steps">
+<li><div>$\displaystyle\int\mathbf F_{1}\,dt=m_1(\mathbf v_1-\mathbf u_1)$</div><div class="why">integrate Newton’s second law</div></li>
+<li><div>$\mathbf F_2=-\mathbf F_1$</div><div class="why">Newton’s third law</div></li>
+<li><div>$m_1\mathbf v_1+m_2\mathbf v_2=m_1\mathbf u_1+m_2\mathbf u_2$</div><div class="why">add the two bodies</div></li>
+</ol>
+<p>Smooth spheres push only along $\mathbf n$, so each keeps its velocity at right angles to $\mathbf n$.</p>
+</details>
+
+<p><b>Newton’s law of restitution</b> is experimental: $(\mathbf v_2-\mathbf v_1)\cdot\mathbf n=e\,(\mathbf u_1-\mathbf u_2)\cdot\mathbf n$.</p>
+
+<details class="deriv"><summary>Derivation · The velocities after impact</summary>
+<p>Let $u=(\mathbf u_1-\mathbf u_2)\cdot\mathbf n$ and $J$ be the size of the impulse.</p>
+<ol class="steps">
+<li><div>$\mathbf v_1=\mathbf u_1-\dfrac J{m_1}\mathbf n,\quad\mathbf v_2=\mathbf u_2+\dfrac J{m_2}\mathbf n$</div><div class="why">impulse along $\mathbf n$, opposite on the two</div></li>
+<li><div>$(\mathbf v_2-\mathbf v_1)\cdot\mathbf n=-u+\dfrac J\mu$</div><div class="why">subtract and project</div></li>
+<li><div>$J=(1+e)\,\mu\,u$</div><div class="why">set equal to $eu$</div></li>
+</ol>
+<p>Check: equal masses, $e=1$, head on: each takes the other’s velocity.</p>
+</details>
+
+<div class="key" data-label="Impact impulse">$$J=(1+e)\,\mu\,u$$</div>
+
+<details class="deriv"><summary>Derivation · Energy lost</summary>
+<ol class="steps">
+<li><div>$\Delta T_1=\tfrac12m_1\Big[\big(\mathbf u_1-\tfrac{J}{m_1}\mathbf n\big)^2-u_1^2\Big]=-J\,\mathbf u_1\cdot\mathbf n+\dfrac{J^2}{2m_1}$</div><div class="why">expand the square</div></li>
+<li><div>$\Delta T_2=J\,\mathbf u_2\cdot\mathbf n+\dfrac{J^2}{2m_2}$</div><div class="why">the same for sphere 2</div></li>
+<li><div>$\Delta T=-Ju+\dfrac{J^2}{2\mu}$</div><div class="why">add</div></li>
+<li><div>$\Delta T=-\tfrac12\mu\,u^2(1-e^2)$</div><div class="why">insert $J$</div></li>
+</ol>
+<p>Check: nothing is lost for $e=1$; for $e=0$ all the energy of the approach along $\mathbf n$ goes.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem.</b> If a smooth sphere strikes an identical one at rest, $e=1$ and not head on, their paths afterwards are at right angles.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The right angle</summary>
+<ol class="steps">
+<li><div>$\mathbf u_1=\mathbf v_1+\mathbf v_2$</div><div class="why">momentum, equal masses</div></li>
+<li><div>$u_1^2=v_1^2+v_2^2$</div><div class="why">kinetic energy</div></li>
+<li><div>$\mathbf v_1\cdot\mathbf v_2=0$</div><div class="why">square the first and compare</div></li>
+</ol>
+<p>Head on, $\mathbf v_1=\mathbf 0$ and there is no angle: the hypothesis is needed.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Predict the velocities for $f=0$, $m_1=m_2$, $e=1$, then check.</li>
+<li>Set $u_2=0$, equal masses, $e=1$ and any offset. Measure the angle between the dashed paths after contact.</li>
+<li>Vary $e$ from 1 to 0 and watch the energy lost. Why does a large offset lose less?</li>
+</ol>

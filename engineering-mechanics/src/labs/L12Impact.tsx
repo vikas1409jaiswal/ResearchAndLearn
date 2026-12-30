@@ -1,136 +1,139 @@
-import { Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
-import { C, text } from '@shared/draw'
+import { Note, Sl } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
+import { ClockControls } from '@shared/three/ClockControls'
+import { Path, Pt } from '@shared/three/parts/basic'
+import { add, scale, type Vec3 } from '@shared/three/math/vec'
+import { useClock } from '@shared/three/useClock'
 import { fmt, useVals } from '@shared/vals'
+import { impact } from '../lib/particle'
+import { dot } from '../lib/statics'
+import { Vector } from './Vector'
+
+const RADIUS = 0.5
+const HIT = 2 // the moment of contact, s
 
 export default function L12Impact() {
-  const [v, set] = useVals({ m1: 2, m2: 1, u1: 4, u2: -1, e: 0.8 })
-  const M = v.m1 + v.m2
-  const w1 = ((v.m1 - v.e * v.m2) * v.u1 + (1 + v.e) * v.m2 * v.u2) / M,
-    w2 = ((v.m2 - v.e * v.m1) * v.u2 + (1 + v.e) * v.m1 * v.u1) / M
-  const KE0 = 0.5 * v.m1 * v.u1 ** 2 + 0.5 * v.m2 * v.u2 ** 2,
-    KE1 = 0.5 * v.m1 * w1 ** 2 + 0.5 * v.m2 * w2 ** 2
-  const p0 = v.m1 * v.u1 + v.m2 * v.u2,
-    p1 = v.m1 * w1 + v.m2 * w2
-  const draw = (g: CanvasRenderingContext2D, W: number, H: number, tm: number) => {
-    g.fillStyle = C.bg
-    g.fillRect(0, 0, W, H)
-    const T = 6,
-      t = tm % T,
-      tc = 2.5,
-      x0 = W / 2,
-      sc = 40,
-      y = H * 0.35,
-      s1 = 34 + v.m1 * 7,
-      s2 = 34 + v.m2 * 7
-    // positions: they meet (touching) at x0 at tc
-    const g1 = (tt: number) => (tt < tc ? x0 + v.u1 * (tt - tc) * sc * 0.4 : x0 + w1 * (tt - tc) * sc * 0.4),
-      g2 = (tt: number) => (tt < tc ? x0 + v.u2 * (tt - tc) * sc * 0.4 : x0 + w2 * (tt - tc) * sc * 0.4)
-    const a = g1(t),
-      b = g2(t)
-    g.strokeStyle = C.axis
-    g.beginPath()
-    g.moveTo(20, y + 30)
-    g.lineTo(W - 20, y + 30)
-    g.stroke()
-    g.fillStyle = C.blue
-    g.fillRect(a - s1, y - s1 + 30, s1, s1)
-    text(g, `m₁ = ${v.m1}`, a - s1 + 4, y + 20, '#fff', 12)
-    g.fillStyle = C.orange
-    g.fillRect(b, y - s2 + 30, s2, s2)
-    text(g, `m₂ = ${v.m2}`, b + 4, y + 20, '#000', 12)
-    text(g, t < tc ? 'before impact' : 'after impact', 30, 30, C.text, 14)
-    const bars = [
-      ['p before', p0, C.axis],
-      ['p after', p1, C.green],
-      ['KE before', KE0, C.axis],
-      ['KE after', KE1, C.orange],
-    ] as [string, number, string][]
-    const by = H - 70,
-      bh = H * 0.28,
-      mx = Math.max(KE0, Math.abs(p0) * 3, 1)
-    bars.forEach(([lab, val, col], i) => {
-      const x = 60 + (i * (W - 120)) / 4,
-        hh = (Math.abs(val) / (i < 2 ? mx / 3 : mx)) * bh
-      g.fillStyle = col
-      g.fillRect(x, by - hh, 50, hh)
-      text(g, `${val.toFixed(1)}`, x, by - hh - 6, C.text, 12)
-      text(g, lab, x - 4, by + 16, C.text, 11)
-    })
-  }
+  const [v, set] = useVals({ m1: 2, m2: 1, u1: 2, u2: -1, off: 0.5, az: 30, e: 0.8 })
+  const az = (v.az * Math.PI) / 180
+  // Line of centres at contact: tilted away from the direction of approach by the offset
+  const n: Vec3 = [Math.sqrt(1 - v.off ** 2), v.off * Math.cos(az), v.off * Math.sin(az)]
+  const before: [Vec3, Vec3] = [
+    [v.u1, 0, 0],
+    [v.u2, 0, 0],
+  ]
+  const after = impact(v.m1, v.m2, before[0], before[1], n, v.e)
+  const touch: [Vec3, Vec3] = [scale(n, -RADIUS), scale(n, RADIUS)]
+  const at = (i: 0 | 1, t: number) => add(touch[i], scale(t < HIT ? before[i] : after[i], t - HIT))
+  const clock = useClock(2 * HIT)
+  const energy = (w: [Vec3, Vec3]) => (v.m1 * dot(w[0], w[0]) + v.m2 * dot(w[1], w[1])) / 2
+  const speed = (w: Vec3) => fmt(Math.hypot(...w))
   return (
-    <Lab2D
-      title="Direct central impact"
-      sub="momentum is conserved; kinetic energy is not — the coefficient of restitution e decides"
-      animate
-      draw={draw}
-      readout={`v_1'=${fmt(w1, 2)},\\ v_2'=${fmt(w2, 2)}\\ \\text{m/s}\\quad \\Sigma p:\\ ${fmt(p0, 2)}\\to${fmt(p1, 2)}\\quad KE:\\ ${fmt(KE0, 2)}\\to${fmt(KE1, 2)}\\ \\text{J}\\ (\\text{lost }${fmt(KE0 - KE1, 2)}\\ \\text{J})\\quad e=\\dfrac{v_2'-v_1'}{u_1-u_2}=${fmt(v.e, 2)}`}
+    <Lab
+      title="Oblique impact of two smooth spheres"
+      sub="only the velocity components along the line of centres change"
+      cam={{ az: -75, el: 30, dist: 12 }}
+      readout={`v_1'=${speed(after[0])},\\ v_2'=${speed(after[1])}\\ \\text{m/s}\\quad \\text{energy }${fmt(energy(before))}\\to${fmt(energy(after))}\\ \\text{J}`}
       controls={
         <>
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="m1"
             label="m_1"
-            name="mass 1"
-            def="Mass of the left body."
-            value={v.m1}
+            name="mass of the blue sphere"
+            def="The sphere coming from the left."
             min={0.5}
             max={5}
             step={0.5}
             unit=" kg"
-            onChange={(q) => set('m1', q)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="m2"
             label="m_2"
-            name="mass 2"
-            def="Mass of the right body."
-            value={v.m2}
+            name="mass of the orange sphere"
+            def="The sphere coming from the right."
             min={0.5}
             max={5}
             step={0.5}
             unit=" kg"
-            onChange={(q) => set('m2', q)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="u1"
             label="u_1"
-            name="initial velocity 1"
-            def="Velocity of body 1 before impact (positive to the right)."
-            value={v.u1}
+            name="speed of the blue sphere"
+            def="Along the x axis before impact."
             min={0.5}
-            max={8}
-            step={0.5}
+            max={3}
+            step={0.25}
             unit=" m/s"
-            onChange={(q) => set('u1', q)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="u2"
             label="u_2"
-            name="initial velocity 2"
-            def="Velocity of body 2 before impact (negative to the left)."
-            value={v.u2}
-            min={-8}
+            name="velocity of the orange sphere"
+            def="Along the x axis before impact; negative is towards the blue one."
+            min={-3}
             max={0}
-            step={0.5}
+            step={0.25}
             unit=" m/s"
-            onChange={(q) => set('u2', q)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="off"
+            label="f"
+            name="offset"
+            def="Distance between the two paths, as a share of the sum of the radii. Zero is head on."
+            min={0}
+            max={0.95}
+            step={0.05}
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="az"
+            label="\phi"
+            name="direction of the offset"
+            def="Turns the plane of the collision round the x axis."
+            min={0}
+            max={360}
+            step={15}
+            unit="°"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="e"
             label="e"
             name="coefficient of restitution"
-            def="0 = perfectly plastic (bodies stick), 1 = perfectly elastic."
-            value={v.e}
+            def="Speed of separation over speed of approach, along the line of centres."
             min={0}
             max={1}
             step={0.05}
-            unit=""
-            onChange={(q) => set('e', q)}
           />
-          <Note>
-            During the short impact the internal forces are huge and equal and opposite, so total momentum is
-            conserved: m₁u₁ + m₂u₂ = m₁v₁ + m₂v₂. A second equation comes from the coefficient of restitution,
-            the ratio of separation to approach speed. e = 1 conserves kinetic energy too (elastic); e = 0
-            loses the maximum (bodies move together at the common velocity). The energy lost is
-            ½·m₁m₂/(m₁+m₂)·(1−e²)(u₁−u₂)².
-          </Note>
+          <ClockControls clock={clock} />
+          <Note>White: the line of centres at contact. Momentum is conserved in all three directions.</Note>
         </>
       }
-    />
+    >
+      {([0, 1] as const).map((i) => (
+        <group key={i}>
+          <mesh position={at(i, clock.t)}>
+            <sphereGeometry args={[RADIUS, 32, 24]} />
+            <meshLambertMaterial color={i ? '#ff9f43' : '#5b8cff'} />
+          </mesh>
+          <Path points={[at(i, 0), touch[i], at(i, 2 * HIT)]} color={i ? '#ff9f43' : '#5b8cff'} dashed />
+          <Vector at={at(i, clock.t)} v={clock.t < HIT ? before[i] : after[i]} color="#3ddc84" per={0.6} />
+        </group>
+      ))}
+      <Path points={[scale(n, -2), scale(n, 2)]} width={2} />
+      <Pt p={[0, 0, 0]} r={0.07} color="#ff5560" />
+    </Lab>
   )
 }

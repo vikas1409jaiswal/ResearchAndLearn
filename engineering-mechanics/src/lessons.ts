@@ -18,9 +18,11 @@ export const groups: Group[] = [
   {
     name: 'B · Particle dynamics',
     pages: [
-      { id: '03', title: 'Projectile motion', sub: 'range, height, gravity' },
-      { id: '11', title: 'Curvilinear motion', sub: 'normal–tangential' },
-      { id: '12', title: 'Impact & restitution', sub: 'momentum, energy loss' },
+      { id: '03', title: 'Projectile motion', sub: 'envelope, drag, wind', standard: 1 },
+      { id: '11', title: 'Curvilinear motion', sub: 'n–t, polar, spherical', standard: 1 },
+      { id: '17', title: 'Work, energy and potential', sub: 'conservative forces', standard: 1 },
+      { id: '12', title: 'Impact & restitution', sub: 'momentum, energy loss', standard: 1 },
+      { id: '18', title: 'Central-force motion', sub: "Kepler's laws", standard: 1 },
     ],
   },
   {
@@ -52,6 +54,8 @@ export const cfg = {
     '14': lazy(() => import('./labs/L14Rolling')),
     '15': lazy(() => import('./labs/L15Vibration')),
     '16': lazy(() => import('./labs/L16Plate')),
+    '17': lazy(() => import('./labs/L17Energy')),
+    '18': lazy(() => import('./labs/L18Orbit')),
     '06': lazy(() => import('./labs/L06Truss')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

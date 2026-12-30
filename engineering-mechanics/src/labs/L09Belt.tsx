@@ -19,7 +19,11 @@ export default function L09Belt() {
   const groove = v.belt === 'flat' ? Math.PI : (40 * Math.PI) / 180
   const ratio = beltRatio(v.mu, beta, groove)
   const climb = 0.35 // rise of the rope along the drum for each turn
-  const at = (t: number): Vec3 => [RADIUS * Math.cos(t + Math.PI), RADIUS * Math.sin(t + Math.PI), (climb * t) / (2 * Math.PI)]
+  const at = (t: number): Vec3 => [
+    RADIUS * Math.cos(t + Math.PI),
+    RADIUS * Math.sin(t + Math.PI),
+    (climb * t) / (2 * Math.PI),
+  ]
   const n = Math.max(12, Math.round(v.turns * 60))
   const path = lin(0, beta, n + 1)
   // Colour and thickness follow the tension, from T2 at the start to T1 at the end

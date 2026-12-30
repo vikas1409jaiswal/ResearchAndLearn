@@ -1,1 +1,89 @@
-<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics · Dynamics Ch. 2 Kinematics of particles — curvilinear motion</span><h1 class="title">Normal and tangential components</h1><p class="lede">Along a curved path the acceleration has a part that changes speed and a part that turns the velocity.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Dynamics · Ch. 2 Kinematics of particles</span><h1 class="title">Curvilinear motion</h1><p class="lede">On a curved path the best axes move with the particle, and their turning is where the extra terms of the acceleration come from.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>resolve velocity and acceleration along and across the path;</li>
+<li>derive the acceleration in polar and spherical coordinates;</li>
+<li>choose the coordinates that fit a problem.</li>
+</ul>
+<p>Read first: {{lesson:03}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>In a car you feel two things separately: being pushed back when it speeds up, and sideways when it turns. That is the acceleration resolved along the road and across it. A velocity can change by getting longer or by turning, and each shows up in its own direction.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\mathbf r,\ \mathbf v,\ \mathbf a$</td><td>position, velocity, acceleration</td><td>m, m/s, m/s²</td></tr>
+<tr><td>$\mathbf e_t,\mathbf e_n,\mathbf e_b$</td><td>unit tangent, principal normal (towards the centre of curvature), binormal</td><td>—</td></tr>
+<tr><td>$\rho$</td><td>radius of curvature</td><td>m</td></tr>
+<tr><td>$r,\theta$</td><td>polar coordinates</td><td>m, rad</td></tr>
+<tr><td>$R,\phi,\theta$</td><td>spherical: distance, angle from the $z$ axis, angle about it</td><td>m, rad, rad</td></tr>
+</table>
+<p>A dot is a time derivative. Angles are in radians.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Smooth path, traversed with $v\ne0$.</b> At a stop or a corner the tangent is not defined.</li>
+<li><b>$\rho$ finite for $\mathbf e_n$.</b> On a straight stretch the normal direction is undefined, and $a_n=0$.</li>
+<li><b>Non-rotating observer.</b> A turning observer sees further terms: rotating frames, in group C.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Unit vectors that turn</h2>
+<p>A unit vector cannot change length, so it can only turn: its derivative is at right angles to it.</p>
+
+<details class="deriv"><summary>Derivation · Tangent and normal</summary>
+<ol class="steps">
+<li><div>$\mathbf v=v\,\mathbf e_t$</div><div class="why">the velocity points along the path, with $v=ds/dt$</div></li>
+<li><div>$\mathbf a=\dot v\,\mathbf e_t+v\,\dot{\mathbf e}_t$</div><div class="why">product rule</div></li>
+<li><div>$\dfrac{d\mathbf e_t}{ds}=\dfrac1\rho\,\mathbf e_n$</div><div class="why">definition of curvature and principal normal</div></li>
+<li><div>$\dot{\mathbf e}_t=\dfrac v\rho\,\mathbf e_n$</div><div class="why">chain rule</div></li>
+<li><div>$\mathbf a=\dot v\,\mathbf e_t+\dfrac{v^2}{\rho}\,\mathbf e_n$</div><div class="why">substitute</div></li>
+</ol>
+<p>Check: uniform circular motion has $\dot v=0$ and $a=v^2/\rho$ towards the centre. The binormal $\mathbf e_t\times\mathbf e_n$ never carries acceleration.</p>
+</details>
+
+<div class="key" data-label="Path coordinates">$$\mathbf a=\dot v\,\mathbf e_t+\dfrac{v^2}{\rho}\,\mathbf e_n,\qquad\rho=\dfrac{v^3}{|\mathbf v\times\mathbf a|}$$</div>
+
+<details class="deriv"><summary>Derivation · Polar coordinates</summary>
+<ol class="steps">
+<li><div>$\mathbf e_r=(\cos\theta,\sin\theta),\ \ \mathbf e_\theta=(-\sin\theta,\cos\theta)$</div><div class="why">Cartesian components</div></li>
+<li><div>$\dot{\mathbf e}_r=\dot\theta\,\mathbf e_\theta,\ \ \dot{\mathbf e}_\theta=-\dot\theta\,\mathbf e_r$</div><div class="why">differentiate</div></li>
+<li><div>$\mathbf v=\dot r\,\mathbf e_r+r\dot\theta\,\mathbf e_\theta$</div><div class="why">differentiate $\mathbf r=r\,\mathbf e_r$</div></li>
+<li><div>$\mathbf a=(\ddot r-r\dot\theta^2)\,\mathbf e_r+(r\ddot\theta+2\dot r\dot\theta)\,\mathbf e_\theta$</div><div class="why">differentiate again and collect</div></li>
+</ol>
+<p>Check: constant $r$ gives $-r\dot\theta^2$ inwards and $r\ddot\theta$ along the circle. Adding $\ddot z\,\mathbf k$ gives cylindrical coordinates.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Spherical coordinates</summary>
+<p>The three unit vectors $\mathbf e_R,\mathbf e_\phi,\mathbf e_\theta$ turn together with angular velocity $\boldsymbol\omega$, so each obeys $\dot{\mathbf e}=\boldsymbol\omega\times\mathbf e$.</p>
+<ol class="steps">
+<li><div>$\boldsymbol\omega=\dot\theta\cos\phi\,\mathbf e_R-\dot\theta\sin\phi\,\mathbf e_\phi+\dot\phi\,\mathbf e_\theta$</div><div class="why">spin $\dot\theta$ about $z$ plus $\dot\phi$ about $\mathbf e_\theta$</div></li>
+<li><div>$\dot{\mathbf e}_R=\dot\phi\,\mathbf e_\phi+\dot\theta\sin\phi\,\mathbf e_\theta$</div><div class="why">cross products of a right-handed triad</div></li>
+<li><div>$\dot{\mathbf e}_\phi=-\dot\phi\,\mathbf e_R+\dot\theta\cos\phi\,\mathbf e_\theta$</div><div class="why">the same</div></li>
+<li><div>$\dot{\mathbf e}_\theta=-\dot\theta\sin\phi\,\mathbf e_R-\dot\theta\cos\phi\,\mathbf e_\phi$</div><div class="why">the same</div></li>
+<li><div>$\mathbf v=\dot R\,\mathbf e_R+R\dot\phi\,\mathbf e_\phi+R\dot\theta\sin\phi\,\mathbf e_\theta$</div><div class="why">differentiate $\mathbf r=R\,\mathbf e_R$</div></li>
+<li><div>$a_R=\ddot R-R\dot\phi^2-R\dot\theta^2\sin^2\phi$</div><div class="why">differentiate $\mathbf v$; collect the $\mathbf e_R$ terms</div></li>
+<li><div>$a_\phi=R\ddot\phi+2\dot R\dot\phi-R\dot\theta^2\sin\phi\cos\phi$</div><div class="why">the $\mathbf e_\phi$ terms</div></li>
+<li><div>$a_\theta=R\ddot\theta\sin\phi+2\dot R\dot\theta\sin\phi+2R\dot\phi\dot\theta\cos\phi$</div><div class="why">the $\mathbf e_\theta$ terms</div></li>
+</ol>
+<p>Check: on the equator, $\phi=90^\circ$ and $\dot\phi=0$, the first and last lines become the polar formulas.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Set $a=b$ and predict $a_t$ and $\rho$ before reading them.</li>
+<li>Make the ellipse long and thin. Where on it is $\rho$ smallest?</li>
+<li>Set $c=0$. Which of the three unit vectors stops changing, and why?</li>
+</ol>

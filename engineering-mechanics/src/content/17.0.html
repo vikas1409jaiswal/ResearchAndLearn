@@ -1,0 +1,83 @@
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Dynamics · Ch. 3 Work and energy</span><h1 class="title">Work, energy and conservative forces</h1><p class="lede">The work done on a particle changes its kinetic energy; when that work does not depend on the route, it can be stored and handed back.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>prove the work–energy theorem;</li>
+<li>prove when a force is the slope of a potential;</li>
+<li>use conservation of energy, and know when it fails.</li>
+</ul>
+<p>Read first: {{lesson:11}}. Line integrals are in {{lesson:engineering-mathematics-2/10}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A ball in a bowl runs down, speeds up, climbs the far side and slows. Height turns into speed and back. That bookkeeping works because gravity gives the same work between two points however you travel; friction does not, and what it takes never comes back.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$U=\int\mathbf F\cdot d\mathbf r$</td><td>work of a force along a path</td><td>J</td></tr>
+<tr><td>$T=\tfrac12mv^2$</td><td>kinetic energy</td><td>J</td></tr>
+<tr><td>$V(\mathbf r)$</td><td>potential energy</td><td>J</td></tr>
+<tr><td>$\nabla V$</td><td>gradient of $V$</td><td>N</td></tr>
+</table>
+<p>Work is positive when the force has a component along the motion.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Inertial frame.</b> Work and kinetic energy differ between observers; the theorem holds in each inertial one.</li>
+<li><b>$\mathbf F$ depends on position only, for a potential.</b> Friction and drag depend on the velocity and have none.</li>
+<li><b>Constraints are smooth and fixed.</b> A moving guide can do work on the particle.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Work, path independence and potential</h2>
+<details class="deriv"><summary>Derivation · The work–energy theorem</summary>
+<ol class="steps">
+<li><div>$\mathbf F=m\,\dot{\mathbf v}$</div><div class="why">Newton’s second law, $\mathbf F$ the resultant</div></li>
+<li><div>$\mathbf F\cdot\mathbf v=m\,\mathbf v\cdot\dot{\mathbf v}=\dfrac{d}{dt}\big(\tfrac12mv^2\big)$</div><div class="why">dot with $\mathbf v$</div></li>
+<li><div>$\int_1^2\mathbf F\cdot d\mathbf r=T_2-T_1$</div><div class="why">integrate over time, $\mathbf v\,dt=d\mathbf r$</div></li>
+</ol>
+<p>Check: a force at right angles to the velocity does no work, so it cannot change the speed.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (conservative force).</b> For a continuous force field on a connected region, the work between any two points is independent of the path if and only if $\mathbf F=-\nabla V$ for some $V$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · A potential gives path independence</summary>
+<ol class="steps">
+<li><div>$\int_1^2(-\nabla V)\cdot d\mathbf r=-\int_1^2\dfrac{d}{dt}V(\mathbf r(t))\,dt$</div><div class="why">chain rule along the path</div></li>
+<li><div>$=V_1-V_2$</div><div class="why">only the end points enter</div></li>
+</ol>
+<p>So the work round any closed path is zero.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Path independence gives a potential</summary>
+<ol class="steps">
+<li><div>$V(P)=-\displaystyle\int_{P_0}^{P}\mathbf F\cdot d\mathbf r$</div><div class="why">well defined: any path gives the same number</div></li>
+<li><div>$V(x+h,y,z)-V(x,y,z)=-\displaystyle\int_x^{x+h}F_x\,ds$</div><div class="why">extend the path by a short straight piece along $x$</div></li>
+<li><div>$\dfrac{\partial V}{\partial x}=-F_x$</div><div class="why">fundamental theorem of calculus, $F_x$ continuous</div></li>
+<li><div>$\mathbf F=-\nabla V$</div><div class="why">the same along $y$ and $z$</div></li>
+</ol>
+<p>Check: gravity $\mathbf F=-mg\,\mathbf k$ gives $V=mgz$; a spring $F=-kx$ gives $V=kx^2/2$.</p>
+</details>
+
+<div class="key" data-label="Conservation of energy">$$\tfrac12mv^2+V(\mathbf r)=\text{constant}$$</div>
+
+<p>It follows from the two results above when the only forces that do work are conservative. A necessary test is $\nabla\times\mathbf F=\mathbf 0$; it is also sufficient on a region without holes (stated). The field $(-y,x)/(x^2+y^2)$ has zero curl everywhere it exists, yet its work round the origin is $2\pi$: the hole matters.</p>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>With the opening values, will the bead cross the hump? Compare the total energy with $g h_0=5.9$ J/kg, then watch.</li>
+<li>Set $x_0=1.5$, $y_0=0$ and $u_0=0$: the bead sits at the bottom of a valley. Now give it a speed and find the smallest that gets it across.</li>
+<li>Watch the total while kinetic and potential change. It should not move.</li>
+</ol>

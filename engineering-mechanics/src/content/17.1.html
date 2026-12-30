@@ -1,0 +1,58 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Down a rough slope</h3>
+<p>A block slides 4 m from rest down a $30^\circ$ slope with $\mu_k=0.2$.</p><p>$\tfrac12mv^2=mg(4)(\sin30^\circ-0.2\cos30^\circ)$, so $v^2=78.48(0.327)=25.65$ and $v=5.06$ m/s.</p>
+</div>
+
+<div class="example">
+<h3>2 · Loop the loop</h3>
+<p>From what height must a bead start from rest to stay on the inside of a vertical circle of radius $r$?</p>
+<p>At the top it needs $v^2/r\ge g$. Energy: $gH=g(2r)+v^2/2\ge2gr+gr/2$, so $H\ge2.5r$.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>With friction, $T+V$ falls by the work done against it, which appears as heat.</li>
+<li>A force that depends on time, like a shaken support, has no conserved energy of this form.</li>
+<li>In use: roller coasters, pumped hydro storage, and the energy checks that catch errors in physics engines.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Counting gravity twice.</b> Put it either in the work or in $V$, not in both.</li>
+<li><b>Using conservation across an impact.</b> Energy is lost there: {{lesson:12}}.</li>
+<li><b>Taking zero curl as proof on any region.</b> The region must have no holes through it.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">How much work brings a 1000 kg car from 20 m/s to rest?
+<details class="answer"><summary>Answer</summary>$-200$ kJ</details>
+<details class="solution"><summary>Solution</summary>$0-\tfrac12(1000)(400)$.</details></li>
+<li class="problem">Is $\mathbf F=(2xy,\,x^2)$ conservative? Find $V$.
+<details class="answer"><summary>Answer</summary>Yes, $V=-x^2y$</details>
+<details class="solution"><summary>Solution</summary>$\partial F_x/\partial y=2x=\partial F_y/\partial x$, and $-\nabla V=\mathbf F$.</details></li>
+<li class="problem">A 1 m pendulum is released at $60^\circ$. Find its speed at the bottom.
+<details class="answer"><summary>Answer</summary>3.13 m/s</details>
+<details class="solution"><summary>Solution</summary>It drops $1-\cos60^\circ=0.5$ m.</details></li>
+<li class="problem">In the lab, release from rest at $x_0=2.2$, $y_0=0$ with $h_0=0.6$ m. Find the speed over the hump.
+<details class="answer"><summary>Answer</summary>1.96 m/s</details>
+<details class="solution"><summary>Solution</summary>$h(2.2,0)=0.795$ m, so $v^2=2(9.81)(0.795-0.6)$.</details></li>
+<li class="problem">A spring of 800 N/m is compressed 0.1 m behind a 0.5 kg ball. Find the launch speed.
+<details class="answer"><summary>Answer</summary>4 m/s</details>
+<details class="solution"><summary>Solution</summary>$\tfrac12(800)(0.01)=\tfrac12(0.5)v^2$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Noether’s theorem</b> (stated) explains where conservation laws come from: energy is conserved because the laws do not change with time, momentum because they do not change with position, angular momentum because they do not change with direction. Lagrange’s equations, in group C, show the last two.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Dynamics, Ch. 3.</p>
+</section>
