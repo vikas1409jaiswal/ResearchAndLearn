@@ -1,0 +1,96 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 5 Series solutions; special functions</span><h1 class="title">Special functions: Bessel and Legendre</h1><p class="lede">Round domains have their own sines and cosines, found by solving equations term by term.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>solve the Bessel and Legendre equations by power series;</li>
+<li>prove that their solutions are orthogonal;</li>
+<li>recognise spherical harmonics as the modes of a sphere.</li>
+</ul>
+<p>Read first: {{lesson:01}} (power series), {{lesson:08}} (linear equations) and {{lesson:12}} (separation of variables).</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Separating variables in a cylinder or a sphere leaves ordinary equations with coefficients that change with position. Their solutions cannot be written with sines and exponentials, so we build them as series and give them names. They behave like sines on a round domain: they oscillate, have zeros, and do not interfere with one another.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$J_n(x)$</td><td>Bessel function of the first kind: solution of $x^2y''+xy'+(x^2-n^2)y=0$, finite at 0</td><td>none</td></tr>
+<tr><td>$P_l(x)$</td><td>Legendre polynomial: solution of $(1-x^2)y''-2xy'+l(l+1)y=0$ with $P_l(1)=1$</td><td>none</td></tr>
+<tr><td>$P_l^m$</td><td>associated Legendre function</td><td>none</td></tr>
+<tr><td>$Y_{lm}(\phi,\theta)$</td><td>spherical harmonic, $\propto P_l^{|m|}(\cos\phi)$ times $\cos m\theta$ or $\sin|m|\theta$</td><td>none</td></tr>
+<tr><td>$l,\ m$</td><td>degree and order, $|m|\le l$</td><td>none</td></tr>
+</table>
+<p>$\phi$ is measured from the $z$ axis, as in {{lesson:03}}.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Finiteness at the centre or on the axis.</b> It discards the second solution of each equation, which is infinite there.</li>
+<li><b>Whole $n$ for $J_n$ here.</b> Other orders need the Gamma function in place of factorials.</li>
+<li><b>Whole $l$.</b> For other $l$ the series does not stop and is infinite at $x=\pm1$.</li>
+<li><b>Weight functions.</b> Bessel functions are orthogonal only with the weight $x$; without it the integral is not zero.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Series solutions and orthogonality</h2>
+<details class="deriv"><summary>Derivation · Bessel’s equation by series</summary>
+<ol class="steps">
+<li><div>$y=\sum_{k\ge0}a_kx^{k+r}$</div><div class="why">Frobenius: a power series times $x^r$, since $x=0$ is a regular singular point</div></li>
+<li><div>$\sum a_k\big[(k+r)^2-n^2\big]x^{k+r}+\sum a_kx^{k+r+2}=0$</div><div class="why">substitute and collect</div></li>
+<li><div>$r^2=n^2,\quad r=n$</div><div class="why">the lowest power; $r=n\ge0$ is finite at 0</div></li>
+<li><div>$a_1=0,\qquad a_k=-\dfrac{a_{k-2}}{k(k+2n)}$</div><div class="why">the coefficient of each higher power must vanish</div></li>
+<li><div>$a_{2j}=\dfrac{(-1)^jn!\,a_0}{4^j\,j!\,(j+n)!}$</div><div class="why">apply the recurrence $j$ times</div></li>
+<li><div>$J_n(x)=\sum_{j\ge0}\dfrac{(-1)^j}{j!\,(j+n)!}\left(\dfrac x2\right)^{2j+n}$</div><div class="why">choose $a_0=1/(2^nn!)$; the ratio test shows convergence for all $x$</div></li>
+</ol>
+<p>Check: $J_0(0)=1$ and $J_n(0)=0$ for $n\ge1$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Legendre’s equation by series</summary>
+<ol class="steps">
+<li><div>$y=\sum a_kx^k$</div><div class="why">$x=0$ is an ordinary point</div></li>
+<li><div>$a_{k+2}=\dfrac{k(k+1)-l(l+1)}{(k+1)(k+2)}\,a_k$</div><div class="why">substitute and collect the coefficient of $x^k$</div></li>
+<li><div>$a_{l+2}=0$</div><div class="why">for whole $l$ one of the two series stops: a polynomial of degree $l$</div></li>
+<li><div>$P_0=1,\ P_1=x,\ P_2=\tfrac12(3x^2-1),\ P_3=\tfrac12(5x^3-3x)$</div><div class="why">scaled so that $P_l(1)=1$</div></li>
+</ol>
+<p>Check: $P_2$ in the equation: $(1-x^2)3-2x\cdot3x+6\cdot\tfrac12(3x^2-1)=0$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Orthogonality of Legendre polynomials</summary>
+<ol class="steps">
+<li><div>$\big((1-x^2)P_l'\big)'=-l(l+1)P_l$</div><div class="why">the equation in self-adjoint form</div></li>
+<li><div>$\int_{-1}^1P_k\big((1-x^2)P_l'\big)'dx=-\int_{-1}^1(1-x^2)P_k'P_l'\,dx$</div><div class="why">by parts; the end term has the factor $1-x^2$</div></li>
+<li><div>$-l(l+1)\int P_kP_l=-k(k+1)\int P_kP_l$</div><div class="why">the right side is unchanged when $k$ and $l$ are swapped</div></li>
+<li><div>$\int_{-1}^1P_kP_l\,dx=0\quad(k\ne l)$</div><div class="why">the factors differ</div></li>
+</ol>
+<p>The norm is $\int_{-1}^1P_l^2\,dx=2/(2l+1)$ (stated; Kreyszig Ch. 5).</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Orthogonality of Bessel functions</summary>
+<p>Let $\alpha$, $\beta$ be different positive zeros of $J_n$, and $u=J_n(\alpha x)$, $v=J_n(\beta x)$.</p>
+<ol class="steps">
+<li><div>$(xu')'+\left(\alpha^2x-\dfrac{n^2}x\right)u=0$</div><div class="why">Bessel’s equation after the change $x\to\alpha x$</div></li>
+<li><div>$(xv')'+\left(\beta^2x-\dfrac{n^2}x\right)v=0$</div><div class="why">the same for $v$</div></li>
+<li><div>$v(xu')'-u(xv')'=(\beta^2-\alpha^2)\,x\,uv$</div><div class="why">multiply crosswise and subtract</div></li>
+<li><div>$\big[x(vu'-uv')\big]_0^1=(\beta^2-\alpha^2)\int_0^1x\,uv\,dx$</div><div class="why">the left side is an exact derivative</div></li>
+<li><div>$\int_0^1x\,J_n(\alpha x)J_n(\beta x)\,dx=0$</div><div class="why">$u(1)=v(1)=0$, and the term at 0 has the factor $x$</div></li>
+</ol>
+<p>Check: the same computation with trigonometric functions gives the orthogonality of $\sin n\pi x$, with weight 1.</p>
+</details>
+
+<div class="key" data-label="Special functions">$$J_n(x)=\sum_j\frac{(-1)^j(x/2)^{2j+n}}{j!(j+n)!},\qquad\int_{-1}^1P_kP_l\,dx=\frac{2\,\delta_{kl}}{2l+1}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>With $m=0$ the surface is banded: $l$ circles of latitude are nodes.</li>
+<li>With $|m|=l$ the nodes are $l$ planes through the axis, like the segments of an orange.</li>
+<li>For any $m$, count the node lines: always $l$ in total.</li>
+</ol>

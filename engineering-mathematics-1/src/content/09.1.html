@@ -1,0 +1,70 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A damped oscillator as a system</h3>
+<p>Write $y''+2y'+5y=0$ as a system and classify it.</p>
+$$ \mathbf x=(y,y'),\quad A=\begin{pmatrix}0&1\\-5&-2\end{pmatrix},\quad T=-2,\ \Delta=5 $$
+<p>$T^2=4\lt20$: a stable spiral, with $\lambda=-1\pm2i$.</p>
+</div>
+
+<div class="example">
+<h3>2 · A matrix exponential (exam level)</h3>
+<p>Find $e^{At}$ for $A=\begin{pmatrix}0&1\\-4&0\end{pmatrix}$.</p>
+<p>$m=0$, $N=A$, $q=-4$, $\omega=2$:</p>
+$$ e^{At}=\begin{pmatrix}\cos2t&\tfrac12\sin2t\\-2\sin2t&\cos2t\end{pmatrix} $$
+</div>
+
+<div class="example">
+<h3>3 · A saddle</h3>
+<p>Solve $x'=y$, $y'=x$ from $(1,0)$.</p>
+$$ x=\cosh t,\quad y=\sinh t,\quad x^2-y^2=1 $$
+<p>The state moves away along a hyperbola, towards the line $y=x$, the unstable direction.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Linearisation:</b> near an equilibrium of $\mathbf x'=\mathbf f(\mathbf x)$ use $A=\partial\mathbf f/\partial\mathbf x$. It gives the right type when no eigenvalue has zero real part; a centre of the linear part decides nothing.</li>
+<li><b>Forced systems:</b> $\mathbf x(t)=e^{At}\mathbf x_0+\int_0^te^{A(t-s)}\mathbf g(s)\,ds$.</li>
+<li><b>$e^{(A+B)t}\ne e^{At}e^{Bt}$</b> unless $AB=BA$.</li>
+<li><b>Use:</b> the state-space form of control engineering is exactly this system with an input.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Taking the exponential of each entry.</b> $e^{At}$ is a series of matrix powers.</li>
+<li><b>“Negative trace means stable.”</b> A saddle may have a negative trace; $\Delta>0$ is needed too.</li>
+<li><b>Reading time from the phase plane.</b> The curve shows which states are visited, not how fast.</li>
+<li><b>Crossing trajectories.</b> Uniqueness forbids two solutions through one state.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Classify $A=\operatorname{diag}(-1,-3)$.
+<details class="answer"><summary>Answer</summary>Stable node.</details>
+<details class="solution"><summary>Solution</summary>$T=-4$, $\Delta=3$, $T^2=16>12$.</details></li>
+<li class="problem">Classify $\begin{pmatrix}1&0\\0&-2\end{pmatrix}$.
+<details class="answer"><summary>Answer</summary>Saddle.</details>
+<details class="solution"><summary>Solution</summary>$\Delta=-2\lt0$.</details></li>
+<li class="problem">Find $e^{At}$ for $\begin{pmatrix}0&1\\0&0\end{pmatrix}$.
+<details class="answer"><summary>Answer</summary>$\begin{pmatrix}1&t\\0&1\end{pmatrix}$.</details>
+<details class="solution"><summary>Solution</summary>$A^2=0$, so the series stops at $I+At$.</details></li>
+<li class="problem">For which $k$ is $\begin{pmatrix}0&1\\-k&-1\end{pmatrix}$ stable?
+<details class="answer"><summary>Answer</summary>$k>0$.</details>
+<details class="solution"><summary>Solution</summary>$T=-1\lt0$ and $\Delta=k>0$.</details></li>
+<li class="problem">Write $y'''+y=0$ as a system.
+<details class="answer"><summary>Answer</summary>$x_1'=x_2,\ x_2'=x_3,\ x_3'=-x_1$.</details>
+<details class="solution"><summary>Solution</summary>Take $y$, $y'$, $y''$ as states.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Lyapunov's method.</b> If there is a function $V(\mathbf x)$, positive except at the equilibrium, that only decreases along solutions, the equilibrium is stable, and no solution need be found. For a stable $A$, $V=\mathbf x^TP\mathbf x$ works with $P$ solving $A^TP+PA=-I$.</p>
+<p class="source">Kreyszig, Advanced Engineering Mathematics, Ch. 4.</p>
+</section>

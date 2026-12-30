@@ -1,0 +1,68 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Cooling of a rod</h3>
+<p>A rod of length 0.5 m, $\alpha=1\times10^{-4}$ m²/s, starts at $100\sin(\pi x/L)$ °C with ends at 0 °C. When is the centre at 50 °C?</p>
+$$ u=100\sin\frac{\pi x}Le^{-\alpha(\pi/L)^2t},\quad e^{-3.95\times10^{-3}t}=\tfrac12\ \Rightarrow\ t=176\ \text{s} $$
+</div>
+
+<div class="example">
+<h3>2 · Membrane frequencies (exam level)</h3>
+<p>A square membrane of side 0.4 m has $c=80$ m/s. Find the two lowest frequencies.</p>
+$$ f_{11}=\frac{80}{0.8}\sqrt2=141\ \text{Hz},\qquad f_{12}=f_{21}=100\sqrt5=224\ \text{Hz} $$
+<p>The ratio is not a whole number, so a drum does not sound like a string.</p>
+</div>
+
+<div class="example">
+<h3>3 · A plucked long string</h3>
+<p>$f$ is a hump of height 2 mm, $g=0$, $c=100$ m/s. Where are the humps at $t=20$ ms?</p>
+<p>By d'Alembert there are two humps of height 1 mm, centred 2 m to either side.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Maximum principle:</b> a solution of Laplace's equation takes its largest and smallest values on the boundary; this gives uniqueness.</li>
+<li><b>Smoothing:</b> heat flow damps the $n$-th harmonic as $e^{-\alpha(n\pi/L)^2t}$, so any initial roughness disappears at once. Running it backwards in time is unstable.</li>
+<li><b>Finite speed:</b> waves carry a disturbance at speed $c$; the heat equation spreads it instantly, which is a limit of that model.</li>
+<li><b>Use:</b> strings and drums, conduction in solids, electrostatic and ideal-flow fields.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Choosing a positive separation constant.</b> Then no non-zero $X$ vanishes at both ends.</li>
+<li><b>Applying the initial condition to a single mode.</b> A general start needs the whole series.</li>
+<li><b>Adding solutions of non-zero boundary values.</b> Subtract a steady solution first.</li>
+<li><b>Using $f_n=nf_1$ for a membrane.</b> The frequencies go as $\sqrt{m^2+n^2}$.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Classify $u_{xx}+u_{yy}=0$.
+<details class="answer"><summary>Answer</summary>Elliptic (Laplace).</details>
+<details class="solution"><summary>Solution</summary>No time derivative; both second derivatives have the same sign.</details></li>
+<li class="problem">For $L=1$, $\alpha=1$, how fast does the second mode of the rod decay compared with the first?
+<details class="answer"><summary>Answer</summary>Four times as fast.</details>
+<details class="solution"><summary>Solution</summary>The rate goes as $n^2$.</details></li>
+<li class="problem">Find $f_{22}/f_{11}$ for a square membrane.
+<details class="answer"><summary>Answer</summary>2.</details>
+<details class="solution"><summary>Solution</summary>$\sqrt8/\sqrt2$.</details></li>
+<li class="problem">Solve $u_{tt}=4u_{xx}$ with $u(x,0)=\sin x$, $u_t=0$.
+<details class="answer"><summary>Answer</summary>$\sin x\cos2t$.</details>
+<details class="solution"><summary>Solution</summary>$\tfrac12[\sin(x-2t)+\sin(x+2t)]$.</details></li>
+<li class="problem">What is the steady temperature of a rod with ends at 20 °C and 80 °C?
+<details class="answer"><summary>Answer</summary>Linear from 20 to 80 °C.</details>
+<details class="solution"><summary>Solution</summary>$u_{xx}=0$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Circular drum.</b> In polar coordinates the radial factor obeys Bessel's equation, and the frequencies are set by the zeros of Bessel functions, the subject of the next lesson.</p>
+<p class="source">Kreyszig, Advanced Engineering Mathematics, Ch. 12.</p>
+</section>

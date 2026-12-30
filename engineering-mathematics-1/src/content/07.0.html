@@ -1,0 +1,88 @@
+<span class="tag">Textbook · Strang, Introduction to Linear Algebra · Ch. 7 The singular value decomposition</span><h1 class="title">Singular value decomposition</h1><p class="lede">Every matrix, square or not, is a rotation, then a stretch along axes, then another rotation.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>compute a singular value decomposition and read rank and norm from it;</li>
+<li>prove that it exists for every real matrix;</li>
+<li>prove that cutting it off gives the closest matrix of low rank.</li>
+</ul>
+<p>Read first: {{lesson:06}} (the spectral theorem).</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A matrix turns the unit sphere into an ellipsoid, possibly flattened. The longest half-axis of that ellipsoid is the largest stretch the matrix can make. Naming the directions that become the half-axes, and their lengths, describes the matrix completely, and dropping the short axes gives a simpler matrix that is still close.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$A$</td><td>real $m\times n$ matrix of rank $r$</td><td>—</td></tr>
+<tr><td>$\sigma_1\ge\dots\ge\sigma_r\gt0$</td><td>singular values; the others are zero</td><td>unit of $A$</td></tr>
+<tr><td>$\mathbf v_i,\ \mathbf u_i$</td><td>right and left singular vectors, orthonormal in $\mathbb R^n$ and $\mathbb R^m$</td><td>none</td></tr>
+<tr><td>$U,\Sigma,V$</td><td>$A=U\Sigma V^T$</td><td>—</td></tr>
+<tr><td>$\|A\|$</td><td>2-norm, the largest $|A\mathbf x|$ for $|\mathbf x|=1$</td><td>unit of $A$</td></tr>
+<tr><td>$A_k$</td><td>$\sum_{i\le k}\sigma_i\mathbf u_i\mathbf v_i^T$</td><td>unit of $A$</td></tr>
+<tr><td>$s_x,s_y,s_z,p,q$</td><td>in the lab, $A=\begin{pmatrix}s_x&p&0\\0&s_y&q\\0&0&s_z\end{pmatrix}$</td><td>none</td></tr>
+</table>
+<p>Singular values are never negative. Singular vectors are fixed up to a sign taken together.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Real entries.</b> For complex matrices use the conjugate transpose.</li>
+<li><b>Lengths measured with the usual norm.</b> With another measure of length the best approximation changes.</li>
+<li><b>Only in the Frobenius norm, with $\sigma_k\gt\sigma_{k+1}$, is $A_k$ the only closest matrix.</b> In the 2-norm others can do as well: for $\operatorname{diag}(2,1)$ and $k=1$, both $\operatorname{diag}(2,0)$ and $\operatorname{diag}(1.5,0)$ are wrong by 1.</li>
+<li><b>Comparable units in all columns.</b> Rescaling one column changes the singular values, so data are usually scaled first.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Existence and the best low-rank approximation</h2>
+<div class="theorem">
+<p><b>Theorem (SVD).</b> Every real $m\times n$ matrix can be written $A=U\Sigma V^T$ with $U$, $V$ orthogonal and $\Sigma$ diagonal with non-negative entries.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Existence</summary>
+<ol class="steps">
+<li><div>$A^TA\ \text{is}\ n\times n,\ \text{symmetric},\ \mathbf x^TA^TA\mathbf x=|A\mathbf x|^2\ge0$</div><div class="why">its eigenvalues are real and not negative</div></li>
+<li><div>$A^TA\,\mathbf v_i=\sigma_i^2\mathbf v_i,\quad\mathbf v_i\ \text{orthonormal}$</div><div class="why">the spectral theorem</div></li>
+<li><div>$|A\mathbf v_i|^2=\mathbf v_i^TA^TA\mathbf v_i=\sigma_i^2$</div><div class="why">so $A\mathbf v_i=0$ when $\sigma_i=0$</div></li>
+<li><div>$\mathbf u_i=A\mathbf v_i/\sigma_i\quad(\sigma_i\gt0)$</div><div class="why">define the left vectors</div></li>
+<li><div>$\mathbf u_i^T\mathbf u_j=\mathbf v_i^TA^TA\mathbf v_j/(\sigma_i\sigma_j)=\sigma_j\mathbf v_i^T\mathbf v_j/\sigma_i=\delta_{ij}$</div><div class="why">they are orthonormal</div></li>
+<li><div>$\mathbf u_i$ completed to an orthonormal basis of $\mathbb R^m$</div><div class="why">Gram–Schmidt</div></li>
+<li><div>$AV=U\Sigma\ \Rightarrow\ A=U\Sigma V^T$</div><div class="why">column by column, then $V^{-1}=V^T$</div></li>
+</ol>
+<p>Check: the sizes of $U\Sigma V^T$ are $(m\times m)(m\times n)(n\times n)=m\times n$, and for $A=0$ every $\sigma_i$ is zero.</p>
+</details>
+
+<div class="key" data-label="Singular value decomposition">$$A=U\Sigma V^T=\sum_{i=1}^r\sigma_i\mathbf u_i\mathbf v_i^T,\qquad\|A\|=\sigma_1$$</div>
+
+<div class="theorem">
+<p><b>Theorem (Eckart–Young, 2-norm).</b> Among all matrices $B$ of rank at most $k$, $\|A-B\|$ is smallest for $B=A_k$, and the smallest value is $\sigma_{k+1}$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Best approximation of rank k</summary>
+<ol class="steps">
+<li><div>$|A\mathbf x|^2=\sum\sigma_i^2(\mathbf v_i^T\mathbf x)^2\le\sigma_1^2|\mathbf x|^2$</div><div class="why">$\mathbf u_i$ orthonormal; so $\|A\|=\sigma_1$, reached at $\mathbf v_1$</div></li>
+<li><div>$\|A-A_k\|=\sigma_{k+1}$</div><div class="why">$A-A_k$ has singular values $\sigma_{k+1},\dots$</div></li>
+<li><div>$\dim N(B)\ge n-k$</div><div class="why">rank–nullity</div></li>
+<li><div>$\exists\,\mathbf x\ne0\in N(B)\cap\operatorname{span}(\mathbf v_1,\dots,\mathbf v_{k+1})$</div><div class="why">the dimensions add to more than $n$</div></li>
+<li><div>$|(A-B)\mathbf x|=|A\mathbf x|$</div><div class="why">$B\mathbf x=0$</div></li>
+<li><div>$|A\mathbf x|^2=\sum_{i\le k+1}\sigma_i^2(\mathbf v_i^T\mathbf x)^2\ge\sigma_{k+1}^2|\mathbf x|^2$</div><div class="why">each of these $\sigma_i$ is at least $\sigma_{k+1}$</div></li>
+<li><div>$\|A-B\|\ge\sigma_{k+1}$</div><div class="why">so no rank-$k$ matrix does better than $A_k$</div></li>
+</ol>
+<p>$A_k$ is also best in the Frobenius norm (the root of the sum of all squares of entries), with error $\sqrt{\sigma_{k+1}^2+\dots}$; stated without proof (Strang Ch. 7).</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>With $p=q=0$ the singular values are the sizes of the diagonal entries, and the axes of the ellipsoid lie along $x$, $y$, $z$.</li>
+<li>Add shear: the axes tilt and the longest one grows. Watch $\sigma_1\sigma_2\sigma_3$ stay equal to $|s_xs_ys_z|$.</li>
+<li>Lower the rank slider to 2 and 1: the image becomes a flat disc, then a segment along the longest axis. The error is the next singular value.</li>
+</ol>

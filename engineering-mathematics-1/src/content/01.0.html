@@ -1,0 +1,114 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 15 Power series and Taylor series</span><h1 class="title">Limits, series and Taylor's theorem</h1><p class="lede">A smooth function can be replaced by a polynomial, and the error of doing so can be bounded.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>state what a limit and a convergent series are;</li>
+<li>prove the mean-value theorem and Taylor's theorem with its remainder;</li>
+<li>decide whether a series converges, and how many terms give a wanted accuracy.</li>
+</ul>
+<p>This is the first lesson of the course. It needs school differentiation and integration.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A calculator cannot evaluate $e^x$ or $\sin x$ directly: it can only add and multiply. Near one point a smooth curve looks like its tangent line, then, more closely, like a parabola, then like a cubic. Each new term matches one more derivative. The question that matters to an engineer is how large the error still is, and the remainder term answers it.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\lim_{x\to a}f(x)=L$</td><td>$f(x)$ is as close to $L$ as wanted for every $x\ne a$ close enough to $a$</td><td>that of $f$</td></tr>
+<tr><td>$f^{(n)}$</td><td>derivative of order $n$; $f^{(0)}=f$</td><td>—</td></tr>
+<tr><td>$T_n(x)$</td><td>Taylor polynomial of degree $n$ about $a$: $\sum_{k=0}^n f^{(k)}(a)(x-a)^k/k!$</td><td>that of $f$</td></tr>
+<tr><td>$R_n(x)$</td><td>remainder, $f(x)-T_n(x)$</td><td>that of $f$</td></tr>
+<tr><td>$\sum a_k$</td><td>series; it converges to $S$ when the partial sums $s_n=\sum_{k\le n}a_k$ tend to $S$</td><td>that of $a_k$</td></tr>
+<tr><td>$c$</td><td>an unnamed point strictly between $a$ and $x$</td><td>that of $x$</td></tr>
+</table>
+<p>The functions here are pure numbers of a pure number. In engineering, expand in a dimensionless variable such as $x/L$, so that every term has the same unit.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Continuity on the closed interval.</b> Without it a function can jump over values and need not have a largest value.</li>
+<li><b>Differentiability inside it.</b> $|x|$ on $[-1,1]$ has equal end values but no point of zero slope.</li>
+<li><b>$n+1$ derivatives for the remainder.</b> With fewer, the Lagrange form of $R_n$ is not defined.</li>
+<li><b>$R_n\to0$ for a series.</b> Having every derivative is not enough: see the last part.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The mean-value theorem, Taylor's theorem and convergence</h2>
+<div class="theorem">
+<p><b>Theorem (Rolle and the mean value).</b> Let $f$ be continuous on $[a,b]$ and differentiable on $(a,b)$. Then there is a $c$ in $(a,b)$ with $f'(c)=\dfrac{f(b)-f(a)}{b-a}$. When $f(a)=f(b)$ this says $f'(c)=0$ (Rolle).</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Rolle, then the mean-value theorem</summary>
+<ol class="steps">
+<li><div>$f$ has a largest and a smallest value on $[a,b]$</div><div class="why">extreme value theorem for a continuous function on a closed interval (stated without proof)</div></li>
+<li><div>$\text{both at the ends and } f(a)=f(b)\ \Rightarrow\ f \text{ is constant},\ f'=0$</div><div class="why">the largest equals the smallest</div></li>
+<li><div>$\text{else an extreme is at some } c\in(a,b),\ \ f'(c)=0$</div><div class="why">at an inner maximum the difference quotient is $\ge0$ from the left and $\le0$ from the right, so the derivative is zero; a minimum likewise</div></li>
+<li><div>$g(x)=f(x)-f(a)-\dfrac{f(b)-f(a)}{b-a}(x-a)$</div><div class="why">subtract the chord</div></li>
+<li><div>$g(a)=g(b)=0\ \Rightarrow\ g'(c)=0$</div><div class="why">Rolle's theorem for $g$</div></li>
+<li><div>$f'(c)=\dfrac{f(b)-f(a)}{b-a}$</div><div class="why">differentiate $g$ and set $g'(c)=0$</div></li>
+</ol>
+<p>Check: for $f=x^2$ on $[0,2]$ the chord slope is 2, and $f'(c)=2c=2$ at $c=1$, inside the interval.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Taylor, Lagrange remainder).</b> If $f$ has $n+1$ derivatives on an interval containing $a$ and $x$, then $f(x)=T_n(x)+R_n(x)$ with $R_n(x)=\dfrac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$ for some $c$ between $a$ and $x$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Taylor's theorem with remainder</summary>
+<p>Take $x\ne a$ fixed and treat the expansion point $t$ as the variable.</p>
+<ol class="steps">
+<li><div>$F(t)=f(x)-\sum_{k=0}^{n}\dfrac{f^{(k)}(t)}{k!}(x-t)^k$</div><div class="why">the error of expanding about $t$ instead of $a$</div></li>
+<li><div>$F'(t)=-\dfrac{f^{(n+1)}(t)}{n!}(x-t)^n$</div><div class="why">differentiate by the product rule: the terms cancel in pairs</div></li>
+<li><div>$G(t)=F(t)-F(a)\left(\dfrac{x-t}{x-a}\right)^{n+1}$</div><div class="why">built to vanish at both ends</div></li>
+<li><div>$G(a)=0,\quad G(x)=F(x)=0$</div><div class="why">at $t=x$ every term of $F$ cancels</div></li>
+<li><div>$G'(c)=0\ \text{for some } c \text{ between } a \text{ and } x$</div><div class="why">Rolle's theorem</div></li>
+<li><div>$-\dfrac{f^{(n+1)}(c)}{n!}(x-c)^n+F(a)\dfrac{(n+1)(x-c)^n}{(x-a)^{n+1}}=0$</div><div class="why">differentiate $G$ and use $F'$</div></li>
+<li><div>$F(a)=\dfrac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$</div><div class="why">cancel $(x-c)^n\ne0$ and solve; $F(a)$ is $R_n(x)$</div></li>
+</ol>
+<p>Check: $n=0$ gives $f(x)=f(a)+f'(c)(x-a)$, the mean-value theorem.</p>
+</details>
+
+<div class="key" data-label="Taylor's theorem">$$f(x)=\sum_{k=0}^{n}\frac{f^{(k)}(a)}{k!}(x-a)^k+\frac{f^{(n+1)}(c)}{(n+1)!}(x-a)^{n+1}$$</div>
+
+<div class="theorem">
+<p><b>Convergence tests.</b> (Comparison) If $0\le a_k\le b_k$ and $\sum b_k$ converges, $\sum a_k$ converges. (Ratio) If $|a_{k+1}/a_k|\to L$, then $\sum a_k$ converges absolutely when $L\lt1$ and diverges when $L\gt1$. (Integral) For positive decreasing $f$, $\sum f(k)$ and $\int_1^\infty f\,dx$ converge or diverge together.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The comparison and ratio tests</summary>
+<ol class="steps">
+<li><div>$s_n=\sum_{k\le n}a_k\le\sum_{k=1}^{\infty}b_k$</div><div class="why">term by term, with all terms non-negative</div></li>
+<li><div>$s_n\ \text{increases and is bounded}\Rightarrow s_n\to S$</div><div class="why">a bounded monotonic sequence converges (completeness of the real numbers)</div></li>
+<li><div>$L\lt r\lt1:\ \ |a_{k+1}|\le r|a_k|\ \text{for all}\ k\ge N$</div><div class="why">definition of the limit $L$</div></li>
+<li><div>$|a_{N+m}|\le|a_N|\,r^m$</div><div class="why">apply the step $m$ times</div></li>
+<li><div>$\sum|a_N|r^m=\dfrac{|a_N|}{1-r}$</div><div class="why">geometric series with $r\lt1$, so $\sum|a_k|$ converges by comparison</div></li>
+<li><div>$L\gt1:\ |a_{k+1}|\gt|a_k|\ \text{for large }k$</div><div class="why">the terms do not tend to zero, so the series diverges</div></li>
+</ol>
+<p>When $L=1$ the test says nothing: $\sum1/k$ diverges and $\sum1/k^2$ converges, both with $L=1$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · The integral test</summary>
+<ol class="steps">
+<li><div>$f(k+1)\le\int_k^{k+1}f\,dx\le f(k)$</div><div class="why">$f$ is decreasing on $[k,k+1]$</div></li>
+<li><div>$\sum_{k=2}^{n+1}f(k)\le\int_1^{n+1}f\,dx\le\sum_{k=1}^{n}f(k)$</div><div class="why">add from $k=1$ to $n$</div></li>
+<li><div>$\sum f(k)$ is bounded exactly when so is $\int_1^\infty f\,dx$</div><div class="why">each bounds the other, and both increase with $n$</div></li>
+</ol>
+<p>Check: with $f=1/x^2$ the integral from 1 is 1 and $\sum1/k^2=\pi^2/6\approx1.645$ lies between 1 and $1+f(1)=2$.</p>
+</details>
+
+<div class="key" data-label="Series used most">$$e^x=\sum\frac{x^k}{k!},\quad\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots,\quad\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots\ (-1\lt x\le1)$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Choose $e^x$ and raise $n$ from 1 to 6: the polynomial follows the curve further out each time, and the error at your point falls faster than geometrically.</li>
+<li>Choose $\ln(1+x)$ and put $x$ at 1.5. Raise $n$: the error <em>grows</em>. The series converges only for $-1\lt x\le1$.</li>
+<li>For $\sin x$ at $x=3$, find the smallest $n$ with a bound below 0.001 and compare the true error with the bound.</li>
+</ol>

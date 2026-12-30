@@ -1,0 +1,68 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A 2×2 decomposition</h3>
+<p>$A=\begin{pmatrix}3&0\\4&5\end{pmatrix}$.</p>
+$$ A^TA=\begin{pmatrix}25&20\\20&25\end{pmatrix},\quad\lambda=45,5,\quad\mathbf v_1=\tfrac{(1,1)}{\sqrt2},\ \mathbf v_2=\tfrac{(1,-1)}{\sqrt2} $$
+<p>$\sigma_1=\sqrt{45}=6.71$, $\sigma_2=\sqrt5=2.24$; $\mathbf u_1=A\mathbf v_1/\sigma_1=(1,3)/\sqrt{10}$, $\mathbf u_2=(3,-1)/\sqrt{10}$. Check: $\sigma_1\sigma_2=15=\det A$.</p>
+</div>
+
+<div class="example">
+<h3>2 · The closest rank-one matrix (exam level)</h3>
+<p>For the same $A$ find $A_1$ and the error.</p>
+$$ A_1=\sigma_1\mathbf u_1\mathbf v_1^T=\sqrt{45}\,\frac{(1,3)^T}{\sqrt{10}}\frac{(1,1)}{\sqrt2}=\frac32\begin{pmatrix}1&1\\3&3\end{pmatrix},\qquad\|A-A_1\|=\sigma_2=\sqrt5 $$
+</div>
+
+<div class="example">
+<h3>3 · Condition number</h3>
+<p>A matrix has $\sigma_{max}=100$ and $\sigma_{min}=0.01$. By how much can a relative error in $\mathbf b$ grow in the solution of $A\mathbf x=\mathbf b$?</p>
+<p>By at most $\kappa=\sigma_{max}/\sigma_{min}=10^4$: an error of $10^{-6}$ in the data may become $10^{-2}$ in the answer.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Symmetric positive definite:</b> the SVD is the eigendecomposition. For a symmetric matrix in general $\sigma_i=|\lambda_i|$.</li>
+<li><b>Least squares:</b> $\mathbf x^+=\sum_{i\le r}(\mathbf u_i^T\mathbf b/\sigma_i)\mathbf v_i$ is the shortest $\mathbf x$ that minimises $|A\mathbf x-\mathbf b|$.</li>
+<li><b>Do not form $A^TA$ in software:</b> it squares the condition number. Library routines work on $A$ directly.</li>
+<li><b>Use:</b> image compression, principal component analysis and recommender systems keep the largest singular values.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>“Singular values are eigenvalues of $A$.”</b> They are the roots of the eigenvalues of $A^TA$; they agree in size only for symmetric (normal) matrices.</li>
+<li><b>Negative singular values.</b> A sign belongs to $\mathbf u_i$ or $\mathbf v_i$.</li>
+<li><b>Choosing $\mathbf u_i$ and $\mathbf v_i$ independently.</b> Their signs are tied by $A\mathbf v_i=\sigma_i\mathbf u_i$.</li>
+<li><b>Keeping the smallest singular values in an approximation.</b> Keep the largest.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find the singular values of $\operatorname{diag}(-3,2)$.
+<details class="answer"><summary>Answer</summary>3 and 2.</details>
+<details class="solution"><summary>Solution</summary>Sizes of the diagonal entries, in decreasing order.</details></li>
+<li class="problem">A matrix has singular values 5, 2, 0. State its rank and norm.
+<details class="answer"><summary>Answer</summary>Rank 2, norm 5.</details>
+<details class="solution"><summary>Solution</summary>Count the non-zero values; the norm is the largest.</details></li>
+<li class="problem">Find the singular value of $\begin{pmatrix}1\\2\\2\end{pmatrix}$.
+<details class="answer"><summary>Answer</summary>3.</details>
+<details class="solution"><summary>Solution</summary>$A^TA=9$.</details></li>
+<li class="problem">With $\sigma=(8,3,1)$, what is $\|A-A_1\|$, and the Frobenius error?
+<details class="answer"><summary>Answer</summary>3; $\sqrt{10}$.</details>
+<details class="solution"><summary>Solution</summary>$\sigma_2$ and $\sqrt{3^2+1^2}$.</details></li>
+<li class="problem">Show that $|\det A|=\sigma_1\sigma_2\cdots\sigma_n$ for square $A$.
+<details class="answer"><summary>Answer</summary>Take determinants of $U\Sigma V^T$.</details>
+<details class="solution"><summary>Solution</summary>Orthogonal matrices have determinant $\pm1$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Polar decomposition.</b> From $A=U\Sigma V^T$ for square $A$: $A=(UV^T)(V\Sigma V^T)$, a rotation or reflection times a symmetric stretch. In continuum mechanics this separates the rotation of a material element from its deformation.</p>
+<p class="source">Strang, Introduction to Linear Algebra, Ch. 7.</p>
+</section>

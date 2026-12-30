@@ -1,0 +1,69 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Solve an initial-value problem</h3>
+<p>$y'+2y=1$, $y(0)=0$.</p>
+$$ sY+2Y=\frac1s\ \Rightarrow\ Y=\frac1{s(s+2)}=\frac12\left(\frac1s-\frac1{s+2}\right),\quad y=\tfrac12\left(1-e^{-2t}\right) $$
+</div>
+
+<div class="example">
+<h3>2 · A second-order system (exam level)</h3>
+<p>$y''+3y'+2y=0$, $y(0)=1$, $y'(0)=0$.</p>
+$$ (s^2+3s+2)Y=s+3\ \Rightarrow\ Y=\frac{s+3}{(s+1)(s+2)}=\frac2{s+1}-\frac1{s+2} $$
+$$ y=2e^{-t}-e^{-2t} $$
+</div>
+
+<div class="example">
+<h3>3 · By convolution</h3>
+<p>Find the inverse of $1/(s^2(s+1))$.</p>
+<p>It is $(1/s^2)\cdot1/(s+1)$, so</p>
+$$ f=\int_0^t\tau e^{-(t-\tau)}\,d\tau=t-1+e^{-t} $$
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Final value:</b> $\lim_{t\to\infty}f=\lim_{s\to0}sF(s)$, only if every pole of $sF$ has negative real part.</li>
+<li><b>Initial value:</b> $f(0^+)=\lim_{s\to\infty}sF(s)$ when $f(0^+)$ exists.</li>
+<li><b>Linear only:</b> $\mathcal L\{y^2\}$ is not $Y^2$, so nonlinear equations are not helped.</li>
+<li><b>Use:</b> transfer functions of circuits and control systems, where poles in the left half-plane mean stability.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using the final-value theorem for an unstable or oscillating signal.</b> It gives a number where no limit exists.</li>
+<li><b>Forgetting initial values in the derivative rule.</b> They are how the initial conditions enter.</li>
+<li><b>“$\mathcal L\{fg\}=FG$.”</b> The product of transforms belongs to the convolution.</li>
+<li><b>Ignoring the region of convergence.</b> $1/(s+a)$ stands for the integral only when $\operatorname{Re}s>-a$.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find $\mathcal L\{t\}$.
+<details class="answer"><summary>Answer</summary>$1/s^2$.</details>
+<details class="solution"><summary>Solution</summary>$-d(1/s)/ds$.</details></li>
+<li class="problem">Find $\mathcal L\{e^{-3t}\cos2t\}$.
+<details class="answer"><summary>Answer</summary>$(s+3)/((s+3)^2+4)$.</details>
+<details class="solution"><summary>Solution</summary>Shift the transform $s/(s^2+4)$.</details></li>
+<li class="problem">Invert $4/(s^2+16)$.
+<details class="answer"><summary>Answer</summary>$\sin4t$.</details>
+<details class="solution"><summary>Solution</summary>Table with $\omega=4$.</details></li>
+<li class="problem">Find the final value of $f$ with $F=5/(s(s+2))$.
+<details class="answer"><summary>Answer</summary>2.5.</details>
+<details class="solution"><summary>Solution</summary>$sF=5/(s+2)\to5/2$.</details></li>
+<li class="problem">Solve $y''+y=0$, $y(0)=0$, $y'(0)=3$.
+<details class="answer"><summary>Answer</summary>$3\sin t$.</details>
+<details class="solution"><summary>Solution</summary>$(s^2+1)Y=3$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Inversion integral.</b> $f(t)=\dfrac1{2\pi i}\int_{c-i\infty}^{c+i\infty}F(s)e^{st}\,ds$, along a line right of all poles. Closing the path to the left and using residues turns it into a sum over the poles, which is why each pole contributes one exponential.</p>
+<p class="source">Kreyszig, Advanced Engineering Mathematics, Ch. 6.</p>
+</section>

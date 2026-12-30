@@ -1,0 +1,68 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Flux without integrating a surface</h3>
+<p>Find the outward flux of $\mathbf F=(x,y,z)$ through the sphere of radius 2.</p>
+$$ \nabla\cdot\mathbf F=3,\qquad\Phi=3\cdot\tfrac43\pi\,2^3=32\pi=100.5 $$
+</div>
+
+<div class="example">
+<h3>2 · Work round a triangle (exam level)</h3>
+<p>Evaluate $\oint(x^2-y^2)\,dx+2xy\,dy$ round $(0,0)\to(1,0)\to(1,1)\to(0,0)$.</p>
+<p>$Q_x-P_y=2y+2y=4y$. The triangle is $0\le y\le x\le1$, anticlockwise.</p>
+$$ \int_0^1\!\int_0^x4y\,dy\,dx=\int_0^12x^2\,dx=\tfrac23 $$
+</div>
+
+<div class="example">
+<h3>3 · Circulation by Stokes</h3>
+<p>$\mathbf F=(-y,x,z)$ round the circle $x^2+y^2=9$, $z=4$, anticlockwise seen from above.</p>
+$$ \nabla\times\mathbf F=(0,0,2),\qquad\oint\mathbf F\cdot d\mathbf r=2\cdot9\pi=18\pi=56.5 $$
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Conservative fields:</b> on a region without holes (simply connected), $\nabla\times\mathbf F=0$ is the same as $\mathbf F=\nabla\varphi$, and line integrals depend only on the ends.</li>
+<li><b>Identities:</b> $\nabla\times\nabla\varphi=0$ and $\nabla\cdot(\nabla\times\mathbf A)=0$ for twice continuously differentiable fields.</li>
+<li><b>Any surface with the same rim</b> gives the same flux of a curl; choose the flat one.</li>
+<li><b>Use:</b> Maxwell's equations, and the conservation of mass and energy in fluid mechanics, move between integral and local form by these theorems.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using an inward normal in Gauss’s theorem.</b> The sign of the flux flips.</li>
+<li><b>“Zero curl, so zero circulation.”</b> Not round a hole where the field is not defined.</li>
+<li><b>Applying Gauss to a hemisphere alone.</b> Add the flat base and subtract its flux.</li>
+<li><b>Confusing $\nabla f$, $\nabla\cdot\mathbf F$ and $\nabla\times\mathbf F$.</b> The first and last are vectors, the divergence is a scalar.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find $\nabla\cdot\mathbf F$ and $\nabla\times\mathbf F$ for $\mathbf F=(yz,xz,xy)$.
+<details class="answer"><summary>Answer</summary>Both zero.</details>
+<details class="solution"><summary>Solution</summary>Each component is free of its own variable, and the curl terms cancel in pairs.</details></li>
+<li class="problem">Flux of $(2x,3y,4z)$ out of the unit cube.
+<details class="answer"><summary>Answer</summary>9.</details>
+<details class="solution"><summary>Solution</summary>Divergence 9, volume 1.</details></li>
+<li class="problem">Use Green to find $\oint(x\,dy-y\,dx)/2$ round the ellipse with semi-axes 3 and 2.
+<details class="answer"><summary>Answer</summary>$6\pi$.</details>
+<details class="solution"><summary>Solution</summary>The integrand gives $\iint1\,dA$, the area $\pi ab$.</details></li>
+<li class="problem">Is $\mathbf F=(2xy,x^2)$ conservative? If so find $\varphi$.
+<details class="answer"><summary>Answer</summary>Yes, $\varphi=x^2y$.</details>
+<details class="solution"><summary>Solution</summary>$Q_x-P_y=2x-2x=0$; integrate $\varphi_x=2xy$.</details></li>
+<li class="problem">Flux of $(x^3,y^3,z^3)$ through the sphere of radius 1.
+<details class="answer"><summary>Answer</summary>$12\pi/5$.</details>
+<details class="solution"><summary>Solution</summary>$\nabla\cdot=3\rho^2$; $\int_0^13\rho^2\cdot4\pi\rho^2d\rho=12\pi/5$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>One theorem.</b> The fundamental theorem of calculus, Green, Stokes and Gauss are all cases of $\int_{\partial M}\omega=\int_M d\omega$, the generalised Stokes theorem for differential forms in any number of dimensions.</p>
+<p class="source">Kreyszig, Advanced Engineering Mathematics, Ch. 10, integral theorems.</p>
+</section>

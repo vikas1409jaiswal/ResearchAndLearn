@@ -1,0 +1,91 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 6 Laplace transforms</span><h1 class="title">Laplace transform</h1><p class="lede">Turn differentiation into multiplication, solve with algebra, and turn back.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>transform the common signals and say where the integral converges;</li>
+<li>prove the rules for derivatives, shifts and convolution;</li>
+<li>solve initial-value problems and read behaviour from the poles.</li>
+</ul>
+<p>Read first: {{lesson:03}} (double integrals) and {{lesson:08}} (linear equations).</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Weigh a signal by $e^{-st}$ and add it up over all time. The result $F(s)$ describes the signal by how it behaves against every decaying oscillation at once. A derivative becomes a multiplication by $s$, so a differential equation becomes an algebraic one. The places where $F$ is infinite, its poles, tell how the signal behaves in the long run.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$f(t)$</td><td>a signal for $t\ge0$</td><td>any</td></tr>
+<tr><td>$F(s)=\mathcal L\{f\}$</td><td>$\int_0^\infty f(t)e^{-st}\,dt$</td><td>unit of $f$ × s</td></tr>
+<tr><td>$s=\sigma+i\omega$</td><td>complex frequency</td><td>1/s</td></tr>
+<tr><td>$f*g$</td><td>convolution, $\int_0^tf(\tau)g(t-\tau)\,d\tau$</td><td>unit of $f$ × $g$ × s</td></tr>
+<tr><td>$H(t)$</td><td>unit step: 0 before 0, 1 after</td><td>none</td></tr>
+<tr><td>pole</td><td>a value of $s$ where $|F|$ grows without limit</td><td>1/s</td></tr>
+<tr><td>$a,\omega$</td><td>in the lab, decay rate and angular frequency of the signal</td><td>1/s, rad/s</td></tr>
+</table>
+<p>The lower limit is taken just before 0 when the signal has an impulse there.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>$f$ piecewise continuous.</b> Then the integral over every finite stretch exists.</li>
+<li><b>Exponential order: $|f|\le Me^{kt}$.</b> $e^{t^2}$ has no transform.</li>
+<li><b>$\operatorname{Re}s\gt k$.</b> Left of this the integral diverges, although the formula for $F$ may still make sense.</li>
+<li><b>$f$ continuous for the derivative rule.</b> A jump adds a term for each discontinuity.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The operational rules and the convolution theorem</h2>
+<details class="deriv"><summary>Derivation · Existence and the transform of an exponential</summary>
+<ol class="steps">
+<li><div>$|f(t)e^{-st}|\le Me^{-(\sigma-k)t}$</div><div class="why">exponential order</div></li>
+<li><div>$\int_0^\infty|f e^{-st}|\,dt\le\dfrac{M}{\sigma-k}$</div><div class="why">so the integral converges absolutely for $\sigma\gt k$</div></li>
+<li><div>$\mathcal L\{e^{-at}\}=\int_0^\infty e^{-(s+a)t}\,dt=\dfrac1{s+a},\quad\operatorname{Re}(s+a)\gt0$</div><div class="why">integrate the exponential</div></li>
+<li><div>$\mathcal L\{\sin\omega t\}=\dfrac1{2i}\left(\dfrac1{s-i\omega}-\dfrac1{s+i\omega}\right)=\dfrac\omega{s^2+\omega^2}$</div><div class="why">Euler’s formula and linearity of the integral</div></li>
+</ol>
+<p>Check: $a=0$ gives $\mathcal L\{1\}=1/s$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Derivative and shift rules</summary>
+<ol class="steps">
+<li><div>$\mathcal L\{f'\}=\big[fe^{-st}\big]_0^\infty+s\int_0^\infty fe^{-st}\,dt$</div><div class="why">integrate by parts</div></li>
+<li><div>$\mathcal L\{f'\}=sF(s)-f(0)$</div><div class="why">the value at infinity is zero for $\sigma\gt k$</div></li>
+<li><div>$\mathcal L\{f''\}=s^2F-sf(0)-f'(0)$</div><div class="why">apply the rule twice</div></li>
+<li><div>$\mathcal L\{e^{-at}f\}=\int_0^\infty fe^{-(s+a)t}\,dt=F(s+a)$</div><div class="why">shift in $s$</div></li>
+<li><div>$\mathcal L\{f(t-a)H(t-a)\}=\int_0^\infty f(u)e^{-s(u+a)}\,du=e^{-as}F(s)$</div><div class="why">substitute $u=t-a$: delay, for $a\ge0$</div></li>
+<li><div>$\mathcal L\{tf\}=-F'(s)$</div><div class="why">differentiate under the integral with respect to $s$</div></li>
+</ol>
+<p>Check: $f=e^{-at}$ gives $s/(s+a)-1=-a/(s+a)=\mathcal L\{-ae^{-at}\}$.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (convolution).</b> If $f$ and $g$ are of exponential order, $\mathcal L\{f*g\}=F(s)\,G(s)$ for $\operatorname{Re}s$ large enough.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The convolution theorem</summary>
+<ol class="steps">
+<li><div>$F(s)G(s)=\int_0^\infty\!\!\int_0^\infty f(\tau)g(u)\,e^{-s(\tau+u)}\,du\,d\tau$</div><div class="why">a product of integrals is a double integral</div></li>
+<li><div>$t=\tau+u,\quad du=dt\ \ (\tau\ \text{fixed})$</div><div class="why">change variable in the inner integral</div></li>
+<li><div>$=\int_0^\infty\!\!\int_\tau^\infty f(\tau)g(t-\tau)e^{-st}\,dt\,d\tau$</div><div class="why">new limits</div></li>
+<li><div>$=\int_0^\infty e^{-st}\left(\int_0^tf(\tau)g(t-\tau)\,d\tau\right)dt$</div><div class="why">swap the order over the region $0\le\tau\le t$, allowed by absolute convergence</div></li>
+<li><div>$=\mathcal L\{f*g\}$</div><div class="why">definition</div></li>
+</ol>
+<p>Check: $1*1=t$, and $(1/s)(1/s)=1/s^2=\mathcal L\{t\}$.</p>
+</details>
+
+<div class="key" data-label="Laplace rules">$$\mathcal L\{f'\}=sF-f(0),\quad\mathcal L\{e^{-at}f\}=F(s+a),\quad\mathcal L\{f*g\}=FG$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Choose the decaying sine: two poles stand at $-a\pm i\omega$. Lower $a$ to 0: they reach the imaginary axis and the signal no longer decays.</li>
+<li>Make $a$ negative: the poles move to the right half-plane and the signal grows.</li>
+<li>Compare the exponential with $te^{-at}$: the double pole is a much broader peak.</li>
+</ol>

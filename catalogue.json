@@ -80,7 +80,7 @@
       "home": "Common",
       "needs": [],
       "book": "Kreyszig, Advanced Engineering Mathematics; Strang, Introduction to Linear Algebra",
-      "status": "planned"
+      "status": "live"
     },
     "engineering-mathematics-2": {
       "title": "Engineering Mathematics II: Complex Analysis, Probability & Numerical Methods",

@@ -1,0 +1,71 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A square root without a calculator</h3>
+<p>Estimate $\sqrt{1.1}$ with two terms and bound the error.</p>
+<p>$f(x)=\sqrt{1+x}$, $f'=\tfrac12(1+x)^{-1/2}$, $f''=-\tfrac14(1+x)^{-3/2}$.</p>
+$$ T_1(0.1)=1+\tfrac12(0.1)=1.05,\qquad |R_1|=\tfrac18(1+c)^{-3/2}(0.1)^2\le0.00125 $$
+<p>The true value is 1.048809, so the error is 0.001191, within the bound.</p>
+</div>
+
+<div class="example">
+<h3>2 · How many terms (exam level)</h3>
+<p>How many terms of the series for $e$ make the error smaller than $10^{-5}$?</p>
+<p>$R_n(1)=e^c/(n+1)!$ with $0\lt c\lt1$, so $R_n\lt3/(n+1)!$. We need $(n+1)!\gt3\times10^5$.</p>
+$$ 8!=40\,320,\qquad 9!=362\,880\gt3\times10^5\ \Rightarrow\ n=8 $$
+<p>So the terms up to $1/8!$ (nine terms) are enough. $T_8(1)=2.7182788$, and $e=2.7182818$: error $3.1\times10^{-6}$.</p>
+</div>
+
+<div class="example">
+<h3>3 · A limit by series</h3>
+<p>Find $\lim_{x\to0}(1-\cos x)/x^2$.</p>
+$$ \cos x=1-\frac{x^2}{2}+\frac{x^4}{24}-\dots\ \Rightarrow\ \frac{1-\cos x}{x^2}=\frac12-\frac{x^2}{24}+\dots\to\frac12 $$
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Small argument:</b> $\sin x\approx x$ has a relative error below 1 % for $|x|\lt0.24$ rad (about 14°). This is the small-angle step of the pendulum and of beam theory.</li>
+<li><b>Radius of convergence:</b> $\sum a_k(x-a)^k$ converges for $|x-a|\lt R$, with $R=\lim|a_k/a_{k+1}|$ when the limit exists, and diverges for $|x-a|\gt R$. The ends need a separate check.</li>
+<li><b>Cancellation:</b> in floating point, summing $e^{-20}$ by its series loses all accuracy, because large terms of both signs cancel. Compute $1/e^{20}$ instead.</li>
+<li><b>Use:</b> linearising a nonlinear equation about an operating point, the first step of control design, is $T_1$.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>“The terms tend to zero, so the series converges.”</b> That is necessary, not sufficient: $\sum1/k$ diverges.</li>
+<li><b>Using the ratio test when $L=1$.</b> It gives no answer; use comparison or the integral test.</li>
+<li><b>Taking $c=a$ in the remainder.</b> $c$ is unknown; bound $|f^{(n+1)}|$ over the whole interval instead.</li>
+<li><b>Using a series outside its radius.</b> $1+x+x^2+\dots$ is not $1/(1-x)$ at $x=2$.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Write $T_3(x)$ of $e^{2x}$ about 0.
+<details class="answer"><summary>Answer</summary>$1+2x+2x^2+\tfrac43x^3$.</details>
+<details class="solution"><summary>Solution</summary>Put $2x$ for $x$: $1+2x+(2x)^2/2+(2x)^3/6$.</details></li>
+<li class="problem">Does $\sum k/2^k$ converge?
+<details class="answer"><summary>Answer</summary>Yes.</details>
+<details class="solution"><summary>Solution</summary>Ratio $\dfrac{(k+1)/2^{k+1}}{k/2^k}=\dfrac{k+1}{2k}\to\tfrac12\lt1$.</details></li>
+<li class="problem">Find the radius of convergence of $\sum x^k/(k\,3^k)$.
+<details class="answer"><summary>Answer</summary>3.</details>
+<details class="solution"><summary>Solution</summary>$|a_k/a_{k+1}|=3(k+1)/k\to3$.</details></li>
+<li class="problem">Bound the error of $\sin x\approx x-x^3/6$ for $|x|\le0.5$.
+<details class="answer"><summary>Answer</summary>About $2.6\times10^{-4}$.</details>
+<details class="solution"><summary>Solution</summary>The $x^4$ term is zero, so this is $T_4$, and $|R_4|\le0.5^5/5!=2.6\times10^{-4}$.</details></li>
+<li class="problem">For which $p$ does $\sum1/k^p$ converge?
+<details class="answer"><summary>Answer</summary>For $p\gt1$.</details>
+<details class="solution"><summary>Solution</summary>$\int_1^\infty x^{-p}dx$ is $1/(p-1)$ for $p\gt1$ and infinite for $p\le1$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>A smooth function that is not its Taylor series.</b> Let $f(x)=e^{-1/x^2}$ for $x\ne0$ and $f(0)=0$. Every derivative at 0 is zero, so every $T_n$ is zero, yet $f(x)\gt0$ for $x\ne0$. The series converges, but to the wrong function, because $R_n$ does not tend to 0. Functions for which it does are called analytic.</p>
+<p class="source">Kreyszig, Advanced Engineering Mathematics, Ch. 15, power series and Taylor series.</p>
+</section>
