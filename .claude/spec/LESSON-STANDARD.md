@@ -43,3 +43,35 @@ Reference, practice-only and progress pages are exempt. Each course spec marks t
 - Numbers in examples are recomputed by a test or by the lab.
 - Formulas valid only in a range say so where they appear.
 - Text is original. The book is cited by chapter; nothing is copied from it.
+
+## Markup
+A lesson is `content/<id>.0.html` (title, then parts 1 to 5) and `<id>.1.html` (parts 7 to 11); the lab stands between
+them. Each part is a `<section data-part="...">` that starts with an `<h2>` without a formula. The names are, in
+order: `goals`, `idea`, `definitions`, `assumptions`, `derivation`, `examples`, `limits`, `mistakes`, `practice`,
+`further`. Mark the finished page `standard: 1` in `lessons.ts` (`'exempt'` for reference, practice-only and progress
+pages), and check it with `npm run lessons -- <course>`. In formulas write `\lt`, never `<`.
+`heat-transfer` page `07` is the example to copy.
+
+| Block | Markup |
+|---|---|
+| Theorem, proof | `<div class="theorem">`, `<div class="proof">` |
+| Worked example | `<div class="example">` with an `<h3>` |
+| Warning | `<div class="callout warn">` |
+| Mistake | one `<li>` of the list in `mistakes` |
+| Problem | `<li class="problem">`: statement, `<details class="answer">`, `<details class="solution">` |
+| Book chapter | `<p class="source">… Ch. 3</p>` in `further` |
+
+```html
+<section data-part="derivation">
+  <h2>Heat flow through a cylinder</h2>
+  <p>The result, which stays visible.</p>
+  <details class="deriv"><summary>Derivation · …</summary>
+    <ol class="steps">
+      <li><div>$q=-kA\,dT/dr$</div><div class="why">Fourier's law</div></li>
+    </ol>
+  </details>
+</section>
+```
+
+Every derivation and proof needs `<ol class="steps">`, and every step a reason. The checker wants at least two
+examples, two mistakes and four problems. A link to a part of a page is `#/<id>/<part>`.

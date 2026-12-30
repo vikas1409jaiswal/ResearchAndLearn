@@ -84,3 +84,60 @@ test('the check finds a formula that is cut off', () => {
   assert.deepEqual(cutOff('<p>if $V_1<V_2$ then</p>'), ['V_1<V_2'])
   assert.deepEqual(cutOff('<p class="x">$a \\lt b$, $c < d$, $1<2$ <b>and</b> $$e$$</p>'), [])
 })
+
+// Lesson formulas, parsed as strictly as KaTeX can (spec 05)
+
+const ENTITIES: Record<string, string> = { lt: '<', gt: '>', amp: '&', nbsp: '\u00a0' }
+
+/** Formulas of a lesson that KaTeX does not accept, and how many formulas there are. */
+function parseFormulas(html: string): { count: number; broken: string[] } {
+  // The app typesets no formula in these
+  const shown = html.replace(/<(script|style|pre|code)\b[\s\S]*?<\/\1>|<!--[\s\S]*?-->/g, '')
+  const parts = shown.split(/(\$\$[\s\S]*?\$\$|\$[^$]*\$)/)
+  const broken = parts.flatMap((text, i) => {
+    if (i % 2 === 0)
+      return text.includes('$') ? [`a $ without its partner near: ${text.trim().slice(0, 60)}`] : []
+    const displayMode = text.startsWith('$$')
+    const tex = text
+      .slice(displayMode ? 2 : 1, displayMode ? -2 : -1)
+      .replace(/&(lt|gt|amp|nbsp);/g, (_, name: string) => ENTITIES[name])
+    try {
+      katex.renderToString(tex, { displayMode, macros: { ...macros }, strict: 'error' })
+      return []
+    } catch (error) {
+      return [`${error}`]
+    }
+  })
+  return { count: (parts.length - 1) / 2, broken }
+}
+
+/** `parseFormulas` over files of lessons, with the name of the file before each problem. */
+function parseFiles(files: string[], textOf: (file: string) => string): { count: number; broken: string[] } {
+  const results = files.map((file) => ({ file, ...parseFormulas(textOf(file)) }))
+  return {
+    count: results.reduce((n, r) => n + r.count, 0),
+    broken: results.flatMap(({ file, broken }) => broken.map((problem) => `${file}: ${problem}`)),
+  }
+}
+
+for (const course of courses)
+  test(`${course}: every formula in a lesson can be parsed`, () => {
+    const { count, broken } = parseFiles(list(`${course}/src/content`), (file) =>
+      read(`${course}/src/content/${file}`),
+    )
+    assert.ok(count, 'no formula found')
+    assert.deepEqual(broken, [])
+  })
+
+test('a broken formula is reported with the name of its file', () => {
+  const files: Record<string, string> = { '01.0.html': '<p>$x$</p>', '07.1.html': '<p>$\\frac{1$</p>' }
+  const { broken } = parseFiles(Object.keys(files), (file) => files[file])
+  assert.equal(broken.length, 1)
+  assert.match(broken[0], /^07\.1\.html: /)
+})
+
+test('the check finds a formula that cannot be parsed', () => {
+  assert.deepEqual(parseFormulas('<p>$a &lt; b$</p> $$\\frac12$$ <pre>$x</pre>'), { count: 2, broken: [] })
+  for (const html of ['$\\frac{1$', '$\\nosuch$', 'it costs $5', '$$x % y$$'])
+    assert.equal(parseFormulas(html).broken.length, 1, html)
+})

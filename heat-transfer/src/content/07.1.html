@@ -1,15 +1,78 @@
-
-<h2>1. Cylinder</h2>
-$$ q'=\frac{2\pi k\,(T_1-T_2)}{\ln(r_2/r_1)},\qquad R'_{cond}=\frac{\ln(r_2/r_1)}{2\pi k},\qquad R'_{conv}=\frac1{2\pi r h}. $$
-<p>Insulating a pipe of radius $r_1$ with an outer radius $r_2$ puts the conduction and convection resistances in series. The conduction term grows slowly (a logarithm), while the convection term falls as $1/r_2$. Maximum loss when $\dfrac{d R'}{dr_2}=0$:</p>
-$$ r_{c}=\frac kh\ \ (\text{cylinder}),\qquad r_c=\frac{2k}{h}\ \ (\text{sphere}). $$
 <h3>Try this</h3>
-<ol><li>Defaults: $r_c=0.15/10=15$ mm, bare pipe 10 mm. Slide $r_2$ from 10 to 15 mm: $q'$ <em>rises</em>. Only at a larger radius does the loss fall back below the bare-pipe value.</li>
-<li>Set $r_1=30$ mm (larger than $r_c$): insulation always reduces the loss.</li>
-<li>Raise $h$ (forced air): $r_c$ shrinks and the problem disappears.</li></ol>
-<details><summary>Check yourself · $k=0.05$, $h=8$: critical radius?</summary>$r_c=0.05/8=6.25$ mm. Thin electrical wires (smaller than this) benefit from insulation that carries heat away.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<ol><li>Defaults: $r_c=0.15/10=15$ mm and a bare pipe of 10 mm. Move $r_2$ from 10 to 15 mm: $q'$ <em>rises</em>. Only beyond about 24 mm does the loss fall below that of the bare pipe.</li>
+<li>Set $r_1=30$ mm, larger than $r_c$: every layer now reduces the loss.</li>
+<li>Raise $h$, as a fan would: $r_c$ shrinks below the pipe radius and the effect disappears.</li></ol>
 
-<details class="deriv"><summary>Derivation · Cylindrical conduction</summary><p>Steady, no generation: $q=-k(2\pi rL)\,dT/dr$ is constant. Separate: $dT=-\dfrac{q}{2\pi kL}\dfrac{dr}{r}$; integrate from $r_1$ to $r_2$ to get $T_1-T_2=\dfrac{q\ln(r_2/r_1)}{2\pi kL}$.</p></details>
-<details class="deriv"><summary>Derivation · Critical radius</summary><p>$R'(r_2)=\dfrac{\ln(r_2/r_1)}{2\pi k}+\dfrac1{2\pi r_2h}$. $\dfrac{dR'}{dr_2}=\dfrac1{2\pi k r_2}-\dfrac1{2\pi h r_2^2}=0\Rightarrow r_2=k/h$. The second derivative is positive, so $R'$ is a minimum (and $q'$ a maximum) there.</p></details>
+<section data-part="examples">
+<h2>Worked examples</h2>
+
+<div class="example">
+<h3>1 · An insulated steam pipe</h3>
+<p>A pipe of outer radius 30 mm has a surface at 180 °C. It is covered with 40 mm of insulation, $k=0.05$ W/m·K. The air is at 25 °C and $h=10$ W/m²·K. Find the loss per metre and the outer surface temperature.</p>
+<p>Here $r_2=70$ mm and $r_c=k/h=5$ mm, smaller than the pipe, so the insulation helps.</p>
+$$ R'_{cond}=\frac{\ln(70/30)}{2\pi\cdot0.05}=2.697\ \text{m·K/W},\qquad R'_{conv}=\frac{1}{2\pi\cdot0.07\cdot10}=0.227\ \text{m·K/W} $$
+$$ q'=\frac{(180-25)\ \text{K}}{2.924\ \text{m·K/W}}=53.0\ \text{W/m} $$
+$$ T_2=T_\infty+q'R'_{conv}=25+12.05=37.1\ ^\circ\text{C} $$
+<p>The bare pipe would lose $2\pi\cdot0.03\cdot10\cdot155=292$ W/m, so the layer saves 82 %.</p>
+</div>
+
+<div class="example">
+<h3>2 · Insulating a wire (exam level)</h3>
+<p>A wire of diameter 2 mm gives off 4 W per metre in air at 30 °C with $h=8$ W/m²·K. Find its surface temperature when bare and with 2 mm of insulation, $k=0.16$ W/m·K. How much more current may the insulated wire carry for the same surface temperature as the bare one?</p>
+<p>The critical radius is $r_c=0.16/8=20$ mm, far above the outer radius of 3 mm.</p>
+$$ \text{bare:}\quad \Delta T=\frac{q'}{2\pi r_1h}=\frac{4\ \text{W/m}}{2\pi\cdot0.001\cdot8\ \text{W/m·K}}=79.6\ \text{K},\qquad T_1=109.6\ ^\circ\text{C} $$
+$$ \text{insulated:}\quad R'=\frac{\ln3}{2\pi\cdot0.16}+\frac{1}{2\pi\cdot0.003\cdot8}=1.093+6.631=7.724\ \text{m·K/W} $$
+$$ \Delta T=q'R'=4\cdot7.724=30.9\ \text{K},\qquad T_1=60.9\ ^\circ\text{C} $$
+<p>The insulation cools the wire by 48.7 K. The heat given off is $I^2$ times the resistance per metre, so for an equal $\Delta T$ the current ratio is $\sqrt{79.6/30.9}=1.60$: 60 % more current.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Thin layer</b> ($r_2-r_1\ll r_1$): the result is the plane wall, $t/(kA)$.</li>
+<li><b>Thick cylindrical layer:</b> $\ln(r_2/r_1)$ grows without limit, so the loss can be made as small as wanted, but very slowly.</li>
+<li><b>Thick spherical layer:</b> the conduction resistance stays below $1/(4\pi kr_1)$. So on a sphere with $r_1\ge k/h$, as any real vessel is, the loss cannot go below $4\pi kr_1(T_1-T_\infty)$, however thick the layer.</li>
+<li><b>Range:</b> with still air $h$ is 5 to 25 W/m²·K, so for common insulators ($k\approx0.05$) $r_c$ is a few millimetres. It matters for wires and thin tubes, not for large steam mains.</li>
+<li><b>Use:</b> the plastic on an electric cable insulates electrically and also helps to cool the conductor.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>“Insulation always reduces the loss.”</b> Below the critical radius it raises the loss, because the larger surface matters more than the longer path.</li>
+<li><b>Using $t/(kA)$ for a thick pipe.</b> The area is different at every radius; only the integral, the logarithm, is right.</li>
+<li><b>Comparing the diameter with $r_c$.</b> $r_c$ is a radius.</li>
+<li><b>Using $k/h$ for a sphere.</b> A sphere has $r_c=2k/h$, because its area grows as $r^2$.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find the critical radius for a cylinder and for a sphere with $k=0.17$ W/m·K and $h=8.5$ W/m²·K.
+<details class="answer"><summary>Answer</summary>20 mm for the cylinder, 40 mm for the sphere.</details>
+<details class="solution"><summary>Solution</summary>$r_c=k/h=0.17/8.5=0.020$ m. For the sphere $r_c=2k/h=0.040$ m.</details></li>
+<li class="problem">Find the conduction resistance of one metre of insulation, $k=0.08$ W/m·K, from radius 25 mm to 50 mm.
+<details class="answer"><summary>Answer</summary>1.38 m·K/W.</details>
+<details class="solution"><summary>Solution</summary>$R'=\ln(50/25)/(2\pi\cdot0.08)=0.693/0.503=1.38$ m·K/W.</details></li>
+<li class="problem">A pipe of radius 25 mm at 120 °C is covered with 25 mm of insulation, $k=0.06$ W/m·K. Air is at 20 °C with $h=15$ W/m²·K. Find the loss per metre.
+<details class="answer"><summary>Answer</summary>48.8 W/m.</details>
+<details class="solution"><summary>Solution</summary>$R'=\dfrac{\ln2}{2\pi\cdot0.06}+\dfrac{1}{2\pi\cdot0.05\cdot15}=1.839+0.212=2.051$ m·K/W, so $q'=100/2.051=48.8$ W/m.</details></li>
+<li class="problem">A sphere of radius 0.5 m holds liquid nitrogen; its wall is at −196 °C. It has 0.1 m of insulation, $k=0.03$ W/m·K, in air at 27 °C with $h=10$ W/m²·K. Find the heat leaking in.
+<details class="answer"><summary>Answer</summary>246 W.</details>
+<details class="solution"><summary>Solution</summary>$R=\dfrac{1/0.5-1/0.6}{4\pi\cdot0.03}+\dfrac{1}{4\pi\cdot0.6^2\cdot10}=0.884+0.022=0.906$ K/W, so $q=223/0.906=246$ W.</details></li>
+<li class="problem">For a pipe of radius 10 mm with $k=0.15$ W/m·K and $h=10$ W/m²·K, find the outer radius beyond which the insulation loses less heat than the bare pipe.
+<details class="answer"><summary>Answer</summary>About 24.0 mm.</details>
+<details class="solution"><summary>Solution</summary>Equal loss means equal resistance: $\dfrac{\ln x}{2\pi k}+\dfrac{1}{2\pi hr_1x}=\dfrac{1}{2\pi hr_1}$ with $x=r_2/r_1$. Here $hr_1/k=2/3$, so $\ln x=\dfrac{k}{hr_1}\left(1-\dfrac1x\right)=1.5\left(1-\dfrac1x\right)$. Trial values give $x=2.40$, so $r_2=24.0$ mm.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Conductivity that changes with temperature.</b> Let $k=k_0(1+\beta T)$. Fourier's law for one metre is $q'=-2\pi r\,k_0(1+\beta T)\,dT/dr$. Separating and integrating gives</p>
+$$ q'=\frac{2\pi k_m(T_1-T_2)}{\ln(r_2/r_1)},\qquad k_m=k_0\left(1+\beta\,\frac{T_1+T_2}{2}\right). $$
+<p>So for a linear $k(T)$ the constant-$k$ formula is exact when $k$ is taken at the mean temperature.</p>
+<p class="source">Incropera & DeWitt, Fundamentals of Heat and Mass Transfer, Ch. 3, radial systems.</p>
+</section>

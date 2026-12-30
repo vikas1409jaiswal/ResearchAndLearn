@@ -5,7 +5,7 @@ export const groups: Group[] = [
     name: 'A · Conduction',
     pages: [
       { id: '01', title: 'Composite wall', sub: 'thermal resistances' },
-      { id: '07', title: 'Radial conduction', sub: 'critical radius' },
+      { id: '07', title: 'Radial conduction', sub: 'critical radius', standard: 1 },
       { id: '08', title: 'Internal generation', sub: 'wall and rod' },
       { id: '02', title: 'Fins', sub: 'extended surfaces, efficiency' },
       { id: '03', title: 'Transient cooling', sub: 'Biot number, lumped model' },

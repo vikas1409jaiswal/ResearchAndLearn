@@ -20,7 +20,6 @@ export function Sidebar({ cfg, open, close }: { cfg: CourseConfig; open: boolean
             <NavLink
               key={p.id}
               to={pagePath(p.id)}
-              end
               onClick={close}
               className={({ isActive }) => (isActive ? 'cur' : '')}
             >

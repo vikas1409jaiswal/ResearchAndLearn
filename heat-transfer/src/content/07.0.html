@@ -1,1 +1,104 @@
 <span class="tag">Textbook · Incropera & DeWitt, Heat and Mass Transfer · Ch. 3 One-dimensional steady conduction — radial systems</span><h1 class="title">Radial conduction and the critical radius of insulation</h1><p class="lede">In cylinders and spheres the area changes with radius, and that can make insulation backfire.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>derive the thermal resistance of a cylindrical and of a spherical layer;</li>
+<li>find the heat lost by an insulated pipe or vessel;</li>
+<li>decide whether a layer of insulation reduces or increases the loss.</li>
+</ul>
+<p>Read first: {{lesson:01}} (thermal resistances in series).</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Heat that leaves a hot pipe has to cross the insulation and then pass from its outer surface into the air. A thicker layer makes the first step harder, because the path is longer. It also makes the second step easier, because the outer surface is larger. On a flat wall the area does not grow, so only the first effect exists and more insulation always helps. On a thin wire or small pipe the second effect can win.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and signs</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>SI unit</th></tr>
+<tr><td>$r_1,\ r_2$</td><td>radius of the bare body; outer radius of the insulation</td><td>m</td></tr>
+<tr><td>$L$</td><td>length of the cylinder</td><td>m</td></tr>
+<tr><td>$T_1,\ T_2,\ T_\infty$</td><td>temperature of the bare surface, of the outer surface, of the air far away</td><td>K or °C</td></tr>
+<tr><td>$k$</td><td>thermal conductivity of the insulation</td><td>W/m·K</td></tr>
+<tr><td>$h$</td><td>convection coefficient at the outer surface</td><td>W/m²·K</td></tr>
+<tr><td>$q,\ q'$</td><td>heat flow; heat flow per metre of length</td><td>W; W/m</td></tr>
+<tr><td>$R,\ R'$</td><td>thermal resistance; resistance of one metre of length</td><td>K/W; m·K/W</td></tr>
+<tr><td>$r_c$</td><td>critical radius of insulation</td><td>m</td></tr>
+<tr><td>$t$</td><td>thickness of a thin layer, $r_2-r_1$</td><td>m</td></tr>
+<tr><td>$I$</td><td>electric current in a wire</td><td>A</td></tr>
+<tr><td>$C$</td><td>constant in the model $h=C\,r_2^{-1/4}$</td><td>W/m$^{7/4}$·K</td></tr>
+<tr><td>$\beta,\ k_0,\ k_m$</td><td>in $k=k_0(1+\beta T)$; the value of $k$ at the mean temperature</td><td>1/K; W/m·K; W/m·K</td></tr>
+</table>
+<p>Heat flow is positive when it goes outwards, from $T_1$ towards $T_\infty$. A difference of temperature is the same number in K and in °C.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Steady state.</b> Otherwise heat is stored in the layer and $q$ changes with radius.</li>
+<li><b>Radial flow only.</b> Near the ends of a short cylinder heat also flows along the axis, and the loss is higher than computed.</li>
+<li><b>No heat generated in the insulation.</b> With generation $q$ grows with radius.</li>
+<li><b>Constant $k$.</b> If $k$ changes strongly with temperature, use its mean value (see the last part).</li>
+<li><b>Constant $h$, the same all round.</b> In natural convection $h$ falls as the radius grows, which moves the critical radius.</li>
+<li><b>No radiation, no contact resistance.</b> Radiation adds to the outer heat transfer; a gap under the insulation adds resistance.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Resistances and the critical radius</h2>
+<p>A layer between $r_1$ and $r_2$ and the air outside it are two resistances in series. Each total below is the conduction resistance plus the convection resistance:</p>
+$$ R'_{cyl}=\frac{\ln(r_2/r_1)}{2\pi k}+\frac1{2\pi r_2h},\qquad R_{sph}=\frac{1/r_1-1/r_2}{4\pi k}+\frac1{4\pi r_2^2h},$$
+$$ q'=\frac{T_1-T_\infty}{R'_{cyl}},\qquad q=\frac{T_1-T_\infty}{R_{sph}}. $$
+
+<details class="deriv"><summary>Derivation · Conduction through a cylindrical layer</summary>
+<ol class="steps">
+<li><div>$q_r=q_{r+dr}=q$</div><div class="why">energy balance on a thin ring: steady, nothing generated</div></li>
+<li><div>$q=-k\,(2\pi rL)\,\dfrac{dT}{dr}$</div><div class="why">Fourier's law through the area at radius $r$</div></li>
+<li><div>$dT=-\dfrac{q}{2\pi kL}\,\dfrac{dr}{r}$</div><div class="why">separate the variables</div></li>
+<li><div>$T_1-T_2=\dfrac{q}{2\pi kL}\ln\dfrac{r_2}{r_1}$</div><div class="why">integrate from $r_1$ to $r_2$ with $q$ and $k$ constant</div></li>
+<li><div>$R'_{cond}=\dfrac{(T_1-T_2)L}{q}=\dfrac{\ln(r_2/r_1)}{2\pi k}$</div><div class="why">resistance of one metre is the temperature difference over $q'=q/L$</div></li>
+</ol>
+<p>Check: for a thin layer $r_2=r_1+t$, $\ln(r_2/r_1)\approx t/r_1$, so $R'_{cond}/L\approx t/(kA)$ with $A=2\pi r_1L$, the plane wall.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Conduction through a spherical layer</summary>
+<ol class="steps">
+<li><div>$q=-k\,(4\pi r^2)\,\dfrac{dT}{dr}$</div><div class="why">Fourier's law; $q$ is the same at every radius</div></li>
+<li><div>$dT=-\dfrac{q}{4\pi k}\,\dfrac{dr}{r^2}$</div><div class="why">separate the variables</div></li>
+<li><div>$T_1-T_2=\dfrac{q}{4\pi k}\left(\dfrac1{r_1}-\dfrac1{r_2}\right)$</div><div class="why">integrate from $r_1$ to $r_2$</div></li>
+<li><div>$R_{cond}=\dfrac{1/r_1-1/r_2}{4\pi k}$</div><div class="why">resistance is $(T_1-T_2)/q$</div></li>
+</ol>
+<p>Check: as $r_2\to\infty$, $R_{cond}$ tends to $1/(4\pi kr_1)$, which is finite: a sphere loses heat even into a body without end.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Convection outside and the two in series</summary>
+<ol class="steps">
+<li><div>$q=h\,(2\pi r_2L)\,(T_2-T_\infty)$</div><div class="why">Newton's law of cooling on the outer surface of the cylinder</div></li>
+<li><div>$R'_{conv}=\dfrac{(T_2-T_\infty)L}{q}=\dfrac{1}{2\pi r_2h}$</div><div class="why">resistance of one metre, as for conduction</div></li>
+<li><div>$T_1-T_\infty=(T_1-T_2)+(T_2-T_\infty)=q'\,(R'_{cond}+R'_{conv})$</div><div class="why">the same heat crosses the layer and leaves the surface, so the resistances add</div></li>
+<li><div>$R_{conv}=\dfrac{1}{4\pi r_2^2h}$</div><div class="why">the sphere in the same way, with area $4\pi r_2^2$</div></li>
+</ol>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (critical radius).</b> Let $k$ and $h$ be constant and let $r_c=k/h$ for a cylinder. If $r_1\lt r_c$, the heat loss rises as $r_2$ grows from $r_1$ to $r_c$ and falls after it. If $r_1\ge r_c$, every layer of insulation reduces the loss. For a sphere the same holds with $r_c=2k/h$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Proof of the critical radius</summary>
+<ol class="steps">
+<li><div>$\dfrac{dR'_{cyl}}{dr_2}=\dfrac1{2\pi kr_2}-\dfrac1{2\pi hr_2^2}$</div><div class="why">differentiate the total resistance</div></li>
+<li><div>$\dfrac{dR'_{cyl}}{dr_2}=\dfrac{1}{2\pi r_2^2}\left(\dfrac{r_2}{k}-\dfrac1h\right)$</div><div class="why">common factor: negative below $r_2=k/h$, positive above it</div></li>
+<li><div>$\dfrac{dR'_{cyl}}{dr_2}=0\ \Rightarrow\ r_2=\dfrac kh=r_c$</div><div class="why">the only stationary point</div></li>
+<li><div>$\dfrac{d^2R'_{cyl}}{dr_2^2}\Big|_{r_c}=-\dfrac{1}{2\pi kr_c^2}+\dfrac{1}{\pi hr_c^3}=\dfrac{h^2}{2\pi k^3}\gt0$</div><div class="why">second derivative: the resistance is smallest there</div></li>
+<li><div>$q'=\dfrac{T_1-T_\infty}{R'_{cyl}}\ \text{is largest at}\ r_c$</div><div class="why">smallest resistance, largest heat flow; if $r_1\ge r_c$ the resistance only grows from $r_1$</div></li>
+<li><div>$\dfrac{dR_{sph}}{dr_2}=\dfrac{1}{4\pi kr_2^2}-\dfrac{1}{2\pi hr_2^3}$</div><div class="why">the sphere: differentiate its total resistance</div></li>
+<li><div>$\dfrac{dR_{sph}}{dr_2}=\dfrac{1}{4\pi kr_2^3}\left(r_2-\dfrac{2k}{h}\right)$</div><div class="why">common factor: negative below $2k/h$, positive above it, so the loss is largest at $r_2=2k/h$</div></li>
+</ol>
+</details>
+
+<div class="callout warn"><b class="h">When a hypothesis fails</b>Let $h=C\,r_2^{-1/4}$, a simple model of laminar natural convection. The convection term becomes $1/(2\pi Cr_2^{3/4})$, and $dR'/dr_2=0$ gives $r_2h=\tfrac34k$. The critical radius is then $0.75\,k/h$, not $k/h$.</div>
+</section>

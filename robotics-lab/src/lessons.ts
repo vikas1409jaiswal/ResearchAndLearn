@@ -5,7 +5,7 @@ export const groups: Group[] = [
   {
     name: 'A · Foundations',
     pages: [
-      { id: 'notation', title: 'Notation cheat-sheet', sub: 'your symbols in one place' },
+      { id: 'notation', title: 'Notation cheat-sheet', sub: 'your symbols in one place', standard: 'exempt' },
       { id: '01', title: 'What is a robot?', sub: 'Lectures 1–4 · classification' },
       { id: '02', title: 'Joints, DOF & workspace', sub: 'Lectures 5–7 · workspace explorer' },
       { id: '02b', title: 'Workspace gallery', sub: 'compare robot types · playground' },
@@ -68,13 +68,13 @@ export const groups: Group[] = [
   {
     name: 'G · Challenges',
     pages: [
-      { id: '16', title: 'DH playground', sub: 'build any arm' },
-      { id: '17', title: 'Pose Match', sub: 'frames & roll-pitch-yaw' },
-      { id: '18', title: 'IK Challenge', sub: 'reach the target' },
-      { id: '19', title: 'DH Detective', sub: 'rebuild a mystery arm' },
-      { id: '20', title: 'Singularity Hunter', sub: 'where det J = 0' },
-      { id: '21', title: 'Rotation Predictor', sub: 'order of rotations' },
-      { id: 'progress', title: 'Progress & skills', sub: 'your mastery per topic' },
+      { id: '16', title: 'DH playground', sub: 'build any arm', standard: 'exempt' },
+      { id: '17', title: 'Pose Match', sub: 'frames & roll-pitch-yaw', standard: 'exempt' },
+      { id: '18', title: 'IK Challenge', sub: 'reach the target', standard: 'exempt' },
+      { id: '19', title: 'DH Detective', sub: 'rebuild a mystery arm', standard: 'exempt' },
+      { id: '20', title: 'Singularity Hunter', sub: 'where det J = 0', standard: 'exempt' },
+      { id: '21', title: 'Rotation Predictor', sub: 'order of rotations', standard: 'exempt' },
+      { id: 'progress', title: 'Progress & skills', sub: 'your mastery per topic', standard: 'exempt' },
     ],
   },
   { name: 'Test yourself', pages: [{ id: '22', title: 'Concept quiz', sub: '8 random questions' }] },
