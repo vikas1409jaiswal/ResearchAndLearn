@@ -1,0 +1,71 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · An RC circuit</h3>
+<p>Solve $RC\,v'+v=V$, $v(0)=0$, with $RC=2$ ms.</p>
+$$ v'+\frac v{RC}=\frac V{RC},\ \mu=e^{t/RC}\ \Rightarrow\ v=V\left(1-e^{-t/RC}\right) $$
+<p>At $t=4$ ms, $v/V=1-e^{-2}=0.865$.</p>
+</div>
+
+<div class="example">
+<h3>2 · Resonance (exam level)</h3>
+<p>Solve $y''+4y=\cos2t$, $y(0)=y'(0)=0$.</p>
+<p>The homogeneous solutions are $\cos2t,\sin2t$, so try $y_p=At\sin2t$: $y_p''+4y_p=4A\cos2t$, $A=\tfrac14$.</p>
+$$ y=\frac t4\sin2t $$
+<p>Both initial conditions hold already. The amplitude grows without limit: forcing at the natural frequency.</p>
+</div>
+
+<div class="example">
+<h3>3 · Three Picard steps</h3>
+<p>$y'=y$, $y(0)=1$:</p>
+$$ \phi_1=1+t,\quad\phi_2=1+t+\frac{t^2}2,\quad\phi_3=1+t+\frac{t^2}2+\frac{t^3}6 $$
+<p>the Taylor polynomials of $e^t$. At $t=1$, $\phi_3=2.667$ against $e=2.718$.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Autonomous equations</b> $y'=f(y)$: an equilibrium $y^*$ with $f'(y^*)\lt0$ is stable.</li>
+<li><b>Most equations have no formula</b> for their solution. The theorem still says it exists, and numerical methods approximate it.</li>
+<li><b>Damping:</b> in $y''+2\zeta\omega_ny'+\omega_n^2y=0$, $\zeta\lt1$ oscillates, $\zeta=1$ is critical, $\zeta\gt1$ creeps back.</li>
+<li><b>Use:</b> RC and RLC circuits, vibration of a machine on its mounts, and first-order chemical reactions.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Forgetting the constant before using the initial condition.</b> Apply the condition to the general solution, not to the homogeneous part alone.</li>
+<li><b>Using one exponential for a double root.</b> Two independent solutions are needed: add $te^{\lambda t}$.</li>
+<li><b>Trying $\cos2t$ when it already solves the homogeneous equation.</b> Multiply the trial by $t$.</li>
+<li><b>“A formula exists for all $t$.”</b> Nonlinear equations can blow up in finite time.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Solve $y'+2y=0$, $y(0)=5$.
+<details class="answer"><summary>Answer</summary>$5e^{-2t}$.</details>
+<details class="solution"><summary>Solution</summary>Separate or use $\mu=e^{2t}$.</details></li>
+<li class="problem">Solve $y'+y/t=t$ for $t>0$.
+<details class="answer"><summary>Answer</summary>$y=t^2/3+C/t$.</details>
+<details class="solution"><summary>Solution</summary>$\mu=t$: $(ty)'=t^2$.</details></li>
+<li class="problem">Solve $y''-5y'+6y=0$, $y(0)=0$, $y'(0)=1$.
+<details class="answer"><summary>Answer</summary>$e^{3t}-e^{2t}$.</details>
+<details class="solution"><summary>Solution</summary>Roots 2 and 3; $c_1+c_2=0$, $2c_1+3c_2=1$.</details></li>
+<li class="problem">Solve $y''+2y'+y=0$, $y(0)=1$, $y'(0)=0$.
+<details class="answer"><summary>Answer</summary>$(1+t)e^{-t}$.</details>
+<details class="solution"><summary>Solution</summary>Double root $-1$; $c_1=1$, $c_2-c_1=0$.</details></li>
+<li class="problem">Find $W$ of $\cos 3t$ and $\sin 3t$.
+<details class="answer"><summary>Answer</summary>3.</details>
+<details class="solution"><summary>Solution</summary>$3\cos^2+3\sin^2$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Peano's theorem.</b> If $f$ is merely continuous, a solution still exists, though it need not be unique. The proof uses compactness of a family of approximate solutions instead of a convergent iteration.</p>
+<p class="source">Kreyszig, Advanced Engineering Mathematics, Ch. 1 (existence and uniqueness) and Ch. 2 (linear second order).</p>
+</section>

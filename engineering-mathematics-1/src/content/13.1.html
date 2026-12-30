@@ -1,0 +1,69 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Expand in Legendre polynomials</h3>
+<p>Write $x^2$ as a combination of $P_l$.</p>
+$$ P_2=\tfrac12(3x^2-1)\ \Rightarrow\ x^2=\tfrac13P_0+\tfrac23P_2 $$
+</div>
+
+<div class="example">
+<h3>2 · A potential on a sphere (exam level)</h3>
+<p>Inside a sphere of radius $a$, $\nabla^2u=0$ and $u=\cos^2\phi$ on the surface. Find $u$.</p>
+<p>The axially symmetric solutions finite at the centre are $\rho^lP_l(\cos\phi)$. With the expansion above,</p>
+$$ u=\frac13+\frac23\left(\frac\rho a\right)^2P_2(\cos\phi) $$
+<p>At the centre $u=\tfrac13$, the average over the sphere.</p>
+</div>
+
+<div class="example">
+<h3>3 · A circular drum</h3>
+<p>The first zero of $J_0$ is 2.405. Find the lowest frequency of a drum of radius 0.2 m with $c=80$ m/s.</p>
+$$ f=\frac{2.405\,c}{2\pi a}=153\ \text{Hz} $$
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Small $x$:</b> $J_n\approx(x/2)^n/n!$.</li>
+<li><b>Large $x$:</b> $J_n\approx\sqrt{2/(\pi x)}\cos(x-n\pi/2-\pi/4)$, a slowly decaying cosine.</li>
+<li><b>Numerics:</b> the series loses accuracy for large $x$ through cancellation; libraries switch to asymptotic forms.</li>
+<li><b>Use:</b> drums and waveguides (Bessel); gravity and electrostatic fields and atomic orbitals (spherical harmonics).</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Keeping the second solution inside a region that contains the centre.</b> $Y_n$ and $Q_l$ are infinite there.</li>
+<li><b>Leaving out the weight $x$ for Bessel functions.</b> The functions are not orthogonal without it.</li>
+<li><b>Confusing $P_l$ with $P_l^m$.</b> $P_l^m$ with $m>0$ is not a polynomial when $m$ is odd.</li>
+<li><b>Taking $\cos\phi$ and $x$ to be different variables.</b> In the spherical problem $x=\cos\phi$.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find $P_2(0.5)$.
+<details class="answer"><summary>Answer</summary>$-0.125$.</details>
+<details class="solution"><summary>Solution</summary>$\tfrac12(3\cdot0.25-1)$.</details></li>
+<li class="problem">Find $J_0(0)$ and $J_1(0)$.
+<details class="answer"><summary>Answer</summary>1 and 0.</details>
+<details class="solution"><summary>Solution</summary>The leading terms are 1 and $x/2$.</details></li>
+<li class="problem">Show $J_0'=-J_1$.
+<details class="answer"><summary>Answer</summary>Differentiate the series.</details>
+<details class="solution"><summary>Solution</summary>The term $j$ of $J_0'$ is $(-1)^j(x/2)^{2j-1}/(j!(j-1)!)$; put $j\to j+1$.</details></li>
+<li class="problem">Find $\int_{-1}^1P_3^2\,dx$.
+<details class="answer"><summary>Answer</summary>$2/7$.</details>
+<details class="solution"><summary>Solution</summary>$2/(2l+1)$.</details></li>
+<li class="problem">How many independent spherical harmonics have $l=3$?
+<details class="answer"><summary>Answer</summary>7.</details>
+<details class="solution"><summary>Solution</summary>$m$ from $-3$ to 3.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Sturm–Liouville theory.</b> Fourier, Legendre and Bessel expansions are one theorem: the problem $(p y')'+(q+\lambda w)y=0$ with suitable end conditions has real eigenvalues and eigenfunctions orthogonal with weight $w$, forming a complete set. It is the spectral theorem of {{lesson:06}} for differential operators.</p>
+<p class="source">Kreyszig, Advanced Engineering Mathematics, Ch. 5 and Ch. 11 (Sturm–Liouville).</p>
+</section>

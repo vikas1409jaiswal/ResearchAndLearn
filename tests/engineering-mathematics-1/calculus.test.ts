@@ -40,7 +40,8 @@ test('the error never exceeds the Lagrange bound', () => {
 
 test('lesson 01: square root, the number of terms for e, and the sine bound', () => {
   near(Math.abs(Math.sqrt(1.1) - 1.05), 0.001191, 1e-3)
-  assert.ok(3 / 362880 < 1e-5 && 3 / 40320 > 1e-5)
+  assert.ok(3 / 362880 < 1e-5)
+  assert.ok(3 / 40320 > 1e-5)
   near(taylor('exp', 1, 8), 2.7182788, 1e-6)
   near(0.5 ** 5 / 120, 2.6e-4, 0.01)
 })

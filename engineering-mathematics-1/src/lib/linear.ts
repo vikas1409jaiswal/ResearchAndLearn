@@ -57,7 +57,7 @@ export function solve(A: Matrix, b: number[]): number[] | null {
       M[r] = M[r].map((x, j) => x - factor * M[col][j])
     }
   }
-  const x = new Array<number>(n).fill(0)
+  const x = Array.from({ length: n }, () => 0)
   for (let i = n - 1; i >= 0; i--) {
     let rest = M[i][n]
     for (let j = i + 1; j < n; j++) rest -= M[i][j] * x[j]

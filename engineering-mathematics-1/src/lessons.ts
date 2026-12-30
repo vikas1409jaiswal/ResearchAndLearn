@@ -20,6 +20,17 @@ export const groups: Group[] = [
     ],
   },
   {
+    name: 'C · Differential equations',
+    pages: [
+      { id: '08', title: 'Differential equations', sub: 'first and second order', standard: 1 },
+      { id: '09', title: 'Phase plane', sub: 'systems, stability', standard: 1 },
+      { id: '10', title: 'Laplace transform', sub: 'poles, convolution', standard: 1 },
+      { id: '11', title: 'Fourier analysis', sub: 'series and transform', standard: 1 },
+      { id: '12', title: 'PDEs', sub: 'wave, heat, Laplace', standard: 1 },
+      { id: '13', title: 'Special functions', sub: 'Bessel, Legendre', standard: 1 },
+    ],
+  },
+  {
     name: 'Test yourself',
     pages: [{ id: '14', title: 'Concept quiz', sub: 'progress' }],
   },
@@ -35,6 +46,12 @@ export const cfg = {
     '05': lazy(() => import('./labs/L05Planes')),
     '06': lazy(() => import('./labs/L06Eigen')),
     '07': lazy(() => import('./labs/L07Svd')),
+    '08': lazy(() => import('./labs/L08Slopes')),
+    '09': lazy(() => import('./labs/L09Phase')),
+    '10': lazy(() => import('./labs/L10Laplace')),
+    '11': lazy(() => import('./labs/L11Epicycles')),
+    '12': lazy(() => import('./labs/L12Membrane')),
+    '13': lazy(() => import('./labs/L13Harmonics')),
     '14': lazy(() => import('./labs/L14Quiz')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

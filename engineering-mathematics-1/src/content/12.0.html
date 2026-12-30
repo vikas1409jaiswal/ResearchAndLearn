@@ -1,0 +1,100 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 12 Partial differential equations</span><h1 class="title">Partial differential equations</h1><p class="lede">Vibration, diffusion and equilibrium: three equations, solved by splitting the variables apart.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>recognise the wave, heat and Laplace equations and their conditions;</li>
+<li>solve them on simple domains by separation of variables;</li>
+<li>derive d'Alembert's solution and read travelling waves from it.</li>
+</ul>
+<p>Read first: {{lesson:08}} (ordinary equations) and {{lesson:11}} (Fourier series).</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A stretched skin can vibrate in shapes that keep their form and only swing up and down, each at its own pitch. Any motion is a mixture of these shapes. Looking for them means assuming that space and time separate; Fourier series then supplies the mixture that matches the start.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$u_{tt}=c^2\nabla^2u$</td><td>wave equation</td><td>—</td></tr>
+<tr><td>$u_t=\alpha\nabla^2u$</td><td>heat (diffusion) equation</td><td>—</td></tr>
+<tr><td>$\nabla^2u=0$</td><td>Laplace equation</td><td>—</td></tr>
+<tr><td>$c,\ \alpha$</td><td>wave speed; diffusivity</td><td>m/s; m²/s</td></tr>
+<tr><td>$L$</td><td>length of the string, or side of the square</td><td>m</td></tr>
+<tr><td>$m,n$</td><td>numbers of half-waves across the square</td><td>none</td></tr>
+<tr><td>$f_{mn}$</td><td>frequency of a mode, $\frac c{2L}\sqrt{m^2+n^2}$</td><td>Hz</td></tr>
+</table>
+<p>In the lab $u$ is the height of the membrane; its scale is arbitrary.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Small slopes for the wave equation.</b> Large deflection changes the tension, and the equation becomes nonlinear.</li>
+<li><b>Uniform material.</b> With varying properties $c$ or $\alpha$ stays inside the derivative.</li>
+<li><b>A separable domain and boundary condition.</b> On an irregular shape one uses numerical methods.</li>
+<li><b>Linearity and homogeneous boundary values.</b> Only then may solutions be added without breaking the boundary condition.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Separation of variables and d'Alembert's solution</h2>
+<details class="deriv"><summary>Derivation · The heat equation on a rod with cold ends</summary>
+<ol class="steps">
+<li><div>$u_t=\alpha u_{xx},\quad u(0,t)=u(L,t)=0,\quad u(x,0)=f(x)$</div><div class="why">the problem</div></li>
+<li><div>$u=X(x)T(t)\ \Rightarrow\ \dfrac{T'}{\alpha T}=\dfrac{X''}X=-k^2$</div><div class="why">one side depends only on $t$, the other only on $x$, so both are constant; only a negative constant allows $X$ to vanish at both ends</div></li>
+<li><div>$X=\sin kx,\quad k=\dfrac{n\pi}L$</div><div class="why">the end conditions</div></li>
+<li><div>$T=e^{-\alpha k^2t}$</div><div class="why">first-order equation for $T$</div></li>
+<li><div>$u=\sum b_n\sin\dfrac{n\pi x}L\,e^{-\alpha(n\pi/L)^2t}$</div><div class="why">superpose</div></li>
+<li><div>$b_n=\dfrac2L\int_0^Lf\sin\dfrac{n\pi x}L\,dx$</div><div class="why">at $t=0$ this is a Fourier sine series of $f$</div></li>
+</ol>
+</details>
+
+<details class="deriv"><summary>Derivation · The vibrating square membrane</summary>
+<ol class="steps">
+<li><div>$u=X(x)Y(y)T(t)$</div><div class="why">separate all three</div></li>
+<li><div>$\dfrac{T''}{c^2T}=\dfrac{X''}X+\dfrac{Y''}Y=-k_x^2-k_y^2$</div><div class="why">each ratio must be constant</div></li>
+<li><div>$X=\sin\dfrac{m\pi x}L,\ \ Y=\sin\dfrac{n\pi y}L$</div><div class="why">zero on all four edges</div></li>
+<li><div>$T''+c^2\pi^2\dfrac{m^2+n^2}{L^2}T=0$</div><div class="why">harmonic oscillator</div></li>
+<li><div>$T=\cos2\pi f_{mn}t,\quad f_{mn}=\dfrac c{2L}\sqrt{m^2+n^2}$</div><div class="why">released from rest</div></li>
+</ol>
+<p>Check: $f_{12}=f_{21}$, so any mixture of those two shapes is also a mode, with new node lines.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Laplace’s equation on a square</summary>
+<ol class="steps">
+<li><div>$u=0\ \text{on three sides},\ u(x,L)=g(x)$</div><div class="why">one side carries the data</div></li>
+<li><div>$\dfrac{X''}X=-\dfrac{Y''}Y=-k^2$</div><div class="why">separate</div></li>
+<li><div>$X=\sin kx,\ k=\dfrac{n\pi}L;\quad Y=\sinh ky$</div><div class="why">$u=0$ at the sides and at $y=0$</div></li>
+<li><div>$u=\sum B_n\sin kx\,\dfrac{\sinh ky}{\sinh kL}$</div><div class="why">so that at $y=L$ the sum is the sine series of $g$</div></li>
+</ol>
+</details>
+
+<div class="theorem">
+<p><b>d'Alembert.</b> On the whole line, $u_{tt}=c^2u_{xx}$ with $u(x,0)=f$, $u_t(x,0)=g$ has $u=\tfrac12\big[f(x-ct)+f(x+ct)\big]+\dfrac1{2c}\int_{x-ct}^{x+ct}g$, for $f$ twice and $g$ once continuously differentiable.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · d'Alembert's solution</summary>
+<ol class="steps">
+<li><div>$\xi=x-ct,\quad\eta=x+ct$</div><div class="why">coordinates that move with the waves</div></li>
+<li><div>$u_{tt}-c^2u_{xx}=-4c^2u_{\xi\eta}=0$</div><div class="why">chain rule</div></li>
+<li><div>$u=F(\xi)+G(\eta)$</div><div class="why">integrate once in each variable</div></li>
+<li><div>$F+G=f,\quad c(G'-F')=g$</div><div class="why">the two initial conditions</div></li>
+<li><div>$G-F=\dfrac1c\int_0^xg+K$</div><div class="why">integrate the second</div></li>
+<li><div>$u=\tfrac12[f(\xi)+f(\eta)]+\dfrac1{2c}\int_\xi^\eta g$</div><div class="why">solve for $F$ and $G$ and add</div></li>
+</ol>
+</details>
+
+<div class="key" data-label="Three equations">$$u_{tt}=c^2\nabla^2u,\quad u_t=\alpha\nabla^2u,\quad\nabla^2u=0;\qquad u=F(x-ct)+G(x+ct)$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Mode (1,1) has no node lines; mode (2,1) has one; (3,2) has three. Count them and compare with $(m-1)+(n-1)$.</li>
+<li>Choose modes (1,3) and mix in (3,1): the node lines bend into new shapes, at the same frequency.</li>
+<li>Double $L$ and predict the frequency before looking.</li>
+</ol>

@@ -1,0 +1,69 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · The square wave</h3>
+<p>$f=-1$ on $(-\pi,0)$, $+1$ on $(0,\pi)$. It is odd, so $a_n=0$.</p>
+$$ b_n=\frac2\pi\int_0^\pi\sin nx\,dx=\frac{2(1-\cos n\pi)}{n\pi}=\begin{cases}4/(n\pi)&n\text{ odd}\\0&n\text{ even}\end{cases} $$
+</div>
+
+<div class="example">
+<h3>2 · A famous sum (exam level)</h3>
+<p>Use Parseval on $f=x$, $-\pi\lt x\lt\pi$, to find $\sum1/n^2$.</p>
+<p>$b_n=2(-1)^{n+1}/n$. The mean of $f^2$ is $\pi^2/3$.</p>
+$$ \frac{\pi^2}3=\frac12\sum\frac4{n^2}\ \Rightarrow\ \sum_{n\ge1}\frac1{n^2}=\frac{\pi^2}6 $$
+</div>
+
+<div class="example">
+<h3>3 · Transform of a pulse</h3>
+<p>$f=1$ for $|t|\lt a$, else 0.</p>
+$$ \hat f(\omega)=\int_{-a}^ae^{-i\omega t}\,dt=\frac{2\sin\omega a}\omega $$
+<p>A shorter pulse gives a wider spectrum.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Gibbs overshoot:</b> near a jump $S_N$ overshoots by about 9 % of the jump, however large $N$ is. Convergence is not uniform there.</li>
+<li><b>Smoothness and decay:</b> a jump gives coefficients like $1/n$, a corner like $1/n^2$, $k$ continuous derivatives faster still.</li>
+<li><b>Sampling:</b> a signal with no frequency above $B$ is fixed by samples at more than $2B$ per second; below that rate frequencies are confused.</li>
+<li><b>Use:</b> audio and image compression, filtering, and the separation solutions of the next lesson.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Forgetting that $a_0$ enters as $a_0/2$.</b> The constant term is the mean value.</li>
+<li><b>“The series equals $f$ at a jump.”</b> It gives the average of the two sides.</li>
+<li><b>Differentiating a series with jumps term by term.</b> The result diverges.</li>
+<li><b>Mixing up the places of $2\pi$ in transform pairs.</b> Books differ; keep one convention for both directions.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Which coefficients vanish for an even function?
+<details class="answer"><summary>Answer</summary>All $b_n$.</details>
+<details class="solution"><summary>Solution</summary>The integrand $f\sin nx$ is odd.</details></li>
+<li class="problem">Find $a_0$ for $f=x^2$ on $(-\pi,\pi)$.
+<details class="answer"><summary>Answer</summary>$2\pi^2/3$.</details>
+<details class="solution"><summary>Solution</summary>$\frac1\pi\int x^2=2\pi^2/3$.</details></li>
+<li class="problem">What does the square-wave series give at $x=0$?
+<details class="answer"><summary>Answer</summary>0.</details>
+<details class="solution"><summary>Solution</summary>The average of $-1$ and 1.</details></li>
+<li class="problem">Put $x=\pi/2$ in the square-wave series.
+<details class="answer"><summary>Answer</summary>$1-\tfrac13+\tfrac15-\dots=\pi/4$.</details>
+<details class="solution"><summary>Solution</summary>$1=\frac4\pi(1-\tfrac13+\tfrac15-\dots)$.</details></li>
+<li class="problem">What share of the square wave’s power is in the first term?
+<details class="answer"><summary>Answer</summary>About 81 %.</details>
+<details class="solution"><summary>Solution</summary>$\tfrac12(4/\pi)^2=8/\pi^2=0.811$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Uncertainty principle.</b> With widths measured by the standard deviations of $|f|^2$ and $|\hat f|^2$, $\Delta t\,\Delta\omega\ge\tfrac12$, with equality only for a Gaussian. A signal cannot be both short and narrow in frequency.</p>
+<p class="source">Kreyszig, Advanced Engineering Mathematics, Ch. 11.</p>
+</section>

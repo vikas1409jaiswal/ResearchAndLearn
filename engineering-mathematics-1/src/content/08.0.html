@@ -1,0 +1,100 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 1 and 2 First- and second-order equations</span><h1 class="title">First- and second-order differential equations</h1><p class="lede">A rule for the slope fixes a curve through each point, under conditions that can be stated and proved.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>solve linear equations of first order and with constant coefficients of second order;</li>
+<li>prove that an initial-value problem has exactly one solution, by Picard iteration;</li>
+<li>use the Wronskian to decide whether two solutions give all of them.</li>
+</ul>
+<p>Read first: {{lesson:01}} (series).</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A differential equation gives the slope of an unknown curve at every point. Drawn as small dashes it is a slope field, and a solution is a curve that follows the dashes. Starting from a given point there should be one such curve: that is what makes the equation able to predict.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$y'=f(t,y)$</td><td>equation of first order</td><td>unit of $y$ per unit of $t$</td></tr>
+<tr><td>$y(t_0)=y_0$</td><td>initial condition</td><td>as $y$</td></tr>
+<tr><td>$L$</td><td>Lipschitz constant: $|f(t,y)-f(t,z)|\le L|y-z|$</td><td>1/unit of $t$</td></tr>
+<tr><td>$y''+p\,y'+q\,y=r(t)$</td><td>linear equation of second order; homogeneous when $r=0$</td><td>—</td></tr>
+<tr><td>$W$</td><td>Wronskian $y_1y_2'-y_1'y_2$</td><td>—</td></tr>
+<tr><td>$a,b,\omega,y_0$</td><td>in the lab, $y'=-ay+b\cos\omega t$, $y(0)=y_0$</td><td>1/s, —, rad/s, —</td></tr>
+</table>
+<p>Time $t$ is used as the variable; it may as well be a position.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>$f$ continuous near the starting point.</b> Then a solution exists, but perhaps not only one.</li>
+<li><b>$f$ Lipschitz in $y$.</b> $y'=2\sqrt{|y|}$, $y(0)=0$ has both $y=0$ and $y=t^2$ $(t\ge0)$.</li>
+<li><b>A short enough interval.</b> $y'=y^2$, $y(0)=1$ has $y=1/(1-t)$, which leaves every bound at $t=1$.</li>
+<li><b>$p$, $q$ continuous for the Wronskian.</b> Where the leading coefficient vanishes, the conclusions can fail.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Existence and uniqueness, and the Wronskian</h2>
+<details class="deriv"><summary>Derivation · The linear first-order equation</summary>
+<ol class="steps">
+<li><div>$y'+p(t)y=r(t)$</div><div class="why">standard form</div></li>
+<li><div>$\mu=e^{\int p\,dt},\qquad\mu'=p\mu$</div><div class="why">choose a factor that completes a derivative</div></li>
+<li><div>$(\mu y)'=\mu r$</div><div class="why">multiply the equation by $\mu$ and use the product rule</div></li>
+<li><div>$y=\dfrac1\mu\left(\int\mu r\,dt+C\right)$</div><div class="why">integrate and divide</div></li>
+</ol>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Picard–Lindelöf).</b> Let $f$ be continuous with $|f|\le M$ and Lipschitz in $y$ on the box $|t-t_0|\le a$, $|y-y_0|\le b$. Then $y'=f(t,y)$, $y(t_0)=y_0$ has exactly one solution for $|t-t_0|\le h=\min(a,b/M)$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Existence by Picard iteration</summary>
+<ol class="steps">
+<li><div>$y(t)=y_0+\int_{t_0}^tf(s,y(s))\,ds$</div><div class="why">the problem as an integral equation (fundamental theorem of calculus, both ways)</div></li>
+<li><div>$\phi_0=y_0,\qquad\phi_{n+1}(t)=y_0+\int_{t_0}^tf(s,\phi_n(s))\,ds$</div><div class="why">iterate</div></li>
+<li><div>$|\phi_n-y_0|\le M|t-t_0|\le b$</div><div class="why">so every iterate stays in the box for $|t-t_0|\le h$</div></li>
+<li><div>$|\phi_1-\phi_0|\le M|t-t_0|$</div><div class="why">the first step</div></li>
+<li><div>$|\phi_{n+1}-\phi_n|\le\dfrac{ML^n|t-t_0|^{n+1}}{(n+1)!}$</div><div class="why">by induction: apply the Lipschitz bound under the integral and integrate the power</div></li>
+<li><div>$\sum|\phi_{n+1}-\phi_n|\le\dfrac ML\left(e^{Lh}-1\right)$</div><div class="why">compare with the exponential series, so $\phi_n$ converges uniformly</div></li>
+<li><div>$\phi=\lim\phi_n\ \text{solves the integral equation}$</div><div class="why">uniform convergence allows the limit inside the integral</div></li>
+</ol>
+</details>
+
+<details class="deriv"><summary>Derivation · Uniqueness</summary>
+<ol class="steps">
+<li><div>$D(t)=|y(t)-z(t)|\le L\left|\int_{t_0}^tD\,ds\right|$</div><div class="why">two solutions, subtracted, with the Lipschitz bound</div></li>
+<li><div>$D\le K\ \text{on the interval}$</div><div class="why">a continuous function on a closed interval is bounded</div></li>
+<li><div>$D\le K\dfrac{(L|t-t_0|)^n}{n!}\ \text{for every }n$</div><div class="why">put the bound back into the inequality, again and again</div></li>
+<li><div>$D=0$</div><div class="why">the right side tends to zero</div></li>
+</ol>
+</details>
+
+<details class="deriv"><summary>Derivation · The Wronskian (Abel)</summary>
+<p>Let $y_1$, $y_2$ solve $y''+py'+qy=0$.</p>
+<ol class="steps">
+<li><div>$W'=y_1y_2''-y_1''y_2$</div><div class="why">differentiate $W$; the products of first derivatives cancel</div></li>
+<li><div>$W'=-pW$</div><div class="why">replace the second derivatives using the equation</div></li>
+<li><div>$W(t)=W(t_0)\,e^{-\int_{t_0}^tp}$</div><div class="why">solve: $W$ is either never zero or always zero</div></li>
+<li><div>$W\ne0\Rightarrow\ c_1y_1(t_0)+c_2y_2(t_0)=y_0,\ \ c_1y_1'(t_0)+c_2y_2'(t_0)=v_0\ \text{solvable}$</div><div class="why">its determinant is $W(t_0)$</div></li>
+<li><div>$y=c_1y_1+c_2y_2\ \text{for every solution}\ y$</div><div class="why">both sides solve the same initial-value problem: uniqueness</div></li>
+</ol>
+</details>
+
+<p>For constant coefficients try $y=e^{\lambda t}$: then $\lambda^2+p\lambda+q=0$. Distinct roots give $e^{\lambda_1t},e^{\lambda_2t}$; a double root gives $e^{\lambda t},te^{\lambda t}$; roots $\alpha\pm i\beta$ give $e^{\alpha t}\cos\beta t$, $e^{\alpha t}\sin\beta t$. For a forced equation add any one particular solution.</p>
+
+<div class="key" data-label="Linear equations">$$(\mu y)'=\mu r,\ \ \mu=e^{\int p};\qquad W=y_1y_2'-y_1'y_2,\ \ W'=-pW$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Set $b=0$: every solution decays to zero, and the surface flattens along the time axis.</li>
+<li>With forcing on, change $y_0$: the curves start apart and merge. After a few times $1/a$ only the steady oscillation is left.</li>
+<li>Set $a=0$: nothing is forgotten, and the curves for different $y_0$ stay the same distance apart for ever.</li>
+</ol>

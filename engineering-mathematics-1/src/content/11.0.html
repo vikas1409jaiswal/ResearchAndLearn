@@ -1,0 +1,96 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 11 Fourier analysis</span><h1 class="title">Fourier series and transform</h1><p class="lede">A periodic signal is a sum of turning circles, and its power is the sum of theirs.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>compute Fourier coefficients and use symmetry to save work;</li>
+<li>prove Bessel's inequality and the convergence of the series at points of smoothness;</li>
+<li>use Parseval's identity, and pass to the Fourier transform.</li>
+</ul>
+<p>Read first: {{lesson:01}} (convergence of series).</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A point on a turning circle goes up and down as a sine. Put a smaller, faster circle on its rim, and another on that. The height of the last point traces a wave, and with enough circles of the right sizes almost any periodic shape. The sizes are found one at a time, because the sines do not interfere with each other on average.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$f(x)$</td><td>function of period $2\pi$</td><td>any</td></tr>
+<tr><td>$a_n,\ b_n$</td><td>$\frac1\pi\int_{-\pi}^{\pi}f\cos nx\,dx$, $\frac1\pi\int_{-\pi}^{\pi}f\sin nx\,dx$</td><td>as $f$</td></tr>
+<tr><td>$c_n$</td><td>$\frac1{2\pi}\int_{-\pi}^{\pi}fe^{-inx}\,dx$</td><td>as $f$</td></tr>
+<tr><td>$S_N$</td><td>partial sum up to harmonic $N$</td><td>as $f$</td></tr>
+<tr><td>$D_N$</td><td>Dirichlet kernel $\sum_{-N}^{N}e^{inu}$</td><td>none</td></tr>
+<tr><td>$\hat f(\omega)$</td><td>transform $\int_{-\infty}^\infty f(t)e^{-i\omega t}\,dt$</td><td>unit of $f$ × s</td></tr>
+<tr><td>$N$</td><td>in the lab, the number of terms kept</td><td>none</td></tr>
+</table>
+<p>For a period $T$ replace $x$ by $2\pi t/T$.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>$f$ piecewise smooth.</b> Continuity alone does not ensure that the series converges at every point.</li>
+<li><b>$\int|f|^2$ finite over a period.</b> Needed for Parseval.</li>
+<li><b>Exact periodicity.</b> A truncated record makes a jump between its ends, which spreads over all frequencies.</li>
+<li><b>For the transform, $\int|f|$ finite.</b> A constant or a sine has a transform only as a distribution (an impulse).</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Coefficients, convergence and Parseval</h2>
+<details class="deriv"><summary>Derivation · The coefficient formulas</summary>
+<ol class="steps">
+<li><div>$\int_{-\pi}^{\pi}e^{i(n-m)x}\,dx=2\pi\,\delta_{nm}$</div><div class="why">the exponentials are orthogonal</div></li>
+<li><div>$f=\sum c_ne^{inx}$</div><div class="why">suppose the series converges uniformly</div></li>
+<li><div>$\int fe^{-imx}\,dx=\sum c_n\int e^{i(n-m)x}\,dx=2\pi c_m$</div><div class="why">multiply and integrate term by term</div></li>
+<li><div>$a_n=c_n+c_{-n},\quad b_n=i(c_n-c_{-n})$</div><div class="why">Euler's formula: the real form</div></li>
+</ol>
+</details>
+
+<details class="deriv"><summary>Derivation · Bessel's inequality</summary>
+<ol class="steps">
+<li><div>$0\le\dfrac1{2\pi}\int|f-S_N|^2\,dx$</div><div class="why">a square is not negative</div></li>
+<li><div>$\dfrac1{2\pi}\int f\bar S_N\,dx=\sum_{|n|\le N}|c_n|^2$</div><div class="why">definition of $c_n$</div></li>
+<li><div>$\dfrac1{2\pi}\int|S_N|^2\,dx=\sum_{|n|\le N}|c_n|^2$</div><div class="why">orthogonality</div></li>
+<li><div>$\dfrac1{2\pi}\int|f-S_N|^2=\dfrac1{2\pi}\int|f|^2-\sum_{|n|\le N}|c_n|^2$</div><div class="why">expand the square and insert both</div></li>
+<li><div>$\sum|c_n|^2\le\dfrac1{2\pi}\int|f|^2,\qquad c_n\to0$</div><div class="why">for every $N$; the terms of a convergent series tend to zero</div></li>
+</ol>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (convergence).</b> If $f$ is $2\pi$-periodic and piecewise smooth, $S_N(x)\to\tfrac12\big(f(x^+)+f(x^-)\big)$ at every $x$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Pointwise convergence</summary>
+<ol class="steps">
+<li><div>$S_N(x)=\dfrac1{2\pi}\int_{-\pi}^{\pi}f(x+u)\,D_N(u)\,du$</div><div class="why">insert the coefficients and add the exponentials</div></li>
+<li><div>$D_N(u)=\dfrac{\sin(N+\frac12)u}{\sin(u/2)}$</div><div class="why">sum of a geometric series</div></li>
+<li><div>$\dfrac1{2\pi}\int_0^{\pi}D_N=\tfrac12=\dfrac1{2\pi}\int_{-\pi}^0D_N$</div><div class="why">only the term $n=0$ survives the full integral, and $D_N$ is even</div></li>
+<li><div>$S_N-\tfrac12(f^++f^-)=\dfrac1{2\pi}\int_{-\pi}^{\pi}g(u)\sin(N+\tfrac12)u\,du$</div><div class="why">with $g(u)=(f(x+u)-f(x^\pm))/\sin(u/2)$, the sign that of $u$</div></li>
+<li><div>$g\ \text{is bounded and piecewise continuous}$</div><div class="why">near 0 the quotient tends to twice the one-sided derivative</div></li>
+<li><div>$\int g\sin(N+\tfrac12)u\,du\to0$</div><div class="why">these are Fourier coefficients of bounded functions, which tend to zero by Bessel's inequality</div></li>
+</ol>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Parseval).</b> If $\int|f|^2$ is finite, $\dfrac1{2\pi}\int_{-\pi}^{\pi}|f|^2\,dx=\sum_{-\infty}^{\infty}|c_n|^2=\dfrac{a_0^2}4+\tfrac12\sum_{n\ge1}(a_n^2+b_n^2)$.</p>
+</div>
+
+<p>Bessel's inequality becomes an equality because trigonometric polynomials can approximate any square-integrable function as closely as wanted in mean square (completeness, stated without proof), and $S_N$ is the closest of them of degree $N$, by the expansion above.</p>
+
+<div class="key" data-label="Fourier series">$$f\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx),\qquad\frac1{2\pi}\int|f|^2=\sum|c_n|^2$$</div>
+
+<p><b>The transform.</b> Stretching the period without limit turns the sum into the pair $\hat f(\omega)=\int f(t)e^{-i\omega t}dt$, $f(t)=\frac1{2\pi}\int\hat f(\omega)e^{i\omega t}d\omega$, valid for piecewise smooth $f$ with $\int|f|$ finite, at points of continuity (stated without proof).</p>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Square wave: add terms one at a time. The flat top improves, but the overshoot beside each jump keeps its height and only gets narrower.</li>
+<li>Switch to the triangle wave: its coefficients fall as $1/n^2$, and three terms already fit well.</li>
+<li>Watch the share of power. Predict how many terms the sawtooth needs for 95 %.</li>
+</ol>
