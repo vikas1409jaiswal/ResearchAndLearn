@@ -1,1 +1,87 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 9 (compressible flow) · Ch. 4 nozzles</span><h1 class="title">Nozzles, choking and the area–velocity relation</h1><p class="lede">A converging–diverging nozzle can accelerate gas past the speed of sound — but only if the pressure ratio is low enough.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 9 Compressible flow</span><h1 class="title">Nozzles, choking and the area–velocity relation</h1><p class="lede">To go faster than sound a gas needs a duct that first narrows and then widens, and enough pressure behind it.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>say how area and speed are related below and above Mach 1;</li>
+<li>find the critical pressure ratio and the choked mass flow;</li>
+<li>name the flow regimes of a converging–diverging nozzle.</li>
+</ul>
+<p>This lesson uses the flow energy equation of {{lesson:19}} and isentropic flow from {{lesson:05}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>As gas speeds up its density falls. Below the speed of sound the density falls slowly and the duct must narrow to speed the flow up. Above it the density falls faster than the speed rises, so the duct must widen. The changeover is at the narrowest place.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$M=V/a$</td><td>Mach number: speed over the speed of sound $a=\sqrt{\gamma RT}$</td><td>–</td></tr>
+<tr><td>$p_0,\ T_0$</td><td>stagnation pressure and temperature, those of the gas brought to rest without loss</td><td>Pa, K</td></tr>
+<tr><td>$A,\ A^*$</td><td>area, and the area where $M=1$</td><td>m²</td></tr>
+<tr><td>$p_b$</td><td>back pressure outside the exit</td><td>Pa</td></tr>
+<tr><td>$\dot m$</td><td>mass flow rate</td><td>kg/s</td></tr>
+</table>
+<p>$R=287$ J/(kg K) for air, so that $a$ comes out in m/s.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>One-dimensional flow.</b> A real nozzle has a velocity profile; a discharge coefficient corrects the mass flow.</li>
+<li><b>Perfect gas.</b> Wet steam condenses in nozzles and behaves differently.</li>
+<li><b>Adiabatic and frictionless except at a shock.</b> Long ducts need the Fanno analysis.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Area, velocity and choking</h2>
+<details class="deriv"><summary>Derivation · Derivation · Area–velocity relation</summary>
+<ol class="steps">
+<li><div>$\frac{d\rho}{\rho}+\frac{dA}{A}+\frac{dV}{V}=0$</div><div class="why">mass: $\rho AV$ is constant</div></li>
+<li><div>$dp=-\rho V\,dV$</div><div class="why">momentum, without friction</div></li>
+<li><div>$dp=a^2\,d\rho$</div><div class="why">definition of the speed of sound, at constant entropy</div></li>
+<li><div>$\frac{d\rho}{\rho}=-M^2\frac{dV}{V}$</div><div class="why">combine the last two</div></li>
+<li><div>$\frac{dA}{A}=(M^2-1)\frac{dV}{V}$</div><div class="why">insert into the mass relation</div></li>
+</ol>
+<p>$M=1$ is possible only where $dA=0$, and a narrowest section is where that can happen with $V$ still rising.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Derivation · Stagnation relations and the critical pressure ratio</summary>
+<ol class="steps">
+<li><div>$c_pT_0=c_pT+\tfrac{V^2}{2}$</div><div class="why">energy, no heat or work</div></li>
+<li><div>$\frac{T_0}{T}=1+\frac{\gamma-1}{2}M^2$</div><div class="why">use $c_p=\gamma R/(\gamma-1)$ and $V^2=M^2\gamma RT$</div></li>
+<li><div>$\frac{p_0}{p}=\Big(\frac{T_0}{T}\Big)^{\gamma/(\gamma-1)}$</div><div class="why">isentropic flow</div></li>
+<li><div>$\frac{p^*}{p_0}=\Big(\frac{2}{\gamma+1}\Big)^{\gamma/(\gamma-1)}$</div><div class="why">set $M=1$</div></li>
+</ol>
+<p>For air $p^*/p_0=0.528$ and $T^*/T_0=0.833$.</p>
+</details>
+
+<div class="theorem">
+<p><b>Choking.</b> For given $p_0,\ T_0$ the mass flow per unit area $\rho V$ of isentropic flow is largest at $M=1$, so no back pressure can push more than $\rho^*a^*A_t$ through a throat of area $A_t$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Derivation · Proof, and the choked mass flow</summary>
+<ol class="steps">
+<li><div>$\frac{d(\rho V)}{dV}=\rho+V\frac{d\rho}{dV}=\rho\,(1-M^2)$</div><div class="why">use $d\rho/\rho=-M^2\,dV/V$</div></li>
+<li><div>$M\lt1:\ \text{rising},\quad M\gt1:\ \text{falling}$</div><div class="why">so the maximum is at $M=1$</div></li>
+<li><div>$\dot m_{max}=A_tp_0\sqrt{\frac{\gamma}{RT_0}}\Big(\frac{2}{\gamma+1}\Big)^{\frac{\gamma+1}{2(\gamma-1)}}$</div><div class="why">evaluate $\rho^*a^*$ from the stagnation relations</div></li>
+</ol>
+<p>Proportional to $p_0$: raising the upstream pressure still raises a choked flow; lowering the back pressure does not.</p>
+</details>
+
+<p>With a shock in the diverging part the entropy rises across it: $p_0$ falls, and the area that would make the flow sonic grows in the same ratio. The exit is then subsonic at the back pressure, which fixes where the shock stands.</p>
+
+<div class="key" data-label="Area ratio">$$\frac{A}{A^*}=\frac1M\Big[\frac{2}{\gamma+1}\Big(1+\frac{\gamma-1}{2}M^2\Big)\Big]^{\frac{\gamma+1}{2(\gamma-1)}}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Start at $p_b/p_0=1$ and lower it: the mass flow rises until the throat reaches $M=1$.</li>
+<li>Lower it further: a red shock ring appears and moves towards the exit, with the mass flow fixed.</li>
+<li>At $p_b/p_0=0.1$ with $A_e/A_t=2$ the flow is supersonic throughout the diverging part.</li>
+</ol>

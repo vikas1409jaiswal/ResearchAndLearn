@@ -19,9 +19,16 @@ export const groups: Group[] = [
   {
     name: 'B · The second law',
     pages: [
-      { id: '05', title: 'Second law & lost work', sub: 'entropy generation, T₀·Sgen' },
-      { id: '11', title: 'Nozzle & choking', sub: 'A/A*, shocks, back pressure' },
-      { id: '12', title: 'Isentropic efficiency', sub: 'turbine / compressor T–s' },
+      {
+        id: '20',
+        title: 'Carnot’s theorem and absolute temperature',
+        sub: 'reversible engines',
+        standard: 1,
+      },
+      { id: '05', title: 'Second law & lost work', sub: 'entropy generation, T₀·Sgen', standard: 1 },
+      { id: '21', title: 'Exergy', sub: 'work potential, plant balance', standard: 1 },
+      { id: '11', title: 'Nozzle & choking', sub: 'A/A*, shocks, back pressure', standard: 1 },
+      { id: '12', title: 'Isentropic efficiency', sub: 'turbine / compressor T–s', standard: 1 },
     ],
   },
   {
@@ -68,6 +75,8 @@ export const cfg = {
     '17': lazy(() => import('./labs/L17Equilibrium')),
     '18': lazy(() => import('./labs/L18Turbojet')),
     '19': lazy(() => import('./labs/L19Devices')),
+    '20': lazy(() => import('./labs/L20Carnot')),
+    '21': lazy(() => import('./labs/L21Exergy')),
     '04': lazy(() => import('./labs/L04Quiz')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

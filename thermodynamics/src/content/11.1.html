@@ -1,21 +1,52 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Choked mass flow</h3>
+<p>Air at $p_0=500$ kPa, $T_0=500$ K, throat 10 cm²: $\dot m=0.001\times5\times10^5\times\sqrt{1.4/(287\times500)}\times0.5787=0.904$ kg/s.</p>
+</div>
 
-<h2>1. Isentropic nozzle relations</h2>
-$$ \frac{T_0}{T}=1+\frac{\gamma-1}2M^2,\quad\frac{p_0}p=\Big(\frac{T_0}T\Big)^{\gamma/(\gamma-1)},\quad \frac A{A^*}=\frac1M\Big[\frac{2}{\gamma+1}\Big(1+\frac{\gamma-1}2M^2\Big)\Big]^{\frac{\gamma+1}{2(\gamma-1)}}. $$
-<p>$dA/A=(M^2-1)\,dV/V$: for $M<1$ a converging duct speeds the flow up; for $M>1$ a diverging duct does. The throat is the only place $M=1$ can occur.</p>
-<h2>2. Operating regimes</h2>
-<table><tr><th>back pressure $p_b/p_0$</th><th>flow</th></tr>
-<tr><td>$>p_a$ (first critical)</td><td>subsonic throughout, mass flow depends on $p_b$</td></tr>
-<tr><td>between $p_a$ and $p_c$</td><td>throat choked; normal shock in the diffuser</td></tr>
-<tr><td>$=p_c$</td><td>design: smooth supersonic exit</td></tr>
-<tr><td>$\lt p_c$</td><td>under-expanded; expansion waves outside the exit</td></tr></table>
-<p>Choked mass flow $\dot m_{max}=A^*p_0\sqrt{\dfrac{\gamma}{RT_0}}\Big(\dfrac2{\gamma+1}\Big)^{\frac{\gamma+1}{2(\gamma-1)}}$.</p>
-<h3>Try this</h3>
-<ol><li>Start with $p_b/p_0=1$ and lower it: the mass-flow ratio rises until it reaches 1 (choked).</li>
-<li>Lowering $p_b$ below $p_a$ no longer changes the mass flow.</li>
-<li>Increase the area ratio: the design pressure $p_c$ falls and the exit Mach number rises.</li></ol>
-<details><summary>Check yourself · critical pressure ratio for air?</summary>$p^*/p_0=(2/(\gamma+1))^{\gamma/(\gamma-1)}=0.528$.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · Two Mach numbers for one area</h3>
+<p>At $A/A^*=2$ air has $M=0.306$ with $p/p_0=0.937$, or $M=2.197$ with $p/p_0=0.0939$. Which one occurs is decided by the back pressure.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Area–velocity relation</summary><p>Mass conservation $\rho AV=$ const gives $\dfrac{d\rho}\rho+\dfrac{dA}A+\dfrac{dV}V=0$. Momentum (Euler) $dp=-\rho V\,dV$, and $dp=a^2d\rho$ gives $\dfrac{d\rho}\rho=-M^2\dfrac{dV}V$. Substituting: $\dfrac{dA}A=(M^2-1)\dfrac{dV}V$.</p></details>
-<details class="deriv"><summary>Derivation · Critical pressure ratio</summary><p>Set $M=1$ in $p_0/p=(1+\frac{\gamma-1}2M^2)^{\gamma/(\gamma-1)}$: $p^*/p_0=\big(\frac2{\gamma+1}\big)^{\gamma/(\gamma-1)}$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>A converging nozzle alone cannot exceed $M=1$; at back pressures below $p^*$ the gas expands further outside.</li>
+<li>Over- and under-expanded jets adjust through oblique shocks and expansion fans, beyond one-dimensional theory.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Thinking a converging duct always speeds flow up.</b> A supersonic flow slows down in it.</li>
+<li><b>Using the isentropic relations across a shock with the same $p_0$.</b> Stagnation pressure falls across the shock; stagnation temperature does not.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Air at $p_0=500$ kPa: what exit pressure just chokes a converging nozzle?
+<details class="answer"><summary>Answer</summary>264 kPa</details>
+<details class="solution"><summary>Solution</summary>$0.528\times500=264$ kPa.</details></li>
+<li class="problem">Find the speed at the throat of a choked air nozzle with $T_0=300$ K.
+<details class="answer"><summary>Answer</summary>317 m/s</details>
+<details class="solution"><summary>Solution</summary>$T^*=250$ K, $a=\sqrt{1.4\times287\times250}=317$ m/s.</details></li>
+<li class="problem">Find $A/A^*$ at $M=2$ for air.
+<details class="answer"><summary>Answer</summary>1.69</details>
+<details class="solution"><summary>Solution</summary>$\tfrac12[(2/2.4)(1.8)]^3=0.5\times1.5^3=1.6875$.</details></li>
+<li class="problem">The upstream pressure of a choked nozzle doubles. What happens to the mass flow?
+<details class="answer"><summary>Answer</summary>it doubles</details>
+<details class="solution"><summary>Solution</summary>$\dot m_{max}\propto p_0$ at fixed $T_0$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+Rocket nozzles choose the area ratio for the altitude at which the design back pressure occurs.
+<p class="source">Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 9.</p>
+</section>

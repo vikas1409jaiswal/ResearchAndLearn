@@ -1,1 +1,101 @@
-<span class="tag">Textbook extra · Çengel Ch. 7 · Nag Ch. 6</span><h1 class="title">Second law, entropy generation & lost work</h1><p class="lede">The first law counts energy; the second law says which processes can happen and how much work potential each one wastes.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 5 and 6 The second law and entropy</span><h1 class="title">Second law, entropy generation and lost work</h1><p class="lede">The first law counts energy. The second says which processes can happen and how much work each one throws away.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>apply the Clausius inequality;</li>
+<li>compute entropy changes and entropy generation;</li>
+<li>find the work lost through irreversibility.</li>
+</ul>
+<p>This lesson uses the reversible engines of {{lesson:20}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Entropy is a property that reversible heat transfer only moves about, $dS=\delta Q/T$. Real processes also create it, never destroy it. Every unit created is work that could have been had and was not.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\delta Q/T_b$</td><td>entropy carried with heat across a boundary at temperature $T_b$</td><td>kJ/K</td></tr>
+<tr><td>$S,\ S_{gen}$</td><td>entropy of a system, and the entropy generated inside it</td><td>kJ/K</td></tr>
+<tr><td>$C=mc$</td><td>heat capacity of a solid or liquid body</td><td>kJ/K</td></tr>
+<tr><td>$T_0$</td><td>temperature of the surroundings</td><td>K</td></tr>
+<tr><td>$W_{lost}$</td><td>reversible work less actual work</td><td>kJ</td></tr>
+</table>
+<p>Entropy in kJ/K; specific entropy in kJ/(kg K). Temperatures in kelvin.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>The boundary temperature is known where heat crosses.</b> Put the boundary at the reservoir if it is not: the irreversibility is then inside.</li>
+<li><b>Bodies of constant specific heat.</b> Otherwise integrate $c(T)\,dT/T$.</li>
+<li><b>One environment at constant $T_0$.</b> Lost work has no meaning without saying where heat can be dumped.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>From the Clausius inequality to lost work</h2>
+<div class="theorem">
+<p><b>Clausius inequality.</b> For any cycle, $\displaystyle\oint\frac{\delta Q}{T_b}\le0$, with equality when the cycle is reversible; $T_b$ is the temperature of the boundary where $\delta Q$ enters.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Derivation · Proof of the Clausius inequality</summary>
+<ol class="steps">
+<li><div>$\delta Q_0=T_0\,\frac{\delta Q}{T_b}$</div><div class="why">supply each $\delta Q$ through a reversible engine or pump working from one reservoir at $T_0$</div></li>
+<li><div>$Q_0=T_0\oint\frac{\delta Q}{T_b}$</div><div class="why">add up over one cycle</div></li>
+<li><div>$W_{net}=Q_0$</div><div class="why">the system and the small engines together are cyclic and touch one reservoir only</div></li>
+<li><div>$\oint\frac{\delta Q}{T_b}\le0$</div><div class="why">Kelvin–Planck forbids positive work from one reservoir</div></li>
+</ol>
+<p>If the cycle is reversible it can be run backwards, which gives $\ge0$ too, so the integral is zero.</p>
+</details>
+
+<div class="theorem">
+<p><b>Entropy is a property.</b> Between two states, $\int\delta Q_{rev}/T$ is the same for every reversible path.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Derivation · Proof and the entropy balance</summary>
+<ol class="steps">
+<li><div>$\int_{1,A}^2\frac{\delta Q}{T}-\int_{1,B}^2\frac{\delta Q}{T}=\oint\frac{\delta Q_{rev}}{T}=0$</div><div class="why">path A forwards and path B backwards make a reversible cycle</div></li>
+<li><div>$S_2-S_1=\int_1^2\frac{\delta Q_{rev}}{T}$</div><div class="why">so the integral defines a property</div></li>
+<li><div>$\int_1^2\frac{\delta Q}{T_b}-(S_2-S_1)\le0$</div><div class="why">close a real process with a reversible path back and apply the inequality</div></li>
+<li><div>$S_2-S_1=\int_1^2\frac{\delta Q}{T_b}+S_{gen},\quad S_{gen}\ge0$</div><div class="why">name the difference</div></li>
+</ol>
+<p>For an isolated system $\Delta S=S_{gen}\ge0$. The entropy of a system that is not isolated may fall, if heat leaves it.</p>
+</details>
+
+<div class="theorem">
+<p><b>Gouy–Stodola.</b> The work lost in a process, compared with a reversible one between the same states with the same heat from other sources, is $W_{lost}=T_0S_{gen}$ when the surroundings at $T_0$ take up the difference.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Derivation · Proof of Gouy–Stodola</summary>
+<ol class="steps">
+<li><div>$E_2-E_1=Q_0+Q_1-W$</div><div class="why">energy: $Q_0$ from the surroundings, $Q_1$ from a source at $T_1$</div></li>
+<li><div>$S_2-S_1=\frac{Q_0}{T_0}+\frac{Q_1}{T_1}+S_{gen}$</div><div class="why">entropy balance</div></li>
+<li><div>$W=-(E_2-E_1)+T_0(S_2-S_1)+Q_1\Big(1-\frac{T_0}{T_1}\Big)-T_0S_{gen}$</div><div class="why">eliminate $Q_0$</div></li>
+<li><div>$W_{rev}-W=T_0S_{gen}$</div><div class="why">the first three terms depend only on the end states and $Q_1$</div></li>
+</ol>
+<p>Only heat from the surroundings was allowed to adjust: that is why the factor is $T_0$ and no other temperature.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Derivation · Two bodies coming to one temperature</summary>
+<ol class="steps">
+<li><div>$T_f=\frac{C_AT_A+C_BT_B}{C_A+C_B}$</div><div class="why">energy is conserved</div></li>
+<li><div>$S_{gen}=C_A\ln\frac{T_f}{T_A}+C_B\ln\frac{T_f}{T_B}$</div><div class="why">the pair is isolated; each body has $\Delta S=C\ln(T_f/T_i)$</div></li>
+<li><div>$C_A\ln\frac{T_r}{T_A}+C_B\ln\frac{T_r}{T_B}=0$</div><div class="why">a reversible engine between them ends at a $T_r$ with no entropy made</div></li>
+<li><div>$W_{rev}=C_A(T_A-T_r)+C_B(T_B-T_r)$</div><div class="why">energy again</div></li>
+</ol>
+<p>$T_r$ is the weighted geometric mean, never above the arithmetic mean $T_f$, so $S_{gen}\ge0$, zero only for $T_A=T_B$.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>At the start values read $S_{gen}=0.148$ kJ/K; body A loses less entropy than B gains.</li>
+<li>Set $T_A$ and $T_B$ both to 400 K: every bar vanishes.</li>
+<li>Raise $T_0$: the destroyed exergy grows while the temperatures stay the same.</li>
+</ol>
