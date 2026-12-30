@@ -34,11 +34,11 @@ export const groups: Group[] = [
   {
     name: 'C · Cycles',
     pages: [
-      { id: '02', title: 'Heat-engine cycles', sub: 'Otto, Diesel, Brayton, Carnot' },
-      { id: '03', title: 'Rankine steam cycle', sub: 'T–s diagram, superheat' },
-      { id: '09', title: 'Reheat & regeneration', sub: 'open feed-water heater' },
-      { id: '18', title: 'Turbojet engine', sub: 'thrust, TSFC, η_p' },
-      { id: '06', title: 'Refrigeration cycle', sub: 'P–h diagram, COP' },
+      { id: '02', title: 'Heat-engine cycles', sub: 'Otto, Diesel, Brayton', standard: 1 },
+      { id: '03', title: 'Rankine steam cycle', sub: 'T–s diagram, superheat', standard: 1 },
+      { id: '09', title: 'Reheat & regeneration', sub: 'open feed-water heater', standard: 1 },
+      { id: '18', title: 'Turbojet engine', sub: 'thrust, TSFC, η_p', standard: 1 },
+      { id: '06', title: 'Refrigeration cycle', sub: 'P–h diagram, COP', standard: 1 },
     ],
   },
   {

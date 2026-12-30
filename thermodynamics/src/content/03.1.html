@@ -1,1 +1,52 @@
-<h2>Key ideas</h2><ul><li>States: 1 saturated liquid at condenser pressure, 2 after the pump ($w_p=v\Delta P$), 3 turbine inlet, 4 turbine exit.</li><li>$\eta=\dfrac{(h_3-h_4)-w_p}{h_3-h_2}$.</li><li>Higher boiler pressure/temperature and lower condenser pressure raise $\eta$; superheat and reheat keep the exhaust dry.</li></ul><h2>Derivations</h2><details class="deriv"><summary>Derivation · Turbine exit quality</summary><p>Isentropic expansion: $s_4=s_3\Rightarrow x_{4s}=\dfrac{s_3-s_f}{s_{fg}}$ at condenser pressure; with efficiency $\eta_t$, $h_4=h_3-\eta_t(h_3-h_{4s})$ and $x_4=\dfrac{h_4-h_f}{h_{fg}}$.</p></details>
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Ideal cycle</h3>
+<p>8 MPa, 500 °C, 10 kPa. $h_1=3399.5$, $s_1=6.7266$; $x_2=0.810$, $h_2=2130$; $h_3=191.8$, $h_4=199.8$ kJ/kg. $w_t=1269$, $w_p=8$, $q_{in}=3200$: $\eta=39.4$ %. With $\bar T_h=3200/(6.7266-0.6492)=526.5$ K and $T_c=319.0$ K, $1-319.0/526.5$ gives the same.</p>
+</div>
+
+<div class="example">
+<h3>2 · Real turbine</h3>
+<p>With $\eta_t=0.85$: $h_2=3399.5-0.85\times1269=2321$, $\eta=33.5$ % and the exhaust is drier, $x_2=0.89$.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>$p_c$ cannot go below the saturation pressure at the cooling-water temperature.</li>
+<li>Raising $p_b$ at fixed $T_t$ makes the exhaust wetter; erosion limits $x_2$ to about 0.88. Reheat cures this.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Forgetting the pump.</b> It is small (1 %) but it belongs in the balance.</li>
+<li><b>Reading $h_2$ from the table of saturated vapour.</b> The exhaust is a mixture: find $x_2$ from $s_2=s_1$ first.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find the pump work from 10 kPa to 15 MPa.
+<details class="answer"><summary>Answer</summary>15 kJ/kg</details>
+<details class="solution"><summary>Solution</summary>$0.001\times(15000-10)=15$ kJ/kg.</details></li>
+<li class="problem">The ideal cycle above runs with 50 kg/s. Find the net power.
+<details class="answer"><summary>Answer</summary>63 MW</details>
+<details class="solution"><summary>Solution</summary>$50\times(1269-8)=63\,000$ kW.</details></li>
+<li class="problem">Why not stop condensing halfway and compress the mixture, as a Carnot cycle would?
+<details class="answer"><summary>Answer</summary>large work and damage</details>
+<details class="solution"><summary>Solution</summary>Compressing a mixture takes far more work than pumping a liquid and wets the machine.</details></li>
+<li class="problem">Exhaust at 10 kPa has $s=6.7266$, $s_f=0.6492$, $s_{fg}=7.4996$. Find $x$.
+<details class="answer"><summary>Answer</summary>0.81</details>
+<details class="solution"><summary>Solution</summary>$(6.7266-0.6492)/7.4996=0.810$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+Supercritical plants boil above 22.06 MPa, with no phase change at all.
+<p class="source">Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 8.</p>
+</section>
