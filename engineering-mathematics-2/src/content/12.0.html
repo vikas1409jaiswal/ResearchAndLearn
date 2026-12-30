@@ -1,0 +1,201 @@
+<span class="tag"
+  >Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 21 Numerics for ODEs and PDEs</span
+>
+<h1 class="title">Numerical differential equations</h1>
+<p class="lede">
+  How Runge–Kutta methods are built, and why a method can be accurate and still useless with a large step.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>derive the order conditions of a two-stage Runge–Kutta method;</li>
+    <li>find the stability region of a one-step method;</li>
+    <li>recognise a stiff problem and choose an implicit method.</li>
+  </ul>
+  <p>Read first: {{lesson:engineering-mathematics-1/08}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    A numerical method walks along the solution in steps of size $h$. Accuracy asks how close one step is to
+    the truth as $h$ shrinks. Stability asks a different question: with the step actually used, do errors die
+    away or grow? For $y'=\lambda y$ the whole answer is one number, the factor $R(h\lambda)$ by which a step
+    multiplies.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$y'=f(t,y)$</td>
+      <td>the equation to be solved</td>
+      <td>unit of $y$ per time</td>
+    </tr>
+    <tr>
+      <td>$h$</td>
+      <td>step size</td>
+      <td>s</td>
+    </tr>
+    <tr>
+      <td>$y_n$</td>
+      <td>computed value at $t_n=nh$</td>
+      <td>that of $y$</td>
+    </tr>
+    <tr>
+      <td>local error</td>
+      <td>error made in one step started from the exact solution</td>
+      <td>that of $y$</td>
+    </tr>
+    <tr>
+      <td>order $p$</td>
+      <td>local error $O(h^{p+1})$, global error $O(h^p)$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$R(z)$</td>
+      <td>stability function: $y_{n+1}=R(h\lambda)y_n$ for $y'=\lambda y$</td>
+      <td>—</td>
+    </tr>
+  </table>
+  <p>$z=h\lambda$ is a pure number: the step measured in time constants of the problem.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>$f$ smooth enough.</b> The expansions use its derivatives.</li>
+    <li><b>Lipschitz in $y$.</b> For a unique solution and for the errors not to explode.</li>
+    <li><b>Linear test equation.</b> It describes a nonlinear system near an equilibrium, mode by mode.</li>
+    <li><b>Constant step.</b> Practical codes vary it to control the error.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Order conditions, stability and stiffness</h2>
+  <div class="theorem">
+    <p>
+      <b>Theorem (order two).</b> The method $k_1=f(t_n,y_n)$, $k_2=f(t_n+ch,\,y_n+chk_1)$,
+      $y_{n+1}=y_n+h(b_1k_1+b_2k_2)$ has order 2 exactly when $b_1+b_2=1$ and $b_2c=\tfrac12$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The order conditions</summary>
+    <ol class="steps">
+      <li>
+        <div>$y(t+h)=y+hf+\tfrac{h^2}2(f_t+ff_y)+O(h^3)$</div>
+        <div class="why">Taylor's theorem, with $y''=df/dt=f_t+f_yf$</div>
+      </li>
+      <li>
+        <div>$k_2=f+ch(f_t+ff_y)+O(h^2)$</div>
+        <div class="why">Taylor expansion of $f$ in two variables</div>
+      </li>
+      <li>
+        <div>$y_{n+1}=y+h(b_1+b_2)f+h^2b_2c(f_t+ff_y)+O(h^3)$</div>
+        <div class="why">insert</div>
+      </li>
+      <li>
+        <div>$b_1+b_2=1,\qquad b_2c=\tfrac12$</div>
+        <div class="why">match the two series term by term</div>
+      </li>
+    </ol>
+    <p>
+      Check: $b_1=b_2=\tfrac12$, $c=1$ is Heun's method; $b_1=0$, $b_2=1$, $c=\tfrac12$ the midpoint method.
+      The classical four-stage method has order 4 (conditions stated).
+    </p>
+  </details>
+
+  <div class="key" data-label="Classical Runge–Kutta">$$y_{n+1}=y_n+\tfrac h6(k_1+2k_2+2k_3+k_4)$$</div>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (stability).</b> For $y'=\lambda y$ one step is $y_{n+1}=R(h\lambda)y_n$; the values stay
+      bounded exactly when $|R(h\lambda)|\le1$. Euler: $R=1+z$. Order-$p$ explicit methods with $p$ stages,
+      $p\le4$: $R=\sum_{k\le p}z^k/k!$. Backward Euler: $R=1/(1-z)$. Trapezoidal: $R=(1+z/2)/(1-z/2)$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The stability functions</summary>
+    <ol class="steps">
+      <li>
+        <div>$y_{n+1}=y_n+h\lambda y_n=(1+z)y_n$</div>
+        <div class="why">explicit Euler</div>
+      </li>
+      <li>
+        <div>$y_{n+1}=y_n+h\lambda y_{n+1}\Rightarrow y_{n+1}=y_n/(1-z)$</div>
+        <div class="why">backward Euler: solve for the new value</div>
+      </li>
+      <li>
+        <div>$y_{n+1}=y_n+\tfrac z2(y_n+y_{n+1})$</div>
+        <div class="why">trapezoidal rule, solved likewise</div>
+      </li>
+      <li>
+        <div>$R(z)=e^z+O(z^{p+1})$</div>
+        <div class="why">order $p$ means one step matches the exact factor $e^z$</div>
+      </li>
+      <li>
+        <div>$R\ \text{a polynomial of degree}\ \le p\Rightarrow R=\sum_{k\le p}z^k/k!$</div>
+        <div class="why">explicit methods with $p$ stages give a polynomial of that degree</div>
+      </li>
+      <li>
+        <div>$|y_n|=|R|^n|y_0|$</div>
+        <div class="why">bounded exactly when $|R|\le1$</div>
+      </li>
+    </ol>
+    <p>Check: every $R(0)=1$ and $R'(0)=1$: all are consistent.</p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (A-stability).</b> Backward Euler and the trapezoidal rule have $|R(z)|\le1$ for every $z$
+      with $\operatorname{Re}z\le0$. No explicit Runge–Kutta method does.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Implicit methods are stable for every decaying mode</summary>
+    <ol class="steps">
+      <li>
+        <div>$\operatorname{Re}z\le0\Rightarrow|1-z|\ge1$</div>
+        <div class="why">the distance from 1 to the left half plane is 1</div>
+      </li>
+      <li>
+        <div>$|2+z|\le|2-z|$</div>
+        <div class="why">a point of the left half plane is no further from $-2$ than from 2</div>
+      </li>
+      <li>
+        <div>$\text{explicit:}\ |R(z)|\to\infty\ \text{as}\ |z|\to\infty$</div>
+        <div class="why">a non-constant polynomial is unbounded</div>
+      </li>
+    </ol>
+    <p>Check: for $z=-100$, Euler multiplies by $-99$, backward Euler by $1/101$.</p>
+  </details>
+
+  <div class="key" data-label="Stability limit of explicit Euler">
+    $$|1+h\lambda|\le1,\quad\text{for real }\lambda\lt0:\ h\le\frac{2}{|\lambda|}$$
+  </div>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>
+    With explicit Euler and $\lambda=-10$, raise $h$ past 0.2: the ball leaves the disc and $|R|$ exceeds 1.
+  </li>
+  <li>
+    Choose an imaginary $\lambda$ (set the real part to 0): Euler is unstable for every step, the fourth-order
+    method is not.
+  </li>
+  <li>
+    Choose backward Euler and make $h$ and $|\lambda|$ large: still stable. The unstable region lies in the
+    right half plane.
+  </li>
+</ol>

@@ -10,6 +10,11 @@ export const TOPICS = [
   ['06', 'Limit theorems', '06'],
   ['07', 'Estimation', '07'],
   ['08', 'Regression and processes', '08'],
+  ['09', 'Roots', '09'],
+  ['10', 'Interpolation', '10'],
+  ['11', 'Linear algebra', '11'],
+  ['12', 'Differential equations', '12'],
+  ['13', 'PDEs', '13'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 
 export default function L14Quiz() {

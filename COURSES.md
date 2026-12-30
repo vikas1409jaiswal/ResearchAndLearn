@@ -26,7 +26,7 @@ One course per folder in this repo, each paired with one well-regarded English t
 | 20 | Communication Systems (`communication-systems/`) | NPTEL | ✅ *Communication Systems* — Simon Haykin |
 | 21 | Microprocessors & Microcontrollers (`microprocessors/`) | NPTEL | ✅ *Microprocessor Architecture, Programming, and Applications with the 8085* — Ramesh S. Gaonkar |
 | 22 | Engineering Mathematics I: Calculus, Linear Algebra & Differential Equations (`engineering-mathematics-1/`) | — | *Advanced Engineering Mathematics* — Kreyszig; *Introduction to Linear Algebra* — Strang |
-| 23 | Engineering Mathematics II: Complex Analysis, Probability & Numerical Methods (`engineering-mathematics-2/`) | — | Kreyszig, Advanced Engineering Mathematics; Ross, Introduction to Probability and Statistics for Engineers and Scientists |
+| 23 | Engineering Mathematics II: Complex Analysis, Probability & Numerical Methods (`engineering-mathematics-2/`) | — | *Advanced Engineering Mathematics* — Kreyszig; *Introduction to Probability and Statistics for Engineers and Scientists* — Ross |
 
 ✅ = the whole book has been covered course-side (every chapter has a page with theory, collapsed derivations and a playground).
 

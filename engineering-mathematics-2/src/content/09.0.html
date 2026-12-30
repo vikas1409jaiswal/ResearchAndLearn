@@ -1,0 +1,224 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 19 Numerics in general</span>
+<h1 class="title">Roots of equations</h1>
+<p class="lede">Three ways to solve f(x) = 0 by repetition, and how fast each one gets there.</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>apply bisection, the secant method and Newton’s method;</li>
+    <li>prove the order of convergence of each;</li>
+    <li>choose a stopping rule and recognise when an iteration fails.</li>
+  </ul>
+  <p>Read first: {{lesson:engineering-mathematics-1/01}} (Taylor’s theorem).</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Most equations of engineering have no formula for their roots. Bisection traps a root and halves the trap:
+    slow, and sure. Newton’s method replaces the curve by its tangent and jumps to where the tangent crosses
+    zero: very fast near the root, and unpredictable far from it. The secant method uses a chord in place of
+    the tangent and needs no derivative.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$x^*$</td>
+      <td>a root: $f(x^*)=0$</td>
+      <td>that of $x$</td>
+    </tr>
+    <tr>
+      <td>$x_k,\ e_k$</td>
+      <td>the $k$-th iterate and its error $x_k-x^*$</td>
+      <td>that of $x$</td>
+    </tr>
+    <tr>
+      <td>order $p$</td>
+      <td>$|e_{k+1}|\approx C|e_k|^p$ as $k\to\infty$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>simple root</td>
+      <td>$f(x^*)=0$ and $f'(x^*)\ne0$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$C$</td>
+      <td>asymptotic error constant</td>
+      <td>depends on $p$</td>
+    </tr>
+    <tr>
+      <td>basin of a root</td>
+      <td>the set of starting points that lead to it</td>
+      <td>—</td>
+    </tr>
+  </table>
+  <p>
+    Stop on a test with units in mind: the step $|x_{k+1}-x_k|$ is compared with a tolerance in the unit of
+    $x$, the residual $|f(x_k)|$ with one in the unit of $f$.
+  </p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>$f$ continuous with a change of sign, for bisection.</b> A root of even multiplicity is missed.
+    </li>
+    <li><b>Two continuous derivatives, for Newton and secant.</b> The error formulas use them.</li>
+    <li><b>A simple root.</b> At a multiple root both fast methods become linear.</li>
+    <li><b>A start close enough.</b> The convergence theorems are local.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>The order of convergence</h2>
+  <div class="theorem">
+    <p>
+      <b>Theorem (bisection).</b> If $f$ is continuous on $[a,b]$ with $f(a)f(b)\lt0$, the midpoints $m_k$
+      tend to a root, and $|m_k-x^*|\le(b-a)/2^{k}$ for $k=1,2,\dots$
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Bisection converges linearly</summary>
+    <ol class="steps">
+      <li>
+        <div>$f(a_k)f(b_k)\le0,\quad b_k-a_k=(b-a)/2^{k-1}$</div>
+        <div class="why">each step keeps the half with the sign change</div>
+      </li>
+      <li>
+        <div>$a_k\uparrow x^*,\ \ b_k\downarrow x^*$</div>
+        <div class="why">monotonic bounded sequences whose difference tends to zero</div>
+      </li>
+      <li>
+        <div>$f(x^*)^2\le0\ \Rightarrow\ f(x^*)=0$</div>
+        <div class="why">pass to the limit, using continuity</div>
+      </li>
+      <li>
+        <div>$|m_k-x^*|\le\tfrac12(b_k-a_k)=(b-a)/2^k$</div>
+        <div class="why">the root and the midpoint are in the same interval</div>
+      </li>
+    </ol>
+    <p>Check: ten halvings shrink the bound by 1024, about three decimal digits.</p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (Newton).</b> If $f$ is twice continuously differentiable and $x^*$ is a simple root, then
+      for starts close enough $x_{k+1}=x_k-f(x_k)/f'(x_k)$ converges and $e_{k+1}/e_k^2\to
+      f''(x^*)/(2f'(x^*))$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Newton's method converges quadratically</summary>
+    <ol class="steps">
+      <li>
+        <div>$0=f(x^*)=f(x_k)-f'(x_k)e_k+\tfrac12f''(c_k)e_k^2$</div>
+        <div class="why">Taylor's theorem about $x_k$, evaluated at $x^*=x_k-e_k$</div>
+      </li>
+      <li>
+        <div>$\dfrac{f(x_k)}{f'(x_k)}=e_k-\dfrac{f''(c_k)}{2f'(x_k)}e_k^2$</div>
+        <div class="why">divide by $f'(x_k)\ne0$</div>
+      </li>
+      <li>
+        <div>$e_{k+1}=e_k-\dfrac{f(x_k)}{f'(x_k)}=\dfrac{f''(c_k)}{2f'(x_k)}e_k^2$</div>
+        <div class="why">subtract $x^*$ from Newton's formula</div>
+      </li>
+      <li>
+        <div>$|e_{k+1}|\le M|e_k|^2,\ \ M|e_0|\lt1\Rightarrow e_k\to0$</div>
+        <div class="why">
+          on an interval round $x^*$ the factor is bounded by some $M$, and then the error shrinks at every
+          step
+        </div>
+      </li>
+    </ol>
+    <p>
+      Check: for $x^2=2$ from 1.5 the errors are $8.6\times10^{-2}$, $2.5\times10^{-3}$, $2.1\times10^{-6}$:
+      the correct digits double.
+    </p>
+  </details>
+
+  <div class="key" data-label="Newton's method">$$x_{k+1}=x_k-\frac{f(x_k)}{f'(x_k)}$$</div>
+
+  <details class="deriv">
+    <summary>Derivation · The secant method has order 1.618</summary>
+    <ol class="steps">
+      <li>
+        <div>$x_{k+1}=x_k-f(x_k)\dfrac{x_k-x_{k-1}}{f(x_k)-f(x_{k-1})}$</div>
+        <div class="why">the tangent replaced by the chord</div>
+      </li>
+      <li>
+        <div>$e_{k+1}=\dfrac{e_{k-1}f(x_k)-e_kf(x_{k-1})}{f(x_k)-f(x_{k-1})}$</div>
+        <div class="why">subtract $x^*$ and combine</div>
+      </li>
+      <li>
+        <div>$e_{k+1}\approx\dfrac{f''(x^*)}{2f'(x^*)}\,e_ke_{k-1}$</div>
+        <div class="why">insert $f(x)\approx f'e+\tfrac12f''e^2$ at both points</div>
+      </li>
+      <li>
+        <div>$|e_{k+1}|\approx C|e_k|^p\Rightarrow|e_k|^p\propto|e_k|\,|e_k|^{1/p}$</div>
+        <div class="why">write $e_{k-1}$ in terms of $e_k$ by the same law</div>
+      </li>
+      <li>
+        <div>$p^2=p+1,\qquad p=\tfrac{1+\sqrt5}2\approx1.618$</div>
+        <div class="why">match the exponents</div>
+      </li>
+    </ol>
+    <p>
+      Check: it needs one new value of $f$ per step against two for Newton, and $1.618^2\gt2$, so per
+      evaluation it is the faster.
+    </p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (double root).</b> At a root of multiplicity $m\gt1$, Newton's method converges only
+      linearly, with $e_{k+1}/e_k\to1-1/m$. The step $x_k-mf/f'$ restores order 2.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · A multiple root slows Newton down</summary>
+    <ol class="steps">
+      <li>
+        <div>$f(x)=(x-x^*)^mg(x),\qquad g(x^*)\ne0$</div>
+        <div class="why">definition of multiplicity</div>
+      </li>
+      <li>
+        <div>$\dfrac f{f'}=\dfrac{eg}{mg+eg'}$</div>
+        <div class="why">differentiate and cancel $e^{m-1}$</div>
+      </li>
+      <li>
+        <div>$e_{k+1}=e_k\Big(1-\dfrac{g}{mg+e_kg'}\Big)\approx e_k\Big(1-\dfrac1m\Big)$</div>
+        <div class="why">insert into Newton's formula</div>
+      </li>
+    </ol>
+    <p>Check: for $f=x^2$, $x_{k+1}=x_k/2$: exactly one half.</p>
+  </details>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>
+    For $z^3-1$ move the start along the real axis to negative values: tiny moves can send the iteration to a
+    different root.
+  </li>
+  <li>
+    Choose $z^3-2z+2$ and start at $(0,0)$: the iterates jump between 0 and 1 for ever. The black region is
+    its basin.
+  </li>
+  <li>
+    Lower the number of steps allowed: the black bands show where convergence is slow, the borders between
+    basins.
+  </li>
+</ol>

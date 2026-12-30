@@ -1,0 +1,120 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Three points</h3>
+    <p>Find the polynomial through $(0,1),(1,3),(2,7)$.</p>
+    $$ p=1\cdot\frac{(x-1)(x-2)}{2}+3\cdot\frac{x(x-2)}{-1}+7\cdot\frac{x(x-1)}{2}=x^2+x+1 $$
+  </div>
+
+  <div class="example">
+    <h3>2 · Trapezoid and Simpson</h3>
+    <p>Estimate $\int_0^1dx/(1+x)$ with two strips.</p>
+    $$ T=\tfrac12\big(\tfrac12+\tfrac23+\tfrac14\big)=0.7083,\qquad
+    S=\tfrac16\big(1+\tfrac83+\tfrac12\big)=0.6944 $$
+    <p>The true value is $\ln2=0.6931$.</p>
+  </div>
+
+  <div class="example">
+    <h3>3 · Gauss (exam level)</h3>
+    <p>Apply the two-point rule to the same integral.</p>
+    <p>Midpoint $0.5$, half width $0.5$, nodes $0.5\mp0.28868$.</p>
+    $$ G=0.5\left(\frac1{1.21132}+\frac1{1.78868}\right)=0.6923 $$
+    <p>Error $0.0008$, with two values against three for Simpson.</p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li><b>Splines:</b> low-degree pieces joined smoothly avoid Runge’s oscillation.</li>
+    <li>
+      <b>Composite trapezoidal error</b> is $-\frac{b-a}{12}h^2f''(c)$; for periodic functions over a period
+      it is far smaller.
+    </li>
+    <li><b>$n$-point Gauss</b> is exact to degree $2n-1$; its weights are positive.</li>
+    <li><b>Use:</b> finite element codes integrate stiffness matrices with Gauss points.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Expecting more nodes always to help.</b> Not with equal spacing.</li>
+    <li><b>Simpson with an odd number of strips.</b> The strips are taken in pairs.</li>
+    <li><b>Extrapolating with the polynomial.</b> Outside the nodes it grows quickly.</li>
+    <li><b>Forgetting the factor $(b-a)/2$ in Gauss.</b> The nodes and weights are for $[-1,1]$.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Linear interpolation of $f(1)=2$, $f(3)=8$ at $x=2$.
+      <details class="answer">
+        <summary>Answer</summary>
+        5.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Midpoint of the chord.
+      </details>
+    </li>
+    <li class="problem">
+      Trapezoid with one strip for $\int_0^2x^2dx$.
+      <details class="answer">
+        <summary>Answer</summary>
+        4.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\tfrac22(0+4)$; the true value is 8/3.
+      </details>
+    </li>
+    <li class="problem">
+      Simpson with two strips for the same.
+      <details class="answer">
+        <summary>Answer</summary>
+        8/3.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\tfrac13(0+4+4)$, exact.
+      </details>
+    </li>
+    <li class="problem">
+      Halving $h$ in Simpson reduces the error by about?
+      <details class="answer">
+        <summary>Answer</summary>
+        16.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $O(h^4)$.
+      </details>
+    </li>
+    <li class="problem">
+      Highest degree exact with 3 Gauss points.
+      <details class="answer">
+        <summary>Answer</summary>
+        5.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $2n-1$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>Why Chebyshev nodes.</b> Among all monic polynomials of degree $n+1$, the Chebyshev polynomial divided
+    by $2^n$ has the smallest maximum on $[-1,1]$, namely $2^{-n}$. Taking the nodes at its roots therefore
+    makes the factor $\omega(x)$ in the error as small as it can be.
+  </p>
+  <p class="source">
+    Kreyszig, Advanced Engineering Mathematics, Ch. 19, interpolation and numeric integration.
+  </p>
+</section>

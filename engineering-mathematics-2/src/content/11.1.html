@@ -1,0 +1,125 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · An ill-conditioned pair</h3>
+    <p>Solve $x+y=2$, $x+1.001y=2.001$, then change 2.001 to 2.002.</p>
+    <p>First: $y=1$, $x=1$. Second: $y=2$, $x=0$.</p>
+    <p>A change of 0.05 % in one number changed the answer completely: $\kappa\approx4000$.</p>
+  </div>
+
+  <div class="example">
+    <h3>2 · One sweep each</h3>
+    <p>For $4x+y=9$, $x+3y=5$ from zero.</p>
+    <p>Jacobi: $x=9/4=2.25$, $y=5/3=1.667$.</p>
+    <p>Gauss–Seidel: $x=2.25$, $y=(5-2.25)/3=0.917$. The solution is $(2,1)$.</p>
+  </div>
+
+  <div class="example">
+    <h3>3 · Radius (exam level)</h3>
+    <p>Find $\rho$ for Jacobi on the system above.</p>
+    $$ G=\begin{pmatrix}0&-\frac14\\-\frac13&0\end{pmatrix},\quad\lambda^2=\frac1{12},\quad\rho=0.289 $$
+    <p>Gauss–Seidel has $\rho=1/12$, the square of it.</p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li><b>Residual and error:</b> a small $\|b-Ax\|$ means a small error only when $\kappa$ is modest.</li>
+    <li>
+      <b>Pivoting:</b> exchange rows to divide by the largest entry; without it elimination can fail on a
+      well-conditioned matrix.
+    </li>
+    <li><b>Faster iterations:</b> over-relaxation and conjugate gradients.</li>
+    <li>
+      <b>Use:</b> finite element and power-flow programs solve systems with millions of unknowns this way.
+    </li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>Judging conditioning by the determinant.</b> $0.1I$ of size 100 has a tiny determinant and
+      $\kappa=1$.
+    </li>
+    <li><b>Computing $A^{-1}$ to solve one system.</b> Factorise instead.</li>
+    <li><b>Assuming dominance is necessary.</b> It is only sufficient.</li>
+    <li><b>Using old values in Gauss–Seidel.</b> Then it is Jacobi.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      $\kappa=10^4$, data accurate to $10^{-6}$. Bound on the relative error?
+      <details class="answer">
+        <summary>Answer</summary>
+        $10^{-2}$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Multiply.
+      </details>
+    </li>
+    <li class="problem">
+      $\kappa$ of $\operatorname{diag}(10,0.1)$ in the 2-norm.
+      <details class="answer">
+        <summary>Answer</summary>
+        100.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $10/0.1$.
+      </details>
+    </li>
+    <li class="problem">
+      Is $\begin{pmatrix}5&2\\1&3\end{pmatrix}$ diagonally dominant?
+      <details class="answer">
+        <summary>Answer</summary>
+        Yes.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $5\gt2$, $3\gt1$.
+      </details>
+    </li>
+    <li class="problem">
+      $\rho=0.1$. Sweeps to gain 6 digits?
+      <details class="answer">
+        <summary>Answer</summary>
+        6.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        One digit per sweep.
+      </details>
+    </li>
+    <li class="problem">
+      $\rho=1.2$: what happens?
+      <details class="answer">
+        <summary>Answer</summary>
+        Divergence from almost every start.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        The error grows by about 1.2 per sweep.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>Backward stability.</b> Elimination with pivoting gives, in practice, the exact solution of a nearby
+    system. So the algorithm is blameless, and the whole question of accuracy is the condition number of the
+    problem itself.
+  </p>
+  <p class="source">
+    Kreyszig, Advanced Engineering Mathematics, Ch. 20, linear systems: Gauss elimination, iteration and
+    ill-conditioning.
+  </p>
+</section>

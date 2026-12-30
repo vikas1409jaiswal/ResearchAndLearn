@@ -1,0 +1,123 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · A time step for conduction</h3>
+    <p>Steel with $\alpha=1.2\times10^{-5}$ m²/s on a grid of 1 mm. Largest stable step?</p>
+    $$ \Delta t\le\frac{\Delta x^2}{2\alpha}=\frac{10^{-6}}{2.4\times10^{-5}}=0.042\ \text{s} $$
+    <p>Halving $\Delta x$ cuts it to a quarter.</p>
+  </div>
+
+  <div class="example">
+    <h3>2 · One step</h3>
+    <p>$r=0.25$, values $0,4,8,4,0$. Find the middle value after one step.</p>
+    $$ 8+0.25(4-16+4)=6 $$
+  </div>
+
+  <div class="example">
+    <h3>3 · Acoustic wave (exam level)</h3>
+    <p>Sound at 340 m/s on a grid of 5 mm: the largest step for an explicit upwind scheme.</p>
+    $$ \Delta t\le\Delta x/a=0.005/340=14.7\ \mu\text{s} $$
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      <b>Implicit schemes</b> (backward in time, Crank–Nicolson) are stable for every $r$, at the price of
+      solving a system each step.
+    </li>
+    <li>
+      <b>Numerical diffusion:</b> upwind with $\nu\lt1$ smears as if a diffusivity $\tfrac12a\Delta x(1-\nu)$
+      were present.
+    </li>
+    <li><b>Two dimensions:</b> the explicit heat limit becomes $r\le\tfrac14$ on a square grid.</li>
+    <li><b>Use:</b> every explicit flow and wave solver chooses its step from a Courant number.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Refining $\Delta x$ without reducing $\Delta t$.</b> The scheme can become unstable.</li>
+    <li><b>Differencing downwind.</b> Unstable for every step.</li>
+    <li><b>Taking the CFL condition as sufficient.</b> It is only necessary.</li>
+    <li>
+      <b>Blaming growth on rounding alone.</b> The scheme amplifies it; better arithmetic only delays it.
+    </li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      $\alpha=10^{-4}$, $\Delta x=0.01$, $\Delta t=0.4$. Stable?
+      <details class="answer">
+        <summary>Answer</summary>
+        Yes.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $r=0.4$.
+      </details>
+    </li>
+    <li class="problem">
+      $g$ of the heat scheme at $\theta=\pi$, $r=0.6$.
+      <details class="answer">
+        <summary>Answer</summary>
+        −1.4.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1-4(0.6)$.
+      </details>
+    </li>
+    <li class="problem">
+      Courant number for $a=2$, $\Delta t=0.1$, $\Delta x=0.25$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.8.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $2(0.1)/0.25$.
+      </details>
+    </li>
+    <li class="problem">
+      Halve $\Delta x$ in the heat scheme: factor on $\Delta t$?
+      <details class="answer">
+        <summary>Answer</summary>
+        1/4.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\Delta t\propto\Delta x^2$.
+      </details>
+    </li>
+    <li class="problem">
+      $|g|$ of upwind at $\nu=0.5$, $\theta=\pi$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1-\nu-\nu$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>Crank–Nicolson.</b> Averaging the space difference at the old and new time gives
+    $g=(1-2r\sin^2\frac\theta2)/(1+2r\sin^2\frac\theta2)$, of modulus below 1 for every $r$, and second order
+    in both steps. For large $r$ the short waves have $g$ near $-1$ and die slowly.
+  </p>
+  <p class="source">
+    Kreyszig, Advanced Engineering Mathematics, Ch. 21, finite difference methods for parabolic and hyperbolic
+    equations.
+  </p>
+</section>
