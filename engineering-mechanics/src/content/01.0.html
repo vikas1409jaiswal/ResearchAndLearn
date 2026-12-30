@@ -1,1 +1,94 @@
-<span class="tag">Statics</span><h1 class="title">Equilibrium of a particle</h1><p class="lede">Three forces on a point balance when they close into a triangle.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Statics · Ch. 3 Equilibrium</span><h1 class="title">Equilibrium of a particle</h1><p class="lede">When forces meet at a point and nothing moves, they close into a polygon; for three of them that polygon is a triangle.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>draw a free-body diagram of a point and write its equations of equilibrium;</li>
+<li>prove Lami’s theorem and the three-force theorem;</li>
+<li>find the tensions in three cables in space.</li>
+</ul>
+<p>Read first: {{lesson:07}}, for the moment of a force.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A knot where ropes meet has no size worth mentioning, so it cannot be turned; it can only be dragged somewhere. It stays put when the pulls on it add to zero. Draw it alone, with every force that the rest of the world puts on it, and that drawing is the free-body diagram.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\mathbf F_i$</td><td>force on the particle</td><td>N</td></tr>
+<tr><td>$W$</td><td>weight, $mg$, acting downwards</td><td>N</td></tr>
+<tr><td>$T_i$</td><td>tension of cable $i$, positive when it pulls</td><td>N</td></tr>
+<tr><td>$\mathbf u_i$</td><td>unit vector from the particle towards the anchor of cable $i$</td><td>—</td></tr>
+<tr><td>$\alpha_1$</td><td>angle between $\mathbf F_2$ and $\mathbf F_3$; similarly $\alpha_2,\alpha_3$</td><td>rad</td></tr>
+</table>
+<p>Take $z$ upwards. A negative answer for a force means that it acts opposite to the direction assumed.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Particle.</b> All forces meet at one point. If they do not, moments matter and the body is a rigid body.</li>
+<li><b>Inertial frame, no acceleration.</b> In a braking lift the forces do not add to zero.</li>
+<li><b>Light, inextensible cables.</b> A heavy cable sags, and its pull is not along the straight line to the anchor.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Lami’s theorem and the three-force theorem</h2>
+<p>Newton’s first law gives $\sum\mathbf F=\mathbf 0$: two scalar equations in a plane, three in space.</p>
+
+<div class="key" data-label="Equilibrium of a particle">$$\sum F_x=0,\quad\sum F_y=0,\quad\sum F_z=0$$</div>
+
+<div class="theorem">
+<p><b>Theorem (Lami).</b> If three non-zero forces, no two parallel, hold a particle in equilibrium, then $F_1/\sin\alpha_1=F_2/\sin\alpha_2=F_3/\sin\alpha_3$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Lami’s theorem from the sine rule</summary>
+<ol class="steps">
+<li><div>$\mathbf F_1+\mathbf F_2+\mathbf F_3=\mathbf 0$</div><div class="why">equilibrium</div></li>
+<li><div>$\mathbf F_1+\mathbf F_2=-\mathbf F_3$</div><div class="why">head to tail the three arrows return to the start, so they close a triangle</div></li>
+<li><div>$\text{angle of the triangle opposite }F_1=\pi-\alpha_1$</div><div class="why">it is the angle between $-\mathbf F_2$ and $\mathbf F_3$, the supplement of the angle between $\mathbf F_2$ and $\mathbf F_3$</div></li>
+<li><div>$\dfrac{F_1}{\sin(\pi-\alpha_1)}=\dfrac{F_2}{\sin(\pi-\alpha_2)}=\dfrac{F_3}{\sin(\pi-\alpha_3)}$</div><div class="why">sine rule</div></li>
+<li><div>$\dfrac{F_1}{\sin\alpha_1}=\dfrac{F_2}{\sin\alpha_2}=\dfrac{F_3}{\sin\alpha_3}$</div><div class="why">$\sin(\pi-\alpha)=\sin\alpha$</div></li>
+</ol>
+<p>Check: three equal forces at $120^\circ$ to each other give equal ratios, as symmetry demands.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (three-force body).</b> If a rigid body is in equilibrium under three non-zero forces only, their lines lie in one plane, and they are either concurrent or all parallel.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The three lines lie in one plane</summary>
+<p>Take a point $A$ on the first line, chosen so that the second line does not pass through it.</p>
+<ol class="steps">
+<li><div>$(\mathbf r_2-\mathbf r_A)\times\mathbf F_2=-(\mathbf r_3-\mathbf r_A)\times\mathbf F_3=\mathbf N$</div><div class="why">moments about $A$ add to zero, and $\mathbf F_1$ has none</div></li>
+<li><div>$\mathbf N\ne\mathbf 0$</div><div class="why">$A$ is not on the second line</div></li>
+<li><div>$\mathbf r_2-\mathbf r_A,\ \mathbf F_2,\ \mathbf r_3-\mathbf r_A,\ \mathbf F_3\ \perp\mathbf N$</div><div class="why">so lines 2 and 3 lie in the plane through $A$ normal to $\mathbf N$: each cross product is normal to both of its factors</div></li>
+<li><div>$\mathbf F_1=-\mathbf F_2-\mathbf F_3\text{ is parallel to that plane}$</div><div class="why">sum of forces zero; line 1 passes through $A$, so it lies in the plane too</div></li>
+</ol>
+<p>If no such $A$ exists, lines 1 and 2 are the same line; moments then force line 3 onto it as well, which is also coplanar.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Concurrent or parallel</summary>
+<ol class="steps">
+<li><div>$\text{if lines 1 and 2 meet at }P:\ \ \mathbf M_P(\mathbf F_1)=\mathbf M_P(\mathbf F_2)=\mathbf 0$</div><div class="why">a force has no moment about a point of its line</div></li>
+<li><div>$\mathbf M_P(\mathbf F_3)=\mathbf 0$</div><div class="why">the three moments add to zero, so line 3 passes through $P$</div></li>
+<li><div>$\mathbf F_1\parallel\mathbf F_2\parallel\mathbf F_3$</div><div class="why">the other case, where no two lines meet: coplanar lines that do not meet are parallel</div></li>
+</ol>
+<p>Check: a seesaw carries two weights and a pivot reaction, three parallel forces.</p>
+</details>
+
+<p>For three cables in space, $T_1\mathbf u_1+T_2\mathbf u_2+T_3\mathbf u_3+\mathbf W=\mathbf 0$ is a system of three linear equations. It has one solution exactly when the three $\mathbf u_i$ do not lie in one plane.</p>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Predict what happens to the tensions as the knot is raised from $z=1$ to $z=2.8$ m, then read them: nearly level cables need large forces.</li>
+<li>Move the knot to $y=-1.5$ m, outside the triangle of the anchors. Which cable would have to push?</li>
+<li>Put the knot in the middle again and double $W$. Explain why all three tensions double.</li>
+</ol>

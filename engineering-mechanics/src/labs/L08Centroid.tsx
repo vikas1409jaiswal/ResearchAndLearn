@@ -1,114 +1,101 @@
-import { Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
-import { C, text } from '@shared/draw'
+import { Note, Sl } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
+import { Axes, Box, Pt, Seg } from '@shared/three/parts/basic'
+import { add, scale, type Vec3 } from '@shared/three/math/vec'
 import { fmt, useVals } from '@shared/vals'
+import { composite, principal, type Part } from '../lib/statics'
+
+const COLORS = ['#ff5560', '#3ddc84', '#ffd166']
+const DENSITY = 1 // mass per unit volume
 
 export default function L08Centroid() {
-  const [v, set] = useVals({ d: 60, hx: 140, hy: 40 })
-  const b = 200,
-    h = 120
-  const Ar = b * h,
-    Ah = (Math.PI * v.d * v.d) / 4,
-    A = Ar - Ah
-  const xb = (Ar * (b / 2) - Ah * v.hx) / A,
-    yb = (Ar * (h / 2) - Ah * v.hy) / A
-  const Ixr = (b * h ** 3) / 12 + Ar * (yb - h / 2) ** 2,
-    Ixh = (Math.PI * v.d ** 4) / 64 + Ah * (yb - v.hy) ** 2
-  const Ic = Ixr - Ixh
-  const Iyr = (h * b ** 3) / 12 + Ar * (xb - b / 2) ** 2,
-    Iyh = (Math.PI * v.d ** 4) / 64 + Ah * (xb - v.hx) ** 2
-  const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
-    g.fillStyle = C.bg
-    g.fillRect(0, 0, W, H)
-    const sc = Math.min((W - 160) / b, (H - 140) / h),
-      ox = 70,
-      oy = H - 70
-    const X = (x: number) => ox + x * sc,
-      Y = (y: number) => oy - y * sc
-    g.fillStyle = '#2b3a5c'
-    g.fillRect(X(0), Y(h), b * sc, h * sc)
-    g.fillStyle = C.bg
-    g.beginPath()
-    g.arc(X(v.hx), Y(v.hy), (v.d / 2) * sc, 0, 7)
-    g.fill()
-    g.strokeStyle = C.axis
-    g.lineWidth = 1
-    g.beginPath()
-    g.moveTo(X(0), Y(0))
-    g.lineTo(X(b + 10), Y(0))
-    g.moveTo(X(0), Y(0))
-    g.lineTo(X(0), Y(h + 10))
-    g.stroke()
-    g.strokeStyle = C.orange
-    g.setLineDash([5, 4])
-    g.beginPath()
-    g.moveTo(X(xb), Y(0))
-    g.lineTo(X(xb), Y(h))
-    g.moveTo(X(0), Y(yb))
-    g.lineTo(X(b), Y(yb))
-    g.stroke()
-    g.setLineDash([])
-    g.fillStyle = C.orange
-    g.beginPath()
-    g.arc(X(xb), Y(yb), 6, 0, 7)
-    g.fill()
-    text(g, `centroid (${xb.toFixed(1)}, ${yb.toFixed(1)}) mm`, X(xb) + 10, Y(yb) - 10, C.orange, 12)
-    g.fillStyle = C.red
-    g.beginPath()
-    g.arc(X(b / 2), Y(h / 2), 4, 0, 7)
-    g.fill()
-    text(g, 'centroid of full rectangle', X(b / 2) - 60, Y(h / 2) + 18, C.red, 11)
-    text(g, 'O', X(0) - 14, Y(0) + 14, C.text, 12)
+  const [v, set] = useVals({ h: 2, w: 0.8, x: 1.2, y: 0 })
+  const base: Part = { mass: DENSITY * 4 * 2 * 0.6, at: [0, 0, 0.3], size: [4, 2, 0.6] }
+  const post: Part = {
+    mass: DENSITY * v.w * v.w * v.h,
+    at: [v.x, v.y, 0.6 + v.h / 2],
+    size: [v.w, v.w, v.h],
   }
+  const body = composite([base, post])
+  const axes = principal(body.I)
+  // Semi-axes of the inertia ellipsoid are 1/sqrt(I), scaled to suit the picture
+  const reach = (value: number) => 2.2 / Math.sqrt(value)
   return (
-    <Lab2D
-      title="Centroid and second moment of a composite area"
-      sub="rectangle 200 × 120 mm with a circular hole: negative-area method and the parallel-axis theorem"
-      draw={draw}
-      readout={`A=${fmt(A, 0)}\\ \\text{mm}^2\\quad \\bar x=\\dfrac{\\sum A_ix_i}{\\sum A_i}=${fmt(xb, 1)},\\ \\bar y=${fmt(yb, 1)}\\ \\text{mm}\\quad \\bar I_x=${fmt(Ic / 1e6, 3)}\\times10^{6}\\ \\text{mm}^4\\quad \\bar I_y=${fmt((Iyr - Iyh) / 1e6, 3)}\\times10^{6}\\ \\text{mm}^4`}
+    <Lab
+      title="A composite body, its centroid and principal axes"
+      sub="a plate with a post standing on it"
+      cam={{ az: -55, el: 22, dist: 11, target: [0, 0, 1] }}
+      readout={`m=${fmt(body.mass)}\\quad G=(${body.centre.map((x) => fmt(x)).join(',\\ ')})\\quad I_1,I_2,I_3=${axes.map((a) => fmt(a.value)).join(',\\ ')}`}
       controls={
         <>
-          <Slider
-            label="d"
-            name="hole diameter"
-            def="Diameter of the circular cut-out (treated as a negative area)."
-            value={v.d}
-            min={0}
-            max={100}
-            step={2}
-            unit=" mm"
-            onChange={(q) => set('d', q)}
+          <Sl
+            v={v}
+            set={set}
+            k="h"
+            label="h"
+            name="height of the post"
+            def="The post stands on the plate."
+            min={0.2}
+            max={3}
+            step={0.1}
+            unit=" m"
           />
-          <Slider
-            label="x_h"
-            name="hole centre x"
-            def="Horizontal position of the hole centre."
-            value={v.hx}
-            min={50}
-            max={150}
-            step={2}
-            unit=" mm"
-            onChange={(q) => set('hx', q)}
+          <Sl
+            v={v}
+            set={set}
+            k="w"
+            label="a"
+            name="side of the post"
+            def="The post has a square section."
+            min={0.2}
+            max={1.6}
+            step={0.1}
+            unit=" m"
           />
-          <Slider
-            label="y_h"
-            name="hole centre y"
-            def="Vertical position of the hole centre."
-            value={v.hy}
-            min={30}
-            max={90}
-            step={2}
-            unit=" mm"
-            onChange={(q) => set('hy', q)}
+          <Sl
+            v={v}
+            set={set}
+            k="x"
+            label="x"
+            name="position of the post, x"
+            def="Off the middle, the principal axes tilt."
+            min={-1.6}
+            max={1.6}
+            step={0.1}
+            unit=" m"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="y"
+            label="y"
+            name="position of the post, y"
+            def="The other coordinate of the post."
+            min={-0.6}
+            max={0.6}
+            step={0.1}
+            unit=" m"
           />
           <Note>
-            Split the shape into simple pieces, treat holes as negative areas, and take moments: x̄ =
-            ΣAᵢxᵢ/ΣAᵢ. The centroid moves away from the hole. For the area moment of inertia, each piece
-            contributes its own centroidal Ī plus A d² (parallel-axis theorem), and the hole’s contribution is
-            subtracted. The centroid of a symmetric shape lies on its axis of symmetry.
+            Density 1 kg/m³. White point: the centroid G. The three lines are the principal axes through G,
+            each as long as 1/√I: longest about the axis where the body is easiest to turn.
           </Note>
         </>
       }
-    />
+    >
+      <Box size={base.size as Vec3} position={base.at} color="#5b8cff" opacity={0.35} />
+      <Box size={post.size as Vec3} position={post.at} color="#5b8cff" opacity={0.35} />
+      {axes.map((a, i) => (
+        <Seg
+          key={i}
+          a={add(body.centre, scale(a.axis, -reach(a.value)))}
+          b={add(body.centre, scale(a.axis, reach(a.value)))}
+          r={0.03}
+          color={COLORS[i]}
+        />
+      ))}
+      <Pt p={body.centre} r={0.13} />
+      <Axes len={2.6} th={0.01} />
+    </Lab>
   )
 }

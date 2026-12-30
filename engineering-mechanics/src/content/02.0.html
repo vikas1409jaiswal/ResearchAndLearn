@@ -1,1 +1,94 @@
-<span class="tag">Statics</span><h1 class="title">Friction</h1><p class="lede">Friction only pushes back as hard as it has to — until it reaches its limit.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Statics · Ch. 6 Friction</span><h1 class="title">Friction, tipping, wedges and screws</h1><p class="lede">Friction supplies whatever equilibrium asks of it, up to a limit that draws a cone around the normal of the surface.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>apply Coulomb’s law of dry friction and the friction cone;</li>
+<li>decide whether a block slides or tips first;</li>
+<li>derive when wedges and screws lock themselves.</li>
+</ul>
+<p>Read first: {{lesson:01}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Push a heavy box gently: nothing happens, because the floor pushes back just as hard. Push harder and the floor matches you, until it can give no more and the box moves. Friction is not a fixed force; only its <em>maximum</em> is fixed, in proportion to how hard the surfaces are pressed together.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$N,\ f$</td><td>normal and friction components of the contact force</td><td>N</td></tr>
+<tr><td>$\mu_s,\ \mu_k$</td><td>coefficients of static and kinetic friction, $\mu_k\le\mu_s$ usually</td><td>—</td></tr>
+<tr><td>$\phi=\tan^{-1}\mu_s$</td><td>friction angle, the half-angle of the friction cone</td><td>rad</td></tr>
+<tr><td>$\theta$</td><td>slope angle</td><td>rad</td></tr>
+<tr><td>$\lambda$</td><td>lead angle of a screw thread, $\tan\lambda=l/(2\pi r)$</td><td>rad</td></tr>
+</table>
+<p>Friction acts in the tangent plane, against the motion that would occur without it.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Coulomb’s law.</b> An empirical law: $|f|\le\mu_sN$, independent of contact area. It fails for rubber, very smooth or lubricated surfaces.</li>
+<li><b>Rigid bodies.</b> Where the normal force acts is found from moments, not from a pressure law.</li>
+<li><b>Impending motion.</b> $f=\mu_sN$ holds only on the point of sliding, not in general.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The friction cone, tipping and self-locking</h2>
+<div class="key" data-label="Coulomb friction">$$|f|\le\mu_sN\ \ \text{at rest},\qquad |f|=\mu_kN\ \ \text{sliding}$$</div>
+
+<details class="deriv"><summary>Derivation · The cone and the angle of repose</summary>
+<ol class="steps">
+<li><div>$\tan\beta=|f|/N$</div><div class="why">$\beta$ is the angle between the contact force and the normal</div></li>
+<li><div>$|f|\le\mu_sN\iff\beta\le\phi$</div><div class="why">equilibrium is possible while the contact force stays inside the cone</div></li>
+<li><div>$\mathbf N+\mathbf f=-\mathbf W$</div><div class="why">for a block on a slope with no other force, the contact force is vertical</div></li>
+<li><div>$\beta=\theta,\ \text{so it rests iff}\ \tan\theta\le\mu_s$</div><div class="why">the angle between the vertical and the normal is the slope angle</div></li>
+</ol>
+<p>Check: the weight cancels, so a heavy and a light block of the same materials start to slide at the same angle.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Tip or slide</summary>
+<p>A uniform block of width $b$ along the slope and height $h$, with no other force.</p>
+<ol class="steps">
+<li><div>$\text{the normal force acts within the base}$</div><div class="why">the ground can only push where the block touches it</div></li>
+<li><div>$\mathbf r_N\times\mathbf R=\mathbf 0\ \text{about}\ G$</div><div class="why">it acts where the vertical through the centre of mass meets the base: weight and contact force must be in line</div></li>
+<li><div>$\text{offset from the middle}=\dfrac h2\tan\theta\le\dfrac b2$</div><div class="why">geometry of the centre at height $h/2$</div></li>
+<li><div>$\text{tipping starts at }\tan\theta=b/h,\ \text{sliding at }\tan\theta=\mu_s$</div><div class="why">whichever is smaller happens first</div></li>
+</ol>
+<p>Check: a tall thin box ($b/h\lt\mu_s$) topples; a flat one slides.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · A self-locking wedge</summary>
+<p>A wedge of angle $\alpha$, the same $\mu_s$ on both faces, pushed into a matching slot and released.</p>
+<ol class="steps">
+<li><div>$\text{force squeezing it out}=2N\sin(\alpha/2)$</div><div class="why">the outward parts of the two normal forces</div></li>
+<li><div>$\text{largest force holding it}=2\mu_sN\cos(\alpha/2)$</div><div class="why">friction now acts inwards along each face</div></li>
+<li><div>$\text{stays in iff}\ \tan(\alpha/2)\le\mu_s$</div><div class="why">compare the two</div></li>
+<li><div>$\alpha\le2\phi$</div><div class="why">the condition in angles</div></li>
+</ol>
+<p>Check: nails and taper pins have very small angles and do not spring back.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · A square-threaded screw</summary>
+<p>Unroll one turn: the load $W$ rides on a slope of angle $\lambda$, pushed horizontally by $F$ at radius $r$.</p>
+<ol class="steps">
+<li><div>$\text{raising: contact force at }\lambda+\phi\text{ to the vertical}$</div><div class="why">it leans by the slope and by the friction angle</div></li>
+<li><div>$F=W\tan(\phi+\lambda),\quad M=Wr\tan(\phi+\lambda)$</div><div class="why">the three forces close a right triangle</div></li>
+<li><div>$\text{lowering: }M=Wr\tan(\phi-\lambda)$</div><div class="why">friction reverses</div></li>
+<li><div>$\text{self-locking iff}\ \lambda\le\phi$</div><div class="why">otherwise the lowering torque is negative: the load runs down by itself</div></li>
+</ol>
+<p>Check: with $\mu=0$, $M=Wr\tan\lambda=Wl/(2\pi)$, the work of lifting through one lead per turn.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Predict the slope at which the default block slides ($\mu=0.5$), then raise $\theta$ and watch the yellow reaction reach the white cone near $27^\circ$.</li>
+<li>At $\theta=40^\circ$ find the smallest and largest $P$ for which it holds.</li>
+<li>Make the block narrow and tall until the note says it tips first. What ratio $b/h$ does that need?</li>
+</ol>

@@ -2,23 +2,18 @@ import { useState } from 'react'
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { arrow, C, plotBox, text } from '@shared/draw'
+import { lin } from '@shared/vals'
+import { beam } from '../lib/statics'
 
 export default function L04Beam() {
   const [P, setP] = useState(20),
     [a, setA] = useState(3),
     [wl, setWl] = useState(4)
   const L = 10
-  const RB = (P * a + (wl * L * L) / 2) / L,
-    RA = P + wl * L - RB
-  const xs: number[] = [],
-    V: number[] = [],
-    M: number[] = []
-  for (let k = 0; k <= 400; k++) {
-    const x = (L * k) / 400
-    xs.push(x)
-    V.push(RA - wl * x - (x > a ? P : 0))
-    M.push(RA * x - (wl * x * x) / 2 - (x > a ? P * (x - a) : 0))
-  }
+  const { RA, RB, V: shear, M: moment } = beam(P, a, wl, L)
+  const xs = lin(0, L, 400),
+    V = xs.map(shear),
+    M = xs.map(moment)
   const Mmax = Math.max(...M),
     xm = xs[M.indexOf(Mmax)]
   const draw = (g: CanvasRenderingContext2D, w: number, h: number) => {

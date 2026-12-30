@@ -1,142 +1,117 @@
-import { useState } from 'react'
-import { Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
-import { arrow, C, plotBox, text } from '@shared/draw'
+import { Note, Sl } from '@shared/components/Controls'
+import { Lab } from '@shared/components/Lab'
+import { Box, Path, Pt } from '@shared/three/parts/basic'
+import { type Vec3 } from '@shared/three/math/vec'
+import { fmt, lin, useVals } from '@shared/vals'
+import { incline, tipsFirst } from '../lib/statics'
+import { Vector } from './Vector'
+
+const W = 100
+const PER = 0.02 // scene units for 1 N
 
 export default function L02Friction() {
-  const [th, setTh] = useState(25),
-    [mu, setMu] = useState(0.4),
-    [P, setP] = useState(0)
-  const W = 100,
-    g0 = 9.81
-  const t = (th * Math.PI) / 180
-  const N = W * Math.cos(t),
-    need = W * Math.sin(t) - P // friction (up-slope) needed to hold
-  const fmax = mu * N,
-    slips = Math.abs(need) > fmax
-  const repose = (Math.atan(mu) * 180) / Math.PI
-  const acc = slips ? ((W * Math.sin(t) - P - Math.sign(need) * 0.8 * mu * N) / W) * g0 : 0
-  const draw = (g: CanvasRenderingContext2D, w: number, h: number, tm: number) => {
-    const L = w * 0.4,
-      bx = 40,
-      by = h - 50,
-      ex = bx + L * Math.cos(t),
-      ey = by - L * Math.sin(t)
-    g.fillStyle = '#1b2640'
-    g.beginPath()
-    g.moveTo(bx, by)
-    g.lineTo(ex, ey)
-    g.lineTo(ex, by)
-    g.closePath()
-    g.fill()
-    g.strokeStyle = C.axis
-    g.lineWidth = 2
-    g.beginPath()
-    g.moveTo(bx, by)
-    g.lineTo(ex, ey)
-    g.stroke()
-    let s = 0.5 * L
-    if (slips) {
-      const d = 0.5 * Math.abs(acc) * 4 * ((tm % 1.6) / 1.6) ** 2 * 18
-      s = need > 0 ? Math.min(0.9 * L, 0.5 * L - d) : Math.min(0.9 * L, 0.5 * L + d)
-      s = Math.max(0.1 * L, s)
-    }
-    // block drawn in incline frame
-    g.save()
-    g.translate(bx + s * Math.cos(t), by - s * Math.sin(t))
-    g.rotate(-t)
-    g.fillStyle = C.blue
-    g.fillRect(-26, -40, 52, 40)
-    const sc = 0.9
-    arrow(g, 0, -20, 0, -20 - N * sc, C.green, 3)
-    text(g, 'N', 6, -20 - N * sc, C.green, 12)
-    arrow(g, 0, -20, -P * sc - 0.001, -20, C.yellow, 3)
-    const f = Math.max(-fmax, Math.min(fmax, need))
-    arrow(g, 0, 2, f * sc || 0.001, 2, C.red, 3)
-    text(g, 'f', f * sc + 4, 18, C.red, 12)
-    g.restore()
-    // weight arrow in world frame
-    const wx = bx + s * Math.cos(t),
-      wy = by - s * Math.sin(t) - 20
-    arrow(g, wx, wy, wx, wy + 60, C.orange, 3)
-    text(g, 'W', wx + 6, wy + 62, C.orange, 12)
-    text(g, slips ? 'SLIPPING' : 'HOLDS (static)', bx, 24, slips ? C.red : C.green, 16)
-    // graph: required friction vs angle
-    const xs: number[] = [],
-      need_: number[] = [],
-      up: number[] = [],
-      lo: number[] = []
-    for (let a = 0; a <= 60; a++) {
-      const r = (a * Math.PI) / 180
-      xs.push(a)
-      need_.push(W * Math.sin(r) - P)
-      up.push(mu * W * Math.cos(r))
-      lo.push(-mu * W * Math.cos(r))
-    }
-    const { X, Y } = plotBox(
-      g,
-      { x: w * 0.58, y: 30, w: w * 0.38, h: h - 100 },
-      [
-        { x: xs, y: need_, color: C.orange, label: 'needed' },
-        { x: xs, y: up, color: C.red, label: '±μN' },
-        { x: xs, y: lo, color: C.red },
-      ],
-      { xr: [0, 60], yr: [-60, 100], xlabel: 'incline angle θ (°)', ylabel: 'friction (N)' },
-    )
-    g.fillStyle = '#fff'
-    g.beginPath()
-    g.arc(X(th), Y(need), 6, 0, 7)
-    g.fill()
-  }
+  const [v, set] = useVals({ deg: 20, mu: 0.5, P: 0, b: 1, h: 0.8 })
+  const a = (v.deg * Math.PI) / 180
+  const s = incline(a, v.mu, W, v.P)
+  // Up the slope and out of it
+  const up: Vec3 = [Math.cos(a), 0, Math.sin(a)],
+    out: Vec3 = [-Math.sin(a), 0, Math.cos(a)]
+  const at = (u: number, n: number, y = 0): Vec3 => [u * up[0] + n * out[0], y, u * up[2] + n * out[2]]
+  const centre = at(0, v.h / 2)
+  const cone = lin(0, 2 * Math.PI, 49).map((t): Vec3 => {
+    const r = 2 * v.mu
+    return at(r * Math.cos(t), 2, r * Math.sin(t))
+  })
+  const contact: Vec3 = [0, 0, 0]
+  // The reaction of the slope on the block: normal force and friction together
+  const reaction: Vec3 = [s.N * out[0] + s.friction * up[0], 0, s.N * out[2] + s.friction * up[2]]
+  const tips = tipsFirst(v.b, v.h, v.mu)
   return (
-    <Lab2D
-      title="Friction on an incline — slip or hold?"
-      sub="W = 100 N block; friction needed vs the limit μN"
-      animate
-      draw={draw}
-      readout={`N=W\\cos\\theta=${N.toFixed(1)}\\text{ N}\\quad f_{need}=W\\sin\\theta-P=${need.toFixed(1)}\\text{ N}\\quad f_{max}=\\mu N=${fmax.toFixed(1)}\\text{ N}\\quad \\theta_{repose}=\\tan^{-1}\\mu=${repose.toFixed(1)}^\\circ`}
+    <Lab
+      title="A block on a slope and its friction cone"
+      sub="it holds while the reaction stays inside the cone"
+      cam={{ az: -75, el: 24, dist: 9.5, target: [0, 0, 0.9] }}
+      readout={`N=${fmt(s.N, 1)}\\quad \\text{friction needed}=${fmt(s.needed, 1)}\\quad \\mu N=${fmt(s.limit, 1)}\\ \\text{N}\\quad \\text{${s.holds ? 'holds' : 'slides'}}`}
       controls={
         <>
-          <Slider
-            label="θ"
-            value={th}
+          <Sl
+            v={v}
+            set={set}
+            k="deg"
+            label="\theta"
+            name="slope angle"
+            def="The angle of the plane to the horizontal."
             min={0}
-            max={60}
+            max={50}
             step={1}
             unit="°"
-            name="incline angle"
-            def="Angle of the plane above the horizontal."
-            onChange={setTh}
           />
-          <Slider
-            label="μ"
-            value={mu}
+          <Sl
+            v={v}
+            set={set}
+            k="mu"
+            label="\mu"
+            name="coefficient of friction"
+            def="The largest friction force divided by the normal force. The cone has half-angle arctan μ."
             min={0.05}
             max={1}
             step={0.05}
-            unit=""
-            name="coefficient of static friction"
-            def="Ratio of the maximum friction force to the normal force."
-            onChange={setMu}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="P"
             label="P"
-            value={P}
-            min={-50}
-            max={80}
-            step={5}
+            name="force up the slope"
+            def="Applied to the block, parallel to the plane."
+            min={0}
+            max={150}
+            step={2}
             unit=" N"
-            name="applied force up the slope"
-            def="Pushing force parallel to the incline; negative pushes down the slope."
-            onChange={setP}
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="b"
+            label="b"
+            name="block width along the slope"
+            def="With the height it decides whether the block tips before it slides."
+            min={0.4}
+            max={1.6}
+            step={0.1}
+            unit=" m"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="h"
+            label="h"
+            name="block height"
+            def="A tall narrow block tips first."
+            min={0.4}
+            max={2}
+            step={0.1}
+            unit=" m"
           />
           <Note>
-            Without P the block holds exactly while tan θ ≤ μ — the <b>angle of repose</b>. The mass never
-            matters: both W sin θ and μW cos θ scale with W. Friction is a <i>reaction</i>: it only takes the
-            value needed, up to its limit.
+            White ring: the friction cone. Yellow: the reaction of the slope. Red: weight. With no force P,
+            this block would {tips ? 'tip before it slides' : 'slide before it tips'} as the slope is raised.
           </Note>
         </>
       }
-    />
+    >
+      <group rotation={[0, -a, 0]}>
+        <Box size={[6, 2, 0.1]} position={[0, 0, -0.06]} color="#56648a" />
+        <Box size={[v.b, 0.8, v.h]} position={[0, 0, v.h / 2]} color="#5b8cff" opacity={0.45} />
+      </group>
+      <Path points={cone} width={2} />
+      {[0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2].map((t) => (
+        <Path key={t} points={[contact, at(2 * v.mu * Math.cos(t), 2, 2 * v.mu * Math.sin(t))]} width={1} />
+      ))}
+      <Pt p={contact} r={0.06} />
+      <Vector at={centre} v={[0, 0, -W]} color="#ff5560" per={PER} label="W" />
+      <Vector at={contact} v={reaction} color="#ffd166" per={PER} label="R" />
+      <Vector at={centre} v={[v.P * up[0], 0, v.P * up[2]]} color="#3ddc84" per={PER} label="P" />
+    </Lab>
   )
 }

@@ -1,14 +1,58 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A bollard</h3>
+<p>One turn, $\mu=0.3$, holding force 100 N: $T_1=100\,e^{0.6\pi}=659$ N.</p>
+</div>
 
-<h2>1. The result</h2>
-<p>A flexible belt or rope is wrapped over a fixed rough drum through an angle $\beta$ (in radians). When it is on the point of slipping,</p>
-$$ \frac{T_1}{T_2}=e^{\mu\beta}. $$
-<p>$T_1$ is the larger tension (in the direction of impending slip). The ratio does not depend on the drum radius. For a belt drive, the transmitted power is $P=(T_1-T_2)v$.</p>
-<h3>Try this</h3>
-<ol><li>One turn ($\beta=2\pi$) at $\mu=0.3$: $e^{1.885}=6.6$. A 100 N pull holds 660 N.</li>
-<li>Three turns: $e^{0.3\cdot6\pi}\approx286$. The exponent in $\beta$ makes extra turns very effective.</li>
-<li>Change the drum radius: nothing changes — the formula contains only $\mu$ and $\beta$.</li></ol>
-<details><summary>Check yourself · $\mu=0.25$, wrap $180^\circ$, holding force 50 N</summary>$e^{0.25\pi}=2.19$, so $T_1=110$ N at the point of slipping.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · Power of a flat belt drive</h3>
+<p>$\mu=0.25$, wrap $165^\circ$, largest tension 1200 N, speed 10 m/s.</p>
+<p>$\beta=2.880$ rad and $e^{0.720}=2.054$, so $T_2=584$ N and the power is $(1200-584)(10)=6.16$ kW.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Derivation from an element of belt</summary><p>Take an element subtending $d\theta$. Tensions $T$ and $T+dT$; normal force $dN$; friction $\mu\,dN$. Normal to the belt: $dN=T\,d\theta$ (small angles, dropping second-order terms). Along the belt: $dT=\mu\,dN=\mu T\,d\theta$. So $dT/T=\mu\,d\theta$ and integrating from $0$ to $\beta$: $\ln(T_1/T_2)=\mu\beta$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>The smaller wrap of the two pulleys, usually on the small one, decides when a drive slips.</li>
+<li>A rope brake works the same way: the drum turns under a band held still.</li>
+<li>In use: climbers’ belay devices, ship capstans and conveyor drive drums.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using degrees in the exponent.</b> Convert to radians.</li>
+<li><b>Putting the larger tension on the wrong side.</b> Friction on the belt opposes its impending motion; the tension is larger towards where it is about to move.</li>
+<li><b>Using the drum radius in the ratio.</b> A bigger drum spreads the same total normal force over a longer arc.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">$\mu=0.25$, wrap $180^\circ$, slack side 50 N. Find $T_1$ at slipping.
+<details class="answer"><summary>Answer</summary>110 N</details>
+<details class="solution"><summary>Solution</summary>$50\,e^{0.25\pi}=50(2.193)$.</details></li>
+<li class="problem">How many turns at $\mu=0.3$ hold 10 kN with a 200 N pull?
+<details class="answer"><summary>Answer</summary>2.08 turns</details>
+<details class="solution"><summary>Solution</summary>$\beta=\ln50/0.3=13.04$ rad; divide by $2\pi$.</details></li>
+<li class="problem">Find the ratio for a V-belt with $\gamma=40^\circ$, $\mu=0.25$, half a turn.
+<details class="answer"><summary>Answer</summary>9.94</details>
+<details class="solution"><summary>Solution</summary>The exponent is $0.25\pi/\sin20^\circ=2.296$.</details></li>
+<li class="problem">A drive has $T_1=800$ N, $T_1/T_2=3$, $v=15$ m/s. Find the power.
+<details class="answer"><summary>Answer</summary>8.0 kW</details>
+<details class="solution"><summary>Solution</summary>$(800-266.7)(15)$.</details></li>
+<li class="problem">In the lab’s opening state (half a turn, $\mu=0.3$, $T_2=100$ N) find $T_1$.
+<details class="answer"><summary>Answer</summary>257 N</details>
+<details class="solution"><summary>Solution</summary>$100\,e^{0.3\pi}=256.6$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>For a belt of mass $m'$ per metre the radial equation gains $m'v^2\,d\theta$, giving $(T_1-m'v^2)/(T_2-m'v^2)=e^{\mu\beta}$. With a fixed largest $T_1$ the power then has a maximum at $v=\sqrt{T_1/(3m')}$.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Statics, Ch. 6.</p>
+</section>

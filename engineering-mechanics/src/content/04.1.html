@@ -1,9 +1,59 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A central load</h3>
+<p>A 6 m simply supported beam carries 30 kN at its middle.</p><p>$R_A=R_B=15$ kN and $M_{max}=PL/4=45$ kN·m at 3 m.</p>
+</div>
 
-<h2>Key ideas</h2><ul>
-<li>Reactions from $\sum F_y=0$ and $\sum M_A=0$.</li>
-<li>Shear force $V(x)$: sum of vertical forces on one side. Bending moment $M(x)$: sum of their moments.</li>
-<li>$\dfrac{dV}{dx}=-w$ and $\dfrac{dM}{dx}=V$. Peak moment where $V=0$.</li>
-<li>Point load gives a jump in $V$ and a kink in $M$; a uniform load gives linear $V$ and parabolic $M$.</li></ul>
-<h2>Derivations</h2><details class="deriv"><summary>Derivation · Relations between w, V, M</summary><p>Cut an element of length $dx$ carrying load $w$. Vertical balance: $V-(V+dV)-w\,dx=0\Rightarrow dV/dx=-w$. Moments about the right face: $M+V\,dx-w\,dx^2/2-(M+dM)=0\Rightarrow dM/dx=V$ (dropping $dx^2$).</p></details>
-<details class="deriv"><summary>Derivation · Central load example</summary><p>Span $L$, load $P$ at midspan: $R_A=R_B=P/2$, $V=+P/2$ then $-P/2$, and $M_{max}=PL/4$ at the centre.</p></details>
-<h2>Try this</h2><ul><li>Put $P=0$ and read $M_{max}$ for $w=4$ kN/m. Compare with $wL^2/8$.</li><li>Move $P$ toward a support: how does $M_{max}$ change?</li></ul>
+<div class="example">
+<h3>2 · Load on half the span</h3>
+<p>An 8 m beam carries 5 kN/m over its left half.</p>
+<p>The total, 20 kN, acts at $x=2$ m. $R_B=20(2)/8=5$ kN and $R_A=15$ kN.</p>
+<p>For $x\le4$ m: $V=15-5x$, zero at $x=3$ m. $M_{max}=15(3)-5(3^2)/2=22.5$ kN·m.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>A load right over a support bends nothing: $PL/4$ becomes $Pa(L-a)/L\to0$.</li>
+<li>Deflection and stress need the material and the section; they come in Strength of Materials.</li>
+<li>In use: bridge girders are designed from the envelope of all the moment diagrams that moving traffic can produce.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Replacing a distributed load by its resultant before cutting.</b> The resultant is right for the reactions but not inside the loaded length.</li>
+<li><b>Putting $M_{max}$ under the largest load.</b> It is where the shear changes sign.</li>
+<li><b>Mixing sign conventions halfway.</b> Fix positive $V$ and $M$ on the cut face first.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Simply supported, $L=10$ m, $w=4$ kN/m. Find $M_{max}$.
+<details class="answer"><summary>Answer</summary>50 kN·m</details>
+<details class="solution"><summary>Solution</summary>$wL^2/8=4(100)/8$.</details></li>
+<li class="problem">A 3 m cantilever carries 4 kN at its free end. Find the moment at the wall.
+<details class="answer"><summary>Answer</summary>$-12$ kN·m</details>
+<details class="solution"><summary>Solution</summary>It hogs, so it is negative: $-4\times3$.</details></li>
+<li class="problem">Simply supported 10 m, 20 kN at $a=3$ m only. Find $M_{max}$.
+<details class="answer"><summary>Answer</summary>42 kN·m</details>
+<details class="solution"><summary>Solution</summary>$Pa(L-a)/L=20(3)(7)/10$.</details></li>
+<li class="problem">In the lab, $P=20$ kN at 3 m and $w=4$ kN/m. Find $M_{max}$ and where.
+<details class="answer"><summary>Answer</summary>84.5 kN·m at 3.5 m</details>
+<details class="solution"><summary>Solution</summary>$R_A=34$ kN. Beyond the load $V=14-4x$, zero at 3.5 m. $M=34(3.5)-2(3.5)^2-20(0.5)$.</details></li>
+<li class="problem">A simply supported beam of span $L$ has a couple $C$ applied at midspan. Find the largest $|M|$.
+<details class="answer"><summary>Answer</summary>$C/2$</details>
+<details class="solution"><summary>Solution</summary>The reactions are $\pm C/L$, so $M$ reaches $C/2$ on each side of the couple and jumps by $C$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>With Heaviside and ramp functions one expression covers the whole beam (Macaulay’s method). The relations $V'=-w$, $M'=V$ together with $EI\,v''=M$ give the fourth-order beam equation $EI\,v''''=-w$, the starting point for beam finite elements.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Statics, Ch. 5.</p>
+</section>

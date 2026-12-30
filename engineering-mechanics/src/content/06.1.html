@@ -1,1 +1,61 @@
-<h2>Key ideas</h2><ul><li>Find reactions from $\sum M=0$, $\sum F=0$ for the whole truss.</li><li>Method of joints: apply $\sum F_x=\sum F_y=0$ at each pin.</li><li>Tension is positive; compression negative.</li><li>Shallow trusses magnify member forces because inclined members have a small vertical component.</li></ul><h2>Try this</h2><ul><li>Reduce $h$ to 1 m and compare forces.</li><li>Add a horizontal load and see which members change most.</li></ul>
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A triangular roof truss</h3>
+<p>Span 8 m, apex 3 m high, 12 kN down at the apex.</p>
+<p>By symmetry each support gives 6 kN. The rafters are 5 m long. At a support: vertically $6+\tfrac35F_{raf}=0$, so $F_{raf}=-10$ kN. Horizontally $F_{tie}+\tfrac45F_{raf}=0$, so $F_{tie}=+8$ kN.</p>
+<p>Rafters: 10 kN compression. Tie: 8 kN tension.</p>
+</div>
+
+<div class="example">
+<h3>2 · The space truss of the lab</h3>
+<p>Base joints on a circle of radius 2 m, apex D 2.5 m high, 30 kN down at D.</p>
+<p>Each leg is $\sqrt{4+6.25}=3.202$ m long, with vertical part $2.5/3.202=0.781$. At D, $3F(0.781)=30$, so each leg carries 12.81 kN compression.</p>
+<p>At A the leg pushes outwards with $12.81\times2/3.202=8.00$ kN. Two base bars at $30^\circ$ to the radius hold it: $2T\cos30^\circ=8$, so $T=4.62$ kN tension.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>As $h\to0$ the legs become level and the forces grow like $1/h$: a flat truss cannot carry load.</li>
+<li>Compression members fail by buckling long before the material crushes, so their length matters as much as their force.</li>
+<li>In use: transmission towers, crane booms and roof frames; finite-element programs solve the same joint equations for thousands of bars.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Treating $m+r=2j$ as proof that the truss is stable.</b> The arrangement of the members matters.</li>
+<li><b>Reading compression as an arrow pointing into the member.</b> On the joint, a compressed bar pushes <em>away from itself</em>, towards the joint.</li>
+<li><b>Removing zero-force members.</b> They carry nothing under this load only, and they stabilise others.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">In the first example the load is 24 kN. Find the forces.
+<details class="answer"><summary>Answer</summary>Rafters 20 kN compression, tie 16 kN tension</details>
+<details class="solution"><summary>Solution</summary>The equations are linear: double both.</details></li>
+<li class="problem">A plane truss has 8 joints and 3 reactions. How many members does the counting rule require?
+<details class="answer"><summary>Answer</summary>13</details>
+<details class="solution"><summary>Solution</summary>$m=2(8)-3$.</details></li>
+<li class="problem">Does the tripod of the lab satisfy the space rule?
+<details class="answer"><summary>Answer</summary>Yes: $6+6=3\times4$</details>
+<details class="solution"><summary>Solution</summary>Six members, six reaction components, four joints.</details></li>
+<li class="problem">In the lab set $P=0$, $H=8$ kN, $\psi=0$, $h=2.5$ m. Find the leg forces.
+<details class="answer"><summary>Answer</summary>AD 8.54 kN compression; BD and CD 4.27 kN tension</details>
+<details class="solution"><summary>Solution</summary>Vertically the three legs add to zero and the horizontal parts give the load: $F_{BD}=F_{CD}=-F_{AD}/2$, then $\tfrac32F_{AD}(2/3.202)=-8$.</details></li>
+<li class="problem">An unloaded joint joins two members at right angles and nothing else. What do they carry?
+<details class="answer"><summary>Answer</summary>Nothing</details>
+<details class="solution"><summary>Solution</summary>Resolving along either member leaves only its own force.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Maxwell’s rule</b> in full reads $m+r-3j=s-k$ for a space truss, where $s$ counts independent states of self-stress and $k$ independent motions. The simple count cannot see the case $s=k\gt0$. Tensegrity structures and deployable space frames live exactly there.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Statics, Ch. 4.</p>
+</section>

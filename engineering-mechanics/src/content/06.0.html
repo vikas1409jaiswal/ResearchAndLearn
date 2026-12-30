@@ -1,1 +1,86 @@
-<span class="tag">Mechanical</span><h1 class="title">Truss analysis</h1><p class="lede">Members carry only axial force.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Statics · Ch. 4 Structures</span><h1 class="title">Truss analysis</h1><p class="lede">A truss is a frame of bars that are only pulled or pushed, so the whole structure is solved one pin at a time.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find member forces by the method of joints and by the method of sections;</li>
+<li>spot members that carry nothing;</li>
+<li>use the count of members, reactions and joints, and know what it cannot tell you.</li>
+</ul>
+<p>Read first: {{lesson:01}} and {{lesson:16}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Triangles keep their shape even with pins at the corners, while a square of pinned bars folds flat. A truss is built from triangles and loaded only at the pins, so no bar is asked to bend: it is stretched or squeezed along its length.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$F$</td><td>force in a member; positive in tension, negative in compression</td><td>N</td></tr>
+<tr><td>$j,\ m,\ r$</td><td>numbers of joints, members and reaction components</td><td>—</td></tr>
+<tr><td>two-force member</td><td>a bar with forces at its two ends only</td><td>—</td></tr>
+</table>
+<p>Draw every unknown member force as a tension, pulling away from the joint; a negative result then means compression.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Frictionless pins.</b> Welded or bolted joints add bending, usually small for slender bars.</li>
+<li><b>Loads at joints only.</b> A load along a bar bends it, and its force is no longer purely axial.</li>
+<li><b>Small deflections.</b> The geometry of the unloaded frame is used in the equations.</li>
+<li><b>Weightless members.</b> Otherwise half of each weight is usually put on each end.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Joints, sections and the counting rule</h2>
+<details class="deriv"><summary>Derivation · A two-force member carries only axial force</summary>
+<ol class="steps">
+<li><div>$\mathbf F_A+\mathbf F_B=\mathbf 0$</div><div class="why">sum of forces on the bar</div></li>
+<li><div>$(\mathbf r_B-\mathbf r_A)\times\mathbf F_B=\mathbf 0$</div><div class="why">moments about end A</div></li>
+<li><div>$\mathbf F_B\parallel AB,\qquad\mathbf F_A=-\mathbf F_B$</div><div class="why">a vanishing cross product means parallel vectors</div></li>
+</ol>
+<p>So each member brings one unknown to the joint at either end, along the bar.</p>
+</details>
+
+<p><b>Method of joints:</b> each pin is a particle, giving $\sum\mathbf F=\mathbf 0$: two equations in a plane truss, three in a space truss. <b>Method of sections:</b> a cut-off part is a rigid body, giving three equations in a plane; cut through no more than three members that are not all concurrent or parallel.</p>
+
+<details class="deriv"><summary>Derivation · Zero-force members</summary>
+<p>At a plane joint with no load or support:</p>
+<ol class="steps">
+<li><div>$\text{two members, not in line:}\ F_1\mathbf u_1+F_2\mathbf u_2=\mathbf 0$</div><div class="why">the pin is in equilibrium</div></li>
+<li><div>$F_1=F_2=0$</div><div class="why">two non-parallel unit vectors are independent</div></li>
+<li><div>$\text{three members, 1 and 2 in line:}\ F_3\,(\mathbf u_3\cdot\mathbf n)=0$</div><div class="why">resolve along $\mathbf n$, normal to the line of 1 and 2</div></li>
+<li><div>$F_3=0$</div><div class="why">$\mathbf u_3\cdot\mathbf n\ne0$ since member 3 is not along that line</div></li>
+</ol>
+<p>Check: such a member still matters. It braces a long member in compression against buckling.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (counting).</b> If a plane truss has exactly one set of member forces and reactions for every loading, then $m+r=2j$; for a space truss, $m+r=3j$. The converse is false.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Why the count is necessary</summary>
+<ol class="steps">
+<li><div>$2j\text{ equations},\quad m+r\text{ unknowns}$</div><div class="why">two per pin; one unknown per member and per reaction</div></li>
+<li><div>$\text{a solution for every load needs }m+r\ge2j$</div><div class="why">otherwise the unknowns cannot reach every right-hand side</div></li>
+<li><div>$\text{only one solution needs }m+r\le2j$</div><div class="why">with more unknowns than equations, solutions can be shifted</div></li>
+<li><div>$m+r=2j$</div><div class="why">both together</div></li>
+</ol>
+<p>Not sufficient: take two square panels side by side, one with both diagonals and one with none. Here $j=6$, $m=9$, $r=3$, so $m+r=2j$, yet the unbraced panel folds and the braced one has a spare member.</p>
+</details>
+
+<div class="key" data-label="Counting rule (necessary only)">$$m+r=2j\ \text{(plane)},\qquad m+r=3j\ \text{(space)}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>With $H=0$, predict which members are blue and which red, then check: the legs are squeezed, the base ring is stretched.</li>
+<li>Raise $H$ with $\psi=0$. The leg on the side the load pushes towards takes more compression; explain why.</li>
+<li>Lower $h$ to 0.5 m and watch every force grow.</li>
+</ol>

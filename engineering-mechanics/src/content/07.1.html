@@ -1,18 +1,61 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Parallel forces on a beam</h3>
+<p>Loads of 10 kN down at $x=1$ m, 6 kN up at $x=4$ m and 8 kN down at $x=7$ m. Find the resultant and where it acts.</p>
+<p>Downwards: $R=10-6+8=12$ kN. Clockwise moment about $O$: $10(1)-6(4)+8(7)=42$ kN·m.</p>
+<p>By Varignon’s theorem $R\bar x=42$, so $\bar x=42/12=3.5$ m.</p>
+</div>
 
-<h2>1. Resultant</h2>
-<p>For coplanar forces, the resultant force is $\vec R=\sum\vec F$. To be <em>equivalent</em> it must also have the same moment about any point:</p>
-$$ R\,\bar x=\sum F_i x_i + C \quad\Rightarrow\quad \bar x=\frac{M_O}{R}. $$
-<p>That is <b>Varignon’s theorem</b>: the moment of the resultant equals the sum of the moments of the components.</p>
-<h2>2. Couples</h2>
-<p>Two equal, opposite, parallel forces form a couple of moment $C=Fd$. A couple is a <em>free vector</em>: it has the same moment about every point, so it can be moved anywhere in the body. It changes $M_O$ but never $R$.</p>
-<p>Special cases: $R=0,\ M\ne0$ → a pure couple; $R\neq0$ → a single force on the line $\bar x=M_O/R$.</p>
-<h3>Try this</h3>
-<ol><li>Defaults: $R=10-6+8=12$ kN, $M_O=10-24+56=42$ kN·m, so $\bar x=3.5$ m.</li>
-<li>Make the forces sum to zero (for instance $F_3=-4$): $\bar x\to\infty$, only a couple is left.</li>
-<li>Add a couple $C$: $R$ stays the same, the line of action slides.</li></ol>
-<details><summary>Check yourself · a 100 N force at 0.2 m and an equal opposite force at 0.5 m</summary>It is a couple of moment $100\times0.3=30$ N·m, whatever the reference point.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · A wrench in space</h3>
+<p>$\mathbf F_1=10\,\mathbf j$ N at $(2,0,0)$ m, $\mathbf F_2=8\,\mathbf k$ N at $(0,2,0)$ m, $\mathbf F_3=6\,\mathbf i$ N at $(0,0,2)$ m. Find the wrench.</p>
+<p>$\mathbf R=(6,10,8)$ N and $R^2=200$ N². The moments are $(0,0,20)$, $(16,0,0)$ and $(0,12,0)$ N·m, so $\mathbf M_O=(16,12,20)$ N·m.</p>
+<p>$p=(96+120+160)/200=1.88$ m. $\mathbf R\times\mathbf M_O=(104,8,-88)$, so the axis passes through $(0.52,0.04,-0.44)$ m, and the couple is $p\mathbf R=(11.28,18.8,15.04)$ N·m.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Why the moment condition gives $\bar x=M_O/R$</summary><p>Two systems are equivalent if the force sum and the moment about one point agree. The single force $R$ at $\bar x$ has moment $R\bar x$; the original system has $M_O=\sum F_ix_i+C$. Equate and divide by $R$.</p></details>
-<details class="deriv"><summary>Derivation · A couple has the same moment about every point</summary><p>Forces $\pm\vec F$ at positions $\vec r_1,\vec r_2$ about any origin: $\vec M=\vec r_1\times\vec F-\vec r_2\times\vec F=(\vec r_1-\vec r_2)\times\vec F$, independent of the origin.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>All forces through one point: the wrench is a single force there, with $p=0$.</li>
+<li>$R\to0$ with $\mathbf M_O\ne0$: the axis moves off to infinity and $p\to\infty$; only a couple is left.</li>
+<li>In use: screwdrivers and drills apply wrenches, and robot controllers read one from a six-axis force sensor at the wrist.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Adding moments taken about different points.</b> Every term of $\mathbf M_O$ must use the same $O$.</li>
+<li><b>Moving a force to a parallel line without adding a couple.</b> The resultant survives the move, the moment does not.</li>
+<li><b>Writing $\mathbf F\times\mathbf r$ for a moment.</b> The order is $\mathbf r\times\mathbf F$; swapping it reverses every sign.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Two opposite 100 N forces act on parallel lines 0.3 m apart. What is their moment about a point 5 m away?
+<details class="answer"><summary>Answer</summary>30 N·m</details>
+<details class="solution"><summary>Solution</summary>They form a couple, $Fd=100\times0.3$, the same about every point.</details></li>
+<li class="problem">$\mathbf F=(3,4,0)$ N acts at $(0,0,2)$ m. Find the magnitude of its moment about $O$.
+<details class="answer"><summary>Answer</summary>10 N·m</details>
+<details class="solution"><summary>Solution</summary>$\mathbf r\times\mathbf F=(-8,6,0)$ N·m, of magnitude 10.</details></li>
+<li class="problem">Replace a 50 N downward force at $x=2$ m by a force at $O$ and a couple.
+<details class="answer"><summary>Answer</summary>50 N downward at $O$ and 100 N·m clockwise</details>
+<details class="solution"><summary>Solution</summary>The force keeps its size and direction; the couple equals the moment it had about $O$.</details></li>
+<li class="problem">$\mathbf R=(0,0,10)$ N and $\mathbf M_O=(0,40,30)$ N·m. Find the pitch and the point of the axis nearest $O$.
+<details class="answer"><summary>Answer</summary>$p=3$ m, point $(-4,0,0)$ m</details>
+<details class="solution"><summary>Solution</summary>$p=300/100$; $\mathbf R\times\mathbf M_O/R^2=(-400,0,0)/100$.</details></li>
+<li class="problem">Forces $5\,\mathbf i$ N at the origin and $5\,\mathbf j$ N at $(0,0,1)$ m act. Reduce them.
+<details class="answer"><summary>Answer</summary>$\mathbf R=(5,5,0)$ N on a line through $(0,0,0.5)$ m, $p=-0.5$ m</details>
+<details class="solution"><summary>Solution</summary>$\mathbf M_O=(-5,0,0)$ N·m, $p=-25/50$, and $\mathbf R\times\mathbf M_O/R^2=(0,0,25)/50$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>The wrench is the static half of screw theory: by Chasles’ theorem (stated), any displacement of a rigid body is likewise a rotation about a line and a slide along it. Robot kinematics pairs the two, and the power delivered is the product of one screw with the other.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Statics, Ch. 2.</p>
+</section>

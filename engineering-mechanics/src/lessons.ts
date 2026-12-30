@@ -4,14 +4,15 @@ export const groups: Group[] = [
   {
     name: 'A · Statics',
     pages: [
-      { id: '07', title: 'Resultant of forces', sub: 'Varignon, couples' },
-      { id: '01', title: 'Equilibrium of a particle', sub: "Lami's theorem" },
-      { id: '06', title: 'Truss analysis', sub: 'method of joints' },
-      { id: '04', title: 'Beams', sub: 'reactions, shear, moment' },
-      { id: '02', title: 'Friction', sub: 'angle of repose, slip' },
-      { id: '09', title: 'Belt friction', sub: 'T₁/T₂ = e^(μβ)' },
-      { id: '08', title: 'Centroid & inertia', sub: 'composite areas, holes' },
-      { id: '10', title: 'Virtual work', sub: 'scissor lift' },
+      { id: '07', title: 'Resultant of forces', sub: 'Varignon, wrench', standard: 1 },
+      { id: '01', title: 'Equilibrium of a particle', sub: 'Lami, cables in space', standard: 1 },
+      { id: '16', title: 'Rigid bodies in space', sub: 'six equations, supports', standard: 1 },
+      { id: '06', title: 'Truss analysis', sub: 'joints and sections', standard: 1 },
+      { id: '04', title: 'Beams', sub: 'reactions, shear, moment', standard: 1 },
+      { id: '02', title: 'Friction', sub: 'cone, tipping, wedges', standard: 1 },
+      { id: '09', title: 'Belt friction', sub: 'T₁/T₂ = e^(μβ)', standard: 1 },
+      { id: '08', title: 'Centroid & inertia', sub: 'principal axes', standard: 1 },
+      { id: '10', title: 'Virtual work', sub: 'energy and stability', standard: 1 },
     ],
   },
   {
@@ -50,6 +51,7 @@ export const cfg = {
     '13': lazy(() => import('./labs/L13SliderCrank')),
     '14': lazy(() => import('./labs/L14Rolling')),
     '15': lazy(() => import('./labs/L15Vibration')),
+    '16': lazy(() => import('./labs/L16Plate')),
     '06': lazy(() => import('./labs/L06Truss')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

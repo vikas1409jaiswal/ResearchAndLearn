@@ -1,1 +1,93 @@
-<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics · Statics Ch. 5 Distributed forces: centroids and moments of inertia</span><h1 class="title">Centroids of composite areas, holes and the parallel-axis theorem</h1><p class="lede">Break a shape into simple pieces, treat holes as negative areas, and add up.</p>
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Statics · Ch. 5 and Appendix A: centroids and moments of inertia</span><h1 class="title">Centroids and moments of inertia</h1><p class="lede">Where the mass is decides where the weight acts; how far it is spread decides how hard the body is to turn, and there are three special axes for that.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find centroids of composite shapes and use the Pappus–Guldinus theorems;</li>
+<li>move a moment of inertia to a parallel axis;</li>
+<li>find principal axes as the eigenvectors of the inertia matrix.</li>
+</ul>
+<p>Read first: {{lesson:07}}. Eigenvalues are in {{lesson:engineering-mathematics-1/09}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>The centroid is the average position of the material. The moment of inertia about an axis is the average <em>square</em> of the distance from it, times the mass, so material far out counts much more. Turn the axis round the centroid and this number changes, smoothly, between a largest and a smallest value.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\bar x=\int x\,dA/A$</td><td>coordinate of the centroid of an area (similarly for volumes and mass)</td><td>m</td></tr>
+<tr><td>$I_{xx}=\int(y^2+z^2)\,dm$</td><td>mass moment of inertia about the $x$ axis</td><td>kg·m²</td></tr>
+<tr><td>$I_{xy}=-\int xy\,dm$</td><td>off-diagonal entry of the inertia matrix</td><td>kg·m²</td></tr>
+<tr><td>$\bar I$</td><td>moment of inertia about an axis through the centroid</td><td>kg·m²</td></tr>
+<tr><td>$\mathbf n$</td><td>unit vector along an axis</td><td>—</td></tr>
+</table>
+<p>Second moments of area, $\int y^2\,dA$, have units m⁴ and are used for bending; mass moments are used in dynamics.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Uniform density.</b> Otherwise the centroid and the centre of mass differ.</li>
+<li><b>Pieces do not overlap.</b> A hole is a piece with negative mass that lies inside another piece.</li>
+<li><b>For Pappus: the axis does not cross the curve or area.</b> Parts on opposite sides would cancel.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Pappus, parallel axes and principal axes</h2>
+<p>For composite bodies the integrals add: $\bar x=\sum m_i\bar x_i/\sum m_i$.</p>
+
+<div class="theorem">
+<p><b>Theorem (Pappus–Guldinus).</b> Revolving a plane curve of length $L$ about an axis in its plane that it does not cross sweeps a surface of area $2\pi\bar rL$. Revolving a plane area $A$ sweeps a volume $2\pi\bar rA$, where $\bar r$ is the distance of the centroid from the axis.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Pappus–Guldinus</summary>
+<ol class="steps">
+<li><div>$dS=2\pi r\,ds$</div><div class="why">an element of the curve sweeps a band of radius $r$</div></li>
+<li><div>$S=2\pi\int r\,ds=2\pi\bar rL$</div><div class="why">definition of the centroid of the curve</div></li>
+<li><div>$dV=2\pi r\,dA$</div><div class="why">an element of area sweeps a ring</div></li>
+<li><div>$V=2\pi\int r\,dA=2\pi\bar rA$</div><div class="why">definition of the centroid of the area</div></li>
+</ol>
+<p>Check: a half disc of radius $a$ sweeps a sphere, so $\frac43\pi a^3=2\pi\bar r(\pi a^2/2)$ and $\bar r=4a/(3\pi)$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Parallel-axis theorem</summary>
+<p>Axis through $O'$ parallel to one through the centroid, a distance $d$ away.</p>
+<ol class="steps">
+<li><div>$I=\int|\boldsymbol\rho+\mathbf d|^2\,dm$</div><div class="why">$\boldsymbol\rho$ is the perpendicular offset from the centroidal axis</div></li>
+<li><div>$I=\int\rho^2\,dm+2\mathbf d\cdot\int\boldsymbol\rho\,dm+d^2m$</div><div class="why">expand the square</div></li>
+<li><div>$\int\boldsymbol\rho\,dm=\mathbf 0$</div><div class="why">first moment about the centroid</div></li>
+<li><div>$I=\bar I+md^2$</div><div class="why">the result</div></li>
+</ol>
+<p>So among parallel axes the one through the centroid has the smallest moment of inertia.</p>
+</details>
+
+<div class="key" data-label="Parallel-axis theorem">$$I=\bar I+md^2$$</div>
+
+<div class="theorem">
+<p><b>Theorem (principal axes).</b> With inertia matrix $\mathsf I$ at a point, the moment about the axis $\mathbf n$ through it is $\mathbf n^{\mathsf T}\mathsf I\,\mathbf n$. Its stationary values are the eigenvalues of $\mathsf I$, taken along the eigenvectors, and three mutually perpendicular ones exist.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Principal axes</summary>
+<ol class="steps">
+<li><div>$I_n=\int\big(r^2-(\mathbf n\cdot\mathbf r)^2\big)dm=\mathbf n^{\mathsf T}\mathsf I\,\mathbf n$</div><div class="why">squared distance from the axis, expanded in components</div></li>
+<li><div>$\nabla_n\big[\mathbf n^{\mathsf T}\mathsf I\,\mathbf n-\lambda(\mathbf n^{\mathsf T}\mathbf n-1)\big]=0$</div><div class="why">Lagrange multiplier for $|\mathbf n|=1$</div></li>
+<li><div>$\mathsf I\,\mathbf n=\lambda\mathbf n$</div><div class="why">$\mathsf I$ is symmetric</div></li>
+<li><div>$I_n=\lambda$</div><div class="why">multiply on the left by $\mathbf n^{\mathsf T}$</div></li>
+<li><div>$\text{three perpendicular eigenvectors exist}$</div><div class="why">spectral theorem for real symmetric matrices (stated)</div></li>
+</ol>
+<p>Check: a plane of symmetry has its normal as a principal axis, because the products of inertia with it cancel in pairs.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Predict which way G moves when the post is slid to $x=-1.6$ m, then check.</li>
+<li>Put the post in the middle. Why do the principal axes line up with $x$, $y$, $z$?</li>
+<li>Move the post off both centre lines and watch all three axes tilt while staying at right angles.</li>
+</ol>

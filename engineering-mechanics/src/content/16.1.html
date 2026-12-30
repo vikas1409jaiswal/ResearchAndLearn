@@ -1,0 +1,62 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A plate on three vertical cables</h3>
+<p>A uniform square plate of side 2 m and weight 300 N hangs level from cables at $(0,0)$, $(2,0)$ and $(1,2)$ m.</p>
+<p>Moments about the $x$ axis: $2T_3=1\times300$, so $T_3=150$ N. Symmetry, or moments about the line $x=1$, gives $T_1=T_2$. Then $T_1+T_2+150=300$, so $T_1=T_2=75$ N.</p>
+</div>
+
+<div class="example">
+<h3>2 · The plate of the lab</h3>
+<p>Plate 4 m by 2.5 m, 200 N at its middle, 100 N at $(3,1.5)$, ball joint A at the origin, hinge B at $(4,0,0)$, cable from $(0,2.5,0)$ to $(0,0,2)$ m.</p>
+<p>The cable direction is $(0,-2.5,2)/3.202=(0,-0.781,0.625)$.</p>
+<p>About the $x$ axis: $2.5(0.625T)=1.25(200)+1.5(100)=400$, so $T=256.1$ N.</p>
+<p>About the $y$ axis: $4B_z=2(200)+3(100)=700$, so $B_z=175$ N. About the $z$ axis: $4B_y=0$.</p>
+<p>Forces: $A_x=0$, $A_y=0.781T=200$ N, $A_z=300-175-160=-35$ N. The joint A holds the plate <em>down</em>.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>All loads and reactions in one plane leave three useful equations: two forces and one moment.</li>
+<li>Forces all parallel to $z$ also leave three: one force and two moments.</li>
+<li>In use: a kinematic mount for optical instruments, three balls in three V-grooves, gives exactly six contacts, so a part returns to the same place without strain.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Counting unknowns and stopping there.</b> Six badly placed reactions still let the body move.</li>
+<li><b>Giving a support reactions it cannot supply.</b> A cable gives one unknown, its tension, not three components.</li>
+<li><b>Taking moments about axes through nothing useful.</b> An axis that cuts many unknown lines gives an equation with few unknowns.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A rod is held by one ball joint. How many unknowns, and can it hold every load?
+<details class="answer"><summary>Answer</summary>Three; no</details>
+<details class="solution"><summary>Solution</summary>It can still turn three ways, so loads with a moment about the joint move it.</details></li>
+<li class="problem">Why can three vertical cables attached along one straight line not hold a plate?
+<details class="answer"><summary>Answer</summary>None has a moment about that line</details>
+<details class="solution"><summary>Solution</summary>A load off the line has a moment about it, which nothing can balance.</details></li>
+<li class="problem">In the first example a 60 N load is added at the corner $(0,0)$. Find the tensions.
+<details class="answer"><summary>Answer</summary>$T_1=135$ N, $T_2=75$ N, $T_3=150$ N</details>
+<details class="solution"><summary>Solution</summary>The load has no moment about the $x$ or $y$ axis, so $T_3$ and $T_2$ are unchanged and $T_1$ takes all of it.</details></li>
+<li class="problem">In the lab, set $P=300$ N at $p_y=2.5$ m with $h=2$ m. Find $T$.
+<details class="answer"><summary>Answer</summary>640.3 N</details>
+<details class="solution"><summary>Solution</summary>$2.5(0.625T)=1.25(200)+2.5(300)=1000$.</details></li>
+<li class="problem">In the lab with $P=100$ N, $p_y=1.5$ m, find $T$ when $h=0.5$ m.
+<details class="answer"><summary>Answer</summary>815.8 N</details>
+<details class="solution"><summary>Solution</summary>The vertical part of the cable direction is $0.5/2.550=0.196$, and $2.5(0.196T)=400$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>The columns of $A$ are the lines of the reactions written as six-vectors. Line geometry classifies when six lines are dependent, for instance when all meet one line or when four meet in a point. The same determinant vanishes at the singular poses of a hexapod flight simulator, where it suddenly cannot hold its load.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Statics, Ch. 3.</p>
+</section>
