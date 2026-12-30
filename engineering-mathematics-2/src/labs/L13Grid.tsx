@@ -59,6 +59,7 @@ export default function L13Grid() {
       }
     >
       <ColorSurface
+        id={`${v.eq} ${v.r}`}
         height={(x, y) => HIGH * nearest(x, y)}
         color={(x, y) => colorMap(0.35 + 0.6 * nearest(x, y))}
         x={[-WIDE / 2, WIDE / 2]}

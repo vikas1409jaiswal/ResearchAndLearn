@@ -168,7 +168,9 @@
       </li>
       <li>
         <div>$|e_{k+1}|\approx C|e_k|^p\Rightarrow|e_k|^p\propto|e_k|\,|e_k|^{1/p}$</div>
-        <div class="why">write $e_{k-1}$ in terms of $e_k$ by the same law</div>
+        <div class="why">
+          that such a power law holds is stated without proof; write $e_{k-1}$ in terms of $e_k$ by it
+        </div>
       </li>
       <li>
         <div>$p^2=p+1,\qquad p=\tfrac{1+\sqrt5}2\approx1.618$</div>
@@ -184,7 +186,7 @@
   <div class="theorem">
     <p>
       <b>Theorem (double root).</b> At a root of multiplicity $m\gt1$, Newton's method converges only
-      linearly, with $e_{k+1}/e_k\to1-1/m$. The step $x_k-mf/f'$ restores order 2.
+      linearly, with $e_{k+1}/e_k\to1-1/m$. The step $x_k-mf/f'$ restores order 2 (stated).
     </p>
   </div>
 
@@ -210,8 +212,8 @@
 <h3>Try this</h3>
 <ol>
   <li>
-    For $z^3-1$ move the start along the real axis to negative values: tiny moves can send the iteration to a
-    different root.
+    For $z^3-1$ move the start close to the negative real axis, a little above and below it: tiny moves can
+    send the iteration to a different root.
   </li>
   <li>
     Choose $z^3-2z+2$ and start at $(0,0)$: the iterates jump between 0 and 1 for ever. The black region is

@@ -112,3 +112,8 @@ test('finite differences: stable up to the limit, unstable beyond it', () => {
   const u = march('advection', 1, 20, 3)
   near(u[3][9], u[0][6], 1e-12)
 })
+
+test('at its pole an implicit method is infinitely unstable, not stable', () => {
+  assert.equal(Math.hypot(...amplification.backward([1, 0])), Infinity)
+  assert.equal(Math.hypot(...amplification.trapezoid([2, 0])), Infinity)
+})

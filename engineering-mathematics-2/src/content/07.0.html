@@ -153,8 +153,8 @@
 
   <div class="theorem">
     <p>
-      <b>Theorem (sampling from a normal law).</b> $(n-1)S^2/\sigma^2$ has the $\chi^2$ law with $n-1$ degrees
-      of freedom and is independent of $\bar X$.
+      <b>Theorem (sampling from a normal law).</b> For $X_1,\dots,X_n$ independent $N(\mu,\sigma^2)$,
+      $(n-1)S^2/\sigma^2$ has the $\chi^2$ law with $n-1$ degrees of freedom and is independent of $\bar X$.
     </p>
   </div>
 
@@ -167,7 +167,7 @@
         <div class="why">$Q$ orthogonal, first row $(1,\dots,1)/\sqrt n$</div>
       </li>
       <li>
-        <div>$Y_1,\dots,Y_n\ \text{are independent standard normals}$</div>
+        <div>$Y_i\sim N(0,1),\ \text{independent}$</div>
         <div class="why">the joint density depends only on $|\mathbf z|^2$, which a rotation keeps</div>
       </li>
       <li>
@@ -177,6 +177,17 @@
       <li>
         <div>$\sum(Z_i-\bar Z)^2=\sum Z_i^2-n\bar Z^2=\sum_{i=2}^nY_i^2$</div>
         <div class="why">$|\mathbf Y|=|\mathbf Z|$</div>
+      </li>
+      <li>
+        <div>$(n-1)S^2/\sigma^2=\sum_{i=2}^nY_i^2\sim\chi^2_{n-1}$</div>
+        <div class="why">
+          since $(n-1)S^2=\sum(X_i-\bar X)^2=\sigma^2\sum(Z_i-\bar Z)^2$; this is a sum of $n-1$ squared
+          independent standard normals
+        </div>
+      </li>
+      <li>
+        <div>$(n-1)S^2/\sigma^2\ \text{is independent of}\ \bar X$</div>
+        <div class="why">it depends only on $Y_2,\dots,Y_n$, and $\bar X$ only on $Y_1$</div>
       </li>
     </ol>
     <p>Check: its mean is $n-1$, so $E[S^2]=\sigma^2$: $S^2$ is unbiased.</p>
@@ -209,6 +220,15 @@
     <p>Check: as $n\to\infty$, $S\to\sigma$ and $t$ becomes the standard normal.</p>
   </details>
 
+  <div class="theorem">
+    <p>
+      <b>Goodness of fit (Pearson, stated).</b> Let $n$ values fall into $k$ classes, with $O_i$ observed in
+      class $i$ and $E_i=np_i$ expected if the claimed probabilities $p_i$ are right. Then
+      $\chi^2=\sum(O_i-E_i)^2/E_i$ has approximately the $\chi^2$ law with $k-1$ degrees of freedom, when
+      every $E_i$ is about 5 or more. Large values count against the claim.
+    </p>
+  </div>
+
   <div class="key" data-label="The t statistic">
     $$t=\frac{\bar x-\mu_0}{s/\sqrt n},\qquad n-1\ \text{degrees of freedom}$$
   </div>
@@ -220,5 +240,8 @@
     small.
   </li>
   <li>Change the level to 80 %: the intervals shorten and many more miss.</li>
-  <li>Raise $n$ from 16 to 64: every interval is half as wide, but the share that misses is unchanged.</li>
+  <li>
+    Raise $n$ from 16 to 64: every interval is half as wide; the chance of a miss is still 5 %, though the
+    number of red ones in one run changes.
+  </li>
 </ol>

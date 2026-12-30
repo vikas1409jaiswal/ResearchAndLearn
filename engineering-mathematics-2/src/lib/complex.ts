@@ -62,12 +62,18 @@ export function circleIntegral(f: (z: Cx) => Cx, centre: Cx, r: number, n = 2000
   return sum
 }
 
+/** Points enough for circleIntegral: its error falls like exp(−n · gap / r), gap the distance to a pole. */
+export function samples({ poles }: Poles, centre: Cx, r: number): number {
+  const gap = Math.min(Infinity, ...poles.map((p) => Math.abs(cabs(csub(p.at, centre)) - r)))
+  return Math.min(200000, Math.max(2000, Math.ceil((40 * r) / gap)))
+}
+
 /** 2πi times the sum of the residues inside the circle; undefined when a pole is on it. */
 export function byResidues({ poles }: Poles, centre: Cx, r: number): Cx | undefined {
   let sum: Cx = [0, 0]
   for (const p of poles) {
     const gap = cabs(csub(p.at, centre)) - r
-    if (Math.abs(gap) < 0.05) return undefined
+    if (Math.abs(gap) < 1e-9) return undefined
     if (gap < 0) sum = cadd(sum, p.residue)
   }
   return cmul([0, 2 * Math.PI], sum)

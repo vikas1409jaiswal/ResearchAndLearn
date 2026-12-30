@@ -17,7 +17,12 @@ export default function L10Runge() {
         curves: [
           { x: grid, y: grid.map(runge), color: C.blue, label: 'f(x)' },
           { x: grid, y: p, color: C.orange, label: 'p(x)' },
-          { x: xs.flatMap((x) => [x, x, x]), y: ys.flatMap((y) => [0, y, 0]), color: C.green, label: 'nodes' },
+          {
+            x: xs.flatMap((x) => [x, x, x]),
+            y: ys.flatMap((y) => [0, y, 0]),
+            color: C.green,
+            label: 'nodes',
+          },
         ],
         opts: { xlabel: 'x', ylabel: 'value', xr: [-1, 1], yr: [-1, 2] },
       },

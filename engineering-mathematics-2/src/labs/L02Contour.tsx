@@ -4,7 +4,7 @@ import { colorMap } from '@shared/three/math/color'
 import { Axes, Path, Seg, type Vec3 } from '@shared/three/parts/basic'
 import { Label } from '@shared/three/parts/text'
 import { fmt, lin, useVals } from '@shared/vals'
-import { byResidues, circleIntegral, INTEGRANDS, type Integrand } from '../lib/complex'
+import { byResidues, circleIntegral, INTEGRANDS, samples, type Integrand } from '../lib/complex'
 import { cabs, carg, type Cx } from '@shared/numeric'
 import { ColorSurface } from './ColorSurface'
 
@@ -18,7 +18,9 @@ export default function L02Contour() {
   const chosen = INTEGRANDS[v.fn]
   const size = (x: number, y: number) => HEIGHT * Math.min(CAP, cabs(chosen.f([x, y])))
   const exact = byResidues(chosen, [v.cx, v.cy], v.r)
-  const sum = exact ? circleIntegral(chosen.f, [v.cx, v.cy], v.r) : undefined
+  const sum = exact
+    ? circleIntegral(chosen.f, [v.cx, v.cy], v.r, samples(chosen, [v.cx, v.cy], v.r))
+    : undefined
   const around = (lift: (x: number, y: number) => number) =>
     lin(0, 2 * Math.PI, 160).map((t): Vec3 => {
       const x = v.cx + v.r * Math.cos(t),
@@ -89,6 +91,7 @@ export default function L02Contour() {
       }
     >
       <ColorSurface
+        id={v.fn}
         height={size}
         color={(x, y) => colorMap(1 - Math.abs(carg(chosen.f([x, y]))) / Math.PI)}
         x={[-2.5, 2.5]}

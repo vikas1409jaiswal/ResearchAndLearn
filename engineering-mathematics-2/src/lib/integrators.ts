@@ -1,5 +1,6 @@
 // The amplification factor R(z), z = hλ, of one step of each method on y' = λy.
-import { cadd, cdiv, cmul, csub, type Cx } from '@shared/numeric'
+import { cadd, cmul, csub, type Cx } from '@shared/numeric'
+import { quotient } from './complex.ts'
 
 export type Integrator = 'euler' | 'rk2' | 'rk4' | 'backward' | 'trapezoid'
 
@@ -18,8 +19,8 @@ export const amplification: Record<Integrator, (z: Cx) => Cx> = {
   euler: (z) => series(z, 1),
   rk2: (z) => series(z, 2),
   rk4: (z) => series(z, 4),
-  backward: (z) => cdiv([1, 0], csub([1, 0], z)),
-  trapezoid: (z) => cdiv(cadd([1, 0], [z[0] / 2, z[1] / 2]), csub([1, 0], [z[0] / 2, z[1] / 2])),
+  backward: (z) => quotient([1, 0], csub([1, 0], z)),
+  trapezoid: (z) => quotient(cadd([1, 0], [z[0] / 2, z[1] / 2]), csub([1, 0], [z[0] / 2, z[1] / 2])),
 }
 
 /** y after n steps of size h for y' = λy, y(0) = 1, with λ real. */

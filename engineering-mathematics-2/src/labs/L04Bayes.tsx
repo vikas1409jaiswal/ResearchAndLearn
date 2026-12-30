@@ -32,7 +32,7 @@ export default function L04Bayes() {
     const y = H - 56
     cell(left, w * r.posterior, y, 22, C.red)
     cell(left + w * r.posterior, w * (1 - r.posterior), y, 22, C.orange)
-    text(g, 'among the positive results: with the condition (red), without (orange)', left, y - 8, C.text)
+    text(g, 'positive results: real (red), false (orange)', left, y - 8, C.text)
     text(g, 'positive results are the two upper blocks', left, H - 14, C.text)
   }
   return (

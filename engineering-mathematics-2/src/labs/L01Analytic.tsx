@@ -86,7 +86,13 @@ export default function L01Analytic() {
         </>
       }
     >
-      <ColorSurface height={(x, y) => HEIGHT * size(x, y)} color={colour} x={[-2, 2]} y={[-2, 2]} />
+      <ColorSurface
+        id={`${v.fn} ${v.cap}`}
+        height={(x, y) => HEIGHT * size(x, y)}
+        color={colour}
+        x={[-2, 2]}
+        y={[-2, 2]}
+      />
       {finite && (
         <>
           <Seg a={[v.x, v.y, 0]} b={[v.x, v.y, top]} r={0.015} />

@@ -15,7 +15,9 @@ export default function L07Intervals() {
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, W, H)
-    const X = (value: number) => 20 + ((value - (MU - 20)) / 40) * (W - 40)
+    // Wide enough for any interval at this σ; it does not depend on n, so a larger sample looks narrower
+    const half = 3.5 * v.sigma
+    const X = (value: number) => 20 + ((value - (MU - half)) / (2 * half)) * (W - 40)
     all.forEach((interval, i) => {
       const y = 24 + (i / COUNT) * (H - 50)
       g.strokeStyle = interval.covers ? C.blue : C.red
@@ -33,6 +35,8 @@ export default function L07Intervals() {
     g.moveTo(X(MU), 14)
     g.lineTo(X(MU), H - 22)
     g.stroke()
+    text(g, `${MU - half}`, 20, H - 8, C.text)
+    text(g, `${MU + half}`, W - 20, H - 8, C.text, 12, 'right')
     text(g, `true mean ${MU}`, X(MU), H - 8, C.text, 12, 'center')
   }
   return (

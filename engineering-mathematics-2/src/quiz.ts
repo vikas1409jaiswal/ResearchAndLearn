@@ -296,7 +296,7 @@ export const QUIZ: Required<Q>[] = [
     topic: '10',
     q: 'Through $n+1$ distinct points passes',
     o: [
-      'infinitely many such',
+      'infinitely many of degree at most $n$',
       'exactly one polynomial of degree at most $n$',
       'none',
       'one of degree $n+1$',
@@ -379,7 +379,7 @@ export const QUIZ: Required<Q>[] = [
     q: 'For a stiff problem prefer',
     o: ['explicit Euler', 'an implicit method', 'a larger step', 'no step control'],
     a: 1,
-    why: 'Its stability region holds the whole left half plane.',
+    why: 'Backward Euler, for one, is stable for every decaying mode.',
   },
   {
     id: 'q37',

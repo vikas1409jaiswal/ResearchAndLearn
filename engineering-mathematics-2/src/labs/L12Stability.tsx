@@ -1,10 +1,12 @@
+import { Line } from '@react-three/drei'
 import { Choice, Note, Sl } from '@shared/components/Controls'
 import { Lab } from '@shared/components/Lab'
 import { colorMap } from '@shared/three/math/color'
+import { contour } from '@shared/three/math/surface'
 import { Path, Pt, Seg, type Vec3 } from '@shared/three/parts/basic'
 import { Label } from '@shared/three/parts/text'
 import { cabs } from '@shared/numeric'
-import { fmt, lin, useVals } from '@shared/vals'
+import { fmt, useVals } from '@shared/vals'
 import { amplification, type Integrator } from '../lib/integrators'
 import { ColorSurface } from './ColorSurface'
 
@@ -20,6 +22,10 @@ export default function L12Stability() {
     size(x, y) <= 1 ? colorMap(0.3 + 0.45 * size(x, y)) : [0.85, 0.45, 0.2]
   const z: [number, number] = [v.h * v.re, v.h * v.im]
   const grow = cabs(R(z))
+  // Where |R| = 1: the boundary of the stability region, different for each method
+  const outline = contour((x, y) => cabs(R([x, y])), [-4, 4], [-4, 4], 120, 1)
+    .flat()
+    .map(([x, y]): Vec3 => [x, y, HEIGHT + 0.02])
   const inView = Math.abs(z[0]) <= 4 && Math.abs(z[1]) <= 4
   return (
     <Lab
@@ -80,7 +86,14 @@ export default function L12Stability() {
         </>
       }
     >
-      <ColorSurface height={(x, y) => HEIGHT * size(x, y)} color={colour} x={[-4, 4]} y={[-4, 4]} n={120} />
+      <ColorSurface
+        id={v.method}
+        height={(x, y) => HEIGHT * size(x, y)}
+        color={colour}
+        x={[-4, 4]}
+        y={[-4, 4]}
+        n={120}
+      />
       <Path
         points={[
           [-4, 0, HEIGHT * CAP + 0.05],
@@ -89,15 +102,7 @@ export default function L12Stability() {
         color="#8ea2c8"
         width={1}
       />
-      {lin(0, 2 * Math.PI, 49)
-        .slice(1)
-        .map((t) => (
-          <Pt
-            key={t}
-            p={[Math.cos(t), Math.sin(t), HEIGHT * size(Math.cos(t), Math.sin(t))] as Vec3}
-            r={0.02}
-          />
-        ))}
+      <Line segments points={outline} color="#ffffff" lineWidth={2} />
       {inView && (
         <>
           <Seg a={[z[0], z[1], 0]} b={[z[0], z[1], HEIGHT * size(...z) + 0.5]} r={0.02} color="#ffd166" />

@@ -42,7 +42,8 @@ const COEFFICIENTS: Record<Map, (k: number) => [Cx, Cx, Cx, Cx]> = {
   ],
 }
 
-const flat = ([x, y]: Cx): Vec3 => [x, y, -1]
+// The plane passes through the centre of the sphere: that is the plane toSphere projects from
+const flat = ([x, y]: Cx): Vec3 => [x, y, 0]
 const near = (z: Cx) => Math.hypot(z[0], z[1]) < 6
 
 export default function L03Sphere() {
@@ -57,12 +58,12 @@ export default function L03Sphere() {
     else if (pieces[pieces.length - 1].length) pieces.push([])
   const lift = (z: Cx): Vec3 => (Number.isFinite(z[0]) ? toSphere(z) : [0, 0, 1])
   const centre = mobius(a, b, c, d, [v.cx, v.cy])
-  const through = Math.abs(Math.hypot(v.cx, v.cy) - v.r) < 0.025 && v.map === 'invert'
+  const through = Math.abs(Math.hypot(v.cx, v.cy) - v.r) < 1e-9 && v.map === 'invert'
   return (
     <Lab
       title="A circle, its image and the Riemann sphere"
       sub="bilinear maps take circles and lines to circles and lines"
-      cam={{ az: -70, el: 28, dist: 9, target: [0, 0, -0.3] }}
+      cam={{ az: -70, el: 28, dist: 9, target: [0, 0, 0] }}
       grid={false}
       readout={
         (Number.isFinite(centre[0])
@@ -129,8 +130,9 @@ export default function L03Sphere() {
             step={0.1}
           />
           <Note>
-            White: the circle. Yellow: its image. Each is drawn flat below and lifted to the sphere by the
-            line from the north pole. A straight line in the plane is a circle through the pole.
+            White: the circle. Yellow: its image. Each is drawn in the plane through the centre and lifted to
+            the sphere along the line from the north pole. A straight line in the plane is a circle through
+            the pole.
           </Note>
         </>
       }
@@ -159,11 +161,9 @@ export default function L03Sphere() {
       <Path points={image.map(lift)} color="#ffd166" width={4} />
       <Pt p={[0, 0, 1]} color="#ff5560" />
       <Seg a={[0, 0, 1]} b={flat(circle[0])} r={0.008} color="#ff5560" />
-      <group position={[0, 0, -1]}>
-        <Axes len={2.8} th={0.01} labels={false} />
-      </group>
-      <Label position={[3, 0, -1]}>Re</Label>
-      <Label position={[0, 3, -1]}>Im</Label>
+      <Axes len={2.8} th={0.01} labels={false} />
+      <Label position={[3, 0, 0]}>Re</Label>
+      <Label position={[0, 3, 0]}>Im</Label>
       <Label position={[0, 0, 1.25]}>∞</Label>
     </Lab>
   )

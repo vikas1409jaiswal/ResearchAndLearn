@@ -24,9 +24,11 @@ export default function L09Basins() {
   }
   const chosen = run(v.x, v.y)
   const lift = HEIGHT * v.max + 0.2
-  const path = newtonPath(p, [v.x, v.y], v.max)
-    .filter(([a, b]) => Math.abs(a) <= SIZE && Math.abs(b) <= SIZE)
-    .map(([a, b]): Vec3 => [a, b, lift])
+  // Iterates outside the square are not drawn, and the line breaks there
+  const pieces: Vec3[][] = [[]]
+  for (const [a, b] of newtonPath(p, [v.x, v.y], v.max))
+    if (Math.abs(a) <= SIZE && Math.abs(b) <= SIZE) pieces[pieces.length - 1].push([a, b, lift])
+    else if (pieces[pieces.length - 1].length) pieces.push([])
   return (
     <Lab
       title="Newton's method in the complex plane"
@@ -89,9 +91,18 @@ export default function L09Basins() {
         </>
       }
     >
-      <ColorSurface height={steps} color={colour} x={[-SIZE, SIZE]} y={[-SIZE, SIZE]} n={120} />
-      <Path points={path} width={2} />
-      {path.map((q, i) => (
+      <ColorSurface
+        id={`${v.poly} ${v.max}`}
+        height={steps}
+        color={colour}
+        x={[-SIZE, SIZE]}
+        y={[-SIZE, SIZE]}
+        n={120}
+      />
+      {pieces.map((piece, i) => (
+        <Path key={i} points={piece} width={2} />
+      ))}
+      {pieces.flat().map((q, i) => (
         <Pt key={i} p={q} r={0.03} />
       ))}
       <Pt p={[v.x, v.y, lift]} r={0.08} color="#ff5560" />

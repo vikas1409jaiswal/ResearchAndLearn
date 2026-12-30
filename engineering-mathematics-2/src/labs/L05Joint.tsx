@@ -12,9 +12,10 @@ export default function L05Joint() {
   const [v, set] = useVals({ sx: 1, sy: 1, rho: 0.6, x0: 1 })
   const law = { sx: v.sx, sy: v.sy, rho: v.rho }
   const slice = given(law, v.x0)
+  const reach = Math.min(3, 3 / Math.abs((v.rho * v.sy) / v.sx))
   const ridge: Vec3[] = [
-    [-3, given(law, -3).mean, 0.02],
-    [3, given(law, 3).mean, 0.02],
+    [-reach, given(law, -reach).mean, 0.02],
+    [reach, given(law, reach).mean, 0.02],
   ]
   return (
     <Lab

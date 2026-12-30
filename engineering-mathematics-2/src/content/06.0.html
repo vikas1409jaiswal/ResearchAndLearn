@@ -117,7 +117,8 @@
 
   <div class="theorem">
     <p>
-      <b>Theorem (weak law of large numbers).</b> For every $\varepsilon\gt0$: $P(|\bar
+      <b>Theorem (weak law of large numbers).</b> Let $X_1,X_2,\dots$ be independent with the same law, mean
+      $\mu$ and finite variance $\sigma^2$. For every $\varepsilon\gt0$: $P(|\bar
       X_n-\mu|\ge\varepsilon)\to0$.
     </p>
   </div>
@@ -146,7 +147,10 @@
   <div class="key" data-label="Spread of the mean">$$\mathrm{Var}(\bar X_n)=\sigma^2/n$$</div>
 
   <div class="theorem">
-    <p><b>Theorem (central limit).</b> $P(Z_n\le z)\to\Phi(z)$ for every $z$.</p>
+    <p>
+      <b>Theorem (central limit).</b> Let $X_1,X_2,\dots$ be independent with the same law, mean $\mu$ and
+      finite variance $\sigma^2\gt0$. Then $P(Z_n\le z)\to\Phi(z)$ for every $z$.
+    </p>
   </div>
 
   <details class="deriv">
