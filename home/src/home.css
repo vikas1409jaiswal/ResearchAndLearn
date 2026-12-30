@@ -254,3 +254,7 @@ main.home > * {
     margin: 2px 4px 0;
   }
 }
+
+.backup{margin-top:40px;border-top:1px solid var(--line)}
+.backup label{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.backup input{font:inherit;max-width:100%}

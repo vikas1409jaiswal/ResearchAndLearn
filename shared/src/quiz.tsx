@@ -1,7 +1,11 @@
 import { useMemo, useState, useSyncExternalStore } from 'react'
 import { Prose } from './components/Prose'
+import { CHANGED, recordAnswer } from './progress'
 
 export interface Q {
+  /** With `lesson`, answers also count for that lesson and come back for revision */
+  id?: string
+  lesson?: string
   topic: string
   q: string
   o: string[]
@@ -9,30 +13,40 @@ export interface Q {
   why: string
 }
 type Store = Record<string, number[]>
-const EVT = 'rlab-progress'
 const keyOf = (course: string) => `rlab.${course}.progress.v1`
 const subscribe = (cb: () => void) => {
-  window.addEventListener(EVT, cb)
+  window.addEventListener(CHANGED, cb)
   window.addEventListener('storage', cb)
   return () => {
-    window.removeEventListener(EVT, cb)
+    window.removeEventListener(CHANGED, cb)
     window.removeEventListener('storage', cb)
+  }
+}
+
+/** The stored scores; empty when they are broken. */
+function scores(text: string | null): Store {
+  try {
+    const stored: unknown = JSON.parse(text ?? '{}')
+    if (typeof stored !== 'object' || stored === null || Array.isArray(stored)) return {}
+    return Object.fromEntries(Object.entries(stored).filter(([, list]) => Array.isArray(list))) as Store
+  } catch {
+    return {}
   }
 }
 
 /** Store one attempt (0-100) for a topic of a course. */
 export function record(course: string, topic: string, score: number) {
   const k = keyOf(course),
-    s = JSON.parse(localStorage.getItem(k) ?? '{}') as Store
+    s = scores(localStorage.getItem(k))
   s[topic] = [...(s[topic] ?? []), Math.round(score)].slice(-30)
   localStorage.setItem(k, JSON.stringify(s))
-  window.dispatchEvent(new Event(EVT))
+  window.dispatchEvent(new Event(CHANGED))
 }
 export const mastery = (a?: number[]) =>
   a?.length ? Math.round(a.slice(-5).reduce((x, y) => x + y, 0) / Math.min(5, a.length)) : null
 export function useProgress(course: string): Store {
   const raw = useSyncExternalStore(subscribe, () => localStorage.getItem(keyOf(course)) ?? '{}')
-  return useMemo(() => JSON.parse(raw) as Store, [raw])
+  return useMemo(() => scores(raw), [raw])
 }
 const shuffle = <T,>(a: T[]) =>
   a
@@ -83,6 +97,7 @@ export function Quiz({ course, bank, n = 8 }: { course: string; bank: Q[]; n?: n
     const good = k === q.a
     if (good) setOk(ok + 1)
     record(course, q.topic, good ? 100 : 0)
+    if (q.id && q.lesson) recordAnswer(course, { lesson: q.lesson, id: q.id, ok: good, quiz: true })
   }
   return (
     <div className="callout">
@@ -160,7 +175,7 @@ export function ProgressPanel({
           onClick={() => {
             if (confirm('Clear saved scores for this course?')) {
               localStorage.removeItem(keyOf(course))
-              window.dispatchEvent(new Event(EVT))
+              window.dispatchEvent(new Event(CHANGED))
             }
           }}
         >

@@ -306,7 +306,7 @@ function lessonsOf(course: string): number {
   // The quiz is the page whose lab is a quiz; a course that is being built has none yet
   const quiz = [...code.matchAll(/'(\w+)': lazy\(\(\) => import\('\.\/labs\/\w*Quiz'\)\)/g)].map((m) => m[1])
   assert.ok(quiz.length <= 1, `${course}: ${quiz.length} quizzes`)
-  const others = ['home', 'progress', ...quiz]
+  const others = ['home', 'progress', 'test', 'revision', 'formulas', ...quiz]
   return groupsIn(code)
     .flatMap((group) => group.pages)
     .filter((page) => !others.includes(page.id)).length

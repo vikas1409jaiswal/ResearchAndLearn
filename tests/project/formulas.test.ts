@@ -51,7 +51,11 @@ for (const course of courses)
   test(`${course}: every quiz question can be shown`, () => {
     const files = list(`${course}/src/labs`).filter((file) => file.endsWith('Quiz.tsx'))
     assert.equal(files.length, 1)
-    const bank = constant<Question[]>(`${course}/src/labs/${files[0]}`, 'BANK')
+    // A course with practice questions keeps its quiz bank beside them, where the test page reads it too
+    const lab = `${course}/src/labs/${files[0]}`
+    const bank = read(lab).includes('const BANK')
+      ? constant<Question[]>(lab, 'BANK')
+      : constant<Question[]>(`${course}/src/quiz.ts`, 'QUIZ')
     assert.ok(bank.length)
     assert.deepEqual(bank.flatMap(problems), [])
   })

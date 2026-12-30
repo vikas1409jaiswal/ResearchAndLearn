@@ -51,8 +51,10 @@
 <section data-part="derivation">
 <h2>Resistances and the critical radius</h2>
 <p>A layer between $r_1$ and $r_2$ and the air outside it are two resistances in series. Each total below is the conduction resistance plus the convection resistance:</p>
+<div class="key" data-label="Insulated cylinder and sphere">
 $$ R'_{cyl}=\frac{\ln(r_2/r_1)}{2\pi k}+\frac1{2\pi r_2h},\qquad R_{sph}=\frac{1/r_1-1/r_2}{4\pi k}+\frac1{4\pi r_2^2h},$$
 $$ q'=\frac{T_1-T_\infty}{R'_{cyl}},\qquad q=\frac{T_1-T_\infty}{R_{sph}}. $$
+</div>
 
 <details class="deriv"><summary>Derivation · Conduction through a cylindrical layer</summary>
 <ol class="steps">
@@ -101,4 +103,5 @@ $$ q'=\frac{T_1-T_\infty}{R'_{cyl}},\qquad q=\frac{T_1-T_\infty}{R_{sph}}. $$
 </details>
 
 <div class="callout warn"><b class="h">When a hypothesis fails</b>Let $h=C\,r_2^{-1/4}$, a simple model of laminar natural convection. The convection term becomes $1/(2\pi Cr_2^{3/4})$, and $dR'/dr_2=0$ gives $r_2h=\tfrac34k$. The critical radius is then $0.75\,k/h$, not $k/h$.</div>
+<div class="key" data-label="Critical radius of insulation">$$r_{c,cyl}=\frac kh,\qquad r_{c,sph}=\frac{2k}h$$</div>
 </section>
