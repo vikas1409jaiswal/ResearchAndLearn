@@ -1,3 +1,4 @@
+import { reducedMotion } from '@shared/three/useClock'
 import { useRef, useState } from 'react'
 import { Btn, Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab } from '@shared/components/Lab'
@@ -92,7 +93,7 @@ export default function L15Dynamics() {
     kd: 20,
   })
   const [gc, setGc] = useState(false)
-  const [run, setRun] = useState(true)
+  const [run, setRun] = useState(() => !reducedMotion())
   const sim = useRef({ q: [0.5, 0.3], w: [0, 0], t: 0, hist: [] as [number, number, number][] })
   const [, force] = useState(0)
   const pr = useRef(p)

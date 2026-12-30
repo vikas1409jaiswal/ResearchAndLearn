@@ -120,7 +120,7 @@ a.card:hover{border-color:var(--accent)}
 .calc{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 18px;margin:20px 0}
 .calc .r{display:grid;grid-template-columns:230px 1fr 90px;gap:8px;align-items:center;margin:6px 0;font-size:14px}
 .calc input[type=range]{width:100%}.calc canvas{width:100%;height:150px;display:block;background:var(--canvas);border-radius:8px;margin-top:8px}
-.axlabel{font:italic 600 13px Georgia,serif;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #000}
+.axlabel{color:#e6e8ec;font:italic 600 13px Georgia,serif;white-space:nowrap;pointer-events:none;text-shadow:0 0 4px #000}
 .lab > header span{display:flex;align-items:center;gap:10px}
 .lab .fs{font:inherit;font-size:12px;padding:2px 9px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
 .lab .fs:hover{border-color:var(--accent)}
@@ -173,3 +173,26 @@ details.deriv[open] summary{margin-bottom:6px}
   [data-part]{scroll-margin-top:52px}
   .steps li{grid-template-columns:minmax(0,1fr);gap:0}
 }
+
+/* ---- 3D views ---- */
+.cams{position:absolute;right:8px;top:8px;z-index:6;display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.cams button{font:inherit;font-size:11.5px;padding:1px 8px;border-radius:6px;border:1px solid #3a4a6a;background:#0b1220cc;color:#cdd8f0;cursor:pointer}
+.cams button:hover{border-color:#7ea3ff}
+.nogl{position:absolute;inset:40px 20px auto;margin:0;z-index:5;color:#e6e8ec;background:#0b1220ee;border:1px solid #3a4a6a;border-radius:8px;padding:10px 14px;font-size:14px}
+.lab .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.lab.two .body{grid-template-columns:minmax(0,1fr)}
+.lab.two .ctl{border-left:0;border-top:1px solid var(--line);columns:2 260px}
+.lab.two .ctl .row{break-inside:avoid}
+.lab.two .split .view{min-height:380px}
+.lab.expanded.two .body{grid-template-columns:minmax(0,1fr);grid-template-rows:1fr auto}
+.lab.expanded.two .split{min-height:0}
+.lab.expanded.two .split .view{min-height:0}
+.lab.expanded.two .ctl{max-height:36vh}
+.legend{position:absolute;left:10px;top:10px;z-index:5;background:#0b1220cc;color:#e6e8ec;border-radius:8px;padding:6px 9px;font-size:11.5px;min-width:130px;pointer-events:none}
+.legend i{display:block;height:8px;border-radius:4px;margin:3px 0}
+.legend div{display:flex;justify-content:space-between;gap:10px}
+@media (max-width:980px){
+  .lab .split{grid-template-columns:minmax(0,1fr)}
+  .lab.two .split .view{min-height:300px}
+}
+.lab .view .play{position:absolute;right:10px;bottom:10px;z-index:6;font:inherit;font-size:13px;padding:4px 12px;border-radius:7px;border:1px solid #3a4a6a;background:#0b1220ee;color:#e6e8ec;cursor:pointer}

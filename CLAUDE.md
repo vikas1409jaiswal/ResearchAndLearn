@@ -12,7 +12,7 @@ React (TypeScript, TSX) with Vite, npm workspaces, KaTeX, React Three Fiber for 
   study order of each branch
 - `<course>/src/`: `lessons.ts` (pages and labs), `content/<id>.0.html` (before the lab) and `<id>.1.html`
   (after), `labs/` (playgrounds), `lib/`
-- `shared/src/`: what two or more courses use (app shell, `components/`, `draw.ts`, `numeric.ts`, quiz)
+- `shared/src/`: what two or more courses use (app shell, `components/`, `draw.ts`, `numeric.ts`, quiz, `three/` for the parts of 3D labs, shown with their code on `#/kit`)
 - `tests/`: the same folders as the source, plus `support/`, `project/` (rules of the repository) and `browser/`
 - `tools/`: `catalogue.cjs`, `new-course.cjs`, `content-lib.cjs`, `serve.cjs`, `typecheck.cjs`, `lessons.ts`
 - `.claude/spec/`: one spec per feature; `.claude/plans/`: its plan

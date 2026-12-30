@@ -32,3 +32,13 @@ export function heatLoss({ shape, r1, r2, k, h, dT }: Layer): number {
   const outer = Math.max(r1, r2)
   return dT / (conductionResistance(shape, r1, outer, k) + convectionResistance(shape, outer, h))
 }
+
+/**
+ * Temperature above the surroundings at radius r, from the bare surface to the outside of the insulation of a
+ * cylinder: the same heat flow crosses every radius, so the drop grows with the resistance passed.
+ */
+export function temperatureAt(layer: Omit<Layer, 'shape'>, r: number): number {
+  const { r1, r2, k, dT } = layer
+  const radius = Math.min(Math.max(r, r1), Math.max(r1, r2))
+  return dT - heatLoss({ ...layer, shape: 'cylinder' }) * conductionResistance('cylinder', r1, radius, k)
+}

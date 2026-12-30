@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Btn, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
+import { reducedMotion } from '@shared/three/useClock'
 import { C, text } from '@shared/draw'
 
 type P = [number, number]
@@ -9,7 +10,7 @@ export default function L02FourBar() {
     [b, setB] = useState(5),
     [c, setC] = useState(4),
     [th0, setTh] = useState(60),
-    [run, setRun] = useState(true)
+    [run, setRun] = useState(() => !reducedMotion())
   const d = 5,
     cp = 0.5
   const solve = (th: number): { B: P; C: P; P: P } | null => {

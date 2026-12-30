@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { Btn, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
+import { reducedMotion } from '@shared/three/useClock'
 import { useRaf } from '@shared/vals'
 
 const g = 9.81
@@ -30,7 +31,7 @@ export default function L10Drag() {
   const [fl, setFl] = useState<Fl>('water'),
     [d, setD] = useState(10),
     [rs, setRs] = useState(2700)
-  const [run, setRun] = useState(true),
+  const [run, setRun] = useState(() => !reducedMotion()),
     [, force] = useState(0)
   const st = useRef({ y: 0, v: 0, t: 0, h: [] as [number, number][] })
   const { nu, rho } = FL[fl]

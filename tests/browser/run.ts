@@ -31,6 +31,8 @@ if (missed.length) stop(`The test does not work as it should:\n${missed.join('\n
 
 const runs = (chosen.length ? chosen : courses).flatMap((course) => {
   const ids = groupsIn(read(`${course}/src/lessons.ts`)).flatMap((g) => g.pages.map((p) => p.id))
+  // Every course has the 3D kit's page for authors; the shared code is the same in each, so one visit is enough
+  if (course === (chosen[0] ?? courses[0])) ids.push('kit')
   return Array.from({ length: Math.ceil(ids.length / PAGES_PER_TAB) }, (_, i) => ({
     course,
     ids: ids.slice(i * PAGES_PER_TAB, (i + 1) * PAGES_PER_TAB),

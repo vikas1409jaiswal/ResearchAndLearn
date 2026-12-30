@@ -8,6 +8,7 @@ import {
   heatLoss,
   type Layer,
   type Shape,
+  temperatureAt,
 } from '../../heat-transfer/src/lib/radial.ts'
 import { read } from '../support/courses.ts'
 import { near } from '../support/near.ts'
@@ -95,6 +96,35 @@ test('the ends of the sliders give finite losses', () => {
           const q = heatLoss({ ...pipe, r1, r2, k, h })
           assert.ok(Number.isFinite(q) && q > 0, `${[r1, r2, k, h]}: ${q}`)
         }
+})
+
+// Spec 06, requirement 10: the temperature that colours the cut-away pipe, from the thermal-resistance solution
+
+const lagged = { r1: 0.01, r2: 0.02, k: 0.15, h: 10, dT: 60 }
+
+test('pipe temperature: dT at the bare surface, q times the air resistance at the outside', () => {
+  near(temperatureAt(lagged, 0.01), 60)
+  // ln 2/(2 pi 0.15) = 0.735452; 1/(2 pi 0.02 10) = 0.795775; 60 0.795775/1.531227 = 31.182
+  near(temperatureAt(lagged, 0.02), 31.182, 1e-3)
+  // at sqrt(r1 r2) half the conduction resistance is passed: 60 - 60 0.367726/1.531227 = 45.591
+  near(temperatureAt(lagged, 0.01 * Math.SQRT2), 45.591, 1e-3)
+})
+
+test("pipe temperature satisfies Fourier's law: the same heat crosses every radius", () => {
+  // q = -k 2 pi r dT/dr, with q = 60/1.531227 = 39.184 W/m
+  const d = 1e-7
+  for (const r of [0.011, 0.013, 0.016, 0.019]) {
+    const slope = (temperatureAt(lagged, r + d) - temperatureAt(lagged, r - d)) / (2 * d)
+    near(-0.15 * 2 * PI * r * slope, 39.184, 1e-2)
+  }
+})
+
+test('pipe temperature outside the layer, without insulation, and for a cold pipe', () => {
+  near(temperatureAt(lagged, 0.005), 60)
+  near(temperatureAt(lagged, 0.05), temperatureAt(lagged, 0.02))
+  // an outer radius below the bare radius means no insulation: the surface is the outside
+  for (const r of [0.01, 0.03]) near(temperatureAt({ ...lagged, r1: 0.03, r2: 0.01 }, r), 60)
+  near(temperatureAt({ ...lagged, dT: -60 }, 0.02), -31.182, 1e-3)
 })
 
 // The numbers of the lesson text, recomputed from the physics that the text states.

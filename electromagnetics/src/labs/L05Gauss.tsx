@@ -1,16 +1,30 @@
 import { Note, Sl } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
+import { LabSplit } from '@shared/components/Lab'
 import { C, plots } from '@shared/draw'
+import { onSphere } from '@shared/three/math/field'
+import { length, scale, type Vec3 } from '@shared/three/math/vec'
+import { Body } from '@shared/three/parts/Body'
+import { VectorField } from '@shared/three/parts/fields'
+import { Dimension, Label } from '@shared/three/parts/text'
 import { fmt, lin, useVals } from '@shared/vals'
+import { enclosedCharge, EPS0, fieldAt, gaussFlux, potential, radialField, totalCharge } from '../lib/gauss'
 
 export default function L05Gauss() {
-  const [v, set] = useVals({ a: 0.1, rho: 10, rp: 0.15 })
-  const e0 = 8.854e-12,
-    rho = v.rho * 1e-6,
-    Q = (4 / 3) * Math.PI * v.a ** 3 * rho
-  const E = (r: number) => (r < v.a ? (rho * r) / (3 * e0) : Q / (4 * Math.PI * e0 * r * r)),
-    V = (r: number) => (r < v.a ? (rho / (6 * e0)) * (3 * v.a * v.a - r * r) : Q / (4 * Math.PI * e0 * r)),
-    rs = lin(0.005, 0.9, 200)
+  const [v, set] = useVals({ a: 0.1, rho: 10, rp: 0.15, d: 0 })
+  const rho = v.rho * 1e-6,
+    centre: Vec3 = [v.d, 0, 0]
+  const E = (r: number) => radialField(v.a, rho, r),
+    V = (r: number) => potential(v.a, rho, r)
+  const Qin = enclosedCharge(v.a, rho, v.rp, v.d)
+  // Round-off leaves a tiny remainder where the flux is zero
+  const summed = gaussFlux(v.a, rho, v.rp, v.d)
+  const flux = Math.abs(summed) < (1e-6 * totalCharge(v.a, rho)) / EPS0 ? 0 : summed
+  // Scene units per metre: both spheres stay in view
+  const S = Math.min(7, 1.3 / Math.max(v.a, v.rp), 2.4 / (v.d + v.rp))
+  const where = scale(centre, S)
+  // Arrows of the field on the Gaussian surface, in scene coordinates
+  const on = onSphere(50, v.rp * S, where)
+  const rs = lin(0.005, 0.9, 200)
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     plots(g, W, H, [
       {
@@ -26,11 +40,13 @@ export default function L05Gauss() {
     ])
   }
   return (
-    <Lab2D
+    <LabSplit
       title="Gauss’s law: a uniformly charged sphere"
-      sub="field and potential inside and outside; the 1/r² law and the linear interior"
+      sub="move the Gaussian surface: the flux through it is the charge inside divided by ε₀"
+      cam={{ dist: 5.5, az: -70, el: 20, target: [0, 0, 0] }}
+      grid={false}
       draw={draw}
-      readout={`Q=\\tfrac43\\pi a^3\\rho_v=${fmt(Q * 1e9, 2)}\\ \\text{nC}\\quad E(r)=\\Big\\{\\begin{array}{ll}\\rho_vr/3\\varepsilon_0&r<a\\\\ Q/4\\pi\\varepsilon_0r^2&r>a\\end{array}\\quad E(r_p)=${fmt(E(v.rp) / 1000, 2)}\\ \\text{kV/m}\\quad V(r_p)=${fmt(V(v.rp) / 1000, 3)}\\ \\text{kV}`}
+      readout={`\\oint\\mathbf E\\cdot d\\mathbf S=${fmt(flux, 1)}\\ \\text{V·m}\\quad \\dfrac{Q_{enc}}{\\varepsilon_0}=${fmt(Qin / EPS0, 1)}\\ \\text{V·m}\\quad Q_{enc}=${fmt(Qin * 1e9, 2)}\\ \\text{nC of }${fmt(totalCharge(v.a, rho) * 1e9, 2)}\\\\ \\text{at distance } r \\text{ from the charge's centre:}\\quad E(r)=${fmt(E(v.rp) / 1000, 2)}\\ \\text{kV/m}\\quad V(r)=${fmt(V(v.rp) / 1000, 3)}\\ \\text{kV}`}
       controls={
         <>
           <Sl
@@ -62,20 +78,42 @@ export default function L05Gauss() {
             set={set}
             k="rp"
             label={'r'}
-            name="probe radius"
-            def="Distance from the centre of the sphere to the point where the field and potential are read."
+            name="Gaussian surface radius"
+            def="Radius of the imagined closed sphere through which the flux is added up. The plots read E and V at this distance from the centre of the charge."
             min={0.01}
             max={0.9}
             step={0.01}
             unit=" m"
           />
+          <Sl
+            v={v}
+            set={set}
+            k="d"
+            label={'d'}
+            name="Gaussian surface offset"
+            def="Distance from the centre of the charged sphere to the centre of the Gaussian surface. At zero the two are concentric."
+            min={0}
+            max={0.5}
+            step={0.01}
+            unit=" m"
+          />
           <Note>
             {
-              'Gauss’s law (the flux of D through any closed surface equals the enclosed charge) gives E immediately when the symmetry is spherical: choose a concentric sphere. Inside a uniformly charged sphere the enclosed charge grows like r³ so E rises linearly; outside, all of Q is enclosed so the field is that of a point charge. E is continuous at r = a (there is no surface charge). The potential is found by integrating E from infinity: V falls as 1/r outside and follows a parabola inside; V is continuous and finite everywhere.'
+              'The arrows are the field on the Gaussian surface: longer is stronger. With the two spheres concentric every arrow has the same length and points straight out, so the flux is E·4πr² and E follows at once. Move the surface off centre and the field on it is no longer uniform, and can even point inwards, yet the flux, added up numerically over the surface, still equals the enclosed charge divided by ε₀. Gauss’s law always holds; symmetry is what lets it give E.'
             }
           </Note>
         </>
       }
-    />
+    >
+      <Body solids={[{ shape: 'ball', r: v.a * S, color: '#ff8c42' }]} opacity={0.75} />
+      <mesh position={where}>
+        <sphereGeometry args={[v.rp * S, 32, 20]} />
+        <meshBasicMaterial color="#5b8cff" wireframe transparent opacity={0.18} />
+      </mesh>
+      <VectorField field={(p) => fieldAt(v.a, rho, scale(p, 1 / S))} at={on} size={0.35} />
+      {length(centre) > 0 && <Dimension a={[0, 0, 0]} b={where} text={`d = ${v.d} m`} />}
+      <Label position={[0, 0, -v.a * S - 0.2]}>charge</Label>
+      <Label position={[where[0], 0, v.rp * S + 0.4]}>Gaussian surface</Label>
+    </LabSplit>
   )
 }

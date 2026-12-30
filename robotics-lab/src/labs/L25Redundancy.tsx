@@ -1,3 +1,4 @@
+import { reducedMotion } from '@shared/three/useClock'
 import { useRef, useState } from 'react'
 import { Btn, Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
@@ -67,7 +68,7 @@ export default function L25Redundancy() {
   }>({ tx: 1.6, ty: 1.2, ox: 0.9, oy: 1.0, k: 3, sec: 'obstacle', orbit: false })
   const sim = useRef({ q: [0.6, 0.5, 0.4], ph: 0, trace: [] as Pt[] })
   const [, force] = useState(0)
-  const [run, setRun] = useState(true)
+  const [run, setRun] = useState(() => !reducedMotion())
   const vr = useRef(v)
   vr.current = v
   useRaf((dt) => {
