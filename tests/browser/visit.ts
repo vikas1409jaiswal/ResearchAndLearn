@@ -77,6 +77,8 @@ async function follow(page: Page, id: string): Promise<Arrival> {
       // The page for authors is not in the menu
       if (h === '#/kit') return document.querySelector('.lab canvas') && 'open'
       if (away) return main?.textContent === 'Page not found.' && 'open'
+      // A lab loads when it comes near the screen
+      main?.querySelector('[data-lab-pending]')?.scrollIntoView()
       const isShown = document.querySelector('#side a.cur')?.getAttribute('href') === h
       const isReady = main?.querySelector('.pager') && !main.textContent!.includes('Loading lab…')
       return isShown && isReady && 'open'

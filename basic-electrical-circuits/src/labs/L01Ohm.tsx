@@ -95,6 +95,7 @@ export default function L01Ohm() {
       controls={
         <>
           <Choice
+            label="Resistor arrangement"
             value={topo}
             options={[
               ['series', 'Three in series'],

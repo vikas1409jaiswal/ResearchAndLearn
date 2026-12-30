@@ -1,6 +1,7 @@
 /// <reference path="../../shared/src/virtual.d.ts" />
 import { useCallback, useEffect, useState } from 'react'
 import home from 'virtual:home'
+import { SkipLink } from '@shared/components/SkipLink'
 import { ThemeSelect } from '@shared/components/ThemeSelect'
 import { Search } from '@shared/search/Search'
 import type { CourseCard } from '@shared/site'
@@ -127,57 +128,65 @@ export function Home() {
     .sort((a, b) => b.last!.at - a.last!.at)[0]
 
   return (
-    <main className="home">
-      <Search root="./" />
-      <h1>Research &amp; Learn</h1>
-      <p className="sub">
-        Interactive notes, playgrounds, worked derivations and quizzes for B.Tech Mechanical, Electrical,
-        Electronics and Computer Science. Every topic has something you can drag.
-      </p>
-      <ThemeSelect />
-      {recent && (
-        <p className="resume">
-          <a href={`./${recent.course.slug}/#/${recent.last!.id}`}>
-            Continue: {recent.last!.title} <small>({recent.course.title})</small>
-          </a>
+    <>
+      <SkipLink />
+      <main className="home" id="main" tabIndex={-1}>
+        <Search root="./" />
+        <h1>Research &amp; Learn</h1>
+        <p className="sub">
+          Interactive notes, playgrounds, worked derivations and quizzes for B.Tech Mechanical, Electrical,
+          Electronics and Computer Science. Every topic has something you can drag.
         </p>
-      )}
-      <nav className="bar" aria-label="Branch">
-        {['All', ...BRANCHES].map((name) => (
-          <a key={name} href={address(name, path)} aria-current={name === branch ? 'page' : undefined}>
-            {name}
-          </a>
-        ))}
-      </nav>
-      {branch !== 'All' && (
-        <nav className="bar views" aria-label="View">
-          <a href={address(branch, false)} aria-current={path ? undefined : 'page'}>
-            Courses
-          </a>
-          <a href={address(branch, true)} aria-current={path ? 'page' : undefined}>
-            Path
-          </a>
+        <ThemeSelect />
+        {recent && (
+          <p className="resume">
+            <a href={`./${recent.course.slug}/#/${recent.last!.id}`}>
+              Continue: {recent.last!.title} <small>({recent.course.title})</small>
+            </a>
+          </p>
+        )}
+        <nav className="bar" aria-label="Branch">
+          {['All', ...BRANCHES].map((name) => (
+            <a key={name} href={address(name, path)} aria-current={name === branch ? 'page' : undefined}>
+              {name}
+            </a>
+          ))}
         </nav>
-      )}
-      {path ? (
-        <PathView key={branch} courses={inOrder(branch)} />
-      ) : (
-        (branch === 'All' ? ['Common', ...BRANCHES] : [branch]).map((name) => {
-          const courses = branch === 'All' ? atHome(name) : inOrder(name)
-          if (!courses.length) return null
-          return (
-            <section key={name}>
-              <h2>{HEADING[name]}</h2>
-              <ul className="grid">
-                {courses.map((c, i) => (
-                  <Card key={c.slug} course={c} branch={name} number={branch === 'All' ? undefined : i + 1} />
-                ))}
-              </ul>
-            </section>
-          )
-        })
-      )}
-      <Backup />
-    </main>
+        {branch !== 'All' && (
+          <nav className="bar views" aria-label="View">
+            <a href={address(branch, false)} aria-current={path ? undefined : 'page'}>
+              Courses
+            </a>
+            <a href={address(branch, true)} aria-current={path ? 'page' : undefined}>
+              Path
+            </a>
+          </nav>
+        )}
+        {path ? (
+          <PathView key={branch} courses={inOrder(branch)} />
+        ) : (
+          (branch === 'All' ? ['Common', ...BRANCHES] : [branch]).map((name) => {
+            const courses = branch === 'All' ? atHome(name) : inOrder(name)
+            if (!courses.length) return null
+            return (
+              <section key={name}>
+                <h2>{HEADING[name]}</h2>
+                <ul className="grid">
+                  {courses.map((c, i) => (
+                    <Card
+                      key={c.slug}
+                      course={c}
+                      branch={name}
+                      number={branch === 'All' ? undefined : i + 1}
+                    />
+                  ))}
+                </ul>
+              </section>
+            )
+          })
+        )}
+        <Backup />
+      </main>
+    </>
   )
 }

@@ -108,6 +108,7 @@ export default function L32WristIK() {
             onChange={(a) => set('phi', a)}
           />
           <Choice
+            label="Elbow configuration"
             value={v.el}
             options={[
               ['down', 'elbow down'],

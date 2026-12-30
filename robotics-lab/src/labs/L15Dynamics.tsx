@@ -161,6 +161,7 @@ export default function L15Dynamics() {
             onChange={(x) => set('b', x)}
           />
           <Choice
+            label="Joint torques"
             value={p.mode as 'free' | 'torque' | 'pd'}
             options={[
               ['free', 'free (τ = 0)'],

@@ -120,6 +120,7 @@ export default function L28MobileRobot() {
       controls={
         <>
           <Choice
+            label="Drive mode"
             value={v.mode}
             options={[
               ['manual', 'wheel speeds'],

@@ -132,6 +132,7 @@ export default function L08PoleZero() {
             onChange={setWn}
           />
           <Choice
+            label="Extra pole"
             value={pmode}
             options={[
               ['on', 'extra real pole'],
@@ -153,6 +154,7 @@ export default function L08PoleZero() {
             />
           )}
           <Choice
+            label="Zero"
             value={zmode}
             options={[
               ['off', 'no zero'],

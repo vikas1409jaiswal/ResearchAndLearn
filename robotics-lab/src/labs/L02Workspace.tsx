@@ -38,6 +38,7 @@ export default function L02Workspace() {
       controls={
         <>
           <Choice
+            label="Robot"
             value={key}
             options={NAMED.map((k) => [k, PRESETS[k].title] as [PresetKey, string])}
             onChange={setKey}

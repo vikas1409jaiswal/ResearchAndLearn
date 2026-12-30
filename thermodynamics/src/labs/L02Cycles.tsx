@@ -108,6 +108,7 @@ export default function L02Cycles() {
       controls={
         <>
           <Choice
+            label="Cycle"
             value={cyc}
             options={[
               ['otto', 'Otto (petrol)'],

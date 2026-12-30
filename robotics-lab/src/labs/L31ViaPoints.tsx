@@ -130,6 +130,7 @@ export default function L31ViaPoints() {
             onChange={(x) => set('T', x)}
           />
           <Choice
+            label="Via point method"
             value={v.mode}
             options={[
               ['stop', 'stop at each via'],

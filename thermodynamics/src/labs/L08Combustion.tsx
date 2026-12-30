@@ -92,6 +92,7 @@ export default function L08Combustion() {
       controls={
         <>
           <Choice
+            label="Fuel"
             value={f}
             options={[
               ['CH4', 'CH₄'],

@@ -129,6 +129,7 @@ export default function L03Digital() {
       controls={
         <>
           <Choice
+            label="Modulation scheme"
             value={mod}
             options={[
               ['bpsk', 'BPSK (1 bit)'],

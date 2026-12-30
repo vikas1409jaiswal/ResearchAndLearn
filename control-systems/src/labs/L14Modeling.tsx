@@ -52,6 +52,7 @@ export default function L14Modeling() {
       controls={
         <>
           <Choice
+            label="Physical system"
             value={v.mode}
             options={[
               ['msd', 'mass–spring–damper'],

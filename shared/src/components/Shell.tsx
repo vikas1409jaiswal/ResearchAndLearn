@@ -4,6 +4,9 @@ import type { CourseConfig } from '../course'
 import { Lesson } from './Lesson'
 import { GroupsContext } from './LessonLink'
 import { Sidebar } from './Sidebar'
+import { SkipLink } from './SkipLink'
+import { startOffline } from '../offline'
+import { preparePrinting } from '../print'
 import { Search } from '../search/Search'
 
 const Kit = lazy(() => import('../three/kit/Kit'))
@@ -12,6 +15,8 @@ const Kit = lazy(() => import('../three/kit/Kit'))
 export function Shell({ cfg }: { cfg: CourseConfig }) {
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
+  useEffect(() => startOffline('../'), [])
+  useEffect(preparePrinting, [])
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
@@ -24,6 +29,7 @@ export function Shell({ cfg }: { cfg: CourseConfig }) {
   }, [open])
   return (
     <HashRouter>
+      <SkipLink />
       <button ref={button} id="menu" aria-expanded={open} aria-controls="side" onClick={() => setOpen(!open)}>
         ☰ Menu
       </button>

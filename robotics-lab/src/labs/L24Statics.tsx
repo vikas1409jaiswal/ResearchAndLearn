@@ -145,6 +145,7 @@ export default function L24Statics() {
             onChange={(x) => set('dir', x)}
           />
           <Choice
+            label="Ellipse shown"
             value={v.ell}
             options={[
               ['both', 'both'],

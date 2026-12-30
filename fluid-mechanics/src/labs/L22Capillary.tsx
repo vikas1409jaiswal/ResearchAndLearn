@@ -66,6 +66,7 @@ export default function L22Capillary() {
       controls={
         <>
           <Choice
+            label="Liquid"
             value={v.f}
             options={[
               ['water', 'water'],

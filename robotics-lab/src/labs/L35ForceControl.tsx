@@ -72,6 +72,7 @@ export default function L35ForceControl() {
       controls={
         <>
           <Choice
+            label="Control method"
             value={v.mode}
             options={[
               ['force', 'force feedback'],

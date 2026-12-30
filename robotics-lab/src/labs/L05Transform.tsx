@@ -53,6 +53,7 @@ export default function L05Transform() {
             onChange={(x) => set('th', x)}
           />
           <Choice
+            label="Order of operations"
             value={v.ord as 'TR' | 'RT'}
             options={[
               ['TR', 'Rot first, then Trans   (T = Trans·Rot)'],

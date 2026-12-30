@@ -72,6 +72,7 @@ export function FlipFlop() {
       controls={
         <>
           <Choice
+            label="Flip-flop type"
             value={ff}
             options={[
               ['D', 'D flip-flop'],

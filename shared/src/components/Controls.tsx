@@ -1,4 +1,5 @@
 import { useState, type MouseEvent, type ReactNode } from 'react'
+import { spokenSymbol, spokenValue } from '../spoken'
 import { Tex } from './Tex'
 
 export interface Gloss {
@@ -38,6 +39,7 @@ export function Slider({
     const r = e.currentTarget.getBoundingClientRect()
     setTip({ x: Math.max(8, r.left - 278), y: Math.min(r.top, window.innerHeight - 140) })
   }
+  const shown = step < 1 ? value.toFixed(2) : value
   return (
     <div className="row" onMouseEnter={g ? show : undefined} onMouseLeave={() => setTip(null)}>
       <label>
@@ -45,10 +47,12 @@ export function Slider({
           <Tex>{label}</Tex>
           {g?.name && <em className="sname">{g.name}</em>}
         </span>
-        <output>{(step < 1 ? value.toFixed(2) : value) + unit}</output>
+        <output>{shown + unit}</output>
       </label>
       <input
         type="range"
+        aria-label={g?.name ?? spokenSymbol(label)}
+        aria-valuetext={spokenValue(shown, unit)}
         min={min}
         max={max}
         step={step}
@@ -96,13 +100,16 @@ export function Choice<T extends string>({
   value,
   options,
   onChange,
+  label,
 }: {
+  /** What is being chosen, for a screen reader */
+  label: string
   value: T
   options: [T, string][]
   onChange: (v: T) => void
 }) {
   return (
-    <select value={value} onChange={(e) => onChange(e.target.value as T)}>
+    <select aria-label={label} value={value} onChange={(e) => onChange(e.target.value as T)}>
       {options.map(([v, t]) => (
         <option key={v} value={v}>
           {t}

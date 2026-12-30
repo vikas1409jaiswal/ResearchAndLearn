@@ -88,6 +88,7 @@ export default function L02Decode() {
       controls={
         <>
           <Choice
+            label="Decoding style"
             value={style}
             options={[
               ['full', 'Full decoding (A15–A13)'],

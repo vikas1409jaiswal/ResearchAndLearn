@@ -57,7 +57,7 @@ export default function L10BeamShear() {
       readout={`\\tau_{max}=${fmt(tmax, 1)}\\ \\text{MPa}\\quad \\tau_{avg}=V/A=${fmt(tavg, 1)}\\ \\text{MPa}\\quad \\tau_{max}/\\tau_{avg}=${fmt(tmax / tavg, 2)}${type === 'ibeam' ? `\\quad \\text{web carries }${fmt((webV / V) * 100, 0)}\\%\\ \\text{of }V` : ''}`}
       controls={
         <>
-          <Choice value={type} onChange={setType} options={SEC_OPTS} />
+          <Choice label="Cross-section" value={type} onChange={setType} options={SEC_OPTS} />
           <Slider
             label="b"
             name="width / diameter / flange"

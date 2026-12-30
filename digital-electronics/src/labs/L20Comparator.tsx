@@ -80,6 +80,7 @@ export default function L20Comparator() {
       controls={
         <>
           <Choice
+            label="Circuit"
             value={v.mode}
             options={[
               ['cmp', 'comparator'],

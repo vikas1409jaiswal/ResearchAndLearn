@@ -52,6 +52,7 @@ export default function L08SallenKey() {
       controls={
         <>
           <Choice
+            label="Filter type"
             value={kind}
             onChange={setKind}
             options={[

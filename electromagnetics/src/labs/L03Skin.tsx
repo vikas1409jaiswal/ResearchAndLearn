@@ -68,6 +68,7 @@ export default function L03Skin() {
       controls={
         <>
           <Choice
+            label="Conductor material"
             value={mat}
             options={(Object.keys(MAT) as M[]).map((x) => [x, MAT[x][0]] as [M, string])}
             onChange={setMat}

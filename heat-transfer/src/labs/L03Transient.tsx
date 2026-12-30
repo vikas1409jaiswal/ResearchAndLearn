@@ -81,6 +81,7 @@ export default function L03Transient() {
       controls={
         <>
           <Choice
+            label="Body material"
             value={mat}
             options={(Object.keys(MAT) as M[]).map(
               (x) => [x, `${MAT[x][0]} (k=${MAT[x][1]})`] as [M, string],

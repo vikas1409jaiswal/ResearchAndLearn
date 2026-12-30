@@ -40,6 +40,7 @@ export default function L06OpAmp() {
       controls={
         <>
           <Choice
+            label="Amplifier configuration"
             value={mode}
             onChange={setMode}
             options={[

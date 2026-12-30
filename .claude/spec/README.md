@@ -25,7 +25,7 @@ Status is `draft`, `approved`, `building` or `merged`. Update it in the pull req
 | 07 | [Physics and browser tests](07-lab-tests.md) | 02 | merged |
 | 08 | [Home page, learning paths and search](08-home-and-search.md) | 03, 04 | merged |
 | 09 | [Practice problems, tests and progress](09-practice-and-progress.md) | 05, 07 | merged |
-| 10 | [Speed, accessibility and offline use](10-performance-and-accessibility.md) | 06, 08 | draft |
+| 10 | [Speed, accessibility and offline use](10-performance-and-accessibility.md) | 06, 08 | merged |
 
 ## Courses
 

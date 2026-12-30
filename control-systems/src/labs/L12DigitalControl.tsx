@@ -131,6 +131,7 @@ export default function L12DigitalControl() {
             onChange={setBits}
           />
           <Choice
+            label="Plotted signal"
             value={show}
             options={[
               ['y', 'show output'],

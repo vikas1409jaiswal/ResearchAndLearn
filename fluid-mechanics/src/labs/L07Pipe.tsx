@@ -116,6 +116,7 @@ export default function L07Pipe() {
       controls={
         <>
           <Choice
+            label="Fluid"
             value={fl}
             options={Object.entries(FL).map(([k, v]) => [k as F, v[0]] as [F, string])}
             onChange={setFl}

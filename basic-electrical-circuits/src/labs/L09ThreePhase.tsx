@@ -82,6 +82,7 @@ export default function L09ThreePhase() {
       controls={
         <>
           <Choice
+            label="Load connection"
             value={conn}
             options={[
               ['star', 'Star (Y) load'],

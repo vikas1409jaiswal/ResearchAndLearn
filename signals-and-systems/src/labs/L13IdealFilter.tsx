@@ -69,6 +69,7 @@ export default function L13IdealFilter() {
       controls={
         <>
           <Choice
+            label="Window"
             value={win}
             onChange={setWin}
             options={[

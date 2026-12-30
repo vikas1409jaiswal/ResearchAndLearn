@@ -74,7 +74,7 @@ export default function L09Bending() {
       readout={`I=${fmt(S.I / 1e6, 2)}\\times10^{6}\\ \\text{mm}^4\\quad S=I/c=${fmt(S.S / 1e3, 1)}\\times10^{3}\\ \\text{mm}^3\\quad \\sigma_{max}=${fmt(smax, 0)}\\ \\text{MPa}\\quad M_y=${fmt(My, 1)},\\ M_p=${fmt(Mp, 1)}\\ \\text{kN·m}\\quad \\text{shape factor }M_p/M_y=${fmt(Mp / My, 2)}${el ? '' : `\\quad \\text{elastic core }\\pm${fmt(yc, 0)}\\ \\text{mm}`}`}
       controls={
         <>
-          <Choice value={type} onChange={setType} options={SEC_OPTS} />
+          <Choice label="Cross-section" value={type} onChange={setType} options={SEC_OPTS} />
           <Slider
             label="b"
             name="width / diameter / flange"

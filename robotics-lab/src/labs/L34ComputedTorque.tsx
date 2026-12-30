@@ -119,6 +119,7 @@ export default function L34ComputedTorque() {
       controls={
         <>
           <Choice
+            label="Controller"
             value={v.mode}
             options={[
               ['ct', 'computed torque'],

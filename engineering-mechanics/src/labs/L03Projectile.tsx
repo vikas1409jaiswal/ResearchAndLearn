@@ -83,6 +83,7 @@ export default function L03Projectile() {
       controls={
         <>
           <Choice
+            label="Gravity"
             value={pl}
             options={[
               ['earth', 'Earth'],

@@ -1,7 +1,11 @@
 import { OrbitControls } from '@react-three/drei'
 import { Canvas, useThree } from '@react-three/fiber'
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react'
+import { Object3D } from 'three'
 import { cameraPosition, DEFAULT_CAM, VIEWS, type CamSpec, type ViewName } from './math/camera.ts'
+
+// Z is up in every lab
+Object3D.DEFAULT_UP.set(0, 0, 1)
 
 /** What a test can ask of a 3D canvas: draw now, and how much it has drawn and holds. */
 export interface SceneCanvas extends HTMLCanvasElement {

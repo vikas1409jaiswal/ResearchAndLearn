@@ -217,6 +217,7 @@ export default function L26PathPlanning() {
       controls={
         <>
           <Choice
+            label="Planner"
             value={v.mode}
             options={[
               ['astar', 'A* grid search'],
@@ -225,6 +226,7 @@ export default function L26PathPlanning() {
             onChange={(x) => set('mode', x)}
           />
           <Choice
+            label="Obstacle layout"
             value={v.preset}
             options={[
               ['scatter', 'scattered obstacles'],

@@ -81,6 +81,7 @@ export default function L02Beam() {
       controls={
         <>
           <Choice
+            label="Beam support"
             value={sup}
             options={[
               ['ss', 'Simply supported'],

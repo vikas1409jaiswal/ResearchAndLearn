@@ -77,6 +77,7 @@ export default function L12Isentropic() {
       controls={
         <>
           <Choice
+            label="Device"
             value={mode}
             onChange={setMode}
             options={[

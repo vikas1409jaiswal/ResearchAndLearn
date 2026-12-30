@@ -50,6 +50,7 @@ export default function L08Rpy() {
             onChange={(x) => set('ps', x)}
           />
           <Choice
+            label="Rotation axes convention"
             value={v.mode as 'fixed' | 'local'}
             options={[
               ['fixed', 'Fixed axes (RPY: Rz·Ry·Rx)'],

@@ -205,6 +205,7 @@ export default function L29JointServo() {
             onChange={(x) => set('dist', x)}
           />
           <Choice
+            label="Gravity compensation"
             value={v.gc as 'on' | 'off'}
             options={[
               ['off', 'no gravity comp'],

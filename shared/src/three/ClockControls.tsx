@@ -10,6 +10,7 @@ export function ClockControls({ clock }: { clock: Clock }) {
       </Btn>
       <Btn onClick={clock.step}>Step</Btn>
       <Choice
+        label="Animation speed"
         value={String(clock.speed)}
         options={[
           ['0.25', '¼ speed'],

@@ -59,6 +59,7 @@ export default function L17PoseMatch() {
       controls={
         <>
           <Choice
+            label="What to match"
             value={full}
             options={[
               ['full', 'position + orientation'],

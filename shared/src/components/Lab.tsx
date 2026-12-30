@@ -1,11 +1,21 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { lazy, Suspense, useEffect, useId, useRef, useState, type ReactNode } from 'react'
 import type { CamSpec } from '../three/math/camera'
-import { SceneView } from '../three/Scene'
 import { reducedMotion } from '../three/useClock'
+import { LabBoundary } from './LabBoundary'
 import { Tex } from './Tex'
+
+// three.js comes with the 3D view: a 2D lab never asks for it
+const SceneView = lazy(() => import('../three/Scene').then((m) => ({ default: m.SceneView })))
+const loading3d = (
+  <div className="view">
+    <p className="nogl">Loading lab…</p>
+  </div>
+)
 
 export type { CamSpec }
 interface LabProps {
+  /** What the lab shows, for a screen reader; made from its title and controls when not given */
+  description?: string
   title: string
   sub?: string
   cam?: CamSpec
@@ -29,7 +39,10 @@ export function LabShell({
   readout,
   below,
   two,
+  description,
 }: {
+  /** What the lab shows, for a screen reader; made from its title and controls when not given */
+  description?: string
   /** Two views side by side: the controls go below them */
   two?: boolean
   title: string
@@ -41,6 +54,33 @@ export function LabShell({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const [expanded, setExpanded] = useState(false)
+  const describedBy = useId()
+  const [described, setDescribed] = useState('')
+  // Controls appear and change with the lab's state, and a 3D or 2D view may load later
+  useEffect(() => {
+    const lab = ref.current
+    if (!lab) return
+    const update = () => {
+      for (const canvas of lab.querySelectorAll('canvas:not([role])')) {
+        canvas.setAttribute('role', 'img')
+        canvas.setAttribute('aria-label', `Picture: ${title}`)
+      }
+      const names = [...lab.querySelectorAll('.ctl input, .ctl select')]
+        .map((c) => c.getAttribute('aria-label') ?? c.closest('label')?.textContent?.trim())
+        .filter(Boolean)
+      // Setting the same text again draws nothing
+      setDescribed(
+        description ??
+          [`${title}.`, sub && `${sub}.`, names.length && `Controls: ${[...new Set(names)].join(', ')}.`]
+            .filter(Boolean)
+            .join(' '),
+      )
+    }
+    update()
+    const observer = new MutationObserver(update)
+    observer.observe(lab, { childList: true, subtree: true, attributeFilter: ['aria-label'] })
+    return () => observer.disconnect()
+  }, [title, sub, description])
   useEffect(() => {
     const onFs = () => {
       if (!document.fullscreenElement) setExpanded(false)
@@ -65,7 +105,16 @@ export function LabShell({
     }
   }
   return (
-    <div ref={ref} className={'lab' + (two ? ' two' : '') + (expanded ? ' expanded' : '')}>
+    <div
+      ref={ref}
+      role="group"
+      aria-label={`Lab: ${title}`}
+      aria-describedby={describedBy}
+      className={'lab' + (two ? ' two' : '') + (expanded ? ' expanded' : '')}
+    >
+      <p className="sr" id={describedBy}>
+        {described}
+      </p>
       <header>
         <div>{title}</div>
         <span>
@@ -90,13 +139,40 @@ export function LabShell({
 }
 
 /** 3D lab: orbit view + control panel + live readout + full-screen toggle (Z is up). */
-export function Lab({ title, sub, cam, controls, readout, children, below, overlay, grid }: LabProps) {
+export function Lab({
+  title,
+  sub,
+  cam,
+  controls,
+  readout,
+  children,
+  below,
+  overlay,
+  grid,
+  description,
+}: LabProps) {
   const view = (
-    <SceneView cam={cam} overlay={overlay} grid={grid}>
-      {children}
-    </SceneView>
+    <LabBoundary className="view">
+      <LabBoundary className="view">
+        <Suspense fallback={loading3d}>
+          <SceneView cam={cam} overlay={overlay} grid={grid}>
+            {children}
+          </SceneView>
+        </Suspense>
+      </LabBoundary>
+    </LabBoundary>
   )
-  return <LabShell title={title} sub={sub} view={view} controls={controls} readout={readout} below={below} />
+  return (
+    <LabShell
+      title={title}
+      sub={sub}
+      view={view}
+      controls={controls}
+      readout={readout}
+      below={below}
+      description={description}
+    />
+  )
 }
 
 /** A 3D view beside a 2D plot of the same state. On a narrow screen the plot goes under the view. */
@@ -112,22 +188,34 @@ export function LabSplit({
   below,
   overlay,
   grid,
+  description,
 }: LabProps & {
   draw: (g: CanvasRenderingContext2D, w: number, h: number, t: number) => void
   animate?: boolean
 }) {
   const view = (
     <div className="split">
-      <SceneView cam={cam} overlay={overlay} grid={grid}>
-        {children}
-      </SceneView>
+      <Suspense fallback={loading3d}>
+        <SceneView cam={cam} overlay={overlay} grid={grid}>
+          {children}
+        </SceneView>
+      </Suspense>
       <div className="view">
         <Canvas2D draw={draw} animate={animate} />
       </div>
     </div>
   )
   return (
-    <LabShell two title={title} sub={sub} view={view} controls={controls} readout={readout} below={below} />
+    <LabShell
+      two
+      title={title}
+      sub={sub}
+      view={view}
+      controls={controls}
+      readout={readout}
+      below={below}
+      description={description}
+    />
   )
 }
 
@@ -196,7 +284,9 @@ export function Lab2D({
   animate,
   below,
   hint,
+  description,
 }: {
+  description?: string
   title: string
   sub?: string
   controls: ReactNode
@@ -212,5 +302,15 @@ export function Lab2D({
       {hint && <div className="hint">{hint}</div>}
     </div>
   )
-  return <LabShell title={title} sub={sub} view={view} controls={controls} readout={readout} below={below} />
+  return (
+    <LabShell
+      title={title}
+      sub={sub}
+      view={view}
+      controls={controls}
+      readout={readout}
+      below={below}
+      description={description}
+    />
+  )
 }

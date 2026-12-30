@@ -78,6 +78,7 @@ export default function L24ShiftReg() {
       controls={
         <>
           <Choice
+            label="Register operation"
             value={mode}
             options={[
               ['hold', 'hold (00)'],

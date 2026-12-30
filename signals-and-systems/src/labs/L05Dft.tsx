@@ -69,6 +69,7 @@ export default function L05Dft() {
       controls={
         <>
           <Choice
+            label="Window"
             value={win}
             options={[
               ['rect', 'Rectangular window'],

@@ -68,6 +68,7 @@ export default function L01Viscosity() {
       controls={
         <>
           <Choice
+            label="Fluid"
             value={f}
             options={Object.entries(FLUIDS).map(([k, v]) => [k as F, v[0]] as [F, string])}
             onChange={(k) => {

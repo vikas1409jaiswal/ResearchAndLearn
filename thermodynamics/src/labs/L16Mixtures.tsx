@@ -60,11 +60,13 @@ export default function L16Mixtures() {
       controls={
         <>
           <Choice
+            label="Gas A"
             value={a}
             onChange={setA}
             options={Object.entries(GAS).map(([k, g]) => [k, g.n] as [string, string])}
           />
           <Choice
+            label="Gas B"
             value={b}
             onChange={setB}
             options={Object.entries(GAS).map(([k, g]) => [k, g.n] as [string, string])}

@@ -111,6 +111,7 @@ export default function L12Bridge() {
       controls={
         <>
           <Choice
+            label="Network"
             value={v.mode}
             options={[
               ['bridge', 'Wheatstone bridge'],
