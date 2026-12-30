@@ -1,5 +1,165 @@
-<span class="tag">Textbook extra · Anderson (Fundamentals of Aerodynamics) · White Ch. 8</span>
-<h1 class="title">Airfoil lift & the Kutta condition</h1>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 8 Aerodynamics</span>
+<h1 class="title">Airfoil lift</h1>
 <p class="lede">
-  Flow past a cylinder with circulation gives lift; a conformal map turns the cylinder into an airfoil.
+  Lift comes from circulation. The sharp trailing edge fixes how much, and the ends of a real wing exact a
+  price in drag.
 </p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>prove the Kutta–Joukowski theorem;</li>
+    <li>use the Joukowski map and the Kutta condition;</li>
+    <li>correct a section for a finite wing.</li>
+  </ul>
+  <p>It uses {{lesson:04}} and {{lesson:16}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    A wing turns the air downwards and is pushed up. In ideal-flow terms the air goes faster over the top,
+    which is the same as a stream plus a vortex bound to the wing. Real air leaves the sharp rear edge
+    smoothly, and that single fact picks the strength of the vortex.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\Gamma$</td>
+      <td>circulation, positive clockwise for a stream from the left</td>
+      <td>m²/s</td>
+    </tr>
+    <tr>
+      <td>$L'$</td>
+      <td>lift per unit span</td>
+      <td>N/m</td>
+    </tr>
+    <tr>
+      <td>$\alpha,\ \beta$</td>
+      <td>angle of attack; camber angle of the circle</td>
+      <td>degrees</td>
+    </tr>
+    <tr>
+      <td>$C_L=L'/\tfrac12\rho U^2c$</td>
+      <td>section lift coefficient</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$z,\ \zeta=z+1/z$</td>
+      <td>circle plane and airfoil plane</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$AR$</td>
+      <td>aspect ratio of the wing, span²/area</td>
+      <td>–</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Inviscid, incompressible, two-dimensional</b> flow for the section.</li>
+    <li>
+      <b>Kutta condition:</b> finite speed at the sharp trailing edge. Viscosity is what enforces it in
+      reality.
+    </li>
+    <li><b>Attached flow.</b> Beyond about 15° the wing stalls and the theory fails.</li>
+    <li><b>High aspect ratio</b> for lifting-line corrections.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Kutta–Joukowski and the Joukowski map</h2>
+  <div class="theorem">
+    <p>
+      (Kutta–Joukowski) A cylinder of any section in a uniform stream $U$ with circulation $\Gamma$ feels a
+      lift $\rho U\Gamma$ per unit span and no drag.
+    </p>
+  </div>
+  <div class="key" data-label="Kutta–Joukowski">$L'=\rho U\Gamma$</div>
+  <details class="deriv">
+    <summary>Derivation · Proof with a large control circle</summary>
+    <ol class="steps">
+      <li>
+        <div>$\vec V=U\hat x+\dfrac{\Gamma}{2\pi R}\,\hat e_\circlearrowright+O(1/R^2)$</div>
+        <div class="why">far from the body it looks like a vortex in a stream</div>
+      </li>
+      <li>
+        <div>$u=U+\dfrac{\Gamma}{2\pi R}\sin\theta,\quad v=-\dfrac{\Gamma}{2\pi R}\cos\theta$</div>
+        <div class="why">components at angle θ</div>
+      </li>
+      <li>
+        <div>$p=p_0-\tfrac12\rho(u^2+v^2)=p_1-\dfrac{\rho U\Gamma}{2\pi R}\sin\theta$</div>
+        <div class="why">Bernoulli, dropping the 1/R² term</div>
+      </li>
+      <li>
+        <div>$F_y^{p}=-\oint p\sin\theta\,R\,d\theta=\dfrac{\rho U\Gamma}{2}$</div>
+        <div class="why">pressure on the circle</div>
+      </li>
+      <li>
+        <div>$\oint\rho v(\vec V\cdot\hat n)R\,d\theta=-\dfrac{\rho U\Gamma}{2}$</div>
+        <div class="why">y momentum flowing out, with V·n = U cos θ</div>
+      </li>
+      <li>
+        <div>$L'=F_y^{p}-(-\tfrac{\rho U\Gamma}{2})=\rho U\Gamma$</div>
+        <div class="why">momentum equation for the fluid between body and circle</div>
+      </li>
+    </ol>
+    <p>The same balance for x gives zero drag (d'Alembert).</p>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · Joukowski airfoil and the Kutta condition</summary>
+    <ol class="steps">
+      <li>
+        <div>$\zeta=z+1/z$</div>
+        <div class="why">maps a circle through z = 1 into a shape with a sharp edge at ζ = 2</div>
+      </li>
+      <li>
+        <div>$d\zeta/dz=1-1/z^2=0$ at $z=1$</div>
+        <div class="why">the map folds angles there, so the speed would be infinite</div>
+      </li>
+      <li>
+        <div>$V_\theta=0$ on the circle at $z=1$</div>
+        <div class="why">the only way out: put a stagnation point there</div>
+      </li>
+      <li>
+        <div>$\Gamma=4\pi UR\sin(\alpha+\beta)$</div>
+        <div class="why">from the cylinder flow of lesson 04</div>
+      </li>
+      <li>
+        <div>$C_L\approx2\pi(\alpha+\beta)$</div>
+        <div class="why">with chord c ≈ 4 and R ≈ 1</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Finite wing">
+    $C_L=C_{L,2D}\dfrac{AR}{AR+2},\quad C_{D,i}=\dfrac{C_L^2}{\pi AR}$
+  </div>
+  <p>
+    For an elliptic wing these follow from lifting-line theory, stated without proof: the trailing vortices
+    induce a uniform downwash $C_L/\pi AR$, which tilts the lift backwards.
+  </p>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li><b>Predict</b> the lift at $\alpha=0$. <b>Set</b> it. <b>Explain</b> the part that camber plays.</li>
+  <li>
+    <b>Predict</b> the induced drag when the aspect ratio doubles. <b>Change</b> $AR$. <b>Explain</b> with
+    $1/AR$.
+  </li>
+  <li>
+    <b>Predict</b> which surface has the suction. <b>Read</b> the pressure plot. <b>Explain</b> with
+    Bernoulli.
+  </li>
+</ol>

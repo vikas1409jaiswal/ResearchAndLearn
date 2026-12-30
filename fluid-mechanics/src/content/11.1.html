@@ -1,54 +1,92 @@
-<h2>Key ideas</h2>
-<ul>
-  <li><b>Kutta–Joukowski:</b> lift per span $L'=\rho U\Gamma$, so $C_L=\dfrac{2\Gamma}{Uc}$.</li>
-  <li>
-    Circulation is not free: the <b>Kutta condition</b> demands that the flow leaves the sharp trailing edge
-    smoothly. That fixes $\Gamma$ uniquely.
-  </li>
-  <li>
-    Joukowski map $\zeta=z+a^2/z$ takes an off-centre circle through $z=a$ to an airfoil with a cusped
-    trailing edge. Thickness ↔ circle shifted left; camber ↔ circle shifted up.
-  </li>
-  <li>
-    Thin-airfoil theory: $C_L\approx2\pi(\alpha-\alpha_{L=0})$, with zero-lift angle $\alpha_{L=0}<0$ for
-    positive camber.
-  </li>
-  <li>
-    Pressure: $C_p=1-(V/U)^2$ — suction (low pressure) on the upper surface, strongest near the leading edge.
-  </li>
-</ul>
-<h3>Try this</h3>
-<ol>
-  <li>
-    Default section at $\alpha=6^\circ$: the streamlines crowd above the front half and the upper-surface
-    $-C_p$ is high. Read $C_L$.
-  </li>
-  <li>Set camber to 0 and $\alpha=0$: $C_L=0$ and the pressure pattern is symmetric.</li>
-  <li>Add camber $0.1$: $C_L>0$ at $\alpha=0$.</li>
-  <li>
-    Increase $\alpha$: $C_L$ rises linearly, close to $2\pi\alpha$. A real wing stalls near $15^\circ$ —
-    outside what potential flow can show.
-  </li>
-</ol>
-<details>
-  <summary>Check yourself · why does lift disappear with no circulation?</summary>
-  Without circulation the flow is symmetric front-to-back (d'Alembert's paradox): zero drag and zero lift.
-  Circulation speeds the top and slows the bottom, giving a net pressure difference.
-</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
-<details class="deriv">
-  <summary>Derivation · Kutta condition fixes Γ</summary>
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Lift of a section</h3>
+    <p>
+      Air, $U=50$ m/s, $c=1.5$ m, $C_L=0.8$: $L'=\tfrac12\times1.2\times2500\times1.5\times0.8=1800$ N/m, so
+      $\Gamma=L'/\rho U=30$ m²/s.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>2 · A light aircraft wing (exam level)</h3>
+    <p>$AR=7$, section $C_L=0.9$: wing $C_L=0.9\times7/9=0.70$, $C_{D,i}=0.49/(\pi\times7)=0.0223$.</p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>Thin-airfoil theory gives a slope of $2\pi$ per radian; real sections reach about 90 % of it.</li>
+    <li>Winglets reduce induced drag much as a longer span would.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>Saying the air over the top must meet the air below at the trailing edge.</b> It does not; the top
+      air arrives first.
+    </li>
+    <li><b>Applying section values to a short wing</b> without the aspect-ratio correction.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      A cylinder spins giving $\Gamma=10$ m²/s in air at 20 m/s. Find the lift per metre.
+      <details class="answer">
+        <summary>Answer</summary>
+        240 N/m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1.2\times20\times10$.
+      </details>
+    </li>
+    <li class="problem">
+      Find thin-airfoil $C_L$ for a flat plate at 5°.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.55
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $2\pi\times0.0873$.
+      </details>
+    </li>
+    <li class="problem">
+      Find the induced drag coefficient for $C_L=1$, $AR=10$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.0318
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1/(10\pi)$.
+      </details>
+    </li>
+    <li class="problem">
+      Why does a starting wing shed a vortex?
+      <details class="answer">
+        <summary>Answer</summary>
+        to keep total circulation zero
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Kelvin's theorem.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
   <p>
-    With $w=U[(z-z_c)e^{-i\alpha}+R^2e^{i\alpha}/(z-z_c)]+\tfrac{i\Gamma}{2\pi}\ln(z-z_c)$, the map has
-    $d\zeta/dz=1-a^2/z^2=0$ at the trailing edge $z=a$. For finite velocity $dw/dz$ must also vanish there.
-    Solving gives $\Gamma=4\pi UR\sin(\alpha+\beta)$ where $\beta=\sin^{-1}(y_c/R)$ is the camber angle.
+    Compressibility raises the lift slope by $1/\sqrt{1-M^2}$ (Prandtl–Glauert) up to the onset of shocks.
   </p>
-</details>
-<details class="deriv">
-  <summary>Derivation · Kutta–Joukowski theorem</summary>
-  <p>
-    Integrating $p=p_0-\tfrac12\rho V^2$ around a closed contour, only the cross-term between $U$ and the
-    circulation velocity survives: $L'=\rho U\Gamma$, perpendicular to $U$.
-  </p>
-</details>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 8.</p>
+</section>

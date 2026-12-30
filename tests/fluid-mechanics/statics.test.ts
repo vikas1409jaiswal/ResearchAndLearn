@@ -62,7 +62,15 @@ test('radial gate', () => {
 })
 
 test('floating box', () => {
-  close(areaCentroid([[0, 0], [2, 0], [2, 2], [0, 2]]).A, 4)
+  close(
+    areaCentroid([
+      [0, 0],
+      [2, 0],
+      [2, 2],
+      [0, 2],
+    ]).A,
+    4,
+  )
   close(boxStability(1, 1, 0.6).GM, -0.0611, 1e-3)
   close(boxStability(2, 1, 0.5).GM, 0.4167, 1e-3)
   // Upright there is no righting arm, and for a small heel GZ = GM sin φ

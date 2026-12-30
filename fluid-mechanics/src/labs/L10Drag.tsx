@@ -4,30 +4,17 @@ import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
 import { reducedMotion } from '@shared/three/useClock'
 import { useRaf } from '@shared/vals'
+import { sphereCd as Cd, terminal } from '../lib/viscous.ts'
+import { SphereFlowLab } from './SphereFlowLab.tsx'
 
 const g = 9.81
-/** Drag coefficient of a smooth sphere (Clift–Gauvin), valid for Re up to ~3×10⁵. */
-const Cd = (Re: number) =>
-  Re < 1e-6 ? 1e6 : (24 / Re) * (1 + 0.15 * Re ** 0.687) + 0.42 / (1 + 42500 / Re ** 1.16)
 const FL = {
   water: { nu: 1e-6, rho: 1000 },
   air: { nu: 1.5e-5, rho: 1.2 },
   glycerin: { nu: 1.2e-3, rho: 1260 },
 } as const
 type Fl = keyof typeof FL
-function terminal(d: number, rs: number, fl: Fl) {
-  const { nu, rho } = FL[fl]
-  let lo = 1e-6,
-    hi = 400
-  const net = (v: number) =>
-    ((rs - rho) * Math.PI * d ** 3 * g) / 6 - 0.5 * rho * Cd((v * d) / nu) * ((Math.PI * d * d) / 4) * v * v
-  for (let i = 0; i < 80; i++) {
-    const m = Math.sqrt(lo * hi)
-    net(m) > 0 ? (lo = m) : (hi = m)
-  }
-  return lo
-}
-export default function L10Drag() {
+function FallingSphere() {
   const [fl, setFl] = useState<Fl>('water'),
     [d, setD] = useState(10),
     [rs, setRs] = useState(2700)
@@ -36,7 +23,7 @@ export default function L10Drag() {
   const st = useRef({ y: 0, v: 0, t: 0, h: [] as [number, number][] })
   const { nu, rho } = FL[fl]
   const dm = d / 1000,
-    vt = terminal(dm, rs, fl),
+    vt = terminal(dm, rs, rho, nu),
     Ret = (vt * dm) / nu
   const pr = useRef({ dm, rs, nu, rho })
   pr.current = { dm, rs, nu, rho }
@@ -166,5 +153,14 @@ export default function L10Drag() {
         </>
       }
     />
+  )
+}
+
+export default function L10Drag() {
+  return (
+    <>
+      <SphereFlowLab />
+      <FallingSphere />
+    </>
   )
 }

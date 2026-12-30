@@ -44,11 +44,12 @@ export const groups: Group[] = [
   {
     name: 'C · Viscous flow',
     pages: [
-      { id: '07', title: 'Pipe flow & losses', sub: 'Reynolds · Moody' },
-      { id: '19', title: 'Parallel pipes', sub: 'White Ch.6 · flow split' },
-      { id: '09', title: 'Boundary layer', sub: 'Blasius, transition, skin friction' },
-      { id: '10', title: 'Drag on a sphere', sub: 'Cd–Re curve, terminal velocity' },
-      { id: '11', title: 'Airfoil lift', sub: 'Joukowski, Kutta condition' },
+      { id: '07', title: 'Pipe flow & losses', sub: 'Reynolds · Moody', standard: 1 },
+      { id: '19', title: 'Parallel pipes', sub: 'White Ch.6 · flow split', standard: 1 },
+      { id: '09', title: 'Boundary layer', sub: 'Blasius, transition, skin friction', standard: 1 },
+      { id: '27', title: 'Turbulence', sub: 'averaging · mixing length', standard: 1 },
+      { id: '10', title: 'Drag on a sphere', sub: 'Cd–Re curve, terminal velocity', standard: 1 },
+      { id: '11', title: 'Airfoil lift', sub: 'Joukowski, Kutta condition', standard: 1 },
     ],
   },
   {
@@ -93,6 +94,7 @@ export const cfg = {
     '24': lazy(() => import('./labs/L24RigidBody')),
     '25': lazy(() => import('./labs/L25Transport')),
     '26': lazy(() => import('./labs/L26NavierStokes')),
+    '27': lazy(() => import('./labs/L27Turbulence')),
     '08': lazy(() => import('./labs/L08Quiz')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

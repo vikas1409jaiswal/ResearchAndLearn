@@ -1,3 +1,186 @@
-<span class="tag">Textbook extra · White Ch. 7 · Çengel Ch. 15</span>
-<h1 class="title">Boundary layers</h1>
-<p class="lede">Viscosity matters only in a thin layer next to the wall — but that layer decides the drag.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 7 Boundary layers</span>
+<h1 class="title">Boundary layer</h1>
+<p class="lede">
+  Viscosity matters in a thin skin next to a body even when it is negligible everywhere else. That skin makes
+  the friction drag, and decides where flow separates.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>derive Prandtl's equations by comparing sizes;</li>
+    <li>obtain the Blasius solution and the momentum integral;</li>
+    <li>estimate thickness, shear and drag on a flat plate.</li>
+  </ul>
+  <p>It uses {{lesson:26}} and the similarity idea of {{lesson:15}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Fluid at the plate is at rest, and a short way out it moves with the stream. Viscosity spreads the slowing
+    outwards as a diffusion, while the stream carries it along. In the time $x/U$ diffusion reaches about
+    $\sqrt{\nu x/U}$, so the layer grows as the square root of distance.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\delta$</td>
+      <td>thickness where $u=0.99U$</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$\delta^*=\int_0^\infty(1-u/U)\,dy$</td>
+      <td>displacement thickness</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$\theta=\int_0^\infty\frac uU(1-\frac uU)\,dy$</td>
+      <td>momentum thickness</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$\tau_w,\ C_f=\tau_w/\tfrac12\rho U^2$</td>
+      <td>wall shear; local friction coefficient</td>
+      <td>Pa, –</td>
+    </tr>
+    <tr>
+      <td>$Re_x=Ux/\nu$</td>
+      <td>Reynolds number on distance from the leading edge</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$\eta=y\sqrt{U/\nu x}$</td>
+      <td>similarity variable</td>
+      <td>–</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Thin layer, $\delta\ll x$</b>, which needs $Re_x\gg1$. It fails at the leading edge.</li>
+    <li><b>Steady, two-dimensional flow.</b></li>
+    <li><b>No separation.</b> An adverse pressure gradient can reverse the flow near the wall.</li>
+    <li><b>Zero pressure gradient</b> for Blasius.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Prandtl, Blasius and von Kármán</h2>
+  <details class="deriv">
+    <summary>Derivation · Prandtl's equations by order of magnitude</summary>
+    <ol class="steps">
+      <li>
+        <div>$x\sim L,\ y\sim\delta,\ u\sim U$</div>
+        <div class="why">sizes inside the layer</div>
+      </li>
+      <li>
+        <div>$v\sim U\delta/L$</div>
+        <div class="why">continuity: ∂u/∂x + ∂v/∂y = 0</div>
+      </li>
+      <li>
+        <div>
+          $\nu\,\partial^2u/\partial x^2\sim\nu U/L^2\ll\nu\,\partial^2u/\partial y^2\sim\nu U/\delta^2$
+        </div>
+        <div class="why">drop streamwise diffusion</div>
+      </li>
+      <li>
+        <div>
+          $u\,\partial u/\partial x\sim U^2/L\sim\nu U/\delta^2\ \Rightarrow\ \delta/L\sim1/\sqrt{Re_L}$
+        </div>
+        <div class="why">inertia and friction must balance</div>
+      </li>
+      <li>
+        <div>$\partial p/\partial y\approx0$</div>
+        <div class="why">every term of the y equation is smaller by δ/L</div>
+      </li>
+      <li>
+        <div>
+          $u\dfrac{\partial u}{\partial x}+v\dfrac{\partial u}{\partial
+          y}=U\dfrac{dU}{dx}+\nu\dfrac{\partial^2u}{\partial y^2}$
+        </div>
+        <div class="why">the pressure is that of the outer flow</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Blasius equation">$f'''+\tfrac12ff''=0,\quad f(0)=f'(0)=0,\ f'(\infty)=1$</div>
+  <details class="deriv">
+    <summary>Derivation · Similarity solution</summary>
+    <ol class="steps">
+      <li>
+        <div>$\psi=\sqrt{\nu xU}\,f(\eta)$</div>
+        <div class="why">no length scale on a semi-infinite plate</div>
+      </li>
+      <li>
+        <div>$u=Uf'(\eta),\quad v=\tfrac12\sqrt{\nu U/x}\,(\eta f'-f)$</div>
+        <div class="why">differentiate ψ</div>
+      </li>
+      <li>
+        <div>$-\dfrac{U^2}{2x}\eta f'f''+\dfrac{U^2}{2x}(\eta f'-f)f''=\dfrac{U^2}{x}f'''$</div>
+        <div class="why">substitute in the momentum equation</div>
+      </li>
+      <li>
+        <div>$f'''+\tfrac12ff''=0$</div>
+        <div class="why">simplify</div>
+      </li>
+    </ol>
+  </details>
+  <p>Solved numerically, $f''(0)=0.332$ and $f'=0.99$ at $\eta\approx4.91$:</p>
+  <div class="key" data-label="Flat plate, laminar">
+    $\delta=\dfrac{4.91x}{\sqrt{Re_x}},\quad C_f=\dfrac{0.664}{\sqrt{Re_x}},\quad\bar
+    C_f=\dfrac{1.328}{\sqrt{Re_L}}$
+  </div>
+  <div class="key" data-label="Momentum integral">
+    $\tau_w=\rho U^2\dfrac{d\theta}{dx}\quad(U\text{ constant})$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Von Kármán's integral</summary>
+    <ol class="steps">
+      <li>
+        <div>$\dot m(x)=\int_0^h\rho u\,dy$</div>
+        <div class="why">mass crossing the section of a control volume of height h above the layer</div>
+      </li>
+      <li>
+        <div>$\dot m_{top}=-\dfrac{d\dot m}{dx}dx$</div>
+        <div class="why">continuity</div>
+      </li>
+      <li>
+        <div>$-\tau_w\,dx=\dfrac{d}{dx}\Big(\int_0^h\rho u^2dy\Big)dx+\dot m_{top}U$</div>
+        <div class="why">x momentum; no pressure change</div>
+      </li>
+      <li>
+        <div>$\tau_w=\rho\dfrac{d}{dx}\int_0^h u(U-u)\,dy$</div>
+        <div class="why">combine</div>
+      </li>
+      <li>
+        <div>$\tau_w=\rho U^2\,d\theta/dx$</div>
+        <div class="why">definition of θ</div>
+      </li>
+    </ol>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> $\delta$ four times farther along. <b>Move</b> the probe. <b>Explain</b> with $\sqrt x$.
+  </li>
+  <li>
+    <b>Predict</b> where the flow turns turbulent in water. <b>Change</b> fluid. <b>Explain</b> with
+    $Re_x=5\times10^5$.
+  </li>
+  <li>
+    <b>Predict</b> which profile has more wall shear. <b>Compare</b> the two curves. <b>Explain</b> with the
+    slope at the wall.
+  </li>
+</ol>

@@ -1,5 +1,186 @@
-<span class="tag">Fluid in motion</span>
-<h1 class="title">Pipe flow &amp; losses</h1>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 6 Viscous flow in ducts</span>
+<h1 class="title">Pipe flow and losses</h1>
 <p class="lede">
-  Viscosity makes real flow lose energy — the Darcy–Weisbach equation and the Moody chart quantify how much.
+  Friction in a pipe costs pressure. How much depends on whether the flow is smooth or churning, and on how
+  rough the wall is.
 </p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>use the Reynolds number to tell the regime;</li>
+    <li>derive the Darcy–Weisbach equation and the laminar friction factor;</li>
+    <li>derive the log law and use the Colebrook equation and the Moody chart.</li>
+  </ul>
+  <p>It uses the pipe solution of {{lesson:15}} and the groups of {{lesson:14}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Slow flow slides in layers and the loss grows in proportion to the speed. Fast flow breaks into eddies
+    which carry slow fluid from the wall into the core. The profile flattens, the wall shear rises, and the
+    loss grows nearly with the square of the speed.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$D,\ R,\ L$</td>
+      <td>pipe diameter, radius and length</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$V$</td>
+      <td>mean speed $Q/A$</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$Re=\rho VD/\mu$</td>
+      <td>Reynolds number</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$f$</td>
+      <td>Darcy friction factor</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$h_f$</td>
+      <td>head lost to friction</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$\tau_w$</td>
+      <td>wall shear stress</td>
+      <td>Pa</td>
+    </tr>
+    <tr>
+      <td>$u_*=\sqrt{\tau_w/\rho}$</td>
+      <td>friction velocity</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$\varepsilon$</td>
+      <td>mean roughness height</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$K$</td>
+      <td>loss coefficient of a fitting, $h_m=KV^2/2g$</td>
+      <td>–</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>Fully developed flow</b>, away from the entrance, which takes about $0.06\,Re\,D$ in laminar flow.
+    </li>
+    <li><b>Steady mean flow, constant properties.</b></li>
+    <li>
+      <b>Round pipe.</b> For other shapes use the hydraulic diameter $4A/P$, which is only approximate in
+      laminar flow.
+    </li>
+    <li>
+      <b>Laminar below $Re\approx2300$.</b> The range 2300 to 4000 is intermittent and no formula is reliable.
+    </li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Darcy–Weisbach, the laminar factor and the log law</h2>
+  <div class="key" data-label="Darcy–Weisbach">$h_f=f\dfrac LD\dfrac{V^2}{2g}$</div>
+  <details class="deriv">
+    <summary>Derivation · From a force balance and dimensions</summary>
+    <ol class="steps">
+      <li>
+        <div>$\Delta p\,\dfrac{\pi D^2}{4}=\tau_w\,\pi DL$</div>
+        <div class="why">the pressure push on the slug balances the wall shear</div>
+      </li>
+      <li>
+        <div>$h_f=\dfrac{\Delta p}{\rho g}=\dfrac{4\tau_wL}{\rho gD}$</div>
+        <div class="why">level pipe of constant section</div>
+      </li>
+      <li>
+        <div>$f=\dfrac{8\tau_w}{\rho V^2}$</div>
+        <div class="why">definition of the Darcy factor; by dimensions f depends on Re and ε/D only</div>
+      </li>
+      <li>
+        <div>$h_f=f\dfrac LD\dfrac{V^2}{2g}$</div>
+        <div class="why">substitute</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Laminar friction factor">$f=\dfrac{64}{Re}$</div>
+  <details class="deriv">
+    <summary>Derivation · Laminar flow</summary>
+    <ol class="steps">
+      <li>
+        <div>$\Delta p=\dfrac{32\mu LV}{D^2}$</div>
+        <div class="why">Hagen–Poiseuille, mean speed half the largest</div>
+      </li>
+      <li>
+        <div>$f=\dfrac{\Delta p}{(L/D)\,\tfrac12\rho V^2}=\dfrac{64\mu}{\rho VD}$</div>
+        <div class="why">compare with Darcy–Weisbach</div>
+      </li>
+    </ol>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · The log law</summary>
+    <ol class="steps">
+      <li>
+        <div>$u=u(y,\tau_w,\rho,\mu),\ \ u^+=\dfrac{u}{u_*}=F(y^+),\ y^+=\dfrac{yu_*}{\nu}$</div>
+        <div class="why">near the wall only these matter; dimensional analysis</div>
+      </li>
+      <li>
+        <div>$u^+=y^+$</div>
+        <div class="why">very near the wall the stress is viscous, τ_w = μ du/dy</div>
+      </li>
+      <li>
+        <div>$\dfrac{du}{dy}=\dfrac{u_*}{\kappa y}$</div>
+        <div class="why">
+          farther out viscosity and pipe size drop out, leaving u* and y as the only scales (an assumption,
+          confirmed by experiment)
+        </div>
+      </li>
+      <li>
+        <div>$u^+=\dfrac1\kappa\ln y^++B,\quad\kappa\approx0.41,\ B\approx5.0$</div>
+        <div class="why">integrate</div>
+      </li>
+    </ol>
+  </details>
+  <p>
+    Averaging the log law across a smooth pipe gives $1/\sqrt f=2\log_{10}(Re\sqrt f)-0.8$. Colebrook joined
+    this with the fully rough law:
+  </p>
+  <div class="key" data-label="Colebrook">
+    $\dfrac1{\sqrt f}=-2\log_{10}\Big(\dfrac{\varepsilon/D}{3.7}+\dfrac{2.51}{Re\sqrt f}\Big)$
+  </div>
+  <p>This is an empirical fit, stated without proof. The Moody chart is its picture.</p>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> the shape of the profile when you raise $Q$ past transition. <b>Change</b> it.
+    <b>Explain</b> the flattening.
+  </li>
+  <li>
+    <b>Predict</b> whether roughness matters for oil at 0.3 L/s. <b>Change</b> $\varepsilon$.
+    <b>Explain</b> from $f=64/Re$.
+  </li>
+  <li>
+    <b>Predict</b> the loss when $D$ is halved. <b>Change</b> it. <b>Explain</b> why it is about thirty times
+    larger.
+  </li>
+</ol>

@@ -1,52 +1,96 @@
-<h2>Key ideas</h2>
-$$F_D=\tfrac12\rho C_dAv^2,\qquad C_d=C_d(Re),\quad Re=\dfrac{vd}{\nu}$$
-<ul>
-  <li>
-    <b>Stokes</b> ($Re\ll1$): $C_d=24/Re$, i.e. $F_D=3\pi\mu dv$, so $v_t=\dfrac{(\rho_s-\rho)gd^2}{18\mu}$ —
-    quadratic in diameter.
-  </li>
-  <li><b>Intermediate</b> ($1\lt Re\lt10^3$): wake appears; $C_d$ falls more slowly than $1/Re$.</li>
-  <li>
-    <b>Newton</b> ($10^3\lt Re\lt2\times10^5$): $C_d\approx0.4$ — $v_t=\sqrt{\dfrac{4(\rho_s-\rho)gd}{3\rho
-    C_d}}$.
-  </li>
-  <li>
-    <b>Drag crisis</b> near $Re\approx3\times10^5$: the boundary layer turns turbulent, separation moves aft,
-    $C_d$ drops to about 0.1 (why golf balls have dimples).
-  </li>
-</ul>
-<h3>Try this</h3>
-<ol>
-  <li>Glycerin, 2 mm steel ball: $Re\ll1$, Stokes; the white dot sits on the $24/Re$ line.</li>
-  <li>Water, 10 mm steel ball: $Re\sim10^4$, $C_d\approx0.4$.</li>
-  <li>
-    Double the diameter in the Stokes regime: $v_t$ quadruples; in the Newton regime only $\sqrt2$ times.
-  </li>
-  <li>
-    Reduce the sphere density toward the fluid density (e.g. 1100 kg/m³ in water): the net weight vanishes and
-    the fall slows to a crawl, since $v_t\propto\sqrt{\rho_s-\rho}$ in the Newton regime.
-  </li>
-</ol>
-<details>
-  <summary>Check yourself · 1 mm glass bead (2500) in glycerin: Stokes $v_t$?</summary>
-  $(2500-1260)\cdot9.81\cdot10^{-6}/(18\cdot1.5)=4.5\times10^{-4}$ m/s (with $\mu\approx1.5$ Pa·s);
-  $Re\approx3\times10^{-4}$, so Stokes applies.
-</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
-<details class="deriv">
-  <summary>Derivation · Stokes terminal velocity</summary>
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · A settling silt grain</h3>
+    <p>
+      $d=20$ µm, $\rho_s=2650$ in water:
+      $v_t=1650\times9.81\times(2\times10^{-5})^2/(18\times10^{-3})=3.6\times10^{-4}$ m/s. $Re=0.007$, so
+      Stokes holds.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>2 · A falling ball (exam level)</h3>
+    <p>A steel ball ($\rho_s=7800$, $d=10$ mm) falls in water with $C_d=0.44$. Find $v_t$.</p>
+    <p>
+      $v_t=\sqrt{4gd(\rho_s-\rho)/(3C_d\rho)}=\sqrt{4\times9.81\times0.01\times6800/(3\times0.44\times1000)}=1.42$
+      m/s, at $Re=1.4\times10^4$, where 0.44 is reasonable.
+    </p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>Oseen's correction $C_d=(24/Re)(1+3Re/16)$ extends the range a little.</li>
+    <li>Below the mean free path the fluid slips and Stokes over-predicts the drag (aerosols).</li>
+    <li>Settling tanks, cyclones and viscometers rely on these laws.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Using Stokes' law at high $Re$</b> without checking.</li>
+    <li><b>Forgetting buoyancy</b> in a liquid.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Find the Stokes drag on a 1 mm radius bubble at 1 cm/s in oil of $\mu=0.5$ Pa·s.
+      <details class="answer">
+        <summary>Answer</summary>
+        94 µN
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $6\pi\mu aU$.
+      </details>
+    </li>
+    <li class="problem">
+      Find $C_d$ at $Re=0.1$.
+      <details class="answer">
+        <summary>Answer</summary>
+        240
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $24/Re$.
+      </details>
+    </li>
+    <li class="problem">
+      A sphere reaches $v_t$ in Stokes flow. How long is $v_t$ if $\mu$ doubles?
+      <details class="answer">
+        <summary>Answer</summary>
+        half
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $v_t\propto1/\mu$.
+      </details>
+    </li>
+    <li class="problem">
+      Why does a dimpled golf ball fly farther than a smooth one?
+      <details class="answer">
+        <summary>Answer</summary>
+        its wake is narrower
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Dimples make the layer turbulent, so it separates later.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
   <p>
-    At steady fall, weight − buoyancy = drag: $(\rho_s-\rho)g\tfrac{\pi d^3}{6}=3\pi\mu dv_t$, so
-    $v_t=\dfrac{(\rho_s-\rho)gd^2}{18\mu}$. The relation $C_d=24/Re$ follows from $F_D=\tfrac12\rho
-    C_d\tfrac{\pi d^2}{4}v^2=3\pi\mu dv$.
+    A steadily accelerating sphere also drags an added mass of half the displaced fluid, which is why a
+    released bubble starts at $2g$ upwards and not at 800$g$.
   </p>
-</details>
-<details class="deriv">
-  <summary>Derivation · Where the drag comes from</summary>
-  <p>
-    Low $Re$: viscous (friction) drag dominates and the flow stays attached. High $Re$: separation leaves a
-    low-pressure wake behind the body, so pressure (form) drag dominates and becomes nearly independent of
-    viscosity — hence the constant $C_d$.
-  </p>
-</details>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 7.</p>
+</section>

@@ -1,7 +1,16 @@
 import { useState } from 'react'
-import { Choice, Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
-import { arrow, C, plotBox, text } from '@shared/draw'
+import { Btn, Choice, Note, Sl } from '@shared/components/Controls'
+import { LabSplit } from '@shared/components/Lab'
+import { C, plotBox } from '@shared/draw'
+import { Label, Path, arcPoints } from '@shared/three/parts/basic'
+import { GridSurface } from '@shared/three/parts/GridSurface'
+import { Particles } from '@shared/three/parts/Particles'
+import { cssColor } from '@shared/three/math/color'
+import type { Vec3 } from '@shared/three/math/vec'
+import { useClock } from '@shared/three/useClock'
+import { fmt, lin, useVals } from '@shared/vals'
+import { G } from '../lib/statics.ts'
+import { RE_LAMINAR, friction, pipeProfile } from '../lib/viscous.ts'
 
 const FL = {
   water: ['Water (20 °C)', 1000, 1.0e-3],
@@ -9,167 +18,164 @@ const FL = {
   air: ['Air', 1.2, 1.8e-5],
 } as const
 type F = keyof typeof FL
-/** Darcy friction factor: 64/Re (laminar) or Colebrook-White by fixed-point iteration. */
-export function friction(Re: number, rr: number): number {
-  if (Re < 2300) return 64 / Re
-  let f = 0.02
-  for (let i = 0; i < 40; i++) f = 1 / (-2 * Math.log10(rr / 3.7 + 2.51 / (Re * Math.sqrt(f)))) ** 2
-  return f
-}
+const R = 1.2 // pipe radius in the picture
+
 export default function L07Pipe() {
   const [fl, setFl] = useState<F>('water')
-  const [D, setD] = useState(50)
-  const [Q, setQ] = useState(2)
-  const [L, setL] = useState(100)
-  const [eps, setEps] = useState(0.05)
+  const [v, set] = useVals({ D: 50, Q: 2, L: 100, eps: 0.05 })
+  const clock = useClock(6)
   const [, rho, mu] = FL[fl]
-  const Dm = D / 1000,
-    A = (Math.PI * Dm * Dm) / 4,
-    v = Q / 1000 / A
-  const Re = (rho * v * Dm) / mu
-  const rr = eps / D
+  const Dm = v.D / 1000,
+    V = v.Q / 1000 / ((Math.PI * Dm * Dm) / 4)
+  const Re = (rho * V * Dm) / mu
+  const rr = v.eps / v.D
   const f = friction(Math.max(Re, 1), rr)
-  const hf = (f * (L / Dm) * v * v) / (2 * 9.81),
-    dp = rho * 9.81 * hf
-  const regime = Re < 2300 ? 'laminar' : Re < 4000 ? 'transitional' : 'turbulent'
+  const hf = (f * (v.L / Dm) * V * V) / (2 * G),
+    dp = rho * G * hf
+  const laminar = Re < RE_LAMINAR
+  const regime = laminar ? 'laminar' : Re < 4000 ? 'transitional' : 'turbulent'
+  // The profile in units of the mean speed, so that its shape shows whatever the flow
+  const rows: Vec3[][] = lin(0, 1, 16).map((s) =>
+    lin(0, 2 * Math.PI, 40).map((a): Vec3 => [
+      pipeProfile(s, laminar) * 1.4,
+      s * R * Math.cos(a),
+      s * R * Math.sin(a),
+    ]),
+  )
+  const ring = (x: number) => arcPoints(R, 0, 2 * Math.PI).map(([p, q]): Vec3 => [x, p, q])
+  const dots: Vec3[] = []
+  for (let k = -4; k <= 4; k++)
+    for (let j = 0; j < 6; j++) {
+      const s = k / 4.4
+      dots.push([((j / 6 + (clock.t / 6) * pipeProfile(s, laminar)) % 1) * 6 - 2, 0, s * R])
+    }
+
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
-    // velocity profile
-    const px = 30,
-      pw = W * 0.28,
-      cy = H * 0.5,
-      half = H * 0.3
-    g.fillStyle = '#1d4e89'
-    g.fillRect(px, cy - half, pw, 2 * half)
-    g.strokeStyle = '#8fa3c7'
-    g.lineWidth = 4
-    g.beginPath()
-    g.moveTo(px, cy - half)
-    g.lineTo(px + pw, cy - half)
-    g.moveTo(px, cy + half)
-    g.lineTo(px + pw, cy + half)
-    g.stroke()
-    const lam = Re < 2300,
-      vmax = lam ? 2 * v : v * (1 + 1.43 * Math.sqrt(f)) // turbulent: centre-line ≈ v(1+1.43√f)
-    for (let i = -8; i <= 8; i++) {
-      const y = i / 8,
-        u = lam ? vmax * (1 - y * y) : vmax * Math.pow(1 - Math.abs(y), 1 / 7)
-      arrow(g, px + 4, cy + y * half, px + 4 + (u / (2.2 * v)) * (pw - 20), cy + y * half, C.orange, 2, 6)
-    }
-    text(
-      g,
-      lam ? 'parabolic profile u_max = 2v' : 'flat turbulent profile (~1/7 power law)',
-      px,
-      cy + half + 24,
-      C.orange,
-    )
-    text(g, `Re = ${Re.toFixed(0)}  (${regime})`, px, cy - half - 12, C.text, 14)
-    // Moody diagram
-    const Res: number[] = [],
-      lam_: number[] = []
-    for (let k = 0; k <= 60; k++) {
-      const r = 10 ** (2.7 + (k / 60) * 5.3)
-      Res.push(r)
-      lam_.push(friction(r, 0))
-    }
-    const curves = [0, 1e-5, 1e-3, 1e-2, 5e-2].map((e, i) => {
-      const x: number[] = [],
-        y: number[] = []
-      for (let k = 0; k <= 50; k++) {
-        const r = 10 ** (3.4 + (k / 50) * 4.6)
-        x.push(r)
-        y.push(friction(r, e))
-      }
+    g.fillStyle = C.bg
+    g.fillRect(0, 0, W, H)
+    const range = (from: number, to: number) => lin(0, 1, 50).map((s) => from * (to / from) ** s)
+    const curves = [0, 1e-3, 1e-2, 5e-2].map((e, i) => {
+      const x = range(2500, 1e8)
       return {
         x,
-        y,
-        color: ['#7fe0ff', C.green, C.blue, C.purple, C.red][i],
-        label: e === 0 ? 'smooth' : `ε/D=${e}`,
+        y: x.map((r) => friction(r, e)),
+        color: ['#7fe0ff', C.blue, C.purple, C.red][i],
+        label: e === 0 ? 'smooth' : `${e}`,
       }
     })
-    const lamC = {
-      x: Res.filter((r) => r < 2300),
-      y: lam_.filter((_, i) => Res[i] < 2300),
-      color: C.yellow,
-      label: '64/Re',
-    }
-    const { X, Y } = plotBox(g, { x: W * 0.42, y: 30, w: W * 0.54, h: H - 90 }, [lamC, ...curves], {
-      logx: true,
-      logy: true,
-      xr: [500, 1e8],
-      yr: [0.007, 0.15],
-      xlabel: 'Reynolds number',
-      ylabel: 'friction factor f',
-    })
+    const x = range(500, 2299)
+    const box = plotBox(
+      g,
+      { x: 52, y: 30, w: W - 72, h: H - 80 },
+      [{ x, y: x.map((r) => 64 / r), color: C.yellow, label: '64/Re' }, ...curves],
+      {
+        logx: true,
+        logy: true,
+        xr: [500, 1e8],
+        yr: [0.007, 0.15],
+        xlabel: 'Reynolds number',
+        ylabel: 'friction factor f',
+      },
+    )
     g.fillStyle = '#fff'
-    g.strokeStyle = '#000'
     g.beginPath()
-    g.arc(X(Math.min(Math.max(Re, 500), 1e8)), Y(f), 6, 0, 7)
+    g.arc(box.X(Math.min(Math.max(Re, 500), 1e8)), box.Y(Math.min(Math.max(f, 0.007), 0.15)), 6, 0, 7)
     g.fill()
-    g.stroke()
   }
+
   return (
-    <Lab2D
-      title="Pipe flow — laminar vs turbulent, Moody diagram"
-      sub="head loss from the Darcy–Weisbach equation"
+    <LabSplit
+      title="Laminar and turbulent pipe flow"
+      sub="left: velocity profile divided by the mean speed · right: the Moody diagram"
+      cam={{ dist: 9, az: -70, el: 12, target: [0.8, 0, 0] }}
+      grid={false}
       draw={draw}
-      readout={`v=${v.toFixed(2)}\\ \\text{m/s}\\quad Re=\\dfrac{\\rho vD}{\\mu}=${Re.toFixed(0)}\\quad f=${f.toFixed(4)}\\quad h_f=f\\dfrac{L}{D}\\dfrac{v^2}{2g}=${hf.toFixed(2)}\\ \\text{m}\\quad \\Delta p=${(dp / 1000).toFixed(1)}\\ \\text{kPa}`}
+      readout={`V=${fmt(V)}\\ \\text{m/s}\\quad Re=${fmt(Re, 0)}\\ (\\text{${regime}})\\quad f=${fmt(f, 4)}\\quad h_f=f\\dfrac{L}{D}\\dfrac{V^2}{2g}=${fmt(hf)}\\ \\text{m}\\quad \\Delta p=${fmt(dp / 1000, 1)}\\ \\text{kPa}`}
       controls={
         <>
           <Choice
             label="Fluid"
             value={fl}
-            options={Object.entries(FL).map(([k, v]) => [k as F, v[0]] as [F, string])}
+            options={Object.entries(FL).map(([k, x]) => [k as F, x[0]] as [F, string])}
             onChange={setFl}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="D"
             label="D"
-            value={D}
+            name="pipe diameter"
+            def="Inside diameter of the pipe. At a fixed flow rate the loss varies roughly as D⁻⁵."
             min={10}
             max={200}
+            step={1}
             unit=" mm"
-            name="pipe diameter"
-            def="Inside diameter of the pipe. Head loss varies roughly as D⁻⁵ at fixed flow rate."
-            onChange={setD}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="Q"
             label="Q"
-            value={Q}
+            name="flow rate"
+            def="Volume flowing per second."
             min={0.05}
             max={30}
             step={0.05}
             unit=" L/s"
-            name="flow rate"
-            def="Volume flow rate through the pipe."
-            onChange={setQ}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="L"
             label="L"
-            value={L}
-            min={5}
-            max={500}
-            unit=" m"
             name="pipe length"
             def="Length of the straight pipe."
-            onChange={setL}
+            min={5}
+            max={500}
+            step={5}
+            unit=" m"
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="eps"
             label="\varepsilon"
-            value={eps}
+            name="roughness"
+            def="Mean height of the wall roughness. Commercial steel is about 0.045 mm. It does not matter in laminar flow."
             min={0}
             max={1}
             step={0.005}
             unit=" mm"
-            name="roughness"
-            def="Average height of wall roughness (commercial steel ≈ 0.045 mm). It only matters in turbulent flow."
-            onChange={setEps}
           />
+          <Btn on={clock.playing} onClick={clock.toggle}>
+            {clock.playing ? 'Pause' : 'Play'}
+          </Btn>
           <Note>
-            Laminar (Re &lt; 2300): f = 64/Re, so loss ∝ v and roughness doesn't matter. Turbulent: f depends
-            on Re and ε/D (Colebrook). Try oil at 0.3 L/s to see laminar flow, then increase Q across the
-            transition.
+            Turbulence mixes fast and slow fluid, so the profile is much flatter than the laminar parabola.
           </Note>
         </>
       }
-    />
+    >
+      <GridSurface rows={rows} color={(j) => cssColor(1 - j / 16)} opacity={0.75} />
+      <Particles points={dots} r={0.05} color="#ffffff" />
+      <Path points={ring(-2)} />
+      <Path points={ring(0)} width={3} />
+      <Path points={ring(4)} />
+      {[0, 1, 2, 3].map((k) => {
+        const a = (k * Math.PI) / 2
+        return (
+          <Path
+            key={k}
+            points={[
+              [-2, R * Math.cos(a), R * Math.sin(a)],
+              [4, R * Math.cos(a), R * Math.sin(a)],
+            ]}
+            color="#8fa3c7"
+          />
+        )
+      })}
+      <Label position={[0, 0, R + 0.3]}>pipe wall</Label>
+      <Label position={[pipeProfile(0, laminar) * 1.4 + 0.3, 0, 0.2]}>{laminar ? '2 V' : '1.22 V'}</Label>
+    </LabSplit>
   )
 }
