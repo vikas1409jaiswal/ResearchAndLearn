@@ -1,0 +1,101 @@
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 7 Transformations of stress and strain</span><h1 class="title">Stress at a point in space</h1><p class="lede">The force on a cut through a point depends on which way the cut faces, and six numbers are enough to give it for every direction.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find the traction on any plane from the six stress components;</li>
+<li>show why the shear components come in equal pairs;</li>
+<li>find principal stresses as eigenvalues.</li>
+</ul>
+<p>Read first: {{lesson:06}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Cut a loaded body through a point. The material on one side pushes on the other with a force per unit area, the <b>traction</b>, which need not be at right angles to the cut. Turn the cut and the traction changes, but not freely: it is fixed by the tractions on three perpendicular cuts.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\mathbf n$</td><td>unit normal of the plane, pointing out of the material that is pushed on</td><td>–</td></tr>
+<tr><td>$\mathbf t$</td><td>traction: force per unit area on that plane</td><td>MPa</td></tr>
+<tr><td>$\sigma_x,\ \sigma_y,\ \sigma_z$</td><td>normal stresses on faces across the axes, tension positive</td><td>MPa</td></tr>
+<tr><td>$\tau_{xy}$</td><td>shear on the face with normal $x$, acting towards $y$</td><td>MPa</td></tr>
+<tr><td>$\boldsymbol\sigma$</td><td>the $3\times3$ matrix of the components</td><td>MPa</td></tr>
+<tr><td>$\sigma_n,\ \tau$</td><td>parts of $\mathbf t$ along $\mathbf n$ and in the plane</td><td>MPa</td></tr>
+</table>
+<p>On the face with normal $-x$ the positive directions of the components are reversed, so that action and reaction agree.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>A continuum.</b> Below the size of grains or molecules "force per unit area" has no single value.</li>
+<li><b>Stress varies continuously.</b> At the tip of a load applied at a point the stress grows without bound.</li>
+<li><b>No couples distributed through the body.</b> With them (some magnetised materials) the shear stresses need not be equal in pairs.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Cauchy's relation, symmetry and principal stresses</h2>
+<div class="theorem">
+<p><b>Theorem (Cauchy).</b> If stress is continuous, the traction on the plane with unit normal $\mathbf n$ through a point is $\mathbf t=\boldsymbol\sigma\,\mathbf n$, where the rows of $\boldsymbol\sigma$ collect the components on the three faces across the axes.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Cauchy's relation from a small tetrahedron</summary>
+<p>Take a tetrahedron with three faces across the axes and a slanted face of area $A$ and normal $\mathbf n$, with all components of $\mathbf n$ positive.</p>
+<ol class="steps">
+<li><div>$A_x=An_x,\quad A_y=An_y,\quad A_z=An_z$</div><div class="why">each coordinate face is the projection of the slanted one</div></li>
+<li><div>$t_xA-\sigma_xA_x-\tau_{yx}A_y-\tau_{zx}A_z+b_x\tfrac13Ah=0$</div><div class="why">forces along $x$; $b_x$ is a body force per volume, $h$ the height</div></li>
+<li><div>$t_x=\sigma_xn_x+\tau_{yx}n_y+\tau_{zx}n_z$</div><div class="why">divide by $A$ and let $h\to0$: the body force drops out</div></li>
+<li><div>$\mathbf t=\boldsymbol\sigma\,\mathbf n$</div><div class="why">the same for $y$ and $z$, using $\tau_{xy}=\tau_{yx}$ (next derivation)</div></li>
+</ol>
+<p>Check: $\mathbf n=(1,0,0)$ returns $(\sigma_x,\tau_{xy},\tau_{xz})$. Normals with negative components follow by reversing the faces, with the same result.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Symmetry of the stress tensor</summary>
+<p>Take a small cube of side $a$ and moments about the axis through its centre parallel to $z$.</p>
+<ol class="steps">
+<li><div>$\big(\tau_{xy}a^2\big)a-\big(\tau_{yx}a^2\big)a$</div><div class="why">the two pairs of shear forces each form a couple of arm $a$</div></li>
+<li><div>$=I\alpha,\qquad I=\tfrac16\rho a^5$</div><div class="why">moment equals moment of inertia times angular acceleration</div></li>
+<li><div>$\tau_{xy}-\tau_{yx}=\tfrac16\rho a^2\alpha\ \to\ 0$</div><div class="why">divide by $a^3$ and shrink the cube</div></li>
+</ol>
+<p>Check: normal and body forces act through the centre to this order and give no moment. Likewise $\tau_{yz}=\tau_{zy}$ and $\tau_{zx}=\tau_{xz}$: six independent components.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (principal stresses).</b> A symmetric $\boldsymbol\sigma$ has three real eigenvalues, the principal stresses, and the planes belonging to different ones are at right angles. On them the shear stress is zero.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Principal stresses as eigenvalues</summary>
+<ol class="steps">
+<li><div>$\boldsymbol\sigma\mathbf n=\lambda\mathbf n$</div><div class="why">no shear means the traction is along $\mathbf n$</div></li>
+<li><div>$\det(\boldsymbol\sigma-\lambda\mathbf I)=0$</div><div class="why">a non-zero $\mathbf n$ exists only then</div></li>
+<li><div>$\lambda^3-I_1\lambda^2+I_2\lambda-I_3=0$</div><div class="why">expand; $I_1=\sigma_x+\sigma_y+\sigma_z$, $I_2$ the sum of the principal $2\times2$ minors, $I_3=\det\boldsymbol\sigma$</div></li>
+<li><div>$\bar{\mathbf n}^{\mathsf T}\boldsymbol\sigma\mathbf n=\lambda\,\bar{\mathbf n}^{\mathsf T}\mathbf n$</div><div class="why">the left side equals its own conjugate because $\boldsymbol\sigma$ is real and symmetric, so $\lambda$ is real</div></li>
+<li><div>$(\lambda_1-\lambda_2)\,\mathbf n_1\cdot\mathbf n_2=\mathbf n_2^{\mathsf T}\boldsymbol\sigma\mathbf n_1-\mathbf n_1^{\mathsf T}\boldsymbol\sigma\mathbf n_2=0$</div><div class="why">symmetry again, so different principal directions are perpendicular</div></li>
+</ol>
+<p>Check: symmetry is needed. The matrix with rows $(0,1)$ and $(-1,0)$ is not symmetric and has no real eigenvalue. The coefficients $I_1,I_2,I_3$ do not depend on the axes chosen, because the roots do not.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Normal and shear parts on a plane</summary>
+<ol class="steps">
+<li><div>$\sigma_n=\mathbf n\cdot\mathbf t$</div><div class="why">projection on the normal</div></li>
+<li><div>$\tau^2=|\mathbf t|^2-\sigma_n^2$</div><div class="why">Pythagoras</div></li>
+<li><div>$\sigma_n=\sigma_1l^2+\sigma_2m^2+\sigma_3k^2$</div><div class="why">in principal axes, with $\mathbf n=(l,m,k)$</div></li>
+</ol>
+<p>Check: the weights $l^2,m^2,k^2$ are not negative and add to 1, so $\sigma_n$ lies between $\sigma_3$ and $\sigma_1$.</p>
+</details>
+
+<div class="key" data-label="Cauchy">$$\mathbf t=\boldsymbol\sigma\,\mathbf n,\qquad \sigma_n=\mathbf n\cdot\mathbf t,\qquad \tau^2=|\mathbf t|^2-\sigma_n^2$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Set $\theta=0$: the normal is $z$, and the traction is read straight from the $z$ components.</li>
+<li>With all shear stresses zero, turn $\varphi$ at $\theta=90^\circ$: the red arrow vanishes at $0^\circ$ and $90^\circ$, the principal planes.</li>
+<li>Make the three normal stresses equal and the shears zero: no plane carries any shear.</li>
+</ol>

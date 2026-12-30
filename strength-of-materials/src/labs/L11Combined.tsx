@@ -1,163 +1,134 @@
-import { Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
-import { C, text } from '@shared/draw'
+import { Note, Sl } from '@shared/components/Controls'
+import { LabSplit } from '@shared/components/Lab'
+import { C } from '@shared/draw'
+import { Arrow, Box, Label, Pt, Seg } from '@shared/three/parts/basic'
 import { fmt, useVals } from '@shared/vals'
+import { roundBar } from '../lib/failure.ts'
+import { drawMohr } from './mohrDraw.ts'
 
-/** Solid circular shaft under axial load, bending and torque; critical point on the outer surface. */
 export default function L11Combined() {
-  const [v, set] = useVals({ P: 50, M: 1.2, T: 1.5, D: 50, sy: 300 })
-  const D = v.D,
-    A = (Math.PI * D * D) / 4,
-    I = (Math.PI * D ** 4) / 64,
-    J = 2 * I
-  const sx = (v.P * 1e3) / A + (v.M * 1e6 * (D / 2)) / I,
-    txy = (v.T * 1e6 * (D / 2)) / J
-  const c = sx / 2,
-    R = Math.sqrt((sx / 2) ** 2 + txy ** 2),
-    s1 = c + R,
-    s2 = c - R
-  const tresca = Math.max(Math.abs(s1 - s2), Math.abs(s1), Math.abs(s2)),
-    vm = Math.sqrt(s1 * s1 - s1 * s2 + s2 * s2)
-  const fsT = v.sy / tresca,
-    fsV = v.sy / vm
-  const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
-    g.fillStyle = C.bg
-    g.fillRect(0, 0, W, H)
-    const cx = W * 0.4,
-      cy = H / 2,
-      sc = Math.min(W * 0.34, H * 0.4) / Math.max(R + Math.abs(c), 1)
-    const x0 = cx - c * sc,
-      px = (sg: number) => x0 + sg * sc,
-      py = (t: number) => cy - t * sc
-    g.strokeStyle = C.axis
-    g.lineWidth = 1
-    g.beginPath()
-    g.moveTo(20, cy)
-    g.lineTo(W * 0.78, cy)
-    g.moveTo(x0, 20)
-    g.lineTo(x0, H - 40)
-    g.stroke()
-    text(g, 'σ', W * 0.78 - 14, cy - 6, C.axis, 12)
-    text(g, 'τ', x0 + 6, 30, C.axis, 12)
-    g.strokeStyle = C.blue
-    g.lineWidth = 2.5
-    g.beginPath()
-    g.arc(cx, cy, R * sc, 0, 7)
-    g.stroke()
-    g.fillStyle = C.orange
-    g.beginPath()
-    g.arc(px(sx), py(txy), 5, 0, 7)
-    g.fill()
-    g.beginPath()
-    g.arc(px(0), py(-txy), 5, 0, 7)
-    g.fill()
-    g.strokeStyle = C.orange
-    g.lineWidth = 1.5
-    g.beginPath()
-    g.moveTo(px(sx), py(txy))
-    g.lineTo(px(0), py(-txy))
-    g.stroke()
-    g.fillStyle = C.green
-    g.beginPath()
-    g.arc(px(s1), cy, 5, 0, 7)
-    g.arc(px(s2), cy, 5, 0, 7)
-    g.fill()
-    text(g, 'σ₁', px(s1) + 6, cy - 8, C.green, 12)
-    text(g, 'σ₂', px(s2) - 22, cy - 8, C.green, 12)
-    text(g, 'x (σx, τxy)', px(sx) + 8, py(txy) - 6, C.orange, 12)
-    const bx = W * 0.8,
-      bh = H - 120,
-      mk = (i: number, f: number, lab: string, col: string) => {
-        const h = (Math.min(f, 4) / 4) * bh
-        g.fillStyle = col
-        g.fillRect(bx + i * 60, 60 + bh - h, 40, h)
-        text(g, f.toFixed(2), bx + i * 60, 52 + bh - h, C.text, 12)
-        text(g, lab, bx + i * 60, 60 + bh + 16, C.text, 11)
-      }
-    text(g, 'safety factor', bx, 40, C.text, 12)
-    mk(0, fsT, 'Tresca', C.purple)
-    mk(1, fsV, 'von Mises', C.cyan)
-    g.strokeStyle = C.red
-    g.setLineDash([4, 4])
-    g.beginPath()
-    g.moveTo(bx - 4, 60 + bh - bh / 4)
-    g.lineTo(bx + 116, 60 + bh - bh / 4)
-    g.stroke()
-    g.setLineDash([])
-    text(g, 'n = 1', bx + 80, 60 + bh - bh / 4 - 4, C.red, 11)
-  }
+  const [v, set] = useVals({ P: 30, F: 3, L: 0.4, a: 0.3, D: 50, sy: 300 })
+  const N = v.P * 1000,
+    M = v.F * v.L * 1e6, // N·mm
+    T = v.F * v.a * 1e6
+  const s = roundBar(N, M, T, v.D)
+  const safety = (stress: number) => (stress > 1e-9 ? v.sy / stress : null)
+  const nT = safety(s.tresca),
+    nM = safety(s.mises)
+  const half = v.L * 2.5,
+    arm = v.a * 4,
+    r = v.D / 250
+
+  const draw = (g: CanvasRenderingContext2D, W: number, H: number) =>
+    drawMohr(g, W, H, [s.s1, 0, s.s2], [{ s: s.sx, t: -s.txy, color: C.orange, label: 'point A' }])
+
   return (
-    <Lab2D
-      title="Combined loading and failure theories"
-      sub="axial + bending + torsion → principal stresses → Tresca and von Mises"
+    <LabSplit
+      title="Combined loading — a bracket"
+      sub="one load along the bar and one at the end of the arm: tension, bending and torsion together"
+      cam={{ dist: 8, az: -55, el: 24, target: [0, 0.4, 0] }}
+      grid={false}
       draw={draw}
-      readout={`\\sigma_x=${fmt(sx, 0)},\\ \\tau_{xy}=${fmt(txy, 0)}\\ \\text{MPa}\\quad \\sigma_{1,2}=${fmt(s1, 0)},\\ ${fmt(s2, 0)}\\quad \\tau_{max}=${fmt(R, 0)}\\quad \\sigma_{vM}=${fmt(vm, 0)}\\quad n_{Tresca}=${fmt(fsT, 2)},\\ n_{vM}=${fmt(fsV, 2)}`}
+      readout={`\\sigma_x=${fmt(s.sx, 0)},\\ \\tau=${fmt(s.txy, 0)}\\ \\text{MPa}\\quad \\sigma_{1,2}=${fmt(s.s1, 0)},\\ ${fmt(s.s2, 0)}\\quad \\sigma_{vM}=${fmt(s.mises, 0)}\\quad n_{Tresca}=${nT === null ? '\\text{--}' : fmt(nT, 2)},\\ n_{vM}=${nM === null ? '\\text{--}' : fmt(nM, 2)}`}
       controls={
         <>
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="P"
             label="P"
             name="axial load"
-            def="Axial tension on the shaft."
-            value={v.P}
+            def="Pull along the axis of the bar."
             min={-100}
-            max={200}
+            max={150}
             step={5}
             unit=" kN"
-            onChange={(x) => set('P', x)}
           />
-          <Slider
-            label="M"
-            name="bending moment"
-            def="Bending moment at the section."
-            value={v.M}
+          <Sl
+            v={v}
+            set={set}
+            k="F"
+            label="F"
+            name="transverse load"
+            def="Downward load at the end of the arm."
             min={0}
-            max={4}
-            step={0.1}
-            unit=" kN·m"
-            onChange={(x) => set('M', x)}
+            max={10}
+            step={0.2}
+            unit=" kN"
           />
-          <Slider
-            label="T"
-            name="torque"
-            def="Twisting moment at the section."
-            value={v.T}
+          <Sl
+            v={v}
+            set={set}
+            k="L"
+            label="L"
+            name="bar length"
+            def="From the wall to the arm: the lever arm of the bending moment."
+            min={0.2}
+            max={1}
+            step={0.05}
+            unit=" m"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="a"
+            label="a"
+            name="arm length"
+            def="The lever arm of the torque."
             min={0}
-            max={4}
-            step={0.1}
-            unit=" kN·m"
-            onChange={(x) => set('T', x)}
+            max={0.6}
+            step={0.05}
+            unit=" m"
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="D"
             label="D"
-            name="shaft diameter"
-            def="Solid circular shaft."
-            value={v.D}
+            name="bar diameter"
+            def="Solid round bar."
             min={25}
             max={100}
             step={1}
             unit=" mm"
-            onChange={(x) => set('D', x)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="sy"
             label="\sigma_y"
             name="yield strength"
-            def="Yield strength of the ductile material."
-            value={v.sy}
+            def="Yield stress of the ductile material."
             min={150}
             max={600}
             step={10}
             unit=" MPa"
-            onChange={(x) => set('sy', x)}
           />
           <Note>
-            Superposition: axial and bending stresses add into σ_x on the extreme fibre while torsion gives
-            τ_xy; Mohr’s circle through (σ_x, τ_xy) and (0, −τ_xy) yields the principal stresses. Ductile
-            materials fail by shear: Tresca says max |σ₁−σ₂| (or |σ|) = σ_y, von Mises says √(σ₁² − σ₁σ₂ +
-            σ₂²) = σ_y. von Mises is less conservative and fits tests better. A safety factor under 1 means
-            yielding.
+            Point A, on top of the bar at the wall, carries the axial and bending stresses together with the
+            torsion shear. The circles show its principal stresses; the third one is zero.
           </Note>
         </>
       }
-    />
+    >
+      <Box size={[0.25, 2, 2]} color="#5b8cff" position={[-half - 0.125, 0, 0]} />
+      <Seg a={[-half, 0, 0]} b={[half, 0, 0]} r={r} color="#8fa3c7" />
+      {v.a > 0 && <Seg a={[half, 0, 0]} b={[half, arm, 0]} r={r} color="#8fa3c7" />}
+      <Pt p={[-half + 0.05, 0, r]} r={0.08} color="#ff5560" />
+      <Label position={[-half + 0.1, 0, r + 0.3]}>A</Label>
+      {v.F > 0 && (
+        <group position={[half, arm, r + 0.9]}>
+          <Arrow dir={[0, 0, -1]} len={0.9} color="#ffb347" th={0.035} head={0.2} />
+          <Label position={[0, 0, 0.2]}>F = {v.F} kN</Label>
+        </group>
+      )}
+      {v.P !== 0 && (
+        <group position={[v.P > 0 ? half + r : half + r + 0.9, 0, 0]}>
+          <Arrow dir={[Math.sign(v.P), 0, 0]} len={0.9} color="#3ddc84" th={0.035} head={0.2} />
+          <Label position={[Math.sign(v.P) * 1.1, 0, 0]}>P = {v.P} kN</Label>
+        </group>
+      )}
+      <Label position={[-half - 0.2, 0, -1.2]}>wall</Label>
+    </LabSplit>
   )
 }

@@ -1,128 +1,148 @@
-import { Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
+import { useMemo } from 'react'
+import * as THREE from 'three'
+import { Note, Sl } from '@shared/components/Controls'
+import { LabSplit } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
+import { Box, Label } from '@shared/three/parts/basic'
+import { useDispose } from '@shared/three/useDispose'
 import { fmt, lin, useVals } from '@shared/vals'
+import { necking, permanentStrain, tensilePoint, yieldStrain } from '../lib/stress.ts'
 
-/** Idealised ductile-steel curve: elastic → yield plateau → strain hardening → necking drop. */
-const curve = (e: number, E: number, sy: number, su: number) => {
-  const ey = sy / E,
-    ep = ey + 0.015,
-    eu = 0.16,
-    ef = 0.24
-  if (e <= ey) return E * e
-  if (e <= ep) return sy
-  if (e <= eu) {
-    const t = (e - ep) / (eu - ep)
-    return sy + (su - sy) * (1 - (1 - t) * (1 - t))
-  }
-  return su - (su - 0.75 * su) * ((e - eu) / (ef - eu)) ** 2
+const HALF = 1.2 // half the gauge length as drawn, before loading
+const R = 0.45
+
+/** The specimen at true strain eps at its narrowest section: uniform up to necking, then a local neck. */
+function specimen(eps: number, n: number) {
+  const even = Math.min(eps, n),
+    extra = Math.max(eps - n, 0)
+  const half = HALF * (Math.exp(even) + 0.12 * extra)
+  const radius = (z: number) =>
+    R * Math.exp(-even / 2) * Math.exp((-extra / 2) * Math.exp(-((z / 0.35) ** 2)))
+  const points = lin(-half, half, 80).map((z) => new THREE.Vector2(radius(z), z))
+  const geometry = new THREE.LatheGeometry(points, 40)
+  geometry.rotateX(Math.PI / 2)
+  return { geometry, half, neck: radius(0) }
 }
+
 export default function L06Tensile() {
-  const [v, set] = useVals({ E: 200, sy: 250, su: 400, pos: 0.08 })
-  const es = lin(0, 0.24, 240),
-    ss = es.map((e) => curve(e, v.E * 1000, v.sy, v.su))
-  const ey = v.sy / (v.E * 1000),
-    e = v.pos,
-    s = curve(e, v.E * 1000, v.sy, v.su)
-  const plastic = e > ey,
-    eperm = plastic ? e - s / (v.E * 1000) : 0
-  const U = ss.reduce((a, q) => a + q * 0.001, 0)
-  const nu = 0.3,
-    elat = -nu * (s / (v.E * 1000)) - 0.5 * Math.max(0, e - ey)
+  const [v, set] = useVals({ E: 200, K: 600, n: 0.2, eps: 0.1 })
+  const m = { E: v.E * 1000, K: v.K, n: v.n }
+  const p = tensilePoint(m, v.eps),
+    neck = necking(m)
+  const plastic = v.eps > yieldStrain(m),
+    necked = v.eps > v.n
+  const shape = useMemo(() => specimen(v.eps, v.n), [v.eps, v.n])
+  useDispose(shape.geometry)
+
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, W, H)
+    const xs = lin(0, 0.6, 600),
+      pts = xs.map((e) => tensilePoint(m, e))
     const { X, Y } = plotBox(
       g,
-      { x: 60, y: 24, w: W - 100, h: H - 80 },
-      [{ x: es, y: ss, color: C.blue, label: 'engineering stress–strain' }],
-      { xlabel: 'strain ε', ylabel: 'stress σ [MPa]', xr: [0, 0.24], yr: [0, v.su * 1.15] },
+      { x: 58, y: 24, w: W - 80, h: H - 80 },
+      [
+        { x: xs, y: pts.map((q) => q.trueStress), color: C.orange, label: 'true stress σ = P/A' },
+        { x: xs, y: pts.map((q) => q.engStress), color: C.blue, label: 'engineering stress P/A₀' },
+      ],
+      {
+        xlabel: 'true strain at the narrowest section',
+        ylabel: 'stress (MPa)',
+        xr: [0, 0.6],
+        yr: [0, v.K * 1.05],
+      },
     )
-    if (plastic) {
-      g.strokeStyle = C.green
-      g.setLineDash([5, 4])
+    for (const [y, color] of [
+      [p.trueStress, C.orange],
+      [p.engStress, C.blue],
+    ] as const) {
+      g.fillStyle = color
       g.beginPath()
-      g.moveTo(X(e), Y(s))
-      g.lineTo(X(eperm), Y(0))
-      g.stroke()
-      g.setLineDash([])
-      text(g, `permanent set ${(eperm * 100).toFixed(2)} %`, X(eperm) + 6, Y(0) - 8, C.green, 12)
+      g.arc(X(v.eps), Y(y), 5, 0, 2 * Math.PI)
+      g.fill()
     }
-    g.fillStyle = C.orange
+    g.strokeStyle = C.red
+    g.setLineDash([4, 4])
     g.beginPath()
-    g.arc(X(e), Y(s), 6, 0, 7)
-    g.fill()
-    g.strokeStyle = C.axis
-    g.setLineDash([3, 4])
-    g.beginPath()
-    g.moveTo(X(0), Y(v.sy))
-    g.lineTo(X(0.25), Y(v.sy))
+    g.moveTo(X(v.n), Y(0))
+    g.lineTo(X(v.n), Y(v.K))
     g.stroke()
     g.setLineDash([])
-    text(g, `σ_y = ${v.sy}`, X(0.17), Y(v.sy) + 16, C.axis, 12)
-    text(g, `σ_u = ${v.su}`, X(0.12), Y(v.su) - 8, C.axis, 12)
+    text(g, 'necking: ε = n', X(v.n) + 5, Y(v.K * 0.12), C.red, 12)
   }
   return (
-    <Lab2D
-      title="Tensile test and the stress–strain curve"
-      sub="elastic, yield, hardening, necking; unloading is parallel to the elastic line"
+    <LabSplit
+      title="Tensile test — the specimen and its two stress–strain curves"
+      sub="constant volume: the bar gets thinner as it gets longer"
+      cam={{ dist: 6.5, az: -90, el: 8, target: [0, 0, 0] }}
+      grid={false}
       draw={draw}
-      readout={`\\sigma=${fmt(s, 0)}\\ \\text{MPa}\\quad \\varepsilon=${fmt(e * 100, 2)}\\%\\quad \\text{${plastic ? 'plastic: permanent set ' + fmt(eperm * 100, 2) + '\\%' : 'elastic'}}\\quad \\varepsilon_{lat}\\approx${fmt(elat * 100, 2)}\\%\\quad u_T\\approx${fmt(U, 0)}\\ \\text{MJ/m}^3`}
+      readout={`\\sigma_{true}=${fmt(p.trueStress, 0)}\\ \\text{MPa}\\quad \\sigma_{eng}=${fmt(p.engStress, 0)}\\ \\text{MPa}\\quad \\sigma_u=${fmt(neck.engUltimate, 0)}\\ \\text{MPa}\\quad \\varepsilon_{set}=${fmt(permanentStrain(m, v.eps) * 100, 2)}\\%\\quad \\text{${necked ? 'necking' : plastic ? 'uniform plastic stretching' : 'elastic'}}`}
       controls={
         <>
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="eps"
+            label="\varepsilon"
+            name="true strain"
+            def="Natural logarithm of original over current area at the narrowest section."
+            min={0}
+            max={0.6}
+            step={0.005}
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="n"
+            label="n"
+            name="hardening exponent"
+            def="Exponent of the law σ = Kεⁿ; necking starts at ε = n."
+            min={0.05}
+            max={0.4}
+            step={0.01}
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="K"
+            label="K"
+            name="strength coefficient"
+            def="True stress of the power law at a true strain of 1."
+            min={300}
+            max={1200}
+            step={20}
+            unit=" MPa"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="E"
             label="E"
-            name="Young’s modulus"
+            name="Young's modulus"
             def="Slope of the elastic line."
-            value={v.E}
-            min={50}
+            min={70}
             max={210}
             step={5}
             unit=" GPa"
-            onChange={(x) => set('E', x)}
-          />
-          <Slider
-            label="\sigma_y"
-            name="yield strength"
-            def="Stress where permanent deformation starts."
-            value={v.sy}
-            min={100}
-            max={500}
-            step={10}
-            unit=" MPa"
-            onChange={(x) => set('sy', Math.min(x, v.su - 20))}
-          />
-          <Slider
-            label="\sigma_u"
-            name="ultimate strength"
-            def="Maximum engineering stress, reached at the start of necking."
-            value={v.su}
-            min={200}
-            max={700}
-            step={10}
-            unit=" MPa"
-            onChange={(x) => set('su', Math.max(x, v.sy + 20))}
-          />
-          <Slider
-            label="\varepsilon"
-            name="strain (test position)"
-            def="Current strain of the specimen."
-            value={v.pos}
-            min={0}
-            max={0.24}
-            step={0.001}
-            unit=""
-            onChange={(x) => set('pos', x)}
           />
           <Note>
-            Below σ_y the bar springs back (Hooke: σ = Eε). Beyond it, unloading follows a line parallel to
-            the elastic one, leaving a permanent set. The area under the curve is the modulus of toughness —
-            the energy per unit volume to fracture. Engineering stress uses the original area, so it drops
-            after necking even though true stress keeps rising. Poisson’s ratio (≈ 0.3) gives the lateral
-            contraction.
+            Up to ε = n the whole gauge length thins evenly. After that one section thins faster than the
+            rest: the load falls although the true stress at the neck still rises. The shape of the neck is
+            drawn for illustration, and the extra stress caused by the neck's curvature is left out.
           </Note>
         </>
       }
-    />
+    >
+      <mesh geometry={shape.geometry}>
+        <meshLambertMaterial color="#b9c4d8" side={THREE.DoubleSide} />
+      </mesh>
+      {[-1, 1].map((s) => (
+        <Box key={s} size={[1.1, 1.1, 0.4]} color="#5b8cff" position={[0, 0, s * (shape.half + 0.2)]} />
+      ))}
+      <Label position={[0.95, 0, shape.half + 0.2]}>grip</Label>
+      <Label position={[shape.neck + 0.5, 0, 0]}>{necked ? 'neck' : 'gauge length'}</Label>
+    </LabSplit>
   )
 }

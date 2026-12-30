@@ -1,0 +1,101 @@
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 4 Plastic deformations of members</span><h1 class="title">Plastic bending</h1><p class="lede">A ductile beam does not fail when its outer fibre yields: the yield spreads inwards until a section turns like a hinge.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find the plastic moment and shape factor;</li>
+<li>follow the yielded zone;</li>
+<li>bound the collapse load of a beam from both sides.</li>
+</ul>
+<p>Read first: {{lesson:09}} and {{lesson:02}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Past yield the outer fibres keep the same stress while they stretch. The inner ones, still elastic, take on more. When all have yielded the section can give no more moment: it rotates freely. Enough such hinges turn the beam into a mechanism.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\sigma_Y$</td><td>yield stress, the same in tension and compression</td><td>MPa</td></tr>
+<tr><td>$M_y,\ M_p$</td><td>moment at first yield and fully plastic moment</td><td>N·mm</td></tr>
+<tr><td>$Z_e,\ Z_p$</td><td>elastic and plastic section moduli</td><td>mm³</td></tr>
+<tr><td>$c$</td><td>half-depth of the elastic core</td><td>mm</td></tr>
+<tr><td>$\lambda$</td><td>factor by which a set of loads is multiplied</td><td>–</td></tr>
+<tr><td>$\theta_i$</td><td>rotation at hinge $i$</td><td>rad</td></tr>
+</table>
+<p>Lengths in mm and stresses in MPa give moments in N·mm.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Elastic then perfectly plastic.</b> Strain hardening adds strength; brittle materials have no such behaviour.</li>
+<li><b>Plane sections stay plane.</b> As in elastic bending.</li>
+<li><b>No buckling, small deflections, one set of loads growing in proportion.</b> Thin flanges may buckle before the hinge forms.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Plastic moment, hinges and the two bound theorems</h2>
+<details class="deriv"><summary>Derivation · The partly plastic rectangle</summary>
+<ol class="steps">
+<li><div>$\sigma=\sigma_Y\,y/c\ \ (|y|\le c),\qquad\sigma=\sigma_Y\ \ (|y|\gt c)$</div><div class="why">strain is linear; stress stops at yield (sizes)</div></li>
+<li><div>$M=2\int_0^c\sigma_Y\frac yc\,by\,dy+2\int_c^{h/2}\sigma_Y\,by\,dy$</div><div class="why">moment of the stresses</div></li>
+<li><div>$M=\sigma_Yb\Big(\frac{h^2}{4}-\frac{c^2}{3}\Big)$</div><div class="why">integrate</div></li>
+<li><div>$M_y=\sigma_Y\frac{bh^2}{6},\qquad M_p=\sigma_Y\frac{bh^2}{4}$</div><div class="why">put $c=h/2$ and $c=0$</div></li>
+</ol>
+<p>Check: the shape factor $M_p/M_y=1.5$. For any section $M_p=\sigma_YZ_p$, with the neutral axis halving the area.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · The plastic hinge and its collapse load</summary>
+<ol class="steps">
+<li><div>$\kappa=\frac{\sigma_Y}{Ec},\qquad\kappa_y=\frac{2\sigma_Y}{Eh}$</div><div class="why">curvature of a rectangle whose elastic core has half-depth $c$; $c=h/2$ at first yield</div></li>
+<li><div>$\frac{M}{M_p}=1-\frac13\Big(\frac{\kappa_y}{\kappa}\Big)^2$</div><div class="why">put $c=\tfrac h2\kappa_y/\kappa$ into the partly plastic moment</div></li>
+<li><div>$\kappa\to\infty\ \text{as}\ M\to M_p$</div><div class="why">the section can go on turning while the moment stays at $M_p$: a hinge</div></li>
+<li><div>$\frac{P_pL}{4}=M_p\ \Rightarrow\ P_p=\frac{4M_p}{L}$</div><div class="why">simply supported with a central load: one hinge, at the largest moment, makes it a mechanism</div></li>
+</ol>
+<p>Check: $P_p/P_y=M_p/M_y=1.5$ for the rectangle. A material that cannot stretch far would break before the hinge turns.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (lower bound).</b> If bending moments can be found that balance the loads $\lambda_sP$ and nowhere exceed $M_p$ in size, then $\lambda_s\le\lambda_c$, the collapse factor.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Lower bound</summary>
+<p>Take the collapse mechanism, with hinge rotations $\theta_i$ and load movements $\delta$, and the principle of virtual work.</p>
+<ol class="steps">
+<li><div>$\lambda_c\sum P\delta=\sum M_p|\theta_i|$</div><div class="why">at collapse each hinge carries $M_p$ in the sense of its rotation</div></li>
+<li><div>$\lambda_s\sum P\delta=\sum M_{s,i}\theta_i$</div><div class="why">the other moment field also balances its loads</div></li>
+<li><div>$\sum M_{s,i}\theta_i\le\sum M_p|\theta_i|$</div><div class="why">nowhere above $M_p$</div></li>
+<li><div>$\lambda_s\le\lambda_c$</div><div class="why">compare, $\sum P\delta\gt0$</div></li>
+</ol>
+<p>Check: the elastic moments at first yield are one such field, so first yield is always a safe estimate.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (upper bound).</b> The factor $\lambda_k$ computed from any assumed mechanism satisfies $\lambda_k\ge\lambda_c$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Upper bound</summary>
+<ol class="steps">
+<li><div>$\lambda_k\sum P\delta_k=\sum M_p|\theta_{k,i}|$</div><div class="why">definition: work of loads equals work in the assumed hinges</div></li>
+<li><div>$\lambda_c\sum P\delta_k=\sum M_{c,i}\theta_{k,i}$</div><div class="why">the true collapse moments balance $\lambda_cP$, so do virtual work on this mechanism too</div></li>
+<li><div>$\sum M_{c,i}\theta_{k,i}\le\sum M_p|\theta_{k,i}|$</div><div class="why">$|M_c|\le M_p$</div></li>
+<li><div>$\lambda_c\le\lambda_k$</div><div class="why">compare, $\sum P\delta_k\gt0$</div></li>
+</ol>
+<p>Check: a result that is both (a mechanism whose moments nowhere exceed $M_p$) is the exact collapse load.</p>
+</details>
+
+<div class="key" data-label="Simply supported, central load">$$P_p=\frac{4M_p}{L}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Raise the load to $P/P_p=0.67$: yield just begins, under the load.</li>
+<li>Go to 0.9: two yielded wedges grow from top and bottom.</li>
+<li>At 1.0 they meet: the elastic core at mid span is gone.</li>
+</ol>

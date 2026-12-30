@@ -1,15 +1,57 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A drive shaft</h3>
+<p>Solid, $D=60$ mm, $L=1.5$ m, $T=2$ kN·m, $G=80$ GPa.</p><p>$\tau_{max}=16T/\pi D^3=47.2$ MPa; $J=1.272\times10^6$ mm⁴; $\varphi=0.0295$ rad $=1.69^\circ$. At 1500 rev/min it passes 314 kW.</p>
+</div>
 
-<h2>1. Elastic torsion formulas</h2>
-$$ \tau=\frac{T\rho}{J},\quad \tau_{max}=\frac{Tc}J,\quad \varphi=\frac{TL}{GJ},\quad J_{solid}=\frac{\pi D^4}{32},\quad J_{hollow}=\frac{\pi(D^4-d^4)}{32}. $$
-<p>Power transmitted: $P=T\omega=2\pi nT/60$ ($n$ in rpm). For a design stress $\tau_{all}$: solid $D=\left(\dfrac{16T}{\pi\tau_{all}}\right)^{1/3}$.</p>
-<p>Assumptions: circular section, plane sections remain plane, linear elastic ($\tau\le\tau_y$), uniform torque.</p>
-<h3>Try this</h3>
-<ol><li>Make the shaft hollow ($d/D=0.7$): the peak stress rises only slightly but the weight falls by about half.</li>
-<li>Double $D$: $\tau_{max}$ falls 8-fold and $\varphi$ falls 16-fold.</li>
-<li>Raise the speed at the same torque: more power, no change in stress.</li></ol>
-<details><summary>Check yourself · why is a thin tube efficient in torsion?</summary>Stress is highest at the outer radius, and the material there has the largest lever arm; the core adds little to $J$.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · Closed and slit tubes</h3>
+<p>Mean radius 50 mm, wall 2 mm, $T=1$ kN·m.</p><p>Closed: $\tau=T/(2A_mt)=31.8$ MPa. Slit along its length it behaves as a flat strip with $J\approx\tfrac13(2\pi r)t^3=838$ mm⁴ against $1.57\times10^6$ mm⁴: 1875 times more flexible, with $\tau\approx Tt/J=2390$ MPa, far beyond yield.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Shear strain distribution</summary><p>In a shaft of length $L$ twisted through $\varphi$, the arc length at radius $\rho$ is $\rho\varphi=\gamma L$, so $\gamma=\rho\varphi/L$. Hooke's law $\tau=G\gamma$ gives $\tau=G\rho\varphi/L$, linear in $\rho$.</p></details>
-<details class="deriv"><summary>Derivation · Torque–stress relation</summary><p>Moment of the shear stresses: $T=\int\rho\tau\,dA=\dfrac{G\varphi}{L}\int\rho^2dA=\dfrac{G\varphi}LJ$. Eliminate $G\varphi/L$ using $\tau/\rho$: $\tau=T\rho/J$ and $\varphi=TL/GJ$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Shafts that also bend are designed for the combined stresses, {{lesson:11}}.</li>
+<li>For non-circular solid sections, $J$ in the twist formula is a torsion constant smaller than the polar moment (stated; found from Prandtl's stress function).</li>
+<li>A shaft with a step or keyway needs a concentration factor, {{lesson:13}}.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Putting diameter where radius belongs.</b> $c=D/2$.</li>
+<li><b>Using degrees in $\varphi=TL/GJ$.</b> The result is in radians.</li>
+<li><b>Applying $Tc/J$ to a rectangular bar.</b> It does not hold there.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Size a solid shaft for 100 kW at 1000 rev/min with $\tau_{allow}=60$ MPa.
+<details class="answer"><summary>Answer</summary>43.3 mm.</details>
+<details class="solution"><summary>Solution</summary>$T=100000/104.7=955$ N·m; $D^3=16T/(\pi\tau)$.</details></li>
+<li class="problem">A 40 mm solid shaft carries 500 N·m. Find the largest stress.
+<details class="answer"><summary>Answer</summary>39.8 MPa.</details>
+<details class="solution"><summary>Solution</summary>$16\times5\times10^5/(\pi\,40^3)$.</details></li>
+<li class="problem">Find the twist per metre of that shaft ($G=80$ GPa).
+<details class="answer"><summary>Answer</summary>1.42°.</details>
+<details class="solution"><summary>Solution</summary>$\varphi=5\times10^5\times1000/(80000\times2.51\times10^5)=0.0249$ rad.</details></li>
+<li class="problem">A square tube, 60 mm between wall centrelines, 3 mm thick, carries 1 kN·m. Find the stress.
+<details class="answer"><summary>Answer</summary>46.3 MPa.</details>
+<details class="solution"><summary>Solution</summary>$q=10^6/(2\times3600)=138.9$ N/mm.</details></li>
+<li class="problem">A hollow shaft with $d/D=0.6$ must have the same peak stress as a solid one under the same torque. What fraction of the material does it need?
+<details class="answer"><summary>Answer</summary>About 70 %.</details>
+<details class="solution"><summary>Solution</summary>$D_h/D_s=(1-0.6^4)^{-1/3}=1.047$; area ratio $(1-0.36)\times1.047^2=0.70$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Past yield an elastic core shrinks towards the axis; for an elastic–plastic solid shaft the fully plastic torque is $4/3$ of the torque at first yield (stated).</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 3.</p>
+</section>

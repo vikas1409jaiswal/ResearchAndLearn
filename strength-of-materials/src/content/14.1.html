@@ -1,0 +1,54 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Principal stresses with one shear</h3>
+<p>$\sigma_x=50$, $\sigma_y=-30$, $\sigma_z=0$, $\tau_{xy}=30$ MPa.</p><p>$z$ is already principal (0). In the $xy$ block $\lambda^2-20\lambda-2400=0$, so $\lambda=60$ or $-40$. Principal stresses: 60, 0, −40 MPa.</p>
+</div>
+
+<div class="example">
+<h3>2 · The plane equally inclined to the axes</h3>
+<p>Principal stresses 90, 30, −30 MPa and $\mathbf n=(1,1,1)/\sqrt3$.</p><p>$\mathbf t=(90,30,-30)/\sqrt3$, $\sigma_n=30$ MPa, $|\mathbf t|^2=3300$, so $\tau=\sqrt{3300-900}=49.0$ MPa.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Six components at every point are a field; finding it needs equilibrium, compatibility and the material law together.</li>
+<li>The same mathematics gives principal strains and principal moments of inertia.</li>
+<li>For large deformations one must say whether areas are measured before or after loading; here the difference is neglected.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Treating stress as a vector.</b> It takes a direction (the plane) and returns a vector (the force on it).</li>
+<li><b>Using a normal that is not of unit length.</b> Divide by its length first.</li>
+<li><b>Forgetting the third principal stress in plane stress.</b> It is zero, and it can be the largest or the smallest.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Simple tension of 100 MPa along $x$. Find $\sigma_n$ and $\tau$ on the plane with $\mathbf n=(1,1,0)/\sqrt2$.
+<details class="answer"><summary>Answer</summary>50 MPa and 50 MPa.</details>
+<details class="solution"><summary>Solution</summary>$\mathbf t=(100,0,0)/\sqrt2$; $\sigma_n=50$, $\tau^2=5000-2500$.</details></li>
+<li class="problem">What is the shear on any plane under a fluid pressure $p$?
+<details class="answer"><summary>Answer</summary>Zero.</details>
+<details class="solution"><summary>Solution</summary>$\boldsymbol\sigma=-p\mathbf I$, so $\mathbf t=-p\mathbf n$, along the normal.</details></li>
+<li class="problem">Find $I_1,I_2,I_3$ for $\sigma_x=10,\sigma_y=20,\sigma_z=30,\tau_{xy}=4,\tau_{yz}=5,\tau_{zx}=6$ (MPa).
+<details class="answer"><summary>Answer</summary>60, 1023, 4790.</details>
+<details class="solution"><summary>Solution</summary>$I_2=(200+600+300)-(16+25+36)=1023$; $I_3=10(600-25)-4(120-30)+6(20-120)=4790$.</details></li>
+<li class="problem">Only $\tau_{xy}=40$ MPa acts. Find the principal stresses and their planes.
+<details class="answer"><summary>Answer</summary>40, 0, −40 MPa; normals at ±45° to $x$, and $z$.</details>
+<details class="solution"><summary>Solution</summary>$\lambda(\lambda^2-1600)=0$; for $\lambda=40$, $\mathbf n=(1,1,0)/\sqrt2$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Splitting $\boldsymbol\sigma$ into its mean $\sigma_m=I_1/3$ times $\mathbf I$ and the rest separates change of volume from change of shape, the basis of the yield criteria in {{lesson:11}}.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 7.</p>
+</section>

@@ -1,0 +1,99 @@
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 2 Stress and strain under axial loading</span><h1 class="title">Generalised Hooke's law</h1><p class="lede">An isotropic elastic solid needs only two constants: the others follow from them, and energy limits how large they can be.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find strains under three stresses at once;</li>
+<li>derive $G$ and $K$ from $E$ and $\nu$;</li>
+<li>show why $\nu$ lies between −1 and 0.5.</li>
+</ul>
+<p>Read first: {{lesson:06}} and {{lesson:14}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Pull a bar and it gets longer and thinner. For small strains the effects of several stresses simply add, so each edge of a cube feels its own stress directly and the other two through Poisson's ratio.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\varepsilon_x,\ \gamma_{xy}$</td><td>normal strain and shear strain (change of a right angle)</td><td>–</td></tr>
+<tr><td>$E,\ \nu$</td><td>Young's modulus and Poisson's ratio</td><td>MPa, –</td></tr>
+<tr><td>$G,\ K$</td><td>shear modulus and bulk modulus</td><td>MPa</td></tr>
+<tr><td>$e$</td><td>change of volume per unit volume</td><td>–</td></tr>
+<tr><td>$\sigma_m$</td><td>mean stress $\tfrac13(\sigma_x+\sigma_y+\sigma_z)$</td><td>MPa</td></tr>
+<tr><td>$u$</td><td>strain energy per unit volume</td><td>MJ/m³</td></tr>
+</table>
+<p>Strains are often quoted in millionths (microstrain).</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Linear elasticity.</b> Beyond yield the strain depends on the history of loading.</li>
+<li><b>Isotropy.</b> Wood, rolled sheet and fibre composites need more than two constants.</li>
+<li><b>Small strains.</b> Rubber stretched to twice its length does not obey these formulas.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Superposition, the other two moduli and the bounds on ν</h2>
+<details class="deriv"><summary>Derivation · Strains under three stresses</summary>
+<ol class="steps">
+<li><div>$\sigma_x\ \text{alone}:\ \varepsilon_x=\frac{\sigma_x}{E},\ \varepsilon_y=\varepsilon_z=-\nu\frac{\sigma_x}{E}$</div><div class="why">definitions of $E$ and $\nu$</div></li>
+<li><div>$\varepsilon_x=\frac1E\big[\sigma_x-\nu(\sigma_y+\sigma_z)\big]$</div><div class="why">add the three cases: linear and small</div></li>
+<li><div>$\gamma_{xy}=\frac{\tau_{xy}}{G}$</div><div class="why">isotropy: a shear stress causes no normal strain in the same axes</div></li>
+<li><div>$e\approx\varepsilon_x+\varepsilon_y+\varepsilon_z=\frac{1-2\nu}{E}(\sigma_x+\sigma_y+\sigma_z)$</div><div class="why">product terms of small strains dropped</div></li>
+</ol>
+<p>Check: $y$ and $z$ follow by turning the letters. With $\nu=0.5$ no stress changes the volume.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (moduli).</b> For a linear isotropic solid, $G=\dfrac{E}{2(1+\nu)}$ and $K=\dfrac{E}{3(1-2\nu)}$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · G from E and ν</summary>
+<p>Pure shear $\tau$ has principal stresses $\tau,-\tau$ at $45^\circ$ ({{lesson:01}}).</p>
+<ol class="steps">
+<li><div>$\varepsilon_{45}=\frac1E\big[\tau-\nu(-\tau)\big]=\frac{(1+\nu)\tau}{E}$</div><div class="why">Hooke in the principal axes, allowed by isotropy</div></li>
+<li><div>$\varepsilon_{45}=\frac{\gamma_{xy}}{2}$</div><div class="why">geometry: a square sheared by $\gamma$ has its diagonal stretched by $\gamma/2$</div></li>
+<li><div>$G=\frac{\tau}{\gamma_{xy}}=\frac{E}{2(1+\nu)}$</div><div class="why">combine</div></li>
+</ol>
+<p>Check: steel, $E=200$ GPa and $\nu=0.3$, gives 77 GPa, close to the measured value.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · K from E and ν</summary>
+<ol class="steps">
+<li><div>$\sigma_x=\sigma_y=\sigma_z=\sigma_m$</div><div class="why">equal stress all round</div></li>
+<li><div>$e=\frac{3(1-2\nu)}{E}\,\sigma_m$</div><div class="why">from the volume formula</div></li>
+<li><div>$K=\frac{\sigma_m}{e}=\frac{E}{3(1-2\nu)}$</div><div class="why">definition of bulk modulus</div></li>
+</ol>
+<p>Check: as $\nu\to0.5$, $K\to\infty$: incompressible.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (bounds).</b> If $E\gt0$ and every non-zero stress state stores positive energy, then $-1\lt\nu\lt\tfrac12$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Bounds on ν from strain energy</summary>
+<ol class="steps">
+<li><div>$u=\tfrac12(\sigma_1\varepsilon_1+\sigma_2\varepsilon_2+\sigma_3\varepsilon_3)$</div><div class="why">work of slowly applied loads, principal axes</div></li>
+<li><div>$u=\frac{\sigma_m^2}{2K}+\frac{(\sigma_1-\sigma_m)^2+(\sigma_2-\sigma_m)^2+(\sigma_3-\sigma_m)^2}{4G}$</div><div class="why">write $\sigma_i=\sigma_m+s_i$ with $\sum s_i=0$: the cross terms vanish</div></li>
+<li><div>$K\gt0\ \text{and}\ G\gt0$</div><div class="why">choose pure pressure, then pure shear: each must give $u\gt0$</div></li>
+<li><div>$1-2\nu\gt0\ \text{and}\ 1+\nu\gt0$</div><div class="why">insert the formulas, $E\gt0$</div></li>
+</ol>
+<p>Check: for simple tension the split gives back $u=\sigma^2/2E$. A solid with $\nu=0.6$ would swell when squeezed and give out energy.</p>
+</details>
+
+<div class="key" data-label="Moduli">$$G=\frac{E}{2(1+\nu)},\qquad K=\frac{E}{3(1-2\nu)},\qquad -1\lt\nu\lt\tfrac12$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Set only $\sigma_x$, then make $\nu$ negative: the other edges grow as the cube is pulled.</li>
+<li>Set $\sigma_x=\sigma_y=\sigma_z$: the cube keeps its shape. Raise $\nu$ towards 0.48 and the change of size nearly disappears.</li>
+<li>Set $\sigma_x=-\sigma_y$ with $\sigma_z=0$: the volume does not change, for any $\nu$.</li>
+</ol>

@@ -1,119 +1,186 @@
-import { Note, Slider } from '@shared/components/Controls'
+import { useState } from 'react'
+import { Choice, Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
-import { C, text } from '@shared/draw'
+import { C, arrow, text } from '@shared/draw'
 import { fmt, useVals } from '@shared/vals'
+import { barsBetweenWalls, sharedLoad } from '../lib/stress.ts'
 
-/** Steel core inside a copper tube, both fixed to rigid end plates; load P and temperature rise ΔT. */
-const Es = 200e3,
-  Ec = 110e3,
-  as = 12e-6,
-  ac = 17e-6 // MPa, 1/°C
+const STEEL = { E: 200e3, alpha: 12e-6 },
+  ALUMINIUM = { E: 70e3, alpha: 23e-6 },
+  COPPER = { E: 110e3, alpha: 17e-6 }
+const tidy = (x: number) => (Math.abs(x) < 1e-6 ? 0 : x)
+
 export default function L07Indeterminate() {
-  const [v, set] = useVals({ P: 150, As: 600, Ac: 900, dT: 0 })
-  const L = 400 // mm
-  // compatibility: Ps/(AsEs) + as dT = Pc/(AcEc) + ac dT ; Ps + Pc = P   (N)
-  const P = v.P * 1000,
-    ks = 1 / (v.As * Es),
-    kc = 1 / (v.Ac * Ec)
-  const Ps = (P * kc + (ac - as) * v.dT) / (ks + kc),
-    Pc = P - Ps
-  const ss = Ps / v.As,
-    sc = Pc / v.Ac,
-    d = (Ps * ks + as * v.dT) * L
+  const [kind, setKind] = useState<'walls' | 'core'>('walls')
+  const [v, set] = useVals({ P: 60, A1: 600, A2: 900, dT: 0, gap: 0 })
+  const walls = barsBetweenWalls(
+    [
+      { L: 300, A: v.A1, ...STEEL },
+      { L: 400, A: v.A2, ...ALUMINIUM },
+    ],
+    { P: v.P * 1000, dT: v.dT, gap: v.gap },
+  )
+  const shared = sharedLoad(
+    { P: v.P * 1000, dT: v.dT, L: 400 },
+    { A: v.A1, ...STEEL },
+    { A: v.A2, ...COPPER },
+  )
+  const s1 = kind === 'walls' ? walls.s1 : shared.core / v.A1
+  const s2 = kind === 'walls' ? walls.s2 : shared.tube / v.A2
+
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, W, H)
-    const x0 = 80,
-      bw = W - 200,
-      base = H - 60,
-      sc0 = (H - 140) / 400
-    const bar = (i: number, s: number, col: string, lab: string) => {
-      const x = W * 0.5 + (i ? 70 : -170),
-        h = Math.abs(s) * sc0
-      g.fillStyle = col
-      g.fillRect(x, s >= 0 ? base - h : base, 100, h)
-      text(g, lab, x, base + (s >= 0 ? 18 : h + 18), C.text, 12)
-      text(g, `${s.toFixed(0)} MPa`, x + 14, (s >= 0 ? base - h : base + h) + (s >= 0 ? -6 : 14), C.text, 13)
+    const x0 = 50,
+      full = W - 100,
+      y = 70
+    const wall = (x: number) => {
+      g.fillStyle = C.axis
+      g.fillRect(x - 6, y - 45, 12, 90)
     }
+    if (kind === 'walls') {
+      const x1 = x0 + (full * 3) / 7,
+        end = x0 + full
+      const h1 = 14 + v.A1 / 40,
+        h2 = 14 + v.A2 / 40
+      const short = walls.touching ? 0 : 24
+      g.fillStyle = C.blue
+      g.fillRect(x0, y - h1 / 2, x1 - x0, h1)
+      g.fillStyle = C.cyan
+      g.fillRect(x1, y - h2 / 2, end - x1 - short, h2)
+      wall(x0 - 6)
+      wall(end + 6)
+      if (v.P !== 0) arrow(g, x1 - Math.sign(v.P) * 30, y - 34, x1 + Math.sign(v.P) * 30, y - 34, C.orange, 3)
+      text(g, `steel 300 mm`, (x0 + x1) / 2, y + 62, C.text, 12, 'center')
+      text(g, `aluminium 400 mm`, (x1 + end) / 2, y + 62, C.text, 12, 'center')
+      text(g, `P = ${v.P} kN`, x1, y - 46, C.orange, 12, 'center')
+      text(
+        g,
+        walls.touching ? 'both walls act' : 'gap still open',
+        end,
+        y - 56,
+        walls.touching ? C.green : C.yellow,
+        12,
+        'right',
+      )
+    } else {
+      g.fillStyle = C.orange
+      g.fillRect(x0, y - 26, full, 52)
+      g.fillStyle = C.blue
+      g.fillRect(x0, y - 11, full, 22)
+      wall(x0 - 6)
+      wall(x0 + full + 6)
+      text(
+        g,
+        'steel core (c) in a copper tube (t), rigid end plates, 400 mm',
+        W / 2,
+        y + 62,
+        C.text,
+        12,
+        'center',
+      )
+      text(g, `P = ${v.P} kN`, W / 2, y - 46, C.orange, 12, 'center')
+    }
+    const base = y + 90 + (H - y - 110) / 2,
+      sc = (H - y - 130) / 2 / Math.max(Math.abs(s1), Math.abs(s2), 50)
     g.strokeStyle = C.axis
     g.beginPath()
-    g.moveTo(W * 0.5 - 200, base)
-    g.lineTo(W * 0.5 + 200, base)
+    g.moveTo(x0, base)
+    g.lineTo(x0 + full, base)
     g.stroke()
-    bar(0, ss, C.blue, 'steel core')
-    bar(1, sc, C.orange, 'copper tube')
-    // side view
-    const gx = x0 - 20,
-      gy = 36,
-      ext = Math.min(40, Math.abs(d) * 150)
-    g.fillStyle = '#555'
-    g.fillRect(gx - 8, gy - 6, 8, 58)
-    g.fillRect(gx + 120 + ext * Math.sign(d), gy - 6, 8, 58)
-    g.fillStyle = C.orange
-    g.fillRect(gx, gy, 120 + ext * Math.sign(d), 14)
-    g.fillRect(gx, gy + 28, 120 + ext * Math.sign(d), 14)
-    g.fillStyle = C.blue
-    g.fillRect(gx, gy + 14, 120 + ext * Math.sign(d), 14)
-    text(g, `δ = ${d.toFixed(3)} mm  (common to both)`, gx + 150, gy + 25, C.text, 12)
-    void bw
+    const bar = (x: number, s: number, color: string, name: string) => {
+      g.fillStyle = color
+      g.fillRect(x - 40, base - Math.max(s * sc, 0), 80, Math.abs(s * sc))
+      text(g, `${name}: ${tidy(s).toFixed(1)} MPa`, x, s >= 0 ? base + 16 : base - 6, C.text, 12, 'center')
+    }
+    bar(x0 + full * 0.28, s1, C.blue, 'steel')
+    bar(x0 + full * 0.72, s2, kind === 'walls' ? C.cyan : C.orange, kind === 'walls' ? 'aluminium' : 'copper')
   }
   return (
     <Lab2D
-      title="Statically indeterminate axial members"
-      sub="load sharing and thermal stresses in a composite bar"
+      title="Statically indeterminate bars"
+      sub="equilibrium plus compatibility; tension positive"
       draw={draw}
-      readout={`P_s=${fmt(Ps / 1000, 1)},\\ P_c=${fmt(Pc / 1000, 1)}\\ \\text{kN}\\quad \\sigma_s=${fmt(ss, 0)},\\ \\sigma_c=${fmt(sc, 0)}\\ \\text{MPa}\\quad \\delta=${fmt(d, 3)}\\ \\text{mm}`}
+      readout={
+        kind === 'walls'
+          ? `N_1=${fmt(tidy(walls.N1 / 1000), 1)},\\ N_2=${fmt(tidy(walls.N2 / 1000), 1)}\\ \\text{kN}\\quad \\sigma_1=${fmt(tidy(s1), 1)},\\ \\sigma_2=${fmt(tidy(s2), 1)}\\ \\text{MPa}\\quad u=${fmt(tidy(walls.u), 3)}\\ \\text{mm}`
+          : `P_c=${fmt(tidy(shared.core / 1000), 1)},\\ P_t=${fmt(tidy(shared.tube / 1000), 1)}\\ \\text{kN}\\quad \\sigma_c=${fmt(tidy(s1), 1)},\\ \\sigma_t=${fmt(tidy(s2), 1)}\\ \\text{MPa}\\quad \\delta=${fmt(tidy(shared.delta), 3)}\\ \\text{mm}`
+      }
       controls={
         <>
-          <Slider
+          <Choice
+            label="Arrangement"
+            value={kind}
+            options={[
+              ['walls', 'Bar between walls'],
+              ['core', 'Core in a tube'],
+            ]}
+            onChange={setKind}
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="P"
             label="P"
-            name="axial load"
-            def="Total compressive/tensile load shared by the two parts (positive = tension)."
-            value={v.P}
-            min={-300}
-            max={300}
+            name="load"
+            def="Walls: force at the junction, towards the right. Core in tube: total tension on the end plates."
+            min={-200}
+            max={200}
             step={10}
             unit=" kN"
-            onChange={(x) => set('P', x)}
           />
-          <Slider
-            label="A_s"
-            name="steel area"
-            def="Cross-section area of the steel core."
-            value={v.As}
-            min={200}
-            max={1500}
-            step={50}
-            unit=" mm²"
-            onChange={(x) => set('As', x)}
-          />
-          <Slider
-            label="A_c"
-            name="copper area"
-            def="Cross-section area of the copper tube."
-            value={v.Ac}
-            min={200}
-            max={1500}
-            step={50}
-            unit=" mm²"
-            onChange={(x) => set('Ac', x)}
-          />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="dT"
             label="\Delta T"
             name="temperature rise"
-            def="Uniform temperature change (copper expands more than steel)."
-            value={v.dT}
+            def="Uniform change of temperature of both parts."
             min={-60}
-            max={100}
+            max={80}
             step={5}
             unit=" °C"
-            onChange={(x) => set('dT', x)}
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="A1"
+            label="A_1"
+            name="steel area"
+            def="Cross-section of the steel part."
+            min={200}
+            max={1500}
+            step={50}
+            unit=" mm²"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="A2"
+            label="A_2"
+            name="second area"
+            def="Cross-section of the aluminium bar or copper tube."
+            min={200}
+            max={1500}
+            step={50}
+            unit=" mm²"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="gap"
+            label="g"
+            name="gap at the right wall"
+            def="Bar between walls only: distance short of the right wall before loading. Zero means attached."
+            min={0}
+            max={0.5}
+            step={0.01}
+            unit=" mm"
           />
           <Note>
-            Equilibrium alone (P_s + P_c = P) cannot find the split: add compatibility — both parts have the
-            same elongation. The stiffer part (larger AE) carries more load. With ΔT ≠ 0 and P = 0, the metals
-            fight each other: copper wants to expand more, so it ends in compression and steel in tension —
-            thermal stresses with no external load.
+            Equilibrium alone gives one equation for two unknown forces. The second comes from the geometry:
+            the total change of length is fixed by the walls, or both parts of the composite bar change length
+            alike.
           </Note>
         </>
       }

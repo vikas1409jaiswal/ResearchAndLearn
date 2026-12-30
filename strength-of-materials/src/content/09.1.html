@@ -1,16 +1,57 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A tilted load on a rectangle</h3>
+<p>80 × 160 mm, $M=20$ kN·m.</p><p>Along $z$: $Z=80\times160^2/6=3.41\times10^5$ mm³, $\sigma=58.6$ MPa. With $\theta=30^\circ$: $M_z=17.32$, $M_y=10$ kN·m, $I_z=27.3\times10^6$, $I_y=6.83\times10^6$ mm⁴; at the worst corner $50.7+58.6=109$ MPa, and $\beta=66.6^\circ$.</p>
+</div>
 
-<h2>1. Elastic bending</h2>
-$$ \sigma=-\frac{My}{I},\qquad \sigma_{max}=\frac{Mc}{I}=\frac MS,\qquad S=\frac Ic,\qquad \frac1\rho=\frac M{EI}. $$
-<p>$I=\int y^2dA$. Rectangle: $bh^3/12$; circle: $\pi d^4/64$. $I$ is large when area is far from the neutral axis, which is why I-beams are efficient.</p>
-<h2>2. Beyond yield</h2>
-<p>When $M>M_y=\sigma_yS$ the outer fibres yield and an elastic core remains; the limit moment (plastic hinge) is $M_p=\sigma_yZ$ with $Z=\int|y|\,dA$. The <b>shape factor</b> $f=M_p/M_y=Z/S$: rectangle 1.5, circle $16/3\pi\approx1.70$, rolled I-beams 1.1–1.2. A rectangle with elastic core $y_Y$: $M=\tfrac32M_y\!\left(1-\tfrac13\tfrac{y_Y^2}{c^2}\right)$.</p>
-<h3>Try this</h3>
-<ol><li>Compare the rectangle and I-beam at the same $M$: much lower $\sigma_{max}$ for the I-beam.</li>
-<li>Raise $M$ above $M_y$: the stress plot flattens at $\sigma_y$ and an elastic core remains.</li>
-<li>Read the shape factor for the three sections.</li></ol>
-<details><summary>Check yourself · why does the neutral axis pass through the centroid?</summary>Pure bending gives zero net axial force: $\int\sigma\,dA=-\dfrac ME\!\int y\,dA=0$ only if $y$ is measured from the centroid.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · An I-section</h3>
+<p>Flanges 100 × 14, overall depth 200, web 8 mm; $M=40$ kN·m.</p><p>$I_z=(100\times200^3-92\times172^3)/12=27.66\times10^6$ mm⁴, $\sigma_{max}=40\times10^6\times100/I_z=145$ MPa.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Flexure formula</summary><p>Strain varies linearly: $\varepsilon=-y/\rho$. Hooke: $\sigma=-Ey/\rho$. Moment equilibrium $M=-\int y\sigma\,dA=\dfrac E\rho\int y^2dA=\dfrac{EI}\rho$. Hence $\sigma=-My/I$ and $1/\rho=M/EI$.</p></details>
-<details class="deriv"><summary>Derivation · Plastic moment of a rectangle</summary><p>Fully plastic stress $\pm\sigma_y$ over the depth: $M_p=2\sigma_y\,b\int_0^{h/2}y\,dy=\sigma_y\dfrac{bh^2}4$. Elastic limit $M_y=\sigma_y\dfrac{bh^2}6$. Ratio $=1.5$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>The formula gives the stress at yield of the outer fibre, not the collapse load: see {{lesson:17}}.</li>
+<li>Thin compression flanges may buckle before the stress is reached.</li>
+<li>Beams of two materials are handled by widening one part in the ratio of the moduli (stated).</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using $I$ about the wrong axis.</b> It is the axis about which the section turns, along the moment.</li>
+<li><b>Measuring $y$ from an edge.</b> Measure from the centroid.</li>
+<li><b>Assuming the neutral axis follows the moment.</b> Only for principal axes with the moment along one of them.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A 50 mm round bar carries 2 kN·m. Find the largest stress.
+<details class="answer"><summary>Answer</summary>163 MPa.</details>
+<details class="solution"><summary>Solution</summary>$32M/\pi d^3$.</details></li>
+<li class="problem">A 50 × 100 mm rectangle (deep side vertical) may reach 120 MPa. What moment?
+<details class="answer"><summary>Answer</summary>10 kN·m.</details>
+<details class="solution"><summary>Solution</summary>$Z=50\times100^2/6=83333$ mm³.</details></li>
+<li class="problem">Compare $Z$ of a 50 × 100 rectangle with a square of the same area.
+<details class="answer"><summary>Answer</summary>1.41 times as large.</details>
+<details class="solution"><summary>Solution</summary>Square side 70.7: $Z=58926$ mm³.</details></li>
+<li class="problem">A 1 mm steel strip is wound on a drum of radius 500 mm ($E=200$ GPa). Find the surface stress.
+<details class="answer"><summary>Answer</summary>200 MPa.</details>
+<details class="solution"><summary>Solution</summary>$\sigma=Ey/\rho=200000\times0.5/500.5$.</details></li>
+<li class="problem">For $I_z/I_y=4$, what $\theta$ puts the neutral axis at $45^\circ$?
+<details class="answer"><summary>Answer</summary>14.0°.</details>
+<details class="solution"><summary>Solution</summary>$\tan\theta=1/4$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>For axes that are not principal, first find the principal directions of the section; they follow the same rotation formulas as Mohr's circle.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 4.</p>
+</section>

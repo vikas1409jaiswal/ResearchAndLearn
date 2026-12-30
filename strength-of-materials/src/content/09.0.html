@@ -1,1 +1,77 @@
-<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 4 Pure bending</span><h1 class="title">Bending stress, section modulus and the plastic moment</h1><p class="lede">The flexure formula underlies the design of almost every beam.</p>
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 4 Pure bending</span><h1 class="title">Bending stress and sections</h1><p class="lede">When a beam bends, its fibres stretch in proportion to their distance from one line across the section, the neutral axis.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>derive and use the flexure formula;</li>
+<li>handle a moment that is not along a principal axis;</li>
+<li>compare sections by their section modulus.</li>
+</ul>
+<p>Read first: {{lesson:15}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Bend a bar and the outer side gets longer, the inner side shorter. In between, one layer keeps its length. Strain grows steadily away from it, so stress does too, and material far from it does most of the work.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$M,\ M_y,\ M_z$</td><td>bending moment and its parts about the section axes</td><td>N·mm</td></tr>
+<tr><td>$y,\ z$</td><td>principal axes of the section through its centroid, $y$ upwards</td><td>mm</td></tr>
+<tr><td>$I_z,\ I_y$</td><td>$\int y^2dA$ and $\int z^2dA$</td><td>mm⁴</td></tr>
+<tr><td>$\rho$</td><td>radius of curvature of the neutral layer</td><td>mm</td></tr>
+<tr><td>$Z=I/c$</td><td>elastic section modulus</td><td>mm³</td></tr>
+<tr><td>$\theta,\ \beta$</td><td>angles of the moment vector and of the neutral axis from $z$</td><td>°</td></tr>
+</table>
+<p>A positive $M_z$ compresses the top ($y\gt0$). 1 kN·m is $10^6$ N·mm.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Plane sections stay plane.</b> Exact in pure bending; with shear the sections warp a little, which matters for short deep beams.</li>
+<li><b>Linear elastic, same $E$ in tension and compression.</b> Otherwise the neutral axis leaves the centroid.</li>
+<li><b>A straight beam.</b> For sharp curvature see {{lesson:16}}.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The flexure formula and unsymmetric bending</h2>
+<details class="deriv"><summary>Derivation · The flexure formula from plane sections</summary>
+<ol class="steps">
+<li><div>$\varepsilon_x=-\frac{y}{\rho}$</div><div class="why">a fibre at height $y$ has length $(\rho-y)\,d\theta$ against $\rho\,d\theta$ unstrained</div></li>
+<li><div>$\sigma_x=-\frac{Ey}{\rho}$</div><div class="why">Hooke, no other stresses</div></li>
+<li><div>$\int\sigma_x\,dA=0\ \Rightarrow\ \int y\,dA=0$</div><div class="why">no axial force: the neutral axis passes through the centroid</div></li>
+<li><div>$M=-\int y\,\sigma_x\,dA=\frac{EI_z}{\rho}$</div><div class="why">moment of the stresses</div></li>
+<li><div>$\sigma_x=-\frac{My}{I_z},\qquad \frac1\rho=\frac{M}{EI_z}$</div><div class="why">eliminate $\rho$</div></li>
+</ol>
+<p>Check: the top fibre of a sagging beam is in compression. The largest size is $M/Z$.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (unsymmetric bending).</b> If $y,z$ are principal centroidal axes ($\int yz\,dA=0$), then $\sigma_x=-\dfrac{M_zy}{I_z}+\dfrac{M_yz}{I_y}$, and the neutral axis makes $\tan\beta=\dfrac{I_z}{I_y}\tan\theta$ with $z$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Unsymmetric bending by superposition</summary>
+<ol class="steps">
+<li><div>$M_z=M\cos\theta,\qquad M_y=M\sin\theta$</div><div class="why">resolve the moment on the principal axes</div></li>
+<li><div>$\sigma_x=-\frac{M_zy}{I_z}+\frac{M_yz}{I_y}$</div><div class="why">each part bends on its own; linear stresses add</div></li>
+<li><div>$\int y\,\sigma_x\,dA=-M_z,\quad\int z\,\sigma_x\,dA=M_y$</div><div class="why">the cross terms vanish because $\int yz\,dA=0$</div></li>
+<li><div>$\sigma_x=0\ \Rightarrow\ y=z\,\frac{M_yI_z}{M_zI_y}=z\,\frac{I_z}{I_y}\tan\theta$</div><div class="why">equation of the neutral axis</div></li>
+</ol>
+<p>Check: the neutral axis lies along the moment only if $\theta=0$, $\theta=90^\circ$ or $I_y=I_z$. Without principal axes the formula fails: a Z-section under $M_z$ also bends sideways.</p>
+</details>
+
+<div class="key" data-label="Flexure">$$\sigma=-\frac{My}{I},\qquad \sigma_{max}=\frac{M}{Z}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>With $\theta=0$ read the stress; then set $\theta=30^\circ$: it nearly doubles, from 59 to 109 MPa.</li>
+<li>Watch the yellow line: at $\theta=30^\circ$ it has turned to $67^\circ$.</li>
+<li>Switch to the I-beam and increase $t_f$: most of the resistance is in the flanges.</li>
+</ol>

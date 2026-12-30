@@ -1,1 +1,57 @@
-<h2>Key ideas</h2><ul><li>Thin cylinder: $\sigma_h=\dfrac{pd}{2t}$, $\sigma_L=\dfrac{pd}{4t}$; sphere $\sigma=\dfrac{pd}{4t}$.</li><li>Valid when $t/r_i<0.1$; the stress is then nearly uniform through the wall.</li><li>Thick cylinder (Lamé): $\sigma_\theta=A+B/r^2$, $\sigma_r=A-B/r^2$ with $A=\dfrac{pr_i^2}{r_o^2-r_i^2}$, $B=\dfrac{pr_i^2r_o^2}{r_o^2-r_i^2}$.</li><li>The inner surface carries the peak hoop stress.</li></ul><h2>Try this</h2><ul><li>Increase $t$ until $t/r_i>0.1$ and watch the thin-wall error grow.</li><li>Why do boilers split along their length rather than around it?</li></ul>
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A thin tank</h3>
+<p>$p=2$ MPa, $r=500$ mm, $t=8$ mm.</p><p>$\sigma_\theta=125$ MPa, $\sigma_z=62.5$ MPa.</p>
+</div>
+
+<div class="example">
+<h3>2 · A thick cylinder</h3>
+<p>$r_i=100$, $r_o=160$ mm, $p_i=20$ MPa.</p><p>$A=12.82$ MPa, $B=3.28\times10^5$ N. $\sigma_\theta=45.6$ MPa inside and 25.6 outside; the thin formula gives 33.3, 27 % low.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>A thick wall cannot lower the inner hoop stress below the pressure; high pressures need shrink-fitted or pre-stressed (autofrettaged) walls.</li>
+<li>Thin shells under external pressure fail by buckling long before the stress reaches yield.</li>
+<li>Vessel codes add allowances for welds, corrosion and openings.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using diameter in $pr/t$.</b> With diameter it is $pd/2t$.</li>
+<li><b>Using thin-wall formulas for thick walls.</b> They give too small a peak.</li>
+<li><b>Forgetting the radial stress in a yield check.</b> At the inner surface $\sigma_1-\sigma_3=\sigma_\theta+p_i$.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A sphere of radius 1 m, wall 10 mm, holds 1.5 MPa. Find the stress.
+<details class="answer"><summary>Answer</summary>75 MPa.</details>
+<details class="solution"><summary>Solution</summary>$pr/2t$.</details></li>
+<li class="problem">What wall keeps the hoop stress at 100 MPa for $p=4$ MPa in a 600 mm diameter pipe?
+<details class="answer"><summary>Answer</summary>12 mm.</details>
+<details class="solution"><summary>Solution</summary>$t=pr/\sigma=4\times300/100$.</details></li>
+<li class="problem">A solid shaft is under external pressure $p_o$. Find its stresses.
+<details class="answer"><summary>Answer</summary>$\sigma_r=\sigma_\theta=-p_o$.</details>
+<details class="solution"><summary>Solution</summary>$B=0$ for the stress to be finite at the centre, so $A=-p_o$.</details></li>
+<li class="problem">$r_i=100$, $r_o=200$ mm, $p_i=30$ MPa. Find the largest hoop stress.
+<details class="answer"><summary>Answer</summary>50 MPa.</details>
+<details class="solution"><summary>Solution</summary>$30\times(4+1)/(4-1)$.</details></li>
+<li class="problem">What is the inner hoop stress as $r_o\to\infty$?
+<details class="answer"><summary>Answer</summary>$p_i$.</details>
+<details class="solution"><summary>Solution</summary>$A\to0$, $B\to p_ir_i^2$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Lamé's solution also gives shrink fits: the contact pressure follows from matching the radial displacements $u=r\,\varepsilon_\theta$ of the two cylinders.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 7. Thick cylinders are treated in books on advanced mechanics of materials.</p>
+</section>

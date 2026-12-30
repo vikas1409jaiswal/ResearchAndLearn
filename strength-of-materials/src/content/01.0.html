@@ -1,1 +1,91 @@
-<span class="tag">Stress</span><h1 class="title">Stress transformation &amp; Mohr's circle</h1><p class="lede">The same state of stress looks different on differently oriented planes; Mohr's circle plots them all.</p>
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 7 Transformations of stress and strain</span><h1 class="title">Mohr's circle</h1><p class="lede">As a cut is turned, its normal and shear stress trace a circle, which shows at a glance the largest of each and where they occur.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>transform plane stress to turned axes;</li>
+<li>draw the circle and read principal stresses and planes;</li>
+<li>use the three circles to find the absolute maximum shear.</li>
+</ul>
+<p>Read first: {{lesson:14}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>On an element turned through $\theta$, the stresses involve only $\cos2\theta$ and $\sin2\theta$. Plotting shear against normal stress therefore gives a point moving round a circle, twice as fast as the element turns.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\sigma_x,\ \sigma_y,\ \tau_{xy}$</td><td>plane stress in the given axes</td><td>MPa</td></tr>
+<tr><td>$\theta$</td><td>anticlockwise angle from $x$ to the normal $x'$</td><td>rad, °</td></tr>
+<tr><td>$\sigma_{x'},\ \tau_{x'y'}$</td><td>normal and shear stress on the face across $x'$</td><td>MPa</td></tr>
+<tr><td>$\sigma_{avg},\ R$</td><td>centre and radius of the circle</td><td>MPa</td></tr>
+<tr><td>$\sigma_1\ge\sigma_2\ge\sigma_3$</td><td>principal stresses in order</td><td>MPa</td></tr>
+</table>
+<p>For plotting, a shear that tends to turn the element clockwise is drawn upwards; then the circle and the element turn the same way.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Plane stress: $\sigma_z=\tau_{zx}=\tau_{yz}=0$,</b> or more generally $z$ principal. If there is shear on the $z$-face, the in-plane circle does not give principal stresses.</li>
+<li><b>One point of the body.</b> At another point the circle is different.</li>
+<li><b>Equilibrium only.</b> No material law is used, so the circle holds for any material.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Transformation equations, the circle and the three circles</h2>
+<details class="deriv"><summary>Derivation · Transformation equations</summary>
+<ol class="steps">
+<li><div>$\mathbf n=(\cos\theta,\ \sin\theta),\qquad \mathbf m=(-\sin\theta,\ \cos\theta)$</div><div class="why">the turned axes</div></li>
+<li><div>$\sigma_{x'}=\mathbf n\cdot\boldsymbol\sigma\mathbf n=\sigma_x\cos^2\theta+\sigma_y\sin^2\theta+2\tau_{xy}\sin\theta\cos\theta$</div><div class="why">Cauchy's relation, {{lesson:14}}</div></li>
+<li><div>$\tau_{x'y'}=\mathbf m\cdot\boldsymbol\sigma\mathbf n=(\sigma_y-\sigma_x)\sin\theta\cos\theta+\tau_{xy}(\cos^2\theta-\sin^2\theta)$</div><div class="why">the part along $\mathbf m$</div></li>
+<li><div>$\sigma_{x'}=\frac{\sigma_x+\sigma_y}{2}+\frac{\sigma_x-\sigma_y}{2}\cos2\theta+\tau_{xy}\sin2\theta$</div><div class="why">double-angle formulas</div></li>
+<li><div>$\tau_{x'y'}=-\frac{\sigma_x-\sigma_y}{2}\sin2\theta+\tau_{xy}\cos2\theta$</div><div class="why">the same</div></li>
+</ol>
+<p>Check: $\theta=0$ returns $\sigma_x,\tau_{xy}$; $\theta=90^\circ$ returns $\sigma_y,-\tau_{xy}$.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Mohr's circle).</b> In plane stress the points $(\sigma_{x'},\tau_{x'y'})$ for all $\theta$ lie on the circle with centre $\sigma_{avg}=\tfrac12(\sigma_x+\sigma_y)$ on the $\sigma$ axis and radius $R=\sqrt{\tfrac14(\sigma_x-\sigma_y)^2+\tau_{xy}^2}$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The circle and the principal planes</summary>
+<ol class="steps">
+<li><div>$\big(\sigma_{x'}-\sigma_{avg}\big)^2+\tau_{x'y'}^2=R^2$</div><div class="why">square and add the last two equations: $\theta$ cancels</div></li>
+<li><div>$\sigma_{1,2}=\sigma_{avg}\pm R$</div><div class="why">where the circle crosses the axis, $\tau=0$</div></li>
+<li><div>$\tan2\theta_p=\frac{2\tau_{xy}}{\sigma_x-\sigma_y}$</div><div class="why">set $\tau_{x'y'}=0$</div></li>
+<li><div>$\tau_{max,\,in\ plane}=R$</div><div class="why">top of the circle, $45^\circ$ from the principal planes</div></li>
+</ol>
+<p>Check: the two roots $\theta_p$ differ by $90^\circ$. Choose the quadrant of $2\theta_p$ from the signs of numerator and denominator.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (three circles).</b> With distinct principal stresses, the point $(\sigma_n,\tau)$ of every plane through the point lies inside the circle on $\sigma_1,\sigma_3$ and outside those on $\sigma_1,\sigma_2$ and $\sigma_2,\sigma_3$. Hence the largest shear is $\tfrac12(\sigma_1-\sigma_3)$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The three-circle form</summary>
+<ol class="steps">
+<li><div>$l^2+m^2+k^2=1,\quad \sigma_n=\sum\sigma_il_i^2,\quad \sigma_n^2+\tau^2=\sum\sigma_i^2l_i^2$</div><div class="why">principal axes, $\mathbf n=(l,m,k)$</div></li>
+<li><div>$l^2=\frac{(\sigma_n-\sigma_2)(\sigma_n-\sigma_3)+\tau^2}{(\sigma_1-\sigma_2)(\sigma_1-\sigma_3)}$</div><div class="why">solve the three linear equations; $m^2,k^2$ by turning the indices</div></li>
+<li><div>$(\sigma_n-\sigma_2)(\sigma_n-\sigma_3)+\tau^2\ge0$</div><div class="why">$l^2\ge0$ and the denominator is positive: outside the circle on $\sigma_2,\sigma_3$</div></li>
+<li><div>$(\sigma_n-\sigma_3)(\sigma_n-\sigma_1)+\tau^2\le0$</div><div class="why">for $m^2$ the denominator is negative: inside the largest circle</div></li>
+<li><div>$(\sigma_n-\sigma_1)(\sigma_n-\sigma_2)+\tau^2\ge0$</div><div class="why">for $k^2$: outside the circle on $\sigma_1,\sigma_2$</div></li>
+</ol>
+<p>Check: with $k=0$ the third circle condition becomes an equality: planes containing the $3$ axis run round the circle on $\sigma_1,\sigma_2$. Equal principal stresses shrink a circle to a point.</p>
+</details>
+
+<div class="key" data-label="Circle">$$\sigma_{1,2}=\sigma_{avg}\pm R,\qquad \tau_{abs\,max}=\tfrac12(\sigma_1-\sigma_3)$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Turn $\theta$ until the red arrows vanish: the faces are principal and $x'$ sits on the $\sigma$ axis.</li>
+<li>Go $45^\circ$ further: the shear is at the top or bottom of the circle.</li>
+<li>Set $\tau_{xy}=0$ with $\sigma_x$ and $\sigma_y$ both positive and $\sigma_z=0$: the largest circle reaches to zero, and the absolute maximum shear exceeds the in-plane one.</li>
+</ol>

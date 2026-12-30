@@ -1,1 +1,94 @@
-<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 2 Stress and strain — axial loading</span><h1 class="title">The tensile test and the stress–strain curve</h1><p class="lede">One pull test gives the material constants used in every design calculation.</p>
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 2 Stress and strain under axial loading</span><h1 class="title">The tensile test and the stress–strain curve</h1><p class="lede">One slow pull on a bar of metal gives most of the material numbers that design uses, if it is clear which area and which length they are divided by.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>tell engineering from true stress and strain, and convert between them;</li>
+<li>predict where necking starts;</li>
+<li>find elongation and permanent set.</li>
+</ul>
+<p>This is the first lesson of the course.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>As a bar is pulled it gets longer and thinner. Dividing the load by the original area gives a curve that rises, turns over and falls. Dividing by the area the bar has at that moment gives a curve that keeps rising. The turning point is where the material can no longer harden fast enough to make up for the shrinking area, and one spot starts to thin alone: the neck.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$P,\ A_0,\ A$</td><td>load, original area, present area</td><td>N, mm²</td></tr>
+<tr><td>$s=P/A_0,\ e=\delta/L_0$</td><td>engineering stress and strain</td><td>MPa, –</td></tr>
+<tr><td>$\sigma=P/A,\ \varepsilon=\ln(L/L_0)$</td><td>true stress and true (logarithmic) strain</td><td>MPa, –</td></tr>
+<tr><td>$E$</td><td>Young's modulus, the slope of the elastic line</td><td>MPa</td></tr>
+<tr><td>$K,\ n$</td><td>strength coefficient and hardening exponent in $\sigma=K\varepsilon^n$</td><td>MPa, –</td></tr>
+</table>
+<p>1 MPa is 1 N/mm², so loads in newtons and areas in mm² give megapascals. Tension is positive.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Constant volume in plastic flow.</b> In the elastic range the volume changes a little; if $\nu\ne0.5$ the area formula is only approximate there, but the difference is tiny because the strains are.</li>
+<li><b>Uniform stress over the section.</b> In a neck the stress is three-dimensional, and $P/A$ overstates the flow stress.</li>
+<li><b>Slow loading at one temperature.</b> Fast or hot tests give different curves.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>From the load–extension record to material behaviour</h2>
+<p>A ductile metal is first <b>elastic</b> (it springs back), then <b>yields</b>, then <b>hardens</b> up to the largest load, then <b>necks</b> and breaks. Where there is no sharp yield point, the yield strength is read at a permanent strain of 0.2 %. The lab uses a simple model: the elastic line up to where it meets $\sigma=K\varepsilon^n$, then that power law.</p>
+
+<details class="deriv"><summary>Derivation · True strain and true stress</summary>
+<ol class="steps">
+<li><div>$d\varepsilon=\frac{dL}{L}$</div><div class="why">each small stretch is compared with the length at that moment</div></li>
+<li><div>$\varepsilon=\int_{L_0}^{L}\frac{dL}{L}=\ln\frac{L}{L_0}=\ln(1+e)$</div><div class="why">integrate; $L=L_0(1+e)$</div></li>
+<li><div>$A\,L=A_0L_0\ \Rightarrow\ A=\frac{A_0}{1+e}=A_0e^{-\varepsilon}$</div><div class="why">constant volume</div></li>
+<li><div>$\sigma=\frac PA=\frac{P}{A_0}(1+e)=s\,(1+e)$</div><div class="why">definition of true stress</div></li>
+</ol>
+<p>Check: for small $e$, $\ln(1+e)\approx e$ and $\sigma\approx s$: the two curves start together. The last two lines hold only while the strain is uniform, that is up to necking.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Considère's condition).</b> For a bar of constant volume whose true stress $\sigma(\varepsilon)$ rises smoothly, the load is greatest where $\dfrac{d\sigma}{d\varepsilon}=\sigma$. There uniform stretching stops being stable and a neck forms.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Considère's condition</summary>
+<ol class="steps">
+<li><div>$P=\sigma A,\qquad A=A_0e^{-\varepsilon}$</div><div class="why">definitions, constant volume</div></li>
+<li><div>$dP=A\,d\sigma+\sigma\,dA=A\,(d\sigma-\sigma\,d\varepsilon)$</div><div class="why">since $dA=-A\,d\varepsilon$</div></li>
+<li><div>$dP=0\ \Rightarrow\ \frac{d\sigma}{d\varepsilon}=\sigma$</div><div class="why">the largest load is a stationary value</div></li>
+</ol>
+<p>Check: before this point $d\sigma/d\varepsilon\gt\sigma$, so a section that stretches a little more becomes stronger and stops; after it, that section becomes weaker and runs away.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Necking strain of the power law</summary>
+<ol class="steps">
+<li><div>$\sigma=K\varepsilon^n,\qquad \frac{d\sigma}{d\varepsilon}=nK\varepsilon^{n-1}$</div><div class="why">the material law</div></li>
+<li><div>$nK\varepsilon^{n-1}=K\varepsilon^n\ \Rightarrow\ \varepsilon_u=n$</div><div class="why">Considère's condition</div></li>
+<li><div>$s_u=K\,n^n\,e^{-n}$</div><div class="why">engineering stress there: $\sigma e^{-\varepsilon}$</div></li>
+</ol>
+<p>Check: a material that does not harden, $n\to0$, necks at once, with $s_u\to K$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Elongation and permanent set</summary>
+<ol class="steps">
+<li><div>$\delta=eL_0=\frac{s}{E}L_0=\frac{PL_0}{A_0E}$</div><div class="why">elastic range, Hooke's law</div></li>
+<li><div>$\delta=\int_0^L\frac{P(x)}{A(x)\,E}\,dx$</div><div class="why">if load or area varies along the bar, add the pieces</div></li>
+<li><div>$\varepsilon_p=\varepsilon-\frac{\sigma}{E}$</div><div class="why">unloading is elastic, along a line of slope $E$</div></li>
+</ol>
+<p>Check: unloading from a point on the elastic line leaves $\varepsilon_p=0$.</p>
+</details>
+
+<div class="key" data-label="Necking">$$\frac{d\sigma}{d\varepsilon}=\sigma\qquad(\sigma=K\varepsilon^n:\ \varepsilon=n)$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Move $\varepsilon$ to the value of $n$: the engineering curve is at its top, and from there the specimen forms a neck.</li>
+<li>Raise $n$ at fixed $K$: necking comes later, and the ultimate (engineering) strength is lower.</li>
+<li>Set $\varepsilon=0.005$: the two stresses are almost equal.</li>
+</ol>

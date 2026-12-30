@@ -1,18 +1,57 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · The bent frame</h3>
+<p>$P=2$ kN, $H=2$ m, $a=1.5$ m, $EI=2000$ kN·m².</p><p>$\delta_v=P(a^3/3+a^2H)/EI=5.63$ mm, $\delta_h=PaH^2/2EI=3.00$ mm. Dropped from 50 mm: $n=5.33$, $\delta_{max}=30$ mm.</p>
+</div>
 
-<h2>1. Strain energy</h2>
-<p>Axial: $U=\dfrac{P^2L}{2AE}$; torsion: $U=\dfrac{T^2L}{2GJ}$; bending: $U=\displaystyle\int\dfrac{M^2}{2EI}dx$. Strain energy density at uniaxial stress: $u=\sigma^2/2E$.</p>
-<h2>2. Castigliano's theorem</h2>
-$$ \delta_i=\frac{\partial U}{\partial P_i},\qquad \theta_i=\frac{\partial U}{\partial M_i}. $$
-<p>Cantilever, end load: $U=\dfrac{P^2L^3}{6EI}\Rightarrow\delta=\dfrac{PL^3}{3EI}$.</p>
-<h2>3. Impact</h2>
-<p>A weight $W$ falling through height $h$ onto a structure of static deflection $\delta_{st}$ gives $\delta_{max}=\delta_{st}\left(1+\sqrt{1+2h/\delta_{st}}\right)$. A suddenly applied load ($h=0$) doubles the static values.</p>
-<h3>Try this</h3>
-<ol><li>Set $h=0$: the impact factor is 2.</li>
-<li>Make the beam more flexible (smaller $EI$): $\delta_{st}$ rises, so $h/\delta_{st}$ and the impact factor <em>fall</em>. A more flexible member absorbs the same impact with a lower dynamic-to-static ratio.</li>
-<li>Check $U=\tfrac12P\delta$ in the readout.</li></ol>
-<details><summary>Check yourself · why isn't $U=P\delta$?</summary>The load grows from 0 to $P$ as the deflection grows, so the work is the area of a triangle, $\tfrac12P\delta$.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · Slope of a cantilever tip</h3>
+<p>End load $P$; add a dummy couple $C$ at the tip.</p><p>$M=Px+C$, $\theta=\partial U/\partial C\,|_{C=0}=\int_0^L\dfrac{Px}{EI}dx=\dfrac{PL^2}{2EI}$.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Castigliano for the cantilever</summary><p>$M=P(L-x)$, $U=\int_0^L\dfrac{P^2(L-x)^2}{2EI}dx=\dfrac{P^2L^3}{6EI}$. $\delta=\partial U/\partial P=\dfrac{PL^3}{3EI}$.</p></details>
-<details class="deriv"><summary>Derivation · Impact factor</summary><p>Energy balance: $W(h+\delta)=\tfrac12K\delta^2$ with $K=W/\delta_{st}$. So $\delta^2-2\delta_{st}\delta-2\delta_sth=0$, giving $\delta=\delta_{st}\pm\sqrt{\delta_{st}^2+2\delta_sth}$ and the positive root above.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Castigliano solves indeterminate structures: set the derivative with respect to a redundant equal to its known movement.</li>
+<li>For impact, a soft long member is better than a stiff short one of the same strength.</li>
+<li>At high speeds stress waves matter and this energy balance is not enough.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Differentiating after putting numbers in for $P$.</b> Differentiate first.</li>
+<li><b>Adding energies of two loads that bend the same member.</b> Energy is quadratic: add the moments, then square.</li>
+<li><b>Using $W$ alone for the stress under a falling weight.</b> Multiply by $n$.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">By what factor does a suddenly applied load raise the stress?
+<details class="answer"><summary>Answer</summary>2.</details>
+<details class="solution"><summary>Solution</summary>$h=0$.</details></li>
+<li class="problem">A 2 m bar of 500 mm², $E=200$ GPa, carries 50 kN. Find $U$.
+<details class="answer"><summary>Answer</summary>25 J.</details>
+<details class="solution"><summary>Solution</summary>$P^2L/2AE$.</details></li>
+<li class="problem">100 kg falls 10 mm onto a spring of 100 N/mm. Find the greatest compression.
+<details class="answer"><summary>Answer</summary>26.9 mm.</details>
+<details class="solution"><summary>Solution</summary>$\delta_{st}=9.81$ mm, $n=2.74$.</details></li>
+<li class="problem">Find the tip deflection of a cantilever with load $P$ at mid-length.
+<details class="answer"><summary>Answer</summary>$5PL^3/48EI$.</details>
+<details class="solution"><summary>Solution</summary>By reciprocity it equals the mid-length deflection under a tip load.</details></li>
+<li class="problem">$\delta_{st}=2$ mm, $h=100$ mm. Find $n$.
+<details class="answer"><summary>Answer</summary>11.0.</details>
+<details class="solution"><summary>Solution</summary>$1+\sqrt{101}$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>The same ideas, with unit dummy loads, give the force method and, with movements as unknowns, the stiffness method.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 11.</p>
+</section>

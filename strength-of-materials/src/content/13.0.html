@@ -1,1 +1,86 @@
-<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 2 Stress concentrations</span><h1 class="title">Stress concentration at holes and fillets</h1><p class="lede">Local stress near a geometric discontinuity can be several times the average.</p>
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 2 Stress concentrations</span><h1 class="title">Stress concentration</h1><p class="lede">A small round hole in a stretched plate triples the stress beside it, however small the hole is.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>use the Kirsch stresses round a hole;</li>
+<li>combine them for other remote loadings;</li>
+<li>apply a concentration factor to a plate of finite width.</li>
+</ul>
+<p>Read first: {{lesson:05}} and {{lesson:14}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Stress flows round a hole as water flows round a post, and crowds together at the sides. The crowding is local: a few radii away the plate hardly knows the hole is there.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\sigma$</td><td>remote uniform tension along $x$</td><td>MPa</td></tr>
+<tr><td>$a$</td><td>radius of the hole</td><td>mm</td></tr>
+<tr><td>$r,\ \theta$</td><td>polar coordinates from the hole's centre, $\theta$ from $x$</td><td>mm, rad</td></tr>
+<tr><td>$\sigma_r,\ \sigma_\theta,\ \tau_{r\theta}$</td><td>polar stress components</td><td>MPa</td></tr>
+<tr><td>$\phi$</td><td>Airy stress function</td><td>N</td></tr>
+<tr><td>$K_t$</td><td>peak stress over nominal stress</td><td>–</td></tr>
+</table>
+<p>The nominal stress must be stated with any $K_t$: here the net section $P/(w-d)t$.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Linear elastic, plane stress.</b> Yield at the edge lowers the peak.</li>
+<li><b>Hole small compared with the plate (Kirsch).</b> For finite width use a fitted $K_t$.</li>
+<li><b>Sharp edges of the hole at right angles to the plate.</b> Thick plates have a three-dimensional variation through the thickness.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Kirsch's solution</h2>
+<p>In plane stress without body forces, stresses taken from a function $\phi$ as $\sigma_r=\frac1r\phi_{,r}+\frac1{r^2}\phi_{,\theta\theta}$, $\sigma_\theta=\phi_{,rr}$, $\tau_{r\theta}=-\big(\frac{\phi_{,\theta}}{r}\big)_{,r}$ satisfy equilibrium; compatibility requires $\nabla^4\phi=0$. Far away the uniform tension reads $\sigma_r=\tfrac\sigma2(1+\cos2\theta)$, $\tau_{r\theta}=-\tfrac\sigma2\sin2\theta$. Solve the two parts separately.</p>
+
+<details class="deriv"><summary>Derivation · The part without angle</summary>
+<ol class="steps">
+<li><div>$\sigma_r=A-\frac{B}{r^2},\qquad\sigma_\theta=A+\frac{B}{r^2}$</div><div class="why">Lamé, {{lesson:05}}</div></li>
+<li><div>$A=\tfrac\sigma2,\qquad B=\tfrac\sigma2a^2$</div><div class="why">$\sigma_r\to\sigma/2$ far away, $\sigma_r=0$ on the hole</div></li>
+</ol>
+<p>Check: at $r=a$ this part has $\sigma_\theta=\sigma$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · The part with cos 2θ</summary>
+<ol class="steps">
+<li><div>$\phi=\big(c_1r^2+c_2r^4+c_3r^{-2}+c_4\big)\cos2\theta$</div><div class="why">all solutions of $\nabla^4\phi=0$ of this form</div></li>
+<li><div>$\sigma_r=-\Big(2c_1+\frac{6c_3}{r^4}+\frac{4c_4}{r^2}\Big)\cos2\theta$</div><div class="why">differentiate</div></li>
+<li><div>$\tau_{r\theta}=\Big(2c_1+6c_2r^2-\frac{6c_3}{r^4}-\frac{2c_4}{r^2}\Big)\sin2\theta$</div><div class="why">differentiate</div></li>
+<li><div>$c_2=0,\qquad c_1=-\frac\sigma4$</div><div class="why">bounded and matching the remote stress</div></li>
+<li><div>$c_4=\frac{\sigma a^2}{2},\qquad c_3=-\frac{\sigma a^4}{4}$</div><div class="why">$\sigma_r=\tau_{r\theta}=0$ on $r=a$</div></li>
+</ol>
+<p>Check: both boundary conditions at $r=a$ and both remote ones are met, so this is the solution.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Kirsch).</b> $\sigma_r=\tfrac\sigma2(1-q)+\tfrac\sigma2(1-4q+3q^2)\cos2\theta$, $\ \sigma_\theta=\tfrac\sigma2(1+q)-\tfrac\sigma2(1+3q^2)\cos2\theta$, $\ \tau_{r\theta}=-\tfrac\sigma2(1+2q-3q^2)\sin2\theta$, with $q=a^2/r^2$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The factor of three</summary>
+<ol class="steps">
+<li><div>$\sigma_\theta(a,\theta)=\sigma\,(1-2\cos2\theta)$</div><div class="why">set $q=1$</div></li>
+<li><div>$\sigma_\theta(a,90^\circ)=3\sigma$</div><div class="why">the largest value, beside the hole across the pull</div></li>
+<li><div>$\sigma_\theta(a,0)=-\sigma$</div><div class="why">compression at the ends along the pull</div></li>
+</ol>
+<p>Check: the factor 3 does not contain $a$: a tiny hole concentrates as much as a large one, over a smaller region.</p>
+</details>
+
+<div class="key" data-label="Across the hole">$$\frac{\sigma_x}{\sigma}=1+\frac{a^2}{2y^2}+\frac{3a^4}{2y^4}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Choose σx and look above and below the hole: the reddest spots.</li>
+<li>Choose σy: the plate is squeezed sideways in places although it is only pulled.</li>
+<li>Raise the $d/w$ slider: $K_t$ falls to about 2.1, yet the peak stress rises because the net section shrinks.</li>
+</ol>

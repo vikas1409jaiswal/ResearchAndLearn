@@ -1,1 +1,98 @@
-<span class="tag">Members</span><h1 class="title">Beams: shear, moment, deflection</h1><p class="lede">Equilibrium gives V and M; integrating curvature gives slope and deflection.</p>
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 9 Deflection of beams</span><h1 class="title">Beam bending: diagrams and deflection</h1><p class="lede">Equilibrium gives the shear and moment along a beam; integrating the curvature twice gives its deflected shape.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>draw shear and moment diagrams;</li>
+<li>find deflections by integration, superposition and Macaulay's method;</li>
+<li>solve a propped cantilever.</li>
+</ul>
+<p>Read first: {{lesson:09}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>At each section the moment fixes how sharply the beam bends. Add up the bending along the beam and you have its slope; add up the slope and you have its deflection. The supports fix the two constants.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$w,\ P$</td><td>distributed load (per length) and point load, downwards</td><td>kN/m, kN</td></tr>
+<tr><td>$V,\ M$</td><td>shear force and bending moment, sagging positive</td><td>kN, kN·m</td></tr>
+<tr><td>$y$</td><td>deflection, upwards positive</td><td>m</td></tr>
+<tr><td>$EI$</td><td>flexural rigidity</td><td>kN·m²</td></tr>
+<tr><td>$\langle x-a\rangle^n$</td><td>$(x-a)^n$ when $x\gt a$, otherwise 0</td><td>mⁿ</td></tr>
+</table>
+<p>With kN and m throughout, deflections come out in metres.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Small slopes.</b> Curvature is then $y''$. A fishing rod bent nearly double needs the exact curvature.</li>
+<li><b>Bending only.</b> Shear adds a little deflection, important in short deep beams.</li>
+<li><b>Rigid supports, constant $EI$ in the formulas given.</b> A support that settles adds its own movement.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The deflection equation, superposition and Macaulay</h2>
+<details class="deriv"><summary>Derivation · Load, shear and moment</summary>
+<ol class="steps">
+<li><div>$V(x+dx)-V(x)=-w\,dx\ \Rightarrow\ \frac{dV}{dx}=-w$</div><div class="why">vertical equilibrium of a slice</div></li>
+<li><div>$dM=V\,dx\ \Rightarrow\ \frac{dM}{dx}=V$</div><div class="why">moments about one end of the slice</div></li>
+</ol>
+<p>Check: the moment is greatest where $V$ changes sign.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · The deflection equation</summary>
+<ol class="steps">
+<li><div>$\frac1\rho=\frac{M}{EI}$</div><div class="why">from {{lesson:09}}</div></li>
+<li><div>$\frac1\rho=\frac{y''}{(1+y'^2)^{3/2}}\approx y''$</div><div class="why">small slopes</div></li>
+<li><div>$EI\,y''=M(x)$</div><div class="why">combine</div></li>
+<li><div>$EI\,y''''=-w$</div><div class="why">differentiate twice, constant $EI$</div></li>
+</ol>
+<p>Check: a sagging moment gives $y''\gt0$, the beam curving upwards.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (superposition).</b> For small deflections of an elastic beam with supports that stay in contact, the response to several loads is the sum of the responses to each.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Superposition and the propped cantilever</summary>
+<ol class="steps">
+<li><div>$EI\,(y_1+y_2)''=M_1+M_2$</div><div class="why">the equation and the support conditions are linear in $y$</div></li>
+<li><div>$\delta_{loads}=\frac{wL^4}{8EI},\qquad\delta_{prop}=\frac{RL^3}{3EI}$</div><div class="why">cantilever tip deflections under $w$, and under an upward force $R$</div></li>
+<li><div>$\delta_{prop}=\delta_{loads}\ \Rightarrow\ R=\frac{3wL}{8}$</div><div class="why">the prop holds the tip still</div></li>
+</ol>
+<p>Check: the wall moment is $wL^2/2-RL=wL^2/8$. If the prop could only push and the load lifted the tip, contact would be lost and superposition with it.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Macaulay's method</summary>
+<p>Simply supported beam, point load $P$ at $a$.</p>
+<ol class="steps">
+<li><div>$M=R_Ax-P\langle x-a\rangle$</div><div class="why">one expression for the whole span</div></li>
+<li><div>$EI\,y=\frac{R_Ax^3}{6}-\frac{P\langle x-a\rangle^3}{6}+C_1x+C_2$</div><div class="why">integrate twice, keeping the bracket together</div></li>
+<li><div>$C_2=0,\qquad C_1=-\frac{R_AL^2}{6}+\frac{P(L-a)^3}{6L}$</div><div class="why">$y=0$ at both ends</div></li>
+</ol>
+<p>Check: with $a=L/2$ the middle deflection is $-PL^3/48EI$.</p>
+</details>
+
+<div class="key" data-label="Simply supported, central load">$$y_{max}=\frac{PL^3}{48EI}$$</div>
+
+<div class="key" data-label="Simply supported, uniform load">$$y_{max}=\frac{5wL^4}{384EI}$$</div>
+
+<div class="key" data-label="Cantilever, tip load">$$y_{max}=\frac{PL^3}{3EI}$$</div>
+
+<div class="key" data-label="Cantilever, uniform load">$$y_{max}=\frac{wL^4}{8EI}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Simply supported with $w=0$: move $a$ to the middle and read the largest moment, $PL/4$.</li>
+<li>Choose the propped cantilever, set $P=0$ and put the prop at the tip: its force is $3wL/8$.</li>
+<li>Slide the prop towards the wall and watch the hogging moment over it.</li>
+</ol>

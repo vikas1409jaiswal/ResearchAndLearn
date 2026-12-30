@@ -8,7 +8,7 @@ import { Deformed } from '@shared/three/parts/Deformed'
 import { Dimension, Label } from '@shared/three/parts/text'
 import { useDispose } from '@shared/three/useDispose'
 import { lin } from '@shared/vals'
-import { solveBeam, type Beam } from '../lib/beam'
+import { proppedCantilever, solveBeam, type Beam } from '../lib/beam'
 
 const S = 0.6 // scene units per metre of span
 const HALF = 0.1 // half the depth of the drawn beam
@@ -22,14 +22,18 @@ function magnification(most: number) {
 }
 
 export default function L02Beam() {
-  const [sup, setSup] = useState<Beam['support']>('ss')
+  const [sup, setSup] = useState<Beam['support'] | 'prop'>('ss')
   const [P, setP] = useState(20),
     [a, setA] = useState(2),
     [w, setW] = useState(10),
     [L, setL] = useState(6)
   const [EI, setEI] = useState(20000)
+  const [sp, setSp] = useState(4)
   const aa = Math.min(a, L)
-  const { shear, moment, deflection } = solveBeam({ support: sup, P, a: aa, w, L, EI })
+  const prop = Math.min(sp, L)
+  const propped = sup === 'prop' ? proppedCantilever({ P, a: aa, w, L, EI }, prop) : null
+  const { shear, moment, deflection } =
+    propped ?? solveBeam({ support: sup as Beam['support'], P, a: aa, w, L, EI })
   const xs = lin(0, L, 241),
     V = xs.map(shear),
     M = xs.map(moment),
@@ -86,6 +90,7 @@ export default function L02Beam() {
             options={[
               ['ss', 'Simply supported'],
               ['cant', 'Cantilever (fixed at left)'],
+              ['prop', 'Cantilever with a prop'],
             ]}
             onChange={setSup}
           />
@@ -144,6 +149,19 @@ export default function L02Beam() {
             def="Young's modulus × second moment of area: resistance to bending."
             onChange={setEI}
           />
+          {sup === 'prop' && (
+            <Slider
+              label="s"
+              value={prop}
+              min={0.5}
+              max={L}
+              step={0.5}
+              unit=" m"
+              name="prop position"
+              def="Cantilever with a prop only: distance of the prop from the wall."
+              onChange={setSp}
+            />
+          )}
           <Note>
             dM/dx = V and dV/dx = −w: the slope of each diagram is the value of the one above. Maximum moment
             occurs where V = 0 (or changes sign). The beam's colour shows how far each section has moved, and
@@ -167,6 +185,15 @@ export default function L02Beam() {
         ))
       ) : (
         <Box size={[0.2, 0.9, 1.1]} color="#5b8cff" position={[X(0) - 0.1, 0, 0]} />
+      )}
+      {propped && (
+        <>
+          <mesh position={[X(prop), 0, -HALF - 0.15]} rotation={[Math.PI / 2, 0, 0]}>
+            <coneGeometry args={[0.18, 0.3, 4]} />
+            <meshLambertMaterial color="#f0b429" />
+          </mesh>
+          <Label position={[X(prop), 0, -HALF - 0.45]}>prop {propped.R.toFixed(1)} kN</Label>
+        </>
       )}
       {P > 0 && (
         <group position={[X(aa), 0, Z(aa) + HALF + 0.9]}>

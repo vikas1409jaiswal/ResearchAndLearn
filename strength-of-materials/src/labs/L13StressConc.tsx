@@ -1,112 +1,120 @@
-import { Note, Slider } from '@shared/components/Controls'
+import { useState } from 'react'
+import { Choice, Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
 import { fmt, lin, useVals } from '@shared/vals'
+import { holeKt, kirsch } from '../lib/failure.ts'
 
-/** Plate of width w with a central hole of diameter d: Kt = σmax/σnet (Peterson fit). */
-const Kt = (r: number) => 3.0 - 3.14 * r + 3.667 * r * r - 1.527 * r ** 3
+type Part = 'sx' | 'sy' | 'st'
+const NAMES: Record<Part, string> = {
+  sx: 'σx, along the pull',
+  sy: 'σy, across the pull',
+  st: 'hoop stress σθ',
+}
+
 export default function L13StressConc() {
-  const [v, set] = useVals({ r: 0.2, s: 120, sy: 250 })
-  const w = 100,
-    d = v.r * w,
-    a = d / 2,
-    net = (v.s * w) / (w - d),
-    smax = Kt(v.r) * net
-  const ys = lin(a, w / 2, 60),
-    ratio = ys.map((y) => (y >= a ? ((1 + (a / y) ** 2 / 2 + (3 * (a / y) ** 4) / 2) * v.s) / net : 0))
-  const rs = lin(0.02, 0.6, 60)
+  const [part, setPart] = useState<Part>('sx')
+  const [v, set] = useVals({ ratio: 0.2, s: 80, sy: 250 })
+  const net = v.s / (1 - v.ratio),
+    peak = holeKt(v.ratio) * net
+
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, W, H)
-    const px = 40,
-      py = 40,
-      pw = 130,
-      ph = 220,
-      cx = px + pw / 2,
-      cy = py + ph / 2,
-      sc = pw / w
-    g.fillStyle = '#2b3a5c'
-    g.fillRect(px, py, pw, ph)
-    g.fillStyle = C.bg
-    g.beginPath()
-    g.arc(cx, cy, a * sc, 0, 7)
-    g.fill()
-    g.strokeStyle = C.orange
-    g.lineWidth = 2
-    for (let i = 0; i < 4; i++) {
-      const x = px + 14 + i * ((pw - 28) / 3)
-      g.beginPath()
-      g.moveTo(x, py - 6)
-      g.lineTo(x, py - 26)
-      g.moveTo(x, py + ph + 6)
-      g.lineTo(x, py + ph + 26)
-      g.stroke()
-    }
-    text(g, `σ = ${v.s} MPa`, px + 30, py - 32, C.text, 12)
+    const narrow = W < 500, // the curve goes under the picture
+      size = narrow ? Math.min(W - 60, H / 2 - 50) : Math.min(W * 0.45, H - 70),
+      n = 90,
+      reach = 4, // half-width of the picture in hole radii
+      cell = size / n,
+      x0 = narrow ? (W - size) / 2 : 20,
+      y0 = 30
+    for (let i = 0; i < n; i++)
+      for (let j = 0; j < n; j++) {
+        const x = -reach + ((i + 0.5) * 2 * reach) / n,
+          y = reach - ((j + 0.5) * 2 * reach) / n,
+          r = Math.hypot(x, y)
+        if (r < 1) continue
+        const value = kirsch(1, 1, r, Math.atan2(y, x))[part]
+        const t = Math.max(-1, Math.min(1, value / 3))
+        g.fillStyle =
+          t >= 0
+            ? `rgb(${40 + 215 * t},${60 + 40 * t},${90 - 40 * t})`
+            : `rgb(40,${60 - 40 * t},${90 - 165 * t})`
+        g.fillRect(x0 + i * cell, y0 + j * cell, cell + 0.6, cell + 0.6)
+      }
+    text(g, NAMES[part], x0 + size / 2, 20, C.text, 12, 'center')
+    text(g, '← pull →', x0 + size / 2, y0 + size + 18, C.axis, 12, 'center')
+    text(g, 'red tension, blue compression', x0 + size / 2, y0 + size + 34, C.axis, 11, 'center')
+    const ys = lin(1, reach, 100)
     plotBox(
       g,
-      { x: 270, y: 24, w: W * 0.28, h: H - 80 },
-      [{ x: ys, y: ratio, color: C.red, label: 'σx / σnet at the hole section' }],
-      { xlabel: 'distance y from centre [mm]', xr: [0, w / 2], yr: [0, 3.2] },
+      narrow
+        ? { x: 50, y: size + 90, w: W - 70, h: H - size - 130 }
+        : { x: x0 + size + 56, y: 30, w: W - size - 100, h: H - 90 },
+      [
+        {
+          x: ys,
+          y: ys.map((y) => kirsch(1, 1, y, Math.PI / 2).st),
+          color: C.orange,
+          label: 'σx/σ above the hole',
+        },
+      ],
+      { xlabel: 'distance from centre / hole radius', xr: [1, reach], yr: [0, 3.2] },
     )
-    const { X, Y } = plotBox(
-      g,
-      { x: 270 + W * 0.28 + 70, y: 24, w: W - (270 + W * 0.28 + 70) - 30, h: H - 80 },
-      [{ x: rs, y: rs.map(Kt), color: C.blue, label: 'K_t (net section)' }],
-      { xlabel: 'hole ratio d/w', xr: [0, 0.6], yr: [2, 3.1] },
-    )
-    g.fillStyle = C.orange
-    g.beginPath()
-    g.arc(X(v.r), Y(Kt(v.r)), 6, 0, 7)
-    g.fill()
   }
   return (
     <Lab2D
-      title="Stress concentration at a hole"
-      sub="K_t = σ_max / σ_nom and the local stress field"
+      title="Stress round a hole (Kirsch)"
+      sub="field of a small hole in a wide plate; the readout adds the finite-width correction"
       draw={draw}
-      readout={`K_t=${fmt(Kt(v.r), 2)}\\quad \\sigma_{nom}=\\dfrac{P}{(w-d)t}=${fmt(net, 0)}\\ \\text{MPa}\\quad \\sigma_{max}=K_t\\sigma_{nom}=${fmt(smax, 0)}\\ \\text{MPa}\\quad \\text{${smax > v.sy ? 'local yielding at the hole edge' : 'elastic everywhere'}}\\ (\\sigma_y=${v.sy})`}
+      readout={`\\sigma_{max,\\,wide}=3\\sigma=${fmt(3 * v.s, 0)}\\ \\text{MPa}\\quad K_t=${fmt(holeKt(v.ratio), 2)}\\quad \\sigma_{net}=${fmt(net, 0)}\\quad \\sigma_{max}=K_t\\sigma_{net}=${fmt(peak, 0)}\\ \\text{MPa}\\quad \\text{${peak > v.sy ? 'yield at the hole edge' : 'elastic'}}`}
       controls={
         <>
-          <Slider
+          <Choice
+            label="Stress shown"
+            value={part}
+            options={(Object.keys(NAMES) as Part[]).map((k) => [k, NAMES[k]] as [Part, string])}
+            onChange={setPart}
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="ratio"
             label="d/w"
-            name="hole-to-width ratio"
-            def="Diameter of the central hole divided by plate width."
-            value={v.r}
+            name="hole over width"
+            def="Hole diameter over plate width, for the readout."
             min={0.02}
             max={0.6}
             step={0.01}
-            unit=""
-            onChange={(x) => set('r', x)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="s"
             label="\sigma"
             name="gross stress"
-            def="Average stress P/(wt) far from the hole."
-            value={v.s}
-            min={20}
-            max={250}
+            def="Load over the full cross-section."
+            min={10}
+            max={200}
             step={5}
             unit=" MPa"
-            onChange={(x) => set('s', x)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="sy"
             label="\sigma_y"
             name="yield strength"
             def="Yield strength of the plate."
-            value={v.sy}
             min={150}
             max={450}
             step={10}
             unit=" MPa"
-            onChange={(x) => set('sy', x)}
           />
           <Note>
-            Abrupt changes of section raise the local stress well above the average. For a small hole in a
-            wide plate the peak is three times the remote stress (Kirsch: σ = σ₀[1 + a²/2y² + 3a⁴/2y⁴] along
-            the ligament). With the net-section stress as reference, K_t falls from 3 toward 2.2 as the hole
-            grows. Ductile materials under static loads can yield locally and redistribute; brittle ones and
-            fatigue loading cannot — K_t then matters in full. Remedies: generous fillets and relief holes.
+            The pull is left to right. Above and below the hole the stress along the pull is three times the
+            remote value; at the two ends of the horizontal diameter the hoop stress is compressive, equal to
+            minus the remote value.
           </Note>
         </>
       }

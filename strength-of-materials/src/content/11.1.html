@@ -1,18 +1,54 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · The bracket</h3>
+<p>$P=30$ kN, $F=3$ kN, $L=0.4$ m, $a=0.3$ m, $D=50$ mm.</p><p>$\sigma=15.3+97.8=113$ MPa, $\tau=36.7$ MPa, $\sigma_{1,2}=124,\ -10.9$ MPa. With $\sigma_Y=300$: Tresca 135 MPa ($n=2.23$), von Mises 130 MPa ($n=2.31$).</p>
+</div>
 
-<h2>1. Procedure</h2>
-<ol><li>Find internal forces and moments at the critical section ($P,M,V,T$).</li>
-<li>Superpose stresses at the critical point: $\sigma_x=\dfrac PA+\dfrac{Mc}I$, $\tau_{xy}=\dfrac{Tc}J$ (plus transverse shear if significant).</li>
-<li>Draw Mohr's circle: $\sigma_{1,2}=\dfrac{\sigma_x}{2}\pm\sqrt{\left(\dfrac{\sigma_x}2\right)^2+\tau_{xy}^2}$, $\tau_{max}=\sqrt{(\sigma_x/2)^2+\tau_{xy}^2}$.</li>
-<li>Check against a yield criterion.</li></ol>
-<h2>2. Yield criteria (ductile)</h2>
-<p>Tresca (max shear): $\max(|\sigma_1-\sigma_2|,|\sigma_1|,|\sigma_2|)\le\sigma_y/n$. von Mises (distortion energy): $\sqrt{\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2}\le\sigma_y/n$. For pure shear: Tresca $\tau_y=\sigma_y/2$, von Mises $\tau_y=\sigma_y/\sqrt3=0.577\sigma_y$.</p>
-<h3>Try this</h3>
-<ol><li>Set $M=P=0$ (pure torsion) and compare the two safety factors: von Mises is 15 % higher.</li>
-<li>Pure bending ($T=P=0$): the two criteria agree exactly.</li>
-<li>Add torque to an already highly bent shaft: watch $\sigma_1$ rise and $\sigma_2$ become negative.</li></ol>
-<details><summary>Check yourself · when do Tresca and von Mises coincide?</summary>For uniaxial stress ($\sigma_2=0$) and for equal biaxial tension ($\sigma_1=\sigma_2$) both reduce to $\sigma_1=\sigma_y$. They differ most in pure shear ($\sigma_1=-\sigma_2$), by about 15 %.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · A column loaded off centre</h3>
+<p>200 × 300 mm, 500 kN compression, 60 mm off centre along the 300 mm side.</p><p>$60\gt h/6=50$ mm, so part is in tension: $\sigma=-\dfrac PA\big(1\pm\dfrac{6e}{h}\big)$ gives $-18.3$ and $+1.67$ MPa.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Mohr circle for σx, τxy</summary><p>The two stress states on perpendicular faces are $(\sigma_x,\tau_{xy})$ and $(0,-\tau_{xy})$ (for $\sigma_y=0$). The circle through them has centre $\sigma_x/2$ on the $\sigma$ axis and radius $\sqrt{(\sigma_x/2)^2+\tau_{xy}^2}$.</p></details>
-<details class="deriv"><summary>Derivation · von Mises in terms of σ and τ</summary><p>For $\sigma_y=0$: $\sigma_1^2-\sigma_1\sigma_2+\sigma_2^2=(\sigma_1+\sigma_2)^2-3\sigma_1\sigma_2=\sigma_x^2+3\tau_{xy}^2$ since $\sigma_1+\sigma_2=\sigma_x$ and $\sigma_1\sigma_2=-\tau_{xy}^2$. Hence $\sigma_{vM}=\sqrt{\sigma_x^2+3\tau_{xy}^2}$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Masonry and unreinforced concrete take little tension, so loads are kept inside the kern.</li>
+<li>Von Mises fits tests on ductile metals a little better than Tresca; Tresca is on the safe side.</li>
+<li>The most stressed point must be searched for: check both extreme fibres and, with transverse shear, the neutral axis.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Adding principal stresses of separate loads.</b> Add the components on the same plane first.</li>
+<li><b>Adding von Mises stresses.</b> They are not linear in the loads.</li>
+<li><b>Forgetting the zero third principal stress in Tresca.</b> It matters when $\sigma_1$ and $\sigma_2$ have the same sign.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find the kern radius of a 400 mm solid round column.
+<details class="answer"><summary>Answer</summary>50 mm.</details>
+<details class="solution"><summary>Solution</summary>$d/8$.</details></li>
+<li class="problem">100 kN compression on a 100 × 100 mm post, 25 mm off centre. Find the extreme stresses.
+<details class="answer"><summary>Answer</summary>−25 and +5 MPa.</details>
+<details class="solution"><summary>Solution</summary>$P/A=10$ MPa, $6e/h=1.5$.</details></li>
+<li class="problem">A 50 mm shaft carries $M=1$ kN·m and $T=1$ kN·m. Find $\sigma_{vM}$.
+<details class="answer"><summary>Answer</summary>108 MPa.</details>
+<details class="solution"><summary>Solution</summary>$\sigma=81.5$, $\tau=40.7$ MPa.</details></li>
+<li class="problem">Show that for that shaft Tresca gives $32\sqrt{M^2+T^2}/\pi d^3$, and evaluate it.
+<details class="answer"><summary>Answer</summary>115 MPa.</details>
+<details class="solution"><summary>Solution</summary>$\sigma=32M/\pi d^3$, $2\tau=32T/\pi d^3$; put into $\sqrt{\sigma^2+4\tau^2}$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Under loads that vary in time, the mean and alternating parts of the combined stress are treated separately in fatigue design (stated).</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 8.</p>
+</section>

@@ -1,0 +1,57 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · The lab beam</h3>
+<p>60 × 120 mm, $\sigma_Y=250$ MPa, span 2 m.</p><p>$M_y=36$, $M_p=54$ kN·m, $P_p=4M_p/L=108$ kN.</p>
+</div>
+
+<div class="example">
+<h3>2 · A beam with fixed ends</h3>
+<p>Central load. Hinges at both ends and the middle; middle movement $\delta=\theta L/2$.</p><p>$P\theta L/2=M_p(\theta+2\theta+\theta)$, so $P=8M_p/L$. The elastic moments $PL/8$ reach $M_p$ at all three places at this load, so the lower bound is the same: it is exact.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Unloading after partial yield leaves residual stresses, because the recovery is elastic.</li>
+<li>Steel frames are often designed on collapse loads; deflections must still be checked at working load.</li>
+<li>I-sections have shape factors near 1.15, little reserve in one section, though indeterminate frames gain from redistribution.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using $\sigma=My/I$ beyond yield.</b> The stress no longer grows with distance there.</li>
+<li><b>Trusting a single mechanism.</b> It gives an upper bound, which may be unsafe.</li>
+<li><b>Putting the plastic neutral axis at the centroid of an unsymmetrical section.</b> It halves the area.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find the shape factor of a solid circle.
+<details class="answer"><summary>Answer</summary>1.70.</details>
+<details class="solution"><summary>Solution</summary>$Z_p=d^3/6$, $Z_e=\pi d^3/32$.</details></li>
+<li class="problem">A rectangle carries $M=1.25M_y$. Find the elastic half-depth.
+<details class="answer"><summary>Answer</summary>$0.354h$.</details>
+<details class="solution"><summary>Solution</summary>$c^2=3(h^2/4-1.25h^2/6)=h^2/8$.</details></li>
+<li class="problem">Over what length does a simply supported beam with a central load yield at collapse (rectangle)?
+<details class="answer"><summary>Answer</summary>$L/3$.</details>
+<details class="solution"><summary>Solution</summary>$M\gt M_y$ where $M/M_p\gt2/3$.</details></li>
+<li class="problem">A propped cantilever with a central load: find the collapse load.
+<details class="answer"><summary>Answer</summary>$6M_p/L$.</details>
+<details class="solution"><summary>Solution</summary>Hinges at the wall ($\theta$) and middle ($2\theta$): $P\theta L/2=3M_p\theta$.</details></li>
+<li class="problem">Find $M_p$ of a 40 × 80 mm bar with $\sigma_Y=300$ MPa.
+<details class="answer"><summary>Answer</summary>19.2 kN·m.</details>
+<details class="solution"><summary>Solution</summary>$300\times40\times80^2/4$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>The same two theorems hold for solids and slabs in general (stated); for slabs the upper bound is the yield-line method.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 4.</p>
+</section>

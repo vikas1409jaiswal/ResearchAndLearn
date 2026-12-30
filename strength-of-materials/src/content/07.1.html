@@ -1,16 +1,54 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Load between two walls</h3>
+<p>Steel 300 mm, 600 mm²; aluminium 400 mm, 900 mm²; $P=60$ kN.</p><p>$f_1=2.50\times10^{-6}$, $f_2=6.35\times10^{-6}$ mm/N. $N_1=60\times6.35/8.85=43.0$ kN, $N_2=-17.0$ kN; stresses 71.7 and −18.8 MPa.</p>
+</div>
 
-<h2>1. Method (always the same four steps)</h2>
-<ol><li>Equilibrium: $P_s+P_c=P$.</li><li>Compatibility: both parts elongate by the same $\delta$.</li><li>Force–deformation: $\delta_i=\dfrac{P_iL}{A_iE_i}+\alpha_i\Delta T\,L$.</li><li>Solve the simultaneous equations.</li></ol>
-<p>Result for a steel core in a copper tube:</p>
-$$ P_s=\frac{P/(A_cE_c)+(\alpha_c-\alpha_s)\Delta T}{1/(A_sE_s)+1/(A_cE_c)},\qquad P_c=P-P_s. $$
-<p>Without a load ($P=0$) a temperature change still causes stresses: $\sigma=-E\alpha\Delta T$ for a fully restrained bar.</p>
-<h3>Try this</h3>
-<ol><li>At $\Delta T=0$ the load splits in proportion to $AE$: a stiffer or larger part takes more.</li>
-<li>Set $P=0$, $\Delta T=+50$: copper (larger $\alpha$) is compressed, steel stretched.</li>
-<li>Make $A_c$ much larger than $A_s$: the copper dominates the deformation.</li></ol>
-<details><summary>Check yourself · why is the force in each part not simply $P/2$?</summary>Equal elongation requires the stiffer part to carry more force; only equal $AE$ gives equal sharing.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · Heating the same bar</h3>
+<p>$\Delta T=40$ °C, $P=0$.</p><p>Free expansion $0.512$ mm, so $N=-0.512/8.85\times10^{-6}=-57.9$ kN: $-96.4$ and $-64.3$ MPa. With a 0.2 mm gap only $0.312$ mm is prevented: $N=-35.3$ kN.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Load sharing</summary><p>$\delta=\dfrac{P_sL}{A_sE_s}=\dfrac{P_cL}{A_cE_c}$ gives $P_s:P_c=A_sE_s:A_cE_c$, so $P_s=P\dfrac{A_sE_s}{A_sE_s+A_cE_c}$.</p></details>
-<details class="deriv"><summary>Derivation · Thermal term</summary><p>Free thermal expansion is $\delta_T=\alpha\Delta T\,L$ and produces no stress. Stress arises only from the part of the thermal expansion that is prevented: $\sigma=E(\varepsilon_{total}-\alpha\Delta T)$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>The same method works for bolts and sleeves, reinforced concrete columns and shrink fits.</li>
+<li>A lack of fit (a part made too short and forced into place) is treated like the gap, and leaves stresses with no load.</li>
+<li>Long welded rails are laid at a chosen temperature to limit the thermal force.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Sharing load in proportion to area.</b> It goes in proportion to stiffness $AE/L$.</li>
+<li><b>Forgetting the gap in compatibility, or using it when it has not closed.</b> Compare the free movement with $g$ first.</li>
+<li><b>Signs of forces and extensions that disagree.</b> Take every unknown force as tension.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A steel bar is held between rigid walls and heated 30 °C. Find the stress.
+<details class="answer"><summary>Answer</summary>−72 MPa.</details>
+<details class="solution"><summary>Solution</summary>$-200000\times12\times10^{-6}\times30$.</details></li>
+<li class="problem">A 1 m steel bar has a 0.3 mm gap and is heated 50 °C. Find the stress.
+<details class="answer"><summary>Answer</summary>−60 MPa.</details>
+<details class="solution"><summary>Solution</summary>Free expansion 0.6 mm; $\sigma=-200000\times0.3/1000$.</details></li>
+<li class="problem">Steel core 600 mm² in a copper tube 900 mm², total 100 kN. Find the share of each.
+<details class="answer"><summary>Answer</summary>54.8 and 45.2 kN.</details>
+<details class="solution"><summary>Solution</summary>$AE$: $1.20\times10^8$ and $0.99\times10^8$ N; share in that ratio.</details></li>
+<li class="problem">A uniform bar of length 3 m between walls carries $P$ at 1 m from the left. Find the reactions.
+<details class="answer"><summary>Answer</summary>$2P/3$ at the left, $P/3$ at the right.</details>
+<details class="solution"><summary>Solution</summary>$N_1=Pf_2/(f_1+f_2)$ with $f_2=2f_1$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>For many members the same two ideas, equilibrium and compatibility, become the stiffness method, the basis of finite element programs.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 2.</p>
+</section>

@@ -31,3 +31,22 @@ export function solveBeam({ support, P, a, w, L, EI }: Beam) {
 
   return { RA, MA, shear, moment, deflection }
 }
+
+/**
+ * A cantilever with a simple prop at distance s from the wall. The prop force R (upwards) is found by
+ * superposition: it takes back the deflection the loads would cause there.
+ */
+export function proppedCantilever(beam: Omit<Beam, 'support'>, s: number) {
+  const free = solveBeam({ ...beam, support: 'cant' })
+  const at = Math.min(s, beam.L)
+  const R = (-free.deflection(at) * 3 * beam.EI) / at ** 3
+  const lift = (x: number) => (R * (x <= at ? x * x * (3 * at - x) : at * at * (3 * x - at))) / (6 * beam.EI)
+  return {
+    R,
+    RA: free.RA - R,
+    MA: free.MA + R * at,
+    shear: (x: number) => free.shear(x) - (x < at ? R : 0),
+    moment: (x: number) => free.moment(x) + R * Math.max(at - x, 0),
+    deflection: (x: number) => free.deflection(x) + lift(x),
+  }
+}

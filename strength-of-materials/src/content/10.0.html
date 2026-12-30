@@ -1,1 +1,78 @@
-<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 6 Shearing stresses in beams and thin-walled members</span><h1 class="title">Shear stress in beams</h1><p class="lede">A beam under transverse load carries shear as well as bending.</p>
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 6 Shearing stresses in beams</span><h1 class="title">Shear in beams and the shear centre</h1><p class="lede">A changing bending moment needs shear along the beam, and in thin open sections that shear decides where a load must act so that the beam does not twist.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find shear stress and shear flow from $VQ/I$;</li>
+<li>design fasteners between the parts of a beam;</li>
+<li>locate the shear centre of a channel.</li>
+</ul>
+<p>Read first: {{lesson:09}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Bending stress changes from one section to the next when there is shear force. Cut off the top part of a short slice: the bending forces on its two ends no longer balance, and the difference must be carried by shear on the cut.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$V$</td><td>shear force at the section</td><td>N</td></tr>
+<tr><td>$Q$</td><td>first moment, about the neutral axis, of the area beyond the cut</td><td>mm³</td></tr>
+<tr><td>$t$</td><td>width of the cut</td><td>mm</td></tr>
+<tr><td>$q=\tau t$</td><td>shear flow</td><td>N/mm</td></tr>
+<tr><td>$b,\ h,\ t_f,\ t_w$</td><td>channel flange width and depth between centrelines, thicknesses</td><td>mm</td></tr>
+<tr><td>$e$</td><td>distance of the shear centre from the web</td><td>mm</td></tr>
+</table>
+<p>Shear flow is force per length of beam: multiply by a fastener spacing to get the force on one fastener.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>The flexure formula holds.</b> It fails near supports and point loads.</li>
+<li><b>Shear uniform across the width $t$.</b> Poor for very wide sections, where it varies across.</li>
+<li><b>Thin walls (for the channel).</b> Then the shear flows along the wall's centreline.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>VQ/It, shear flow and the shear centre</h2>
+<details class="deriv"><summary>Derivation · The shear formula</summary>
+<p>Take a slice of length $dx$ and the part of it beyond a cut.</p>
+<ol class="steps">
+<li><div>$\int_{A'}\sigma\,dA=\frac{MQ}{I}$</div><div class="why">size of the force on one end of the part, $Q=\int_{A'}y\,dA$</div></li>
+<li><div>$q\,dx=\frac{(M+dM)Q}{I}-\frac{MQ}{I}$</div><div class="why">equilibrium along the beam: the cut carries the difference</div></li>
+<li><div>$q=\frac{VQ}{I}$</div><div class="why">$V=dM/dx$</div></li>
+<li><div>$\tau=\frac{VQ}{It}$</div><div class="why">spread over the width; the shear on the cross-section is equal to this by symmetry of stress</div></li>
+</ol>
+<p>Check: at the free top and bottom $Q=0$. For a rectangle $\tau=\dfrac{3V}{2A}\Big(1-\dfrac{4y^2}{h^2}\Big)$, and its integral over the area is $V$.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (shear centre of a channel).</b> A thin channel bends without twisting only if the load passes at $e=\dfrac{3b^2t_f}{h\,t_w+6b\,t_f}$ from the web centreline, on the side away from the flanges.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Shear centre of a channel</summary>
+<ol class="steps">
+<li><div>$I=\frac{t_wh^3}{12}+\frac{b\,t_fh^2}{2}$</div><div class="why">web and two flanges, thin walls</div></li>
+<li><div>$q_f(s)=\frac{V\,s\,t_f\,h/2}{I}$</div><div class="why">$Q$ of a length $s$ of flange from its free tip</div></li>
+<li><div>$F=\int_0^bq_f\,ds=\frac{Vhb^2t_f}{4I}$</div><div class="why">the force in each flange; the two are opposite</div></li>
+<li><div>$V e=F\,h$</div><div class="why">the web force is $V$; moving $V$ by $e$ balances the flange couple</div></li>
+<li><div>$e=\frac{h^2b^2t_f}{4I}=\frac{3b^2t_f}{h\,t_w+6b\,t_f}$</div><div class="why">insert $F$ and $I$</div></li>
+</ol>
+<p>Check: with no flanges ($b=0$) $e=0$. On an axis of symmetry the shear centre lies on that axis, so a doubly symmetric section has it at the centroid.</p>
+</details>
+
+<div class="key" data-label="Shear flow">$$q=\frac{VQ}{I},\qquad \tau=\frac{VQ}{It}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Keep the channel and set $z_P=0$, through the web: the end twists.</li>
+<li>Move the load to $z_P=-36$ mm, outside the channel behind the web: it bends without twist.</li>
+<li>Switch to the I-beam: the shear centre is at the middle, and the web carries the stress shown in the plot.</li>
+</ol>
