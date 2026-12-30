@@ -1,76 +1,159 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 4 Control volume analysis</span><h1 class="title">The first law for control volumes</h1><p class="lede">Turbines, valves and nozzles have gas flowing through them. The energy balance for a fixed region of space gives one equation that serves them all.</p>
+<span class="tag"
+  >Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 4 Control volume
+  analysis</span
+>
+<h1 class="title">The first law for control volumes</h1>
+<p class="lede">
+  Turbines, valves and nozzles have gas flowing through them. The energy balance for a fixed region of space
+  gives one equation that serves them all.
+</p>
 
 <section data-part="goals">
-<h2>Goals</h2>
-<p>After this lesson you can:</p>
-<ul>
-<li>derive the steady-flow energy equation;</li>
-<li>say which terms matter in each device;</li>
-<li>find exit states, speeds and powers.</li>
-</ul>
-<p>This lesson uses the closed-system first law of {{lesson:01}}.</p>
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>derive the steady-flow energy equation;</li>
+    <li>say which terms matter in each device;</li>
+    <li>find exit states, speeds and powers.</li>
+  </ul>
+  <p>This lesson uses the closed-system first law of {{lesson:01}}.</p>
 </section>
 
 <section data-part="idea">
-<h2>The idea</h2>
-<p>Instead of following a lump of gas, watch a box. Energy inside it changes because of heat, work, and the energy carried in and out by the flow. Pushing a kilogram into the box takes work $pv$; adding it to the internal energy gives the enthalpy, which is why enthalpy appears in every flow problem.</p>
+  <h2>The idea</h2>
+  <p>
+    Instead of following a lump of gas, watch a box. Energy inside it changes because of heat, work, and the
+    energy carried in and out by the flow. Pushing a kilogram into the box takes work $pv$; adding it to the
+    internal energy gives the enthalpy, which is why enthalpy appears in every flow problem.
+  </p>
 </section>
 
 <section data-part="definitions">
-<h2>Symbols and conventions</h2>
-<table>
-<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
-<tr><td>$\dot m$</td><td>mass flow rate</td><td>kg/s</td></tr>
-<tr><td>$h=u+pv$</td><td>specific enthalpy</td><td>kJ/kg</td></tr>
-<tr><td>$V,\ z$</td><td>flow speed and height at a port</td><td>m/s, m</td></tr>
-<tr><td>$\dot Q,\ \dot W$</td><td>heat rate in; shaft and other power out, without the flow work</td><td>kW</td></tr>
-<tr><td>$B,\ \beta=B/m$</td><td>any extensive property and its value per kg</td><td>–</td></tr>
-</table>
-<p>$V^2/2$ is in J/kg: divide by 1000 to add it to kJ/kg.</p>
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\dot m$</td>
+      <td>mass flow rate</td>
+      <td>kg/s</td>
+    </tr>
+    <tr>
+      <td>$h=u+pv$</td>
+      <td>specific enthalpy</td>
+      <td>kJ/kg</td>
+    </tr>
+    <tr>
+      <td>$V,\ z$</td>
+      <td>flow speed and height at a port</td>
+      <td>m/s, m</td>
+    </tr>
+    <tr>
+      <td>$\dot Q,\ \dot W$</td>
+      <td>heat rate in; shaft and other power out, without the flow work</td>
+      <td>kW</td>
+    </tr>
+    <tr>
+      <td>$B,\ \beta=B/m$</td>
+      <td>any extensive property and its value per kg</td>
+      <td>–</td>
+    </tr>
+  </table>
+  <p>$V^2/2$ is in J/kg: divide by 1000 to add it to kJ/kg.</p>
 </section>
 
 <section data-part="assumptions">
-<h2>Assumptions</h2>
-<ol>
-<li><b>Fixed control volume.</b> A moving boundary needs the relative velocity and boundary work.</li>
-<li><b>Uniform properties over each port.</b> A velocity profile needs a kinetic-energy correction factor.</li>
-<li><b>Steady flow.</b> Filling and emptying store mass and energy: see the tank lesson.</li>
-</ol>
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Fixed control volume.</b> A moving boundary needs the relative velocity and boundary work.</li>
+    <li>
+      <b>Uniform properties over each port.</b> A velocity profile needs a kinetic-energy correction factor.
+    </li>
+    <li><b>Steady flow.</b> Filling and emptying store mass and energy: see the tank lesson.</li>
+  </ol>
 </section>
 
 <section data-part="derivation">
-<h2>From a system to a control volume</h2>
-<div class="theorem">
-<p><b>Reynolds transport theorem.</b> For a fixed control volume and the system that fills it at time $t$, $$\frac{dB_{sys}}{dt}=\frac{d}{dt}\int_{cv}\rho\beta\,d\mathcal V+\oint_{cs}\rho\beta\,(\mathbf V\cdot\mathbf n)\,dA.$$</p>
-</div>
+  <h2>From a system to a control volume</h2>
+  <div class="theorem">
+    <p>
+      <b>Reynolds transport theorem.</b> For a fixed control volume and the system that fills it at time $t$,
+      $$\frac{dB_{sys}}{dt}=\frac{d}{dt}\int_{cv}\rho\beta\,d\mathcal V+\oint_{cs}\rho\beta\,(\mathbf
+      V\cdot\mathbf n)\,dA.$$
+    </p>
+  </div>
 
-<details class="deriv"><summary>Derivation · Proof of the transport theorem</summary>
-<ol class="steps">
-<li><div>$B_{sys}(t)=B_{cv}(t)$</div><div class="why">at time $t$ the system fills the control volume</div></li>
-<li><div>$B_{sys}(t+dt)=B_{cv}(t+dt)+dB_{out}-dB_{in}$</div><div class="why">a little later some of the system has left and new matter has entered</div></li>
-<li><div>$dB_{out}-dB_{in}=dt\oint\rho\beta\,(\mathbf V\cdot\mathbf n)\,dA$</div><div class="why">through $dA$ passes a slab of volume $(\mathbf V\cdot\mathbf n)\,dt\,dA$; the sign of $\mathbf V\cdot\mathbf n$ separates out and in</div></li>
-<li><div>$\frac{dB_{sys}}{dt}=\frac{dB_{cv}}{dt}+\oint\rho\beta\,(\mathbf V\cdot\mathbf n)\,dA$</div><div class="why">subtract and divide by $dt$</div></li>
-</ol>
-<p>With $B=m$, $\beta=1$: mass is conserved, so what the control volume gains is what flows in.</p>
-</details>
+  <details class="deriv">
+    <summary>Derivation · Proof of the transport theorem</summary>
+    <ol class="steps">
+      <li>
+        <div>$B_{sys}(t)=B_{cv}(t)$</div>
+        <div class="why">at time $t$ the system fills the control volume</div>
+      </li>
+      <li>
+        <div>$B_{sys}(t+dt)=B_{cv}(t+dt)+dB_{out}-dB_{in}$</div>
+        <div class="why">a little later some of the system has left and new matter has entered</div>
+      </li>
+      <li>
+        <div>$dB_{out}-dB_{in}=dt\oint\rho\beta\,(\mathbf V\cdot\mathbf n)\,dA$</div>
+        <div class="why">
+          through $dA$ passes a slab of volume $(\mathbf V\cdot\mathbf n)\,dt\,dA$; the sign of $\mathbf
+          V\cdot\mathbf n$ separates out and in
+        </div>
+      </li>
+      <li>
+        <div>$\frac{dB_{sys}}{dt}=\frac{dB_{cv}}{dt}+\oint\rho\beta\,(\mathbf V\cdot\mathbf n)\,dA$</div>
+        <div class="why">subtract and divide by $dt$</div>
+      </li>
+    </ol>
+    <p>With $B=m$, $\beta=1$: mass is conserved, so what the control volume gains is what flows in.</p>
+  </details>
 
-<details class="deriv"><summary>Derivation · The steady-flow energy equation</summary>
-<ol class="steps">
-<li><div>$\beta=e=u+\tfrac{V^2}{2}+gz$</div><div class="why">take $B$ as the energy</div></li>
-<li><div>$\frac{dE_{sys}}{dt}=\dot Q-\dot W_{total}$</div><div class="why">first law for the system</div></li>
-<li><div>$\dot W_{total}=\dot W+\oint p\,(\mathbf V\cdot\mathbf n)\,dA$</div><div class="why">split off the work of pushing fluid across the surface</div></li>
-<li><div>$\dot Q-\dot W=\oint\rho\Big(u+pv+\tfrac{V^2}{2}+gz\Big)(\mathbf V\cdot\mathbf n)\,dA$</div><div class="why">steady: the storage term is zero; move the flow work to the right</div></li>
-<li><div>$\dot Q-\dot W=\sum_{out}\dot m\Big(h+\tfrac{V^2}{2}+gz\Big)-\sum_{in}\dot m\Big(h+\tfrac{V^2}{2}+gz\Big)$</div><div class="why">uniform ports</div></li>
-</ol>
-<p>No flow and no storage leaves $\dot Q=\dot W$. Steadiness was used in step four: a tank being filled has one inlet, no outlet, and the right side alone would be wrong.</p>
-</details>
+  <details class="deriv">
+    <summary>Derivation · The steady-flow energy equation</summary>
+    <ol class="steps">
+      <li>
+        <div>$\beta=e=u+\tfrac{V^2}{2}+gz$</div>
+        <div class="why">take $B$ as the energy</div>
+      </li>
+      <li>
+        <div>$\frac{dE_{sys}}{dt}=\dot Q-\dot W_{total}$</div>
+        <div class="why">first law for the system</div>
+      </li>
+      <li>
+        <div>$\dot W_{total}=\dot W+\oint p\,(\mathbf V\cdot\mathbf n)\,dA$</div>
+        <div class="why">split off the work of pushing fluid across the surface</div>
+      </li>
+      <li>
+        <div>$\dot Q-\dot W=\oint\rho\Big(u+pv+\tfrac{V^2}{2}+gz\Big)(\mathbf V\cdot\mathbf n)\,dA$</div>
+        <div class="why">steady: the storage term is zero; move the flow work to the right</div>
+      </li>
+      <li>
+        <div>
+          $\dot Q-\dot W=\sum_{out}\dot m\Big(h+\tfrac{V^2}{2}+gz\Big)-\sum_{in}\dot
+          m\Big(h+\tfrac{V^2}{2}+gz\Big)$
+        </div>
+        <div class="why">uniform ports</div>
+      </li>
+    </ol>
+    <p>
+      No flow and no storage leaves $\dot Q=\dot W$. Steadiness was used in step four: a tank being filled has
+      one inlet, no outlet, and the right side alone would be wrong.
+    </p>
+  </details>
 
-<div class="key" data-label="One inlet and one outlet, per kg">$$q-w=(h_2-h_1)+\tfrac12(V_2^2-V_1^2)+g(z_2-z_1)$$</div>
-
+  <div class="key" data-label="One inlet and one outlet, per kg">
+    $$q-w=(h_2-h_1)+\tfrac12(V_2^2-V_1^2)+g(z_2-z_1)$$
+  </div>
 </section>
 <h3>Try this</h3>
 <ol>
-<li>Nozzle: lower $T_2$ and watch the exit speed rise.</li>
-<li>Turbine: add heat loss; the shaft power falls by the same amount.</li>
-<li>Throttle: change the pressures; the temperature of an ideal gas does not move, but entropy is generated.</li>
+  <li>Nozzle: lower $T_2$ and watch the exit speed rise.</li>
+  <li>Turbine: add heat loss; the shaft power falls by the same amount.</li>
+  <li>
+    Throttle: change the pressures; the temperature of an ideal gas does not move, but entropy is generated.
+  </li>
 </ol>

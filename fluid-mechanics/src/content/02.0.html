@@ -1,1 +1,188 @@
-<span class="tag">Fluid basics</span><h1 class="title">Fluid statics</h1><p class="lede">With no motion there is no shear, so only pressure acts — and pressure depends on depth alone.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 2 Pressure distribution</span>
+<h1 class="title">Fluid statics</h1>
+<p class="lede">
+  A fluid at rest carries no shear, so only pressure acts, and in a liquid it grows steadily with depth.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>prove that pressure at a point is the same in every direction;</li>
+    <li>use the hydrostatic law and read a manometer;</li>
+    <li>find the force on a flat gate and where it acts.</li>
+  </ul>
+  <p>It uses the fluid properties of {{lesson:01}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    A fluid cannot resist shear without flowing. So in a fluid at rest every surface is pressed only at right
+    angles. Deeper points carry the weight of more fluid above them, so pressure rises with depth. On a gate
+    the push is therefore stronger near the bottom, and its resultant acts below the middle.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$p$</td>
+      <td>pressure</td>
+      <td>Pa</td>
+    </tr>
+    <tr>
+      <td>$z$</td>
+      <td>height, positive upwards</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$h$</td>
+      <td>depth below the free surface</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$\theta$</td>
+      <td>angle of the flat surface from the horizontal</td>
+      <td>degrees</td>
+    </tr>
+    <tr>
+      <td>$y$</td>
+      <td>distance down the slope from the free surface</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$A,\ \bar y,\ I$</td>
+      <td>area of the gate, slope distance to its centroid, second moment about its own centroidal axis</td>
+      <td>m², m, m⁴</td>
+    </tr>
+    <tr>
+      <td>$h_c,\ y_{cp}$</td>
+      <td>depth of the centroid, slope distance to the centre of pressure</td>
+      <td>m</td>
+    </tr>
+  </table>
+  <p>Pressures here are gauge pressures: zero at the free surface.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Fluid at rest.</b> If it flows, viscous stresses and accelerations add to the balance.</li>
+    <li>
+      <b>Constant density.</b> Good for liquids. In the atmosphere $\rho$ falls with height and the pressure
+      is not linear.
+    </li>
+    <li>
+      <b>One side wetted, atmosphere on the other.</b> With water on both sides, subtract the two prisms.
+    </li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Pascal's law, the hydrostatic law and the centre of pressure</h2>
+  <div class="theorem">
+    <p>(Pascal) In a fluid at rest the pressure at a point is the same on every plane through it.</p>
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Proof with a small wedge</summary>
+    <ol class="steps">
+      <li>
+        <div>$p_x\,dz\,b=p_n\,ds\,b\,\sin\alpha$</div>
+        <div class="why">
+          horizontal balance of a wedge with faces dx, dz and a slant face ds at angle α; weight acts
+          vertically
+        </div>
+      </li>
+      <li>
+        <div>$ds\sin\alpha=dz\ \Rightarrow\ p_x=p_n$</div>
+        <div class="why">geometry of the wedge</div>
+      </li>
+      <li>
+        <div>$p_z\,dx\,b=p_n\,ds\,b\cos\alpha+\tfrac12\rho g\,dx\,dz\,b$</div>
+        <div class="why">vertical balance</div>
+      </li>
+      <li>
+        <div>$p_z=p_n+\tfrac12\rho g\,dz$</div>
+        <div class="why">ds cos α = dx</div>
+      </li>
+      <li>
+        <div>$p_x=p_z=p_n\quad(dz\to0)$</div>
+        <div class="why">shrink the wedge to the point</div>
+      </li>
+    </ol>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · The hydrostatic law</summary>
+    <ol class="steps">
+      <li>
+        <div>$pA-(p+dp)A-\rho gA\,dz=0$</div>
+        <div class="why">balance of a column of area A and height dz</div>
+      </li>
+      <li>
+        <div>$\dfrac{dp}{dz}=-\rho g$</div>
+        <div class="why">divide by A dz</div>
+      </li>
+      <li>
+        <div>$p=\rho gh$</div>
+        <div class="why">integrate with ρ constant and p = 0 at the surface</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Force on a flat surface">
+    $F=\rho g h_cA,\qquad y_{cp}=\bar y+\dfrac{I}{A\bar y}$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Force and centre of pressure</summary>
+    <ol class="steps">
+      <li>
+        <div>$dF=\rho g\,y\sin\theta\,dA$</div>
+        <div class="why">a strip at slope distance y is at depth y sin θ</div>
+      </li>
+      <li>
+        <div>$F=\rho g\sin\theta\int y\,dA=\rho g\sin\theta\,\bar yA$</div>
+        <div class="why">definition of the centroid</div>
+      </li>
+      <li>
+        <div>$F=\rho gh_cA$</div>
+        <div class="why">h_c = ȳ sin θ</div>
+      </li>
+      <li>
+        <div>$F\,y_{cp}=\int y\,dF=\rho g\sin\theta\int y^2dA$</div>
+        <div class="why">moments about the line where the plane meets the surface</div>
+      </li>
+      <li>
+        <div>$\int y^2dA=I+A\bar y^2$</div>
+        <div class="why">parallel-axis theorem</div>
+      </li>
+      <li>
+        <div>$y_{cp}=\bar y+\dfrac{I}{A\bar y}$</div>
+        <div class="why">divide by F</div>
+      </li>
+    </ol>
+    <p>
+      Check: $I/(A\bar y)$ is positive, so the centre of pressure is below the centroid and approaches it as
+      $\bar y\to\infty$.
+    </p>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> where the red point goes when the gate is lowered. <b>Change</b> $d$. <b>Explain</b> with
+    $I/(A\bar y)$.
+  </li>
+  <li>
+    <b>Predict</b> whether doubling the width moves the centre of pressure. <b>Change</b> $b$.
+    <b>Explain</b> why $b$ cancels.
+  </li>
+  <li>
+    <b>Predict</b> the shape of the pressure prism for $d=0$. <b>Set</b> it. <b>Explain</b> from $p=\rho gh$.
+  </li>
+</ol>

@@ -1,81 +1,156 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 4 Transient analysis</span><h1 class="title">Filling a rigid tank</h1><p class="lede">Pump gas into an empty insulated tank from a line at room temperature and it ends about 120 K hotter than the line.</p>
+<span class="tag"
+  >Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 4 Transient analysis</span
+>
+<h1 class="title">Filling a rigid tank</h1>
+<p class="lede">
+  Pump gas into an empty insulated tank from a line at room temperature and it ends about 120 K hotter than
+  the line.
+</p>
 
 <section data-part="goals">
-<h2>Goals</h2>
-<p>After this lesson you can:</p>
-<ul>
-<li>write mass and energy balances for a changing control volume;</li>
-<li>find the final temperature of a filled tank;</li>
-<li>say where the heating comes from.</li>
-</ul>
-<p>This lesson uses the control-volume balance of {{lesson:19}} with the storage term kept.</p>
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>write mass and energy balances for a changing control volume;</li>
+    <li>find the final temperature of a filled tank;</li>
+    <li>say where the heating comes from.</li>
+  </ul>
+  <p>This lesson uses the control-volume balance of {{lesson:19}} with the storage term kept.</p>
 </section>
 
 <section data-part="idea">
-<h2>The idea</h2>
-<p>Every kilogram that enters is pushed in by the gas behind it in the line. That push is work, and inside the tank it has nowhere to go but into internal energy. So the tank holds the enthalpy of what entered as internal energy, and a gas needs a higher temperature to have an internal energy equal to that enthalpy.</p>
+  <h2>The idea</h2>
+  <p>
+    Every kilogram that enters is pushed in by the gas behind it in the line. That push is work, and inside
+    the tank it has nowhere to go but into internal energy. So the tank holds the enthalpy of what entered as
+    internal energy, and a gas needs a higher temperature to have an internal energy equal to that enthalpy.
+  </p>
 </section>
 
 <section data-part="definitions">
-<h2>Symbols and conventions</h2>
-<table>
-<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
-<tr><td>$m_1,\ m_2$</td><td>mass in the tank before and after</td><td>kg</td></tr>
-<tr><td>$u_1,\ u_2$</td><td>specific internal energy before and after</td><td>kJ/kg</td></tr>
-<tr><td>$h_{in},\ T_{in}$</td><td>enthalpy and temperature of the gas in the supply line</td><td>kJ/kg, K</td></tr>
-<tr><td>$p_1,\ p_2,\ T_1,\ T_2$</td><td>tank pressure and temperature before and after</td><td>MPa, K</td></tr>
-<tr><td>$V$</td><td>volume of the tank</td><td>m³</td></tr>
-</table>
-<p>Temperatures in kelvin. With $p$ in kPa, $V$ in m³ and $R=0.287$, $m=pV/RT$ is in kg.</p>
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$m_1,\ m_2$</td>
+      <td>mass in the tank before and after</td>
+      <td>kg</td>
+    </tr>
+    <tr>
+      <td>$u_1,\ u_2$</td>
+      <td>specific internal energy before and after</td>
+      <td>kJ/kg</td>
+    </tr>
+    <tr>
+      <td>$h_{in},\ T_{in}$</td>
+      <td>enthalpy and temperature of the gas in the supply line</td>
+      <td>kJ/kg, K</td>
+    </tr>
+    <tr>
+      <td>$p_1,\ p_2,\ T_1,\ T_2$</td>
+      <td>tank pressure and temperature before and after</td>
+      <td>MPa, K</td>
+    </tr>
+    <tr>
+      <td>$V$</td>
+      <td>volume of the tank</td>
+      <td>m³</td>
+    </tr>
+  </table>
+  <p>Temperatures in kelvin. With $p$ in kPa, $V$ in m³ and $R=0.287$, $m=pV/RT$ is in kg.</p>
 </section>
 
 <section data-part="assumptions">
-<h2>Assumptions</h2>
-<ol>
-<li><b>Line conditions stay constant.</b> If they change, integrate $h_{in}\,dm$ with time.</li>
-<li><b>No heat through the walls.</b> A slow fill loses heat and ends near the surrounding temperature.</li>
-<li><b>Gas in the tank well mixed.</b> A real tank has hotter and colder regions.</li>
-<li><b>Ideal gas with constant specific heats.</b> At the high pressures of gas cylinders real-gas effects matter.</li>
-</ol>
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Line conditions stay constant.</b> If they change, integrate $h_{in}\,dm$ with time.</li>
+    <li>
+      <b>No heat through the walls.</b> A slow fill loses heat and ends near the surrounding temperature.
+    </li>
+    <li><b>Gas in the tank well mixed.</b> A real tank has hotter and colder regions.</li>
+    <li>
+      <b>Ideal gas with constant specific heats.</b> At the high pressures of gas cylinders real-gas effects
+      matter.
+    </li>
+  </ol>
 </section>
 
 <section data-part="derivation">
-<h2>The transient balances</h2>
-<details class="deriv"><summary>Derivation · The energy balance with storage</summary>
-<ol class="steps">
-<li><div>$\frac{dm}{dt}=\dot m_{in}$</div><div class="why">mass balance with one inlet</div></li>
-<li><div>$\frac{d(mu)}{dt}=\dot Q+\dot m_{in}h_{in}$</div><div class="why">transport theorem with no outlet, no shaft work, and kinetic energy neglected</div></li>
-<li><div>$m_2u_2-m_1u_1=Q+h_{in}(m_2-m_1)$</div><div class="why">integrate in time; $h_{in}$ is constant</div></li>
-</ol>
-<p>If nothing enters, $Q=\Delta U$, the closed rigid system.</p>
-</details>
+  <h2>The transient balances</h2>
+  <details class="deriv">
+    <summary>Derivation · The energy balance with storage</summary>
+    <ol class="steps">
+      <li>
+        <div>$\frac{dm}{dt}=\dot m_{in}$</div>
+        <div class="why">mass balance with one inlet</div>
+      </li>
+      <li>
+        <div>$\frac{d(mu)}{dt}=\dot Q+\dot m_{in}h_{in}$</div>
+        <div class="why">transport theorem with no outlet, no shaft work, and kinetic energy neglected</div>
+      </li>
+      <li>
+        <div>$m_2u_2-m_1u_1=Q+h_{in}(m_2-m_1)$</div>
+        <div class="why">integrate in time; $h_{in}$ is constant</div>
+      </li>
+    </ol>
+    <p>If nothing enters, $Q=\Delta U$, the closed rigid system.</p>
+  </details>
 
-<details class="deriv"><summary>Derivation · Temperature of an adiabatic fill</summary>
-<ol class="steps">
-<li><div>$m=\frac{pV}{RT},\quad u=c_vT,\quad h_{in}=c_pT_{in}$</div><div class="why">ideal gas</div></li>
-<li><div>$\frac{c_vV}{R}(p_2-p_1)=c_pT_{in}\,\frac{V}{R}\Big(\frac{p_2}{T_2}-\frac{p_1}{T_1}\Big)$</div><div class="why">insert into the balance with $Q=0$; the temperature cancels on the left</div></li>
-<li><div>$T_2=\frac{p_2}{p_1/T_1+(p_2-p_1)/(\gamma T_{in})}$</div><div class="why">solve, with $\gamma=c_p/c_v$</div></li>
-</ol>
-<p>With $p_2=p_1$ this gives $T_2=T_1$.</p>
-</details>
+  <details class="deriv">
+    <summary>Derivation · Temperature of an adiabatic fill</summary>
+    <ol class="steps">
+      <li>
+        <div>$m=\frac{pV}{RT},\quad u=c_vT,\quad h_{in}=c_pT_{in}$</div>
+        <div class="why">ideal gas</div>
+      </li>
+      <li>
+        <div>$\frac{c_vV}{R}(p_2-p_1)=c_pT_{in}\,\frac{V}{R}\Big(\frac{p_2}{T_2}-\frac{p_1}{T_1}\Big)$</div>
+        <div class="why">insert into the balance with $Q=0$; the temperature cancels on the left</div>
+      </li>
+      <li>
+        <div>$T_2=\frac{p_2}{p_1/T_1+(p_2-p_1)/(\gamma T_{in})}$</div>
+        <div class="why">solve, with $\gamma=c_p/c_v$</div>
+      </li>
+    </ol>
+    <p>With $p_2=p_1$ this gives $T_2=T_1$.</p>
+  </details>
 
-<div class="theorem">
-<p><b>Evacuated insulated tank.</b> A rigid, insulated, initially empty tank filled from a line at $T_0$ ends at $T_2=\gamma T_0$, whatever the final pressure.</p>
-</div>
+  <div class="theorem">
+    <p>
+      <b>Evacuated insulated tank.</b> A rigid, insulated, initially empty tank filled from a line at $T_0$
+      ends at $T_2=\gamma T_0$, whatever the final pressure.
+    </p>
+  </div>
 
-<details class="deriv"><summary>Derivation · T = γT₀</summary>
-<ol class="steps">
-<li><div>$m_2u_2=m_2h_{in}$</div><div class="why">the balance with $m_1=0$, $Q=0$</div></li>
-<li><div>$c_vT_2=c_pT_0$</div><div class="why">cancel $m_2$</div></li>
-<li><div>$T_2=\gamma T_0$</div><div class="why">for air, $1.4\times300=420$ K</div></li>
-</ol>
-<p>Both "empty" and "insulated" are needed. With slow filling and heat loss the gas ends at $T_0$; with gas already in the tank the rise is smaller.</p>
-</details>
-
+  <details class="deriv">
+    <summary>Derivation · T = γT₀</summary>
+    <ol class="steps">
+      <li>
+        <div>$m_2u_2=m_2h_{in}$</div>
+        <div class="why">the balance with $m_1=0$, $Q=0$</div>
+      </li>
+      <li>
+        <div>$c_vT_2=c_pT_0$</div>
+        <div class="why">cancel $m_2$</div>
+      </li>
+      <li>
+        <div>$T_2=\gamma T_0$</div>
+        <div class="why">for air, $1.4\times300=420$ K</div>
+      </li>
+    </ol>
+    <p>
+      Both "empty" and "insulated" are needed. With slow filling and heat loss the gas ends at $T_0$; with gas
+      already in the tank the rise is smaller.
+    </p>
+  </details>
 </section>
 <h3>Try this</h3>
 <ol>
-<li>Set $p_1=0.001$ MPa: $T_2$ is close to 420 K for any $p_2$.</li>
-<li>Raise $p_1$ towards $p_2$: the temperature rise shrinks.</li>
-<li>Read the pressure after cooling: the cylinder "filled to $p_2$" holds less once cold.</li>
+  <li>Set $p_1=0.001$ MPa: $T_2$ is close to 420 K for any $p_2$.</li>
+  <li>Raise $p_1$ towards $p_2$: the temperature rise shrinks.</li>
+  <li>Read the pressure after cooling: the cylinder "filled to $p_2$" holds less once cold.</li>
 </ol>

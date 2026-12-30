@@ -1,1 +1,164 @@
-<span class="tag">Fluid basics</span><h1 class="title">Buoyancy &amp; stability</h1><p class="lede">A floating body pushes down with its weight at G and is pushed up by the buoyant force at B, the centroid of the displaced volume.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 2 Pressure distribution</span>
+<h1 class="title">Buoyancy and stability</h1>
+<p class="lede">
+  A body in a liquid is pushed up by the weight of the liquid it displaces. Whether it floats upright depends
+  on where that push moves when it rolls.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>prove Archimedes' principle;</li>
+    <li>derive the metacentric height and use it to judge stability;</li>
+    <li>read a righting-arm curve.</li>
+  </ul>
+  <p>It uses the pressure law of {{lesson:02}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Replace the submerged part of the body by liquid. That liquid would sit still, so the surrounding pressure
+    carries exactly its weight. The push acts at its centroid, the <b>centre of buoyancy</b> B. When a
+    floating body rolls, the shape of the displaced volume changes and B slides towards the deeper side. If it
+    slides far enough, the push and the weight form a couple that rights the body.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$F_B$</td>
+      <td>buoyant force</td>
+      <td>N</td>
+    </tr>
+    <tr>
+      <td>$G,\ B$</td>
+      <td>centre of gravity and centre of buoyancy</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$M$</td>
+      <td>metacentre: where the line of buoyancy at a small heel meets the body's centre line</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$V,\ I$</td>
+      <td>displaced volume; second moment of the waterplane area about the roll axis</td>
+      <td>m³, m⁴</td>
+    </tr>
+    <tr>
+      <td>$GM=BM-BG$</td>
+      <td>metacentric height, positive when M is above G</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$GZ$</td>
+      <td>righting arm, the horizontal distance between the lines of weight and buoyancy</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$s,\ b,\ h$</td>
+      <td>density ratio, beam and height of the box</td>
+      <td>–, m, m</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Liquid at rest, uniform density.</b></li>
+    <li><b>The body rolls slowly</b> so that the water stays level and no wave or damping forces act.</li>
+    <li><b>Small heel</b> for $BM=I/V$. At large angles use the curve of $GZ$.</li>
+    <li><b>Nothing moves inside.</b> Loose liquid in a tank shifts with the roll and reduces $GM$.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Archimedes and the metacentre</h2>
+  <div class="theorem">
+    <p>
+      (Archimedes) A body in a liquid at rest feels an upward force $\rho gV$ acting through the centroid of
+      the displaced volume.
+    </p>
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Proof by Gauss's theorem</summary>
+    <ol class="steps">
+      <li>
+        <div>$\vec F=-\oint p\,\hat n\,dA$</div>
+        <div class="why">pressure pushes against the outward normal</div>
+      </li>
+      <li>
+        <div>$\vec F=-\int_V\nabla p\,dV$</div>
+        <div class="why">Gauss's theorem, with p continued into the body as in the liquid</div>
+      </li>
+      <li>
+        <div>$\nabla p=-\rho g\,\hat k$</div>
+        <div class="why">hydrostatics</div>
+      </li>
+      <li>
+        <div>$\vec F=\rho gV\,\hat k$</div>
+        <div class="why">integrate</div>
+      </li>
+      <li>
+        <div>$\oint\vec r\times(-p\hat n)\,dA=\vec r_B\times\rho gV\hat k$</div>
+        <div class="why">the same theorem applied to the moment puts the force at the centroid</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Metacentric height">$GM=\dfrac{I}{V}-BG$</div>
+  <details class="deriv">
+    <summary>Derivation · BM = I/V</summary>
+    <ol class="steps">
+      <li>
+        <div>$dV=x\varphi\,dA$</div>
+        <div class="why">
+          a heel φ adds a wedge of depth xφ on one side of the roll axis and removes one on the other
+        </div>
+      </li>
+      <li>
+        <div>$\int x\varphi\,dA=0$</div>
+        <div class="why">
+          the body displaces the same volume, so the axis passes through the centroid of the waterplane
+        </div>
+      </li>
+      <li>
+        <div>$V\,\Delta x_B=\int x\,(x\varphi)\,dA=I\varphi$</div>
+        <div class="why">first moment of the wedges</div>
+      </li>
+      <li>
+        <div>$\Delta x_B=BM\,\varphi$</div>
+        <div class="why">definition of M, small angle</div>
+      </li>
+      <li>
+        <div>$BM=I/V$</div>
+        <div class="why">compare</div>
+      </li>
+    </ol>
+    <p>For a box: $V=b\,sh\,L$ and $I=Lb^3/12$, so $BM=b^2/(12sh)$ and $BG=h(1-s)/2$.</p>
+  </details>
+  <p>The righting moment is $W\cdot GZ$ with $GZ\approx GM\sin\varphi$ for small $\varphi$.</p>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> whether a tall thin box floats upright. <b>Set</b> $b=0.5$, $h=3$. <b>Explain</b> the sign
+    of $GM$.
+  </li>
+  <li>
+    <b>Predict</b> the effect of widening the hull. <b>Change</b> $b$. <b>Explain</b> why $BM$ grows as $b^2$.
+  </li>
+  <li>
+    <b>Predict</b> what happens to $GZ$ when the deck goes under. <b>Raise</b> $\varphi$. <b>Explain</b> the
+    peak of the curve.
+  </li>
+</ol>

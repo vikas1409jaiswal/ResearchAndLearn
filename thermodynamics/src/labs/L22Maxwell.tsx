@@ -6,8 +6,8 @@ import { Surface } from '@shared/three/parts/Surface'
 import type { Vec3 } from '@shared/three/math/vec'
 import { fmt, lin, useVals } from '@shared/vals'
 import { V0, fromSV, maxwellPair } from '../lib/relations.ts'
-import { Frame } from './Frame.tsx'
-import { GridSurface } from './GridSurface.tsx'
+import { AxisFrame } from '@shared/three/parts/AxisFrame'
+import { GridSurface } from '@shared/three/parts/GridSurface'
 
 // The box of the picture: s − s0 from −0.5 to 0.5 kJ/(kg K), v from 0.5 to 1.5 m³/kg, u up to 700 kJ/kg
 const X = (s: number) => s * 4
@@ -103,7 +103,7 @@ export default function L22Maxwell() {
       <Path points={lineS} color="#ff5560" width={3} />
       <Path points={lineV} color="#5b8cff" width={3} />
       <Pt p={[X(v.s), Y(v.v), Z(here.u) + 0.03]} r={0.09} color="#ffb347" />
-      <Frame from={[-2, -2, 0]} to={[2.2, 2.2, 3]} names={['s', 'v', 'u']} />
+      <AxisFrame from={[-2, -2, 0]} to={[2.2, 2.2, 3]} names={['s', 'v', 'u']} />
     </LabSplit>
   )
 }

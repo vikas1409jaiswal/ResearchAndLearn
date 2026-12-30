@@ -5,11 +5,17 @@ export const groups: Group[] = [
   {
     name: 'A · Fluids at rest',
     pages: [
-      { id: '01', title: 'Properties & viscosity', sub: 'Couette flow playground' },
-      { id: '22', title: 'Surface tension & capillarity', sub: 'White Ch.1' },
-      { id: '02', title: 'Fluid statics', sub: 'hydrostatic force on a gate' },
-      { id: '23', title: 'Curved-surface forces', sub: 'White Ch.2' },
-      { id: '03', title: 'Buoyancy & stability', sub: 'floating box · GZ curve' },
+      { id: '01', title: 'Properties & viscosity', sub: 'Couette flow playground', standard: 1 },
+      { id: '22', title: 'Surface tension & capillarity', sub: 'White Ch.1', standard: 1 },
+      { id: '02', title: 'Fluid statics', sub: 'hydrostatic force on a gate', standard: 1 },
+      { id: '23', title: 'Curved-surface forces', sub: 'White Ch.2', standard: 1 },
+      { id: '03', title: 'Buoyancy & stability', sub: 'floating box · GZ curve', standard: 1 },
+      {
+        id: '24',
+        title: 'Rigid-body motion of fluids',
+        sub: 'accelerating tank · spinning bucket',
+        standard: 1,
+      },
     ],
   },
   {
@@ -72,6 +78,7 @@ export const cfg = {
     '21': lazy(() => import('./labs/L21Manning')),
     '22': lazy(() => import('./labs/L22Capillary')),
     '23': lazy(() => import('./labs/L23CurvedSurface')),
+    '24': lazy(() => import('./labs/L24RigidBody')),
     '08': lazy(() => import('./labs/L08Quiz')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

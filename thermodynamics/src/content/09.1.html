@@ -1,52 +1,95 @@
 <section data-part="examples">
-<h2>Worked examples</h2>
-<div class="example">
-<h3>1 · Reheat and regeneration together</h3>
-<p>At 12 MPa, 520 °C, 2 MPa, 10 kPa and $\eta_t=0.88$ the lab gives: simple 36.8 %, reheat only 38.1 %, heater only 39.6 %, both 40.4 %, with $y=0.258$.</p>
-</div>
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Reheat and regeneration together</h3>
+    <p>
+      At 12 MPa, 520 °C, 2 MPa, 10 kPa and $\eta_t=0.88$ the lab gives: simple 36.8 %, reheat only 38.1 %,
+      heater only 39.6 %, both 40.4 %, with $y=0.258$.
+    </p>
+  </div>
 
-<div class="example">
-<h3>2 · One heater, ideal</h3>
-<p>8 MPa, 500 °C, heater at 0.7 MPa, condenser 10 kPa: $h_2=2770$, $h_6=192.5$, $h_7=697$. $y=504.5/2577.5=0.196$, and the efficiency rises from 39.4 % to 42.1 %.</p>
-</div>
+  <div class="example">
+    <h3>2 · One heater, ideal</h3>
+    <p>
+      8 MPa, 500 °C, heater at 0.7 MPa, condenser 10 kPa: $h_2=2770$, $h_6=192.5$, $h_7=697$.
+      $y=504.5/2577.5=0.196$, and the efficiency rises from 39.4 % to 42.1 %.
+    </p>
+  </div>
 </section>
 
 <section data-part="limits">
-<h2>Limits and uses</h2>
-<ul>
-<li>More heaters approach the reversible limit, with diminishing returns.</li>
-<li>Too low a reheat pressure leaves superheated exhaust and wastes heat in the condenser.</li>
-</ul>
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>More heaters approach the reversible limit, with diminishing returns.</li>
+    <li>Too low a reheat pressure leaves superheated exhaust and wastes heat in the condenser.</li>
+  </ul>
 </section>
 
 <section data-part="mistakes">
-<h2>Common mistakes</h2>
-<ul>
-<li><b>Using the full mass flow in the low-pressure turbine.</b> Only $1-y$ goes through it.</li>
-<li><b>Thinking the bled steam is a loss.</b> Its latent heat goes into the feed water instead of the cooling water.</li>
-</ul>
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Using the full mass flow in the low-pressure turbine.</b> Only $1-y$ goes through it.</li>
+    <li>
+      <b>Thinking the bled steam is a loss.</b> Its latent heat goes into the feed water instead of the
+      cooling water.
+    </li>
+  </ul>
 </section>
 
 <section data-part="practice">
-<h2>Practice problems</h2>
-<ol>
-<li class="problem">$h_2=2700$, $h_6=200$, $h_7=700$ kJ/kg. Find $y$.
-<details class="answer"><summary>Answer</summary>0.2</details>
-<details class="solution"><summary>Solution</summary>$500/2500=0.2$.</details></li>
-<li class="problem">A two-stage gas turbine runs from 900 kPa to 100 kPa. Find the best reheat pressure.
-<details class="answer"><summary>Answer</summary>300 kPa</details>
-<details class="solution"><summary>Solution</summary>$\sqrt{900\times100}=300$ kPa.</details></li>
-<li class="problem">Why does reheat dry the exhaust?
-<details class="answer"><summary>Answer</summary>it raises the entropy</details>
-<details class="solution"><summary>Solution</summary>The second expansion starts at higher entropy, so it ends further right on the T–s diagram.</details></li>
-<li class="problem">Why does a heater raise the efficiency?
-<details class="answer"><summary>Answer</summary>higher mean temperature</details>
-<details class="solution"><summary>Solution</summary>The boiler now receives hotter water, so the mean temperature of heat addition is higher.</details></li>
-</ol>
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      $h_2=2700$, $h_6=200$, $h_7=700$ kJ/kg. Find $y$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.2
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $500/2500=0.2$.
+      </details>
+    </li>
+    <li class="problem">
+      A two-stage gas turbine runs from 900 kPa to 100 kPa. Find the best reheat pressure.
+      <details class="answer">
+        <summary>Answer</summary>
+        300 kPa
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\sqrt{900\times100}=300$ kPa.
+      </details>
+    </li>
+    <li class="problem">
+      Why does reheat dry the exhaust?
+      <details class="answer">
+        <summary>Answer</summary>
+        it raises the entropy
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        The second expansion starts at higher entropy, so it ends further right on the T–s diagram.
+      </details>
+    </li>
+    <li class="problem">
+      Why does a heater raise the efficiency?
+      <details class="answer">
+        <summary>Answer</summary>
+        higher mean temperature
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        The boiler now receives hotter water, so the mean temperature of heat addition is higher.
+      </details>
+    </li>
+  </ol>
 </section>
 
 <section data-part="further">
-<h2>Going further</h2>
-Closed feed-water heaters keep the streams apart and need only a drain, not another pump.
-<p class="source">Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 8.</p>
+  <h2>Going further</h2>
+  Closed feed-water heaters keep the streams apart and need only a drain, not another pump.
+  <p class="source">
+    Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 8.
+  </p>
 </section>

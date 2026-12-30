@@ -1,74 +1,144 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 10 Refrigeration and heat pump systems</span><h1 class="title">The vapour-compression refrigeration cycle</h1><p class="lede">A refrigerator is a Rankine cycle run backwards, with a throttle in place of the turbine.</p>
+<span class="tag"
+  >Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 10 Refrigeration and heat pump
+  systems</span
+>
+<h1 class="title">The vapour-compression refrigeration cycle</h1>
+<p class="lede">A refrigerator is a Rankine cycle run backwards, with a throttle in place of the turbine.</p>
 
 <section data-part="goals">
-<h2>Goals</h2>
-<p>After this lesson you can:</p>
-<ul>
-<li>trace the cycle on a p–h diagram;</li>
-<li>compute the COP of a refrigerator and a heat pump;</li>
-<li>say what subcooling and superheat do.</li>
-</ul>
-<p>This lesson uses quality from {{lesson:10}} and the throttle of {{lesson:19}}.</p>
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>trace the cycle on a p–h diagram;</li>
+    <li>compute the COP of a refrigerator and a heat pump;</li>
+    <li>say what subcooling and superheat do.</li>
+  </ul>
+  <p>This lesson uses quality from {{lesson:10}} and the throttle of {{lesson:19}}.</p>
 </section>
 
 <section data-part="idea">
-<h2>The idea</h2>
-<p>A liquid boiling at low pressure takes heat from the cold space. The compressor raises the vapour to a pressure where it condenses above room temperature and gives the heat away. The valve lets the liquid back down, and part of it flashes into vapour, cooling the rest.</p>
+  <h2>The idea</h2>
+  <p>
+    A liquid boiling at low pressure takes heat from the cold space. The compressor raises the vapour to a
+    pressure where it condenses above room temperature and gives the heat away. The valve lets the liquid back
+    down, and part of it flashes into vapour, cooling the rest.
+  </p>
 </section>
 
 <section data-part="definitions">
-<h2>Symbols and conventions</h2>
-<table>
-<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
-<tr><td>states 1, 2, 3, 4</td><td>compressor inlet, compressor exit, valve inlet, evaporator inlet</td><td>–</td></tr>
-<tr><td>$q_L,\ q_H,\ w$</td><td>heat taken in cold, given out hot, and compressor work per kg</td><td>kJ/kg</td></tr>
-<tr><td>$\mathrm{COP}_R=q_L/w$</td><td>coefficient of performance of a refrigerator</td><td>–</td></tr>
-<tr><td>$\mathrm{COP}_{HP}=q_H/w$</td><td>coefficient of performance of a heat pump</td><td>–</td></tr>
-<tr><td>$T_e,\ T_c$</td><td>evaporating and condensing temperature</td><td>°C</td></tr>
-<tr><td>superheat, subcooling</td><td>degrees above saturation at 1 and below it at 3</td><td>K</td></tr>
-</table>
-<p>Carnot COP needs kelvin.</p>
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>states 1, 2, 3, 4</td>
+      <td>compressor inlet, compressor exit, valve inlet, evaporator inlet</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$q_L,\ q_H,\ w$</td>
+      <td>heat taken in cold, given out hot, and compressor work per kg</td>
+      <td>kJ/kg</td>
+    </tr>
+    <tr>
+      <td>$\mathrm{COP}_R=q_L/w$</td>
+      <td>coefficient of performance of a refrigerator</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$\mathrm{COP}_{HP}=q_H/w$</td>
+      <td>coefficient of performance of a heat pump</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$T_e,\ T_c$</td>
+      <td>evaporating and condensing temperature</td>
+      <td>°C</td>
+    </tr>
+    <tr>
+      <td>superheat, subcooling</td>
+      <td>degrees above saturation at 1 and below it at 3</td>
+      <td>K</td>
+    </tr>
+  </table>
+  <p>Carnot COP needs kelvin.</p>
 </section>
 
 <section data-part="assumptions">
-<h2>Assumptions</h2>
-<ol>
-<li><b>No pressure drop in the exchangers.</b> Real drops add compressor work.</li>
-<li><b>Adiabatic valve and compressor.</b> A warm compressor shell loses some heat.</li>
-<li><b>Property model for R-134a good to about 5 %.</b> Use real tables for design.</li>
-</ol>
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>No pressure drop in the exchangers.</b> Real drops add compressor work.</li>
+    <li><b>Adiabatic valve and compressor.</b> A warm compressor shell loses some heat.</li>
+    <li><b>Property model for R-134a good to about 5 %.</b> Use real tables for design.</li>
+  </ol>
 </section>
 
 <section data-part="derivation">
-<h2>The balances and the effect of subcooling and superheat</h2>
-<details class="deriv"><summary>Derivation · The four balances</summary>
-<ol class="steps">
-<li><div>$w=h_2-h_1$</div><div class="why">adiabatic compressor</div></li>
-<li><div>$q_H=h_2-h_3$</div><div class="why">condenser</div></li>
-<li><div>$h_4=h_3$</div><div class="why">throttle: no heat, no work, small change of speed</div></li>
-<li><div>$q_L=h_1-h_4$</div><div class="why">evaporator</div></li>
-</ol>
-<p>$q_H=q_L+w$: everything taken in comes out at the hot side.</p>
-</details>
+  <h2>The balances and the effect of subcooling and superheat</h2>
+  <details class="deriv">
+    <summary>Derivation · The four balances</summary>
+    <ol class="steps">
+      <li>
+        <div>$w=h_2-h_1$</div>
+        <div class="why">adiabatic compressor</div>
+      </li>
+      <li>
+        <div>$q_H=h_2-h_3$</div>
+        <div class="why">condenser</div>
+      </li>
+      <li>
+        <div>$h_4=h_3$</div>
+        <div class="why">throttle: no heat, no work, small change of speed</div>
+      </li>
+      <li>
+        <div>$q_L=h_1-h_4$</div>
+        <div class="why">evaporator</div>
+      </li>
+    </ol>
+    <p>$q_H=q_L+w$: everything taken in comes out at the hot side.</p>
+  </details>
 
-<div class="theorem">
-<p><b>The two coefficients differ by one.</b> For one cycle between the same states, $\mathrm{COP}_{HP}=\mathrm{COP}_R+1$.</p>
-</div>
+  <div class="theorem">
+    <p>
+      <b>The two coefficients differ by one.</b> For one cycle between the same states,
+      $\mathrm{COP}_{HP}=\mathrm{COP}_R+1$.
+    </p>
+  </div>
 
-<details class="deriv"><summary>Derivation · Proof, and the effect of subcooling and superheat</summary>
-<ol class="steps">
-<li><div>$\frac{q_H}{w}=\frac{q_L+w}{w}=\mathrm{COP}_R+1$</div><div class="why">use the energy balance of the cycle</div></li>
-<li><div>$\Delta q_L=c_{liq}\,\Delta T_{sc},\quad\Delta w=0$</div><div class="why">subcooling moves 3 and 4 left and leaves the compressor alone: COP rises</div></li>
-<li><div>$\Delta q_L=c_{vap}\,\Delta T_{sh}$</div><div class="why">superheat taken from the cold space adds cooling</div></li>
-<li><div>$\Delta w>0$</div><div class="why">but the vapour entering the compressor is hotter and larger, so each kg needs more work</div></li>
-</ol>
-<p>Superheat may raise or lower the COP, depending on the fluid; its sure benefit is that no liquid reaches the compressor.</p>
-</details>
-
+  <details class="deriv">
+    <summary>Derivation · Proof, and the effect of subcooling and superheat</summary>
+    <ol class="steps">
+      <li>
+        <div>$\frac{q_H}{w}=\frac{q_L+w}{w}=\mathrm{COP}_R+1$</div>
+        <div class="why">use the energy balance of the cycle</div>
+      </li>
+      <li>
+        <div>$\Delta q_L=c_{liq}\,\Delta T_{sc},\quad\Delta w=0$</div>
+        <div class="why">subcooling moves 3 and 4 left and leaves the compressor alone: COP rises</div>
+      </li>
+      <li>
+        <div>$\Delta q_L=c_{vap}\,\Delta T_{sh}$</div>
+        <div class="why">superheat taken from the cold space adds cooling</div>
+      </li>
+      <li>
+        <div>$\Delta w>0$</div>
+        <div class="why">
+          but the vapour entering the compressor is hotter and larger, so each kg needs more work
+        </div>
+      </li>
+    </ol>
+    <p>
+      Superheat may raise or lower the COP, depending on the fluid; its sure benefit is that no liquid reaches
+      the compressor.
+    </p>
+  </details>
 </section>
 <h3>Try this</h3>
 <ol>
-<li>Raise $T_c$: the pressure ratio and the work rise and the COP falls.</li>
-<li>Add subcooling: points 3 and 4 move left at no extra work.</li>
-<li>Set $\eta_c=1$ and compare the COP with the Carnot value.</li>
+  <li>Raise $T_c$: the pressure ratio and the work rise and the COP falls.</li>
+  <li>Add subcooling: points 3 and 4 move left at no extra work.</li>
+  <li>Set $\eta_c=1$ and compare the COP with the Carnot value.</li>
 </ol>

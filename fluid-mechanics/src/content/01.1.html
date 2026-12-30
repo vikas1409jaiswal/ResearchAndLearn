@@ -1,1 +1,112 @@
-<h2>Key ideas</h2><ul><li><b>Density</b> $\rho$ (kg/m³), <b>specific weight</b> $\gamma=\rho g$, <b>specific gravity</b> $s=\rho/\rho_{water}$.</li><li><b>No-slip condition</b>: fluid touching a wall moves with the wall.</li><li><b>Newtonian fluid</b>: $\tau=\mu\,du/dy$. Water, air and oil are Newtonian; ketchup, blood and paint are not.</li><li>Kinematic viscosity $\nu=\mu/\rho$. Capillary rise $h=\dfrac{2\sigma\cos\theta}{\rho g r}$.</li></ul><h2>Derivations</h2><details class="deriv"><summary>Derivation · Couette velocity profile</summary><p>Steady flow between plates with no pressure gradient: a thin slab has no net force, so the shear stress is the same at every $y$: $\mu\,du/dy=\tau_0$. Integrating, $u=\tau_0y/\mu$; the condition $u(h)=U$ gives $\tau_0=\mu U/h$ and $u=Uy/h$.</p></details><details class="deriv"><summary>Derivation · Capillary rise</summary><p>Upward surface-tension force: $\sigma\cos\theta\,(2\pi r)$. Weight of the raised column: $\rho g\,\pi r^2h$. Equate: $h=2\sigma\cos\theta/(\rho g r)$.</p></details>
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Force on a sliding plate</h3>
+    <p>A 0.5 m² plate slides at 1.5 m/s on a 2 mm film of oil, $\mu=0.29$ Pa·s.</p>
+    <p>$\tau=\mu U/h=0.29\times1.5/0.002=217.5$ Pa, so $F=\tau A=217.5\times0.5=109$ N.</p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Rotating-cylinder viscometer (exam level)</h3>
+    <p>
+      A cylinder of radius 50 mm and length 100 mm turns at 120 rev/min inside a fixed sleeve with a 1 mm gap,
+      $\mu=0.1$ Pa·s. Find the torque and the power.
+    </p>
+    <p>
+      $\omega=2\pi\times120/60=12.57$ rad/s and $U=\omega R=0.628$ m/s. The gap is small against $R$, so the
+      flow is plane Couette flow: $\tau=0.1\times0.628/0.001=62.8$ Pa.
+    </p>
+    <p>$T=\tau(2\pi RL)R=62.8\times0.0314\times0.05=0.0987$ N·m, and $P=T\omega=1.24$ W.</p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      As $\mu\to0$ the stress vanishes, but no-slip does not: the change of velocity is squeezed into a thin
+      boundary layer ({{lesson:09}}).
+    </li>
+    <li>
+      A straight profile across a curved gap is good only while the gap is much smaller than the radius.
+    </li>
+    <li>Journal bearings, viscometers and the oil film in a disc drive are Couette flows.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>Using kinematic viscosity in $\tau=\mu\,du/dy$.</b> $\nu$ is $\mu/\rho$, in m²/s; the stress would be
+      wrong by the density.
+    </li>
+    <li>
+      <b>Thinking viscosity of every fluid falls on heating.</b> Liquids get thinner, gases get thicker,
+      because in a gas the stress comes from molecules carrying momentum across layers.
+    </li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Water has $\mu=1.0\times10^{-3}$ Pa·s and $\rho=998$ kg/m³. Find $\nu$.
+      <details class="answer">
+        <summary>Answer</summary>
+        $1.0\times10^{-6}$ m²/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\nu=\mu/\rho=10^{-3}/998$.
+      </details>
+    </li>
+    <li class="problem">
+      A film 10 mm thick has $u=U(2y/h-y^2/h^2)$ with $U=1$ m/s and $\mu=0.5$ Pa·s. Find the stress at the
+      wall $y=0$ and at the top $y=h$.
+      <details class="answer">
+        <summary>Answer</summary>
+        100 Pa and 0
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $du/dy=U(2/h-2y/h^2)$, which is 200 s⁻¹ at the wall and zero at the top.
+      </details>
+    </li>
+    <li class="problem">
+      A 5 kg block with a 0.1 m² face slides down a 30° slope on a 0.5 mm film, $\mu=0.2$ Pa·s. Find its final
+      speed.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.61 m/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\mu UA/h=mg\sin30^\circ$, so $U=5\times9.81\times0.5\times0.0005/(0.2\times0.1)$.
+      </details>
+    </li>
+    <li class="problem">
+      A disc of radius 0.1 m turns at 10 rad/s, 1 mm above a flat plate, in oil of $\mu=0.1$ Pa·s. Find the
+      torque on one face.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.157 N·m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        At radius $r$, $\tau=\mu\omega r/h$. $T=\int_0^R(\mu\omega r/h)\,r\,2\pi r\,dr=\pi\mu\omega R^4/(2h)$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    Many fluids follow $\tau=K(du/dy)^n$. With $n\lt1$ they thin as they are stirred (paint), with $n>1$ they
+    thicken (corn starch in water). For gases, Sutherland's formula gives the rise of viscosity with
+    temperature.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 1.</p>
+</section>

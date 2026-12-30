@@ -1,82 +1,160 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 9 Gas turbines for aircraft propulsion</span><h1 class="title">The turbojet engine</h1><p class="lede">A jet engine is a gas turbine whose turbine only drives the compressor. Everything left over leaves as a fast jet.</p>
+<span class="tag"
+  >Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 9 Gas turbines for aircraft
+  propulsion</span
+>
+<h1 class="title">The turbojet engine</h1>
+<p class="lede">
+  A jet engine is a gas turbine whose turbine only drives the compressor. Everything left over leaves as a
+  fast jet.
+</p>
 
 <section data-part="goals">
-<h2>Goals</h2>
-<p>After this lesson you can:</p>
-<ul>
-<li>follow the states through the five parts;</li>
-<li>find thrust and fuel consumption;</li>
-<li>explain propulsive efficiency.</li>
-</ul>
-<p>This lesson uses the Brayton cycle of {{lesson:02}} and the nozzle of {{lesson:11}}.</p>
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>follow the states through the five parts;</li>
+    <li>find thrust and fuel consumption;</li>
+    <li>explain propulsive efficiency.</li>
+  </ul>
+  <p>This lesson uses the Brayton cycle of {{lesson:02}} and the nozzle of {{lesson:11}}.</p>
 </section>
 
 <section data-part="idea">
-<h2>The idea</h2>
-<p>Air comes in at flight speed and leaves faster. Changing its momentum needs a force, and the reaction to that force is the thrust. The faster the jet compared with the flight speed, the more of the engine's kinetic energy is left behind in the air.</p>
+  <h2>The idea</h2>
+  <p>
+    Air comes in at flight speed and leaves faster. Changing its momentum needs a force, and the reaction to
+    that force is the thrust. The faster the jet compared with the flight speed, the more of the engine's
+    kinetic energy is left behind in the air.
+  </p>
 </section>
 
 <section data-part="definitions">
-<h2>Symbols and conventions</h2>
-<table>
-<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
-<tr><td>$V_0,\ V_9$</td><td>flight speed and jet speed</td><td>m/s</td></tr>
-<tr><td>stations 0, 2, 3, 4, 5, 9</td><td>ambient, compressor face, combustor inlet, turbine inlet, turbine exit, nozzle exit</td><td>–</td></tr>
-<tr><td>$F/\dot m$</td><td>specific thrust</td><td>N s/kg</td></tr>
-<tr><td>TSFC</td><td>fuel flow per unit thrust</td><td>kg/(N h)</td></tr>
-<tr><td>$\eta_p,\ \eta_o$</td><td>propulsive and overall efficiency</td><td>–</td></tr>
-<tr><td>$f$</td><td>mass of fuel per mass of air</td><td>–</td></tr>
-</table>
-<p>SI units; fuel heating value 43 MJ/kg.</p>
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$V_0,\ V_9$</td>
+      <td>flight speed and jet speed</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>stations 0, 2, 3, 4, 5, 9</td>
+      <td>ambient, compressor face, combustor inlet, turbine inlet, turbine exit, nozzle exit</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$F/\dot m$</td>
+      <td>specific thrust</td>
+      <td>N s/kg</td>
+    </tr>
+    <tr>
+      <td>TSFC</td>
+      <td>fuel flow per unit thrust</td>
+      <td>kg/(N h)</td>
+    </tr>
+    <tr>
+      <td>$\eta_p,\ \eta_o$</td>
+      <td>propulsive and overall efficiency</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$f$</td>
+      <td>mass of fuel per mass of air</td>
+      <td>–</td>
+    </tr>
+  </table>
+  <p>SI units; fuel heating value 43 MJ/kg.</p>
 </section>
 
 <section data-part="assumptions">
-<h2>Assumptions</h2>
-<ol>
-<li><b>All components ideal.</b> Real compressor and turbine efficiencies near 0.9 cost much thrust.</li>
-<li><b>Nozzle expands fully to ambient pressure.</b> Otherwise a pressure term joins the thrust.</li>
-<li><b>Fuel mass neglected in the momentum, air properties constant.</b> The fuel is about 2 % of the flow; hot gas has a higher $c_p$.</li>
-</ol>
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>All components ideal.</b> Real compressor and turbine efficiencies near 0.9 cost much thrust.</li>
+    <li><b>Nozzle expands fully to ambient pressure.</b> Otherwise a pressure term joins the thrust.</li>
+    <li>
+      <b>Fuel mass neglected in the momentum, air properties constant.</b> The fuel is about 2 % of the flow;
+      hot gas has a higher $c_p$.
+    </li>
+  </ol>
 </section>
 
 <section data-part="derivation">
-<h2>Stations, thrust and propulsive efficiency</h2>
-<details class="deriv"><summary>Derivation · The stations</summary>
-<ol class="steps">
-<li><div>$T_2=T_0\Big(1+\tfrac{\gamma-1}{2}M_0^2\Big),\quad p_2=p_0(T_2/T_0)^{\gamma/(\gamma-1)}$</div><div class="why">the inlet brings the flow nearly to rest</div></li>
-<li><div>$T_3=T_2\,r_c^{(\gamma-1)/\gamma}$</div><div class="why">ideal compressor</div></li>
-<li><div>$T_4-T_5=T_3-T_2$</div><div class="why">the turbine drives the compressor and nothing else</div></li>
-<li><div>$V_9^2=2c_pT_5\Big[1-(p_0/p_5)^{(\gamma-1)/\gamma}\Big]$</div><div class="why">nozzle: enthalpy to kinetic energy</div></li>
-</ol>
-<p>With $r_c=1$ and at rest there is no pressure rise: the turbine does nothing and no jet forms.</p>
-</details>
+  <h2>Stations, thrust and propulsive efficiency</h2>
+  <details class="deriv">
+    <summary>Derivation · The stations</summary>
+    <ol class="steps">
+      <li>
+        <div>$T_2=T_0\Big(1+\tfrac{\gamma-1}{2}M_0^2\Big),\quad p_2=p_0(T_2/T_0)^{\gamma/(\gamma-1)}$</div>
+        <div class="why">the inlet brings the flow nearly to rest</div>
+      </li>
+      <li>
+        <div>$T_3=T_2\,r_c^{(\gamma-1)/\gamma}$</div>
+        <div class="why">ideal compressor</div>
+      </li>
+      <li>
+        <div>$T_4-T_5=T_3-T_2$</div>
+        <div class="why">the turbine drives the compressor and nothing else</div>
+      </li>
+      <li>
+        <div>$V_9^2=2c_pT_5\Big[1-(p_0/p_5)^{(\gamma-1)/\gamma}\Big]$</div>
+        <div class="why">nozzle: enthalpy to kinetic energy</div>
+      </li>
+    </ol>
+    <p>With $r_c=1$ and at rest there is no pressure rise: the turbine does nothing and no jet forms.</p>
+  </details>
 
-<div class="theorem">
-<p><b>Thrust.</b> For an engine whose jet leaves at ambient pressure, with the fuel mass neglected, the thrust in steady flight is $F=\dot m\,(V_9-V_0)$.</p>
-</div>
+  <div class="theorem">
+    <p>
+      <b>Thrust.</b> For an engine whose jet leaves at ambient pressure, with the fuel mass neglected, the
+      thrust in steady flight is $F=\dot m\,(V_9-V_0)$.
+    </p>
+  </div>
 
-<details class="deriv"><summary>Derivation · Proof</summary>
-<ol class="steps">
-<li><div>$\sum\mathbf F=\oint\rho\mathbf V(\mathbf V\cdot\mathbf n)\,dA$</div><div class="why">momentum theorem in the frame of the engine, steady flow</div></li>
-<li><div>$\text{pressure}=p_0\ \text{all round the control surface}$</div><div class="why">full expansion: pressure gives no net force</div></li>
-<li><div>$F=\dot m\,V_9-\dot m\,V_0$</div><div class="why">only the mount pushes on the control volume</div></li>
-</ol>
-<p>If $p_9\gt p_0$ the missing term is $(p_9-p_0)A_9$, and this formula understates the thrust.</p>
-</details>
+  <details class="deriv">
+    <summary>Derivation · Proof</summary>
+    <ol class="steps">
+      <li>
+        <div>$\sum\mathbf F=\oint\rho\mathbf V(\mathbf V\cdot\mathbf n)\,dA$</div>
+        <div class="why">momentum theorem in the frame of the engine, steady flow</div>
+      </li>
+      <li>
+        <div>$\text{pressure}=p_0\ \text{all round the control surface}$</div>
+        <div class="why">full expansion: pressure gives no net force</div>
+      </li>
+      <li>
+        <div>$F=\dot m\,V_9-\dot m\,V_0$</div>
+        <div class="why">only the mount pushes on the control volume</div>
+      </li>
+    </ol>
+    <p>If $p_9\gt p_0$ the missing term is $(p_9-p_0)A_9$, and this formula understates the thrust.</p>
+  </details>
 
-<details class="deriv"><summary>Derivation · Propulsive efficiency</summary>
-<ol class="steps">
-<li><div>$P_{useful}=FV_0=\dot m(V_9-V_0)V_0$</div><div class="why">work done on the aircraft per second</div></li>
-<li><div>$P_{kinetic}=\tfrac12\dot m(V_9^2-V_0^2)$</div><div class="why">kinetic energy given to the air per second</div></li>
-<li><div>$\eta_p=\frac{2V_0}{V_9+V_0}$</div><div class="why">divide</div></li>
-</ol>
-<p>Zero at rest; it tends to 1 as $V_9\to V_0$, where the thrust per kg tends to zero.</p>
-</details>
-
+  <details class="deriv">
+    <summary>Derivation · Propulsive efficiency</summary>
+    <ol class="steps">
+      <li>
+        <div>$P_{useful}=FV_0=\dot m(V_9-V_0)V_0$</div>
+        <div class="why">work done on the aircraft per second</div>
+      </li>
+      <li>
+        <div>$P_{kinetic}=\tfrac12\dot m(V_9^2-V_0^2)$</div>
+        <div class="why">kinetic energy given to the air per second</div>
+      </li>
+      <li>
+        <div>$\eta_p=\frac{2V_0}{V_9+V_0}$</div>
+        <div class="why">divide</div>
+      </li>
+    </ol>
+    <p>Zero at rest; it tends to 1 as $V_9\to V_0$, where the thrust per kg tends to zero.</p>
+  </details>
 </section>
 <h3>Try this</h3>
 <ol>
-<li>Set $M_0=0$: thrust is large and $\eta_p=0$.</li>
-<li>Raise $T_4$: more thrust, a faster jet and a lower $\eta_p$.</li>
-<li>Raise $r_c$ and watch TSFC fall while the combustor inlet gets hotter.</li>
+  <li>Set $M_0=0$: thrust is large and $\eta_p=0$.</li>
+  <li>Raise $T_4$: more thrust, a faster jet and a lower $\eta_p$.</li>
+  <li>Raise $r_c$ and watch TSFC fall while the combustor inlet gets hotter.</li>
 </ol>

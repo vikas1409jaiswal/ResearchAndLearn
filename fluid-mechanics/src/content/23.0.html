@@ -1,1 +1,145 @@
-<span class="tag">Textbook · White, Fluid Mechanics · Ch. 2 Pressure distribution</span><h1 class="title">Hydrostatic force on curved surfaces</h1><p class="lede">Split the force into horizontal and vertical parts, each found from a flat-surface calculation.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 2 Pressure distribution</span>
+<h1 class="title">Hydrostatic force on curved surfaces</h1>
+<p class="lede">
+  On a curved surface the little pressure forces point in different directions, so find the horizontal and
+  vertical parts one at a time.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>derive the two components of the force;</li>
+    <li>use the projected area and the weight of liquid above;</li>
+    <li>show why the force on a circular arc passes through its centre.</li>
+  </ul>
+  <p>It builds on flat surfaces, {{lesson:02}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Cut out the body of liquid between the curved wall, a vertical plane and the free surface. That liquid is
+    at rest, so the forces on it balance. Sideways, the wall must supply what presses on the flat vertical
+    face. Up and down, the wall must carry the weight.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$F_H,\ F_V$</td>
+      <td>horizontal and vertical parts of the force on the surface</td>
+      <td>N</td>
+    </tr>
+    <tr>
+      <td>$A_p,\ h_p$</td>
+      <td>area of the vertical projection and depth of its centroid</td>
+      <td>m², m</td>
+    </tr>
+    <tr>
+      <td>$V$</td>
+      <td>volume between the surface and the free surface above it</td>
+      <td>m³</td>
+    </tr>
+    <tr>
+      <td>$R,\ w$</td>
+      <td>radius and width of a circular gate</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$H$</td>
+      <td>height of the free surface above the centre O</td>
+      <td>m</td>
+    </tr>
+  </table>
+  <p>
+    When the liquid is below the surface, $F_V$ acts upwards and $V$ is the volume up to the level of the free
+    surface.
+  </p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Liquid at rest with constant density.</b></li>
+    <li>
+      <b>A surface swept along a horizontal line.</b> For a doubly curved surface there are two horizontal
+      components, each found the same way.
+    </li>
+    <li><b>No part hidden behind another</b> in the direction of projection; if so, split the surface.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>The two components</h2>
+  <div class="theorem">
+    <p>
+      The horizontal force equals the force on the vertical projection of the surface; the vertical force
+      equals the weight of the liquid column above it.
+    </p>
+  </div>
+  <div class="key" data-label="Curved surface">$F_H=\rho gh_pA_p,\qquad F_V=\rho gV$</div>
+  <details class="deriv">
+    <summary>Derivation · Proof</summary>
+    <ol class="steps">
+      <li>
+        <div>$d\vec F=p\,\hat n\,dA$</div>
+        <div class="why">pressure acts along the normal</div>
+      </li>
+      <li>
+        <div>$dF_x=p\,n_x\,dA=p\,dA_p$</div>
+        <div class="why">n_x dA is the area of the element projected on a vertical plane</div>
+      </li>
+      <li>
+        <div>$F_H=\int\rho gh\,dA_p=\rho gh_pA_p$</div>
+        <div class="why">the flat-surface result</div>
+      </li>
+      <li>
+        <div>$dF_z=p\,n_z\,dA=\rho gh\,dA_{plan}$</div>
+        <div class="why">n_z dA is the area seen from above</div>
+      </li>
+      <li>
+        <div>$F_V=\rho g\int h\,dA_{plan}=\rho gV$</div>
+        <div class="why">h dA_plan is the volume of the column above the element</div>
+      </li>
+    </ol>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · The force on a circular arc passes through O</summary>
+    <ol class="steps">
+      <li>
+        <div>$d\vec F\parallel\vec r$</div>
+        <div class="why">on a circle the normal is along the radius</div>
+      </li>
+      <li>
+        <div>$\vec r\times d\vec F=0$</div>
+        <div class="why">parallel vectors</div>
+      </li>
+      <li>
+        <div>$\sum\vec r\times d\vec F=0$</div>
+        <div class="why">every element has no moment about O, so neither has the resultant</div>
+      </li>
+    </ol>
+  </details>
+  <p>For the quarter circle of the lab, with water on its concave side:</p>
+  $$F_H=\rho gw\Big(HR+\frac{R^2}2\Big),\qquad F_V=\rho gw\Big(RH+\frac{\pi R^2}4\Big)$$
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li><b>Predict</b> the angle of $F$ when $H=0$. <b>Set</b> it. <b>Explain</b> from $F_V/F_H=\pi/2$.</li>
+  <li>
+    <b>Predict</b> what a very deep gate does to the angle. <b>Raise</b> $H$. <b>Explain</b> why it approaches
+    45°.
+  </li>
+  <li>
+    <b>Predict</b> the torque about O. <b>Watch</b> the arrow as you change $R$. <b>Explain</b> from the
+    radial pressure.
+  </li>
+</ol>

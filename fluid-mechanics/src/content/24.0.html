@@ -1,0 +1,162 @@
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 2 Pressure distribution</span>
+<h1 class="title">Rigid-body motion of fluids</h1>
+<p class="lede">
+  A tank that accelerates or a bucket that spins steadily carries its liquid with it as one solid piece. The
+  surface tilts or curves, and there is still no shear.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>derive the slope of the surface in an accelerating tank;</li>
+    <li>derive the paraboloid in a rotating vessel;</li>
+    <li>find pressures and spilling speeds.</li>
+  </ul>
+  <p>It extends the hydrostatic law of {{lesson:02}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    After the sloshing dies away, no particle moves relative to its neighbours, so there is no shear. Pressure
+    must now support the weight and also provide the acceleration. To the liquid it feels as if gravity had
+    changed direction, and the surface stands at right angles to this new "gravity".
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\vec a$</td>
+      <td>acceleration of the fluid particle</td>
+      <td>m/s²</td>
+    </tr>
+    <tr>
+      <td>$a_x,\ a_z$</td>
+      <td>forward and upward acceleration of the tank</td>
+      <td>m/s²</td>
+    </tr>
+    <tr>
+      <td>$\theta$</td>
+      <td>slope of the free surface</td>
+      <td>degrees</td>
+    </tr>
+    <tr>
+      <td>$\omega$</td>
+      <td>angular speed of the vessel</td>
+      <td>rad/s</td>
+    </tr>
+    <tr>
+      <td>$R,\ h_0$</td>
+      <td>vessel radius and depth at rest</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$z(r)$</td>
+      <td>height of the free surface at radius r</td>
+      <td>m</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>Steady acceleration or rotation</b>, long enough for the liquid to move as a solid. Just after the
+      start, the liquid sloshes.
+    </li>
+    <li><b>The floor stays wet and nothing spills.</b> If either happens, the volume condition changes.</li>
+    <li><b>Constant density.</b></li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Accelerating and rotating liquid</h2>
+  <div class="key" data-label="Rigid-body motion">$\nabla p=\rho(\vec g-\vec a)$</div>
+  <details class="deriv">
+    <summary>Derivation · The basic equation</summary>
+    <ol class="steps">
+      <li>
+        <div>$\sum\vec F=m\vec a$</div>
+        <div class="why">Newton's second law for a small element</div>
+      </li>
+      <li>
+        <div>$-\nabla p\,dV+\rho\vec g\,dV=\rho\vec a\,dV$</div>
+        <div class="why">the only forces are pressure and weight, since there is no shear</div>
+      </li>
+      <li>
+        <div>$\nabla p=\rho(\vec g-\vec a)$</div>
+        <div class="why">divide by dV</div>
+      </li>
+    </ol>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · Tilted surface</summary>
+    <ol class="steps">
+      <li>
+        <div>$\partial p/\partial x=-\rho a_x,\quad\partial p/\partial z=-\rho(g+a_z)$</div>
+        <div class="why">components of the basic equation</div>
+      </li>
+      <li>
+        <div>$dp=\dfrac{\partial p}{\partial x}dx+\dfrac{\partial p}{\partial z}dz=0$</div>
+        <div class="why">on the free surface the pressure is constant</div>
+      </li>
+      <li>
+        <div>$\dfrac{dz}{dx}=-\dfrac{a_x}{g+a_z}$</div>
+        <div class="why">so the surface is a plane falling in the direction of the acceleration</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Spinning liquid">
+    $z(r)=h_0-\dfrac{\omega^2R^2}{4g}+\dfrac{\omega^2r^2}{2g}$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · The paraboloid</summary>
+    <ol class="steps">
+      <li>
+        <div>$\partial p/\partial r=\rho\omega^2r,\quad\partial p/\partial z=-\rho g$</div>
+        <div class="why">the acceleration is ω²r towards the axis</div>
+      </li>
+      <li>
+        <div>$p=\tfrac12\rho\omega^2r^2-\rho gz+C$</div>
+        <div class="why">integrate both</div>
+      </li>
+      <li>
+        <div>$z=z_0+\dfrac{\omega^2r^2}{2g}$</div>
+        <div class="why">set p = 0 on the surface</div>
+      </li>
+      <li>
+        <div>$\int_0^R z\,2\pi r\,dr=\pi R^2h_0$</div>
+        <div class="why">the volume does not change</div>
+      </li>
+      <li>
+        <div>$z_0+\dfrac{\omega^2R^2}{4g}=h_0$</div>
+        <div class="why">evaluate the integral and divide by πR²</div>
+      </li>
+    </ol>
+    <p>The surface falls at the axis by as much as it rises at the wall.</p>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> how the dip changes when $\omega$ doubles. <b>Change</b> it. <b>Explain</b> with
+    $\omega^2$.
+  </li>
+  <li>
+    <b>Predict</b> the slope when the tank accelerates upwards as well. <b>Change</b> $a_z$.
+    <b>Explain</b> with $g+a_z$.
+  </li>
+  <li>
+    <b>Predict</b> when the floor is uncovered. <b>Raise</b> $\omega$ with a shallow fill. <b>Explain</b> from
+    $z_0=0$.
+  </li>
+</ol>

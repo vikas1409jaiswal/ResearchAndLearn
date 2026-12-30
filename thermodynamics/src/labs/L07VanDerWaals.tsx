@@ -5,7 +5,7 @@ import { Path, Pt } from '@shared/three/parts/basic'
 import { Surface } from '@shared/three/parts/Surface'
 import type { Vec3 } from '@shared/three/math/vec'
 import { fmt, lin, useVals } from '@shared/vals'
-import { Frame } from './Frame.tsx'
+import { AxisFrame } from '@shared/three/parts/AxisFrame'
 import { compressibility, maxwell, pVdw, pressure } from '../lib/vdw.ts'
 
 // The box of the picture: v_r from 0.5 to 4, T_r from 0.85 to 1.2, p_r up to 2
@@ -111,7 +111,7 @@ export default function L07VanDerWaals() {
       <Path points={dome} color="#ffffff" width={2} />
       <Path points={isotherm} color="#ff5560" width={3} />
       <Pt p={[X(v.vr), Y(v.T), Z(p) + 0.04]} r={0.08} color="#ffffff" />
-      <Frame from={[-2, -1.5, 0]} to={[2.2, 1.7, 2.5]} names={['vᵣ', 'Tᵣ', 'pᵣ']} />
+      <AxisFrame from={[-2, -1.5, 0]} to={[2.2, 1.7, 2.5]} names={['vᵣ', 'Tᵣ', 'pᵣ']} />
     </LabSplit>
   )
 }

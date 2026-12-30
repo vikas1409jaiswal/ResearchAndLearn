@@ -1,0 +1,100 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · An accelerating tank</h3>
+    <p>
+      A tank 2 m long accelerates at 3 m/s². $\tan\theta=3/9.81=0.306$, so $\theta=17^\circ$ and the rear end
+      rises by $0.306\times1=0.31$ m.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Speed at which a cup spills (exam level)</h3>
+    <p>A cylinder of radius 0.1 m and height 0.3 m holds 0.2 m of water. At what speed does it spill?</p>
+    <p>
+      The rim is reached when $h_0+\omega^2R^2/4g=0.3$, so $\omega^2=0.1\times4\times9.81/0.01=392$ and
+      $\omega=19.8$ rad/s. The centre is then at 0.1 m.
+    </p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>With $a_z=-g$, free fall, the pressure is uniform and there is no preferred surface.</li>
+    <li>A spinning mirror of mercury takes the exact paraboloid a telescope needs.</li>
+    <li>Centrifugal casting and separators use the large radial pressure gradient.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>Using Bernoulli's equation between the axis and the wall.</b> The particles are on different
+      streamlines of a rotational flow; the pressure rises outwards as $+\rho\omega^2r^2/2$, not downwards
+      with speed.
+    </li>
+    <li><b>Forgetting that volume is conserved</b> and putting the lowest point at $z=h_0$.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      A tank of water 1 m deep accelerates upwards at 2 m/s². Find the gauge pressure on the floor.
+      <details class="answer">
+        <summary>Answer</summary>
+        11.8 kPa
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\rho(g+a_z)h$.
+      </details>
+    </li>
+    <li class="problem">
+      A vessel of radius 0.2 m spins at 10 rad/s. How much higher is the water at the wall than at the axis?
+      <details class="answer">
+        <summary>Answer</summary>
+        0.204 m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\omega^2R^2/2g$.
+      </details>
+    </li>
+    <li class="problem">
+      With $h_0=0.1$ m and $R=0.2$ m, at what speed is the floor first uncovered?
+      <details class="answer">
+        <summary>Answer</summary>
+        9.9 rad/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $h_0=\omega^2R^2/4g$.
+      </details>
+    </li>
+    <li class="problem">
+      A closed full drum of radius 0.2 m spins at 10 rad/s. Find the pressure difference between wall and
+      axis.
+      <details class="answer">
+        <summary>Answer</summary>
+        2 kPa
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\rho\omega^2R^2/2$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    A real vortex such as a bathtub drain is a solid-body core inside an outer region where the speed falls as
+    $1/r$: the Rankine vortex.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 2.</p>
+</section>

@@ -7,7 +7,7 @@ import type { Vec3 } from '@shared/three/math/vec'
 import { useClock } from '@shared/three/useClock'
 import { fmt, useVals } from '@shared/vals'
 import { carnotCycle, carnotEfficiency, carnotPath } from '../lib/second.ts'
-import { Frame } from './Frame.tsx'
+import { AxisFrame } from '@shared/three/parts/AxisFrame'
 
 // The box of the picture: log v from 0.1 to 40 m³/kg, T from 250 to 600 K, p up to 1.2 MPa
 const X = (v: number) => (Math.log(v / 0.1) / Math.log(400)) * 4 - 2
@@ -131,7 +131,7 @@ export default function L20Carnot() {
         />
       ))}
       <Pt p={points[i]} r={0.09} color="#ffb347" />
-      <Frame from={[-2, -1.5, 0]} to={[2.2, 1.7, 2.5]} names={['log v', 'T', 'p']} />
+      <AxisFrame from={[-2, -1.5, 0]} to={[2.2, 1.7, 2.5]} names={['log v', 'T', 'p']} />
     </LabSplit>
   )
 }

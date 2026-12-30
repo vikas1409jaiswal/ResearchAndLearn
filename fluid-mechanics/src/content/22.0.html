@@ -1,1 +1,161 @@
-<span class="tag">Textbook · White, Fluid Mechanics · Ch. 1 Introduction</span><h1 class="title">Surface tension and capillarity</h1><p class="lede">At small scales surface tension becomes strong: it lifts water in a thin tube and pressurises drops and bubbles.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 1 Introduction</span>
+<h1 class="title">Surface tension and capillarity</h1>
+<p class="lede">
+  A liquid surface behaves as if it were stretched. In small tubes and drops this is strong enough to lift
+  water and to raise the pressure inside.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>derive the pressure jump across a curved surface;</li>
+    <li>predict capillary rise or depression;</li>
+    <li>say when surface tension can be ignored.</li>
+  </ul>
+  <p>It uses the pressure in a liquid at rest, met again in {{lesson:02}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    A molecule inside a liquid is pulled equally on all sides. One at the surface has fewer neighbours, so it
+    costs energy to bring it there. The liquid therefore makes its surface as small as it can. Stretching it
+    takes work $\sigma$ per square metre, which acts like a tension $\sigma$ per metre of length. A curved
+    tight sheet pushes towards its centre of curvature, so the pressure is higher on the inside.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\sigma$</td>
+      <td>surface tension</td>
+      <td>N/m = J/m²</td>
+    </tr>
+    <tr>
+      <td>$R_1,\ R_2$</td>
+      <td>principal radii of curvature of the surface</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$\Delta p$</td>
+      <td>pressure on the concave side minus that on the convex side</td>
+      <td>Pa</td>
+    </tr>
+    <tr>
+      <td>$\theta$</td>
+      <td>contact angle, measured through the liquid</td>
+      <td>degrees</td>
+    </tr>
+    <tr>
+      <td>$d,\ h$</td>
+      <td>tube diameter and height of the liquid column above the free surface</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$l_c=\sqrt{\sigma/\rho g}$</td>
+      <td>capillary length</td>
+      <td>m</td>
+    </tr>
+  </table>
+  <p>
+    $h$ is positive for a rise. For clean water in glass $\theta\approx0$; for mercury
+    $\theta\approx140^\circ$.
+  </p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Clean, constant $\sigma$.</b> Soap or grease lowers it and drives flows along the surface.</li>
+    <li>
+      <b>Narrow tube, $d\ll l_c$.</b> Only then is the meniscus a part of a sphere. In a wide tube the middle
+      is flat.
+    </li>
+    <li><b>Liquid at rest.</b> A moving contact line changes the contact angle.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Young–Laplace and capillary rise</h2>
+  <div class="theorem">
+    <p>
+      Across a surface with principal radii $R_1$ and $R_2$ the pressure jumps by $\Delta
+      p=\sigma(1/R_1+1/R_2)$.
+    </p>
+  </div>
+  <div class="key" data-label="Young–Laplace">$\Delta p=\sigma\left(\dfrac1{R_1}+\dfrac1{R_2}\right)$</div>
+  <details class="deriv">
+    <summary>Derivation · Proof by virtual work</summary>
+    <ol class="steps">
+      <li>
+        <div>$A=(R_1\alpha)(R_2\beta)$</div>
+        <div class="why">a small patch spanning angles α and β in the two principal directions</div>
+      </li>
+      <li>
+        <div>$A+dA=(R_1+dn)\alpha\,(R_2+dn)\beta$</div>
+        <div class="why">push the patch outwards by dn</div>
+      </li>
+      <li>
+        <div>$dA=A\,dn\left(\dfrac1{R_1}+\dfrac1{R_2}\right)$</div>
+        <div class="why">expand and drop the term in dn²</div>
+      </li>
+      <li>
+        <div>$\Delta p\,A\,dn=\sigma\,dA$</div>
+        <div class="why">in equilibrium the work of the pressure equals the energy of the new surface</div>
+      </li>
+      <li>
+        <div>$\Delta p=\sigma\left(\dfrac1{R_1}+\dfrac1{R_2}\right)$</div>
+        <div class="why">cancel A dn</div>
+      </li>
+    </ol>
+  </details>
+  <p>
+    A drop has one surface with $R_1=R_2=R$, so $\Delta p=2\sigma/R$. A soap bubble has two, so $4\sigma/R$. A
+    liquid cylinder has one finite radius, so $\sigma/R$.
+  </p>
+  <div class="key" data-label="Capillary rise">$h=\dfrac{4\sigma\cos\theta}{\rho g d}$</div>
+  <details class="deriv">
+    <summary>Derivation · Capillary rise</summary>
+    <ol class="steps">
+      <li>
+        <div>$R=\dfrac{d/2}{\cos\theta}$</div>
+        <div class="why">radius of the spherical meniscus that meets the wall at angle θ</div>
+      </li>
+      <li>
+        <div>$p_{atm}-p_{below}=\dfrac{2\sigma}{R}=\dfrac{4\sigma\cos\theta}{d}$</div>
+        <div class="why">Young–Laplace</div>
+      </li>
+      <li>
+        <div>$p_{below}=p_{atm}-\rho gh$</div>
+        <div class="why">hydrostatics: the point under the meniscus is h above the free surface</div>
+      </li>
+      <li>
+        <div>$h=\dfrac{4\sigma\cos\theta}{\rho gd}$</div>
+        <div class="why">equate the two</div>
+      </li>
+    </ol>
+    <p>
+      Check by forces: the pull $\sigma\cos\theta\,\pi d$ round the wall equals the weight $\rho g\,h\,\pi
+      d^2/4$, which gives the same $h$.
+    </p>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li><b>Predict</b> the rise when $d$ is halved. <b>Change</b> $d$. <b>Explain</b> using $h\propto1/d$.</li>
+  <li>
+    <b>Predict</b> the sign of $h$ for mercury. <b>Change</b> the liquid. <b>Explain</b> with $\cos\theta$.
+  </li>
+  <li>
+    <b>Predict</b> which holds more excess pressure, a drop or a bubble of the same radius. <b>Read</b> both.
+    <b>Explain</b> by counting surfaces.
+  </li>
+</ol>
