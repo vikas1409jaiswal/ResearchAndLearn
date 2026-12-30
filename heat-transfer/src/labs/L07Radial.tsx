@@ -1,8 +1,15 @@
 import { Note, Sl } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
+import { LabSplit } from '@shared/components/Lab'
 import { C, plots } from '@shared/draw'
+import { cssColor, share } from '@shared/three/math/color'
+import { Body, type Solid } from '@shared/three/parts/Body'
+import { Dimension, Legend } from '@shared/three/parts/text'
 import { fmt, lin, useVals } from '@shared/vals'
-import { criticalRadius, heatLoss } from '../lib/radial'
+import { criticalRadius, heatLoss, temperatureAt } from '../lib/radial'
+
+const S = 40 // scene units per metre of radius
+const LENGTH = 1.4 // drawn length of pipe
+const RINGS = 16 // rings the insulation is drawn in, each in the colour of its mid-radius temperature
 
 export default function L07Radial() {
   const [v, set] = useVals({ r1: 10, r2: 20, k: 0.15, h: 10, dT: 60 })
@@ -12,6 +19,21 @@ export default function L07Radial() {
   const q = (r: number) => heatLoss({ shape: 'cylinder', r1: R1, r2: r, k: v.k, h: v.h, dT: v.dT })
   const qb = q(R1),
     qi = q(r2)
+  const layer = { r1: R1, r2, k: v.k, h: v.h, dT: v.dT }
+  const outside = temperatureAt(layer, r2)
+  const colour = (T: number) => cssColor(share(T, 0, v.dT))
+  const thickness = (r2 - R1) / RINGS
+  const solids: Solid[] = [
+    // The pipe wall, at the temperature of its surface
+    { shape: 'tube', rIn: 0.8 * R1 * S, rOut: R1 * S, length: LENGTH + 0.1, color: colour(v.dT) },
+    ...(r2 > R1 ? Array.from({ length: RINGS }, (_, i) => i) : []).map((i): Solid => ({
+      shape: 'tube',
+      rIn: (R1 + i * thickness) * S,
+      rOut: (R1 + (i + 1) * thickness) * S,
+      length: LENGTH,
+      color: colour(temperatureAt(layer, R1 + (i + 0.5) * thickness)),
+    })),
+  ]
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     const rs = lin(v.r1, 80, 120)
     plots(g, W, H, [
@@ -28,11 +50,14 @@ export default function L07Radial() {
     ])
   }
   return (
-    <Lab2D
+    <LabSplit
       title="Radial conduction and the critical radius"
       sub="insulating a pipe can increase heat loss when the radius is small"
+      cam={{ dist: 7, az: -75, el: 48, target: [0, 0, 0] }}
+      grid={false}
       draw={draw}
-      readout={`${v.r2 < v.r1 ? '\\text{no insulation } (r_2\\lt r_1)\\quad ' : ''}r_c=\\dfrac kh=${fmt(rc * 1000, 1)}\\ \\text{mm}\\quad q'_{bare}=${fmt(qb, 1)}\\ \\text{W/m}\\quad q'(r_2)=\\dfrac{2\\pi\\Delta T}{\\ln(r_2/r_1)/k+1/(hr_2)}=${fmt(qi, 1)}\\ \\text{W/m}`}
+      overlay={<Legend title="temperature above the air" min={0} max={v.dT} unit="K" />}
+      readout={`${v.r2 < v.r1 ? '\\text{no insulation } (r_2\\lt r_1)\\quad ' : ''}r_c=\\dfrac kh=${fmt(rc * 1000, 1)}\\ \\text{mm}\\quad q'_{bare}=${fmt(qb, 1)}\\ \\text{W/m}\\quad q'(r_2)=\\dfrac{2\\pi\\Delta T}{\\ln(r_2/r_1)/k+1/(hr_2)}=${fmt(qi, 1)}\\ \\text{W/m}\\quad \\Delta T_{outer}=${fmt(outside, 1)}\\ \\text{K}`}
       controls={
         <>
           <Sl
@@ -102,6 +127,16 @@ export default function L07Radial() {
           </Note>
         </>
       }
-    />
+    >
+      <Body solids={solids} cut={100} />
+      <Dimension a={[0, 0, LENGTH / 2 + 0.1]} b={[R1 * S, 0, LENGTH / 2 + 0.1]} text={`r₁ = ${v.r1} mm`} />
+      {r2 > R1 && (
+        <Dimension
+          a={[0, 0, -LENGTH / 2 - 0.4]}
+          b={[-r2 * S, 0, -LENGTH / 2 - 0.4]}
+          text={`r₂ = ${v.r2} mm`}
+        />
+      )}
+    </LabSplit>
   )
 }

@@ -67,6 +67,8 @@ export async function useControls(): Promise<Counts> {
     copy.width = 64
     copy.height = 48
     const g = copy.getContext('2d', { willReadFrequently: true })!
+    // A 3D canvas draws only on change, and keeps the picture only until the browser has shown it
+    ;(canvas as HTMLCanvasElement & { draw?: () => void }).draw?.()
     g.drawImage(canvas, 0, 0, 64, 48)
     const pixels = new Uint32Array(g.getImageData(0, 0, 64, 48).data.buffer)
     return pixels.every((p) => p === pixels[0])

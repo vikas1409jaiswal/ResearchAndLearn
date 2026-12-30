@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Btn, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
+import { reducedMotion } from '@shared/three/useClock'
 import { C, plotBox } from '@shared/draw'
 
 export default function L01SliderCrank() {
@@ -8,7 +9,7 @@ export default function L01SliderCrank() {
     [l, setL] = useState(0.15),
     [th0, setTh] = useState(40),
     [rpm, setRpm] = useState(1500),
-    [run, setRun] = useState(true)
+    [run, setRun] = useState(() => !reducedMotion())
   const om = (rpm * 2 * Math.PI) / 60
   const pos = (t: number) => r * Math.cos(t) + Math.sqrt(l * l - r * r * Math.sin(t) ** 2)
   const vel = (t: number) =>

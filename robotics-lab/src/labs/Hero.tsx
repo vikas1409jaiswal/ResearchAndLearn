@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { Btn, Slider } from '@shared/components/Controls'
 import { Lab } from '@shared/components/Lab'
 import { Arm, Path } from '../components/three'
+import { reducedMotion } from '@shared/three/useClock'
 import { useRaf } from '@shared/vals'
 import { D2R, pos, fkChain, type Vec3 } from '../lib/math'
 import { PRESETS } from '../lib/presets'
@@ -10,7 +11,7 @@ const P = PRESETS.arm6
 
 export default function Hero() {
   const [u, setU] = useState<number[]>(P.q0)
-  const [auto, setAuto] = useState(true)
+  const [auto, setAuto] = useState(() => !reducedMotion())
   const [trail, setTrail] = useState<Vec3[]>([])
   useRaf((_, t) => {
     const q = P.q0.map((q0, i) => q0 * 0.3 + 60 * Math.sin(t * 0.5 + i * 1.1) * (i < 3 ? 1 : 0.6))

@@ -74,6 +74,8 @@ async function follow(page: Page, id: string): Promise<Arrival> {
     ([h, away]) => {
       if (!document.querySelector('#side')) return 'crashed'
       const main = document.querySelector('main')
+      // The page for authors is not in the menu
+      if (h === '#/kit') return document.querySelector('.lab canvas') && 'open'
       if (away) return main?.textContent === 'Page not found.' && 'open'
       const isShown = document.querySelector('#side a.cur')?.getAttribute('href') === h
       const isReady = main?.querySelector('.pager') && !main.textContent!.includes('Loading lab…')

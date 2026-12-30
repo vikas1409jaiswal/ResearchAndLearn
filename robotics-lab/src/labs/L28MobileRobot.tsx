@@ -1,3 +1,4 @@
+import { reducedMotion } from '@shared/three/useClock'
 import { useRef, useState } from 'react'
 import { Btn, Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
@@ -11,7 +12,7 @@ const wrap = (a: number) => Math.atan2(Math.sin(a), Math.cos(a))
 
 export default function L28MobileRobot() {
   const [v, set] = useVals({ mode: 'manual', vl: 0.6, vr: 1.0, gx: 3, gy: 2, kr: 0.8, ka: 2.5, kb: -1 })
-  const [run, setRun] = useState(true)
+  const [run, setRun] = useState(() => !reducedMotion())
   const s = useRef<St>({ x: 0, y: 0, th: 0, trail: [] })
   const [, force] = useState(0)
   const vr = useRef(v)
