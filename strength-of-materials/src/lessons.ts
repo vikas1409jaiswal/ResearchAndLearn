@@ -29,14 +29,15 @@ export const groups: Group[] = [
   {
     name: 'C · Failure and energy',
     pages: [
-      { id: '11', title: 'Combined loading', sub: 'Mohr, Tresca, von Mises' },
-      { id: '05', title: 'Pressure vessels', sub: 'thin-wall, Lamé' },
-      { id: '13', title: 'Stress concentration', sub: 'hole in a plate, K_t' },
-      { id: '12', title: 'Energy methods & impact', sub: 'Castigliano, falling weight' },
-      { id: '03', title: 'Column buckling', sub: 'Euler, end conditions' },
+      { id: '11', title: 'Combined loading', sub: 'superposition, kern, yield criteria', standard: 1 },
+      { id: '05', title: 'Pressure vessels', sub: 'thin-wall, Lamé', standard: 1 },
+      { id: '13', title: 'Stress concentration', sub: 'Kirsch solution, K_t', standard: 1 },
+      { id: '12', title: 'Energy methods & impact', sub: 'Castigliano, falling weight', standard: 1 },
+      { id: '03', title: 'Column buckling', sub: 'Euler, secant formula', standard: 1 },
+      { id: '17', title: 'Plastic bending', sub: 'shape factor, plastic hinge', standard: 1 },
     ],
   },
-  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '24 questions · progress' }] },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '48 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'strength-of-materials',
@@ -57,6 +58,7 @@ export const cfg = {
     '14': lazy(() => import('./labs/L14StressPoint')),
     '15': lazy(() => import('./labs/L15Hooke')),
     '16': lazy(() => import('./labs/L16Curved')),
+    '17': lazy(() => import('./labs/L17Plastic')),
     '05': lazy(() => import('./labs/L05Pressure')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

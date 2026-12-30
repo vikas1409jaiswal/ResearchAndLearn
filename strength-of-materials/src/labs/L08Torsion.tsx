@@ -25,6 +25,8 @@ export default function L08Torsion() {
     const turned = a + s.twist * v.times * f
     return [-half + 2 * half * f, r * Math.cos(turned), r * Math.sin(turned)]
   }
+  // About 0.2 rad of the drawn twist to each straight piece of a helix
+  const pieces = Math.max(40, Math.ceil((s.twist * v.times) / 0.2))
   const geometry = useMemo(() => {
     const g = new THREE.CylinderGeometry(R, R, 2 * half, 48, 1)
     g.rotateZ(-Math.PI / 2)
@@ -56,7 +58,7 @@ export default function L08Torsion() {
       grid={false}
       draw={draw}
       overlay={<div className="legend">twist drawn ×{v.times}</div>}
-      readout={`\\tau_{max}=${fmt(s.tauMax, 1)}\\ \\text{MPa}\\quad J=${fmt(s.J / 1e6, 3)}\\times10^{6}\\ \\text{mm}^4\\quad \\varphi=${fmt(degrees, 2)}^\\circ\\quad \\tau_{hollow}/\\tau_{solid}=${fmt(s.tauMax / solid.tauMax, 2)}\\quad \\text{area}\\ ${fmt((1 - v.k * v.k) * 100, 0)}\\%`}
+      readout={`\\tau_{max}=${fmt(s.tauMax, 1)}\\ \\text{MPa}\\quad J=${fmt(s.J / 1e6, 3)}\\times10^{6}\\ \\text{mm}^4\\quad \\varphi=${fmt(degrees, 2)}^\\circ\\quad \\tau_{hollow}/\\tau_{solid}=${fmt(solid.J / s.J, 2)}\\quad \\text{area}\\ ${fmt((1 - v.k * v.k) * 100, 0)}\\%`}
       controls={
         <>
           <Sl
@@ -132,7 +134,7 @@ export default function L08Torsion() {
         .map((a) => (
           <Path
             key={a}
-            points={lin(0, 1, 40).map((f) => at(a, f))}
+            points={lin(0, 1, pieces).map((f) => at(a, f))}
             color={a === 0 ? '#ff5560' : '#10203f'}
             width={a === 0 ? 3 : 1.5}
           />

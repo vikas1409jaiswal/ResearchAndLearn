@@ -7,8 +7,7 @@ import { Arrow, Box, Label, Path, Pt } from '@shared/three/parts/basic'
 import type { Vec3 } from '@shared/three/math/vec'
 import { useDispose } from '@shared/three/useDispose'
 import { fmt, lin, useVals } from '@shared/vals'
-import { channel } from '../lib/members.ts'
-import { makeSection } from '../lib/section.ts'
+import { channel, iShear } from '../lib/members.ts'
 
 const K = 1 / 90 // scene units per mm
 const LENGTH = 3.6
@@ -23,16 +22,15 @@ export default function L10BeamShear() {
   const e = kind === 'channel' ? c.e : 0
   const arm = v.z + e // distance of the load from the shear centre
   const T = v.V * arm // N·m
-  const S = makeSection(kind === 'rect' ? 'rect' : 'ibeam', v.b, v.h, v.tf, v.tw)
   const V = v.V * 1000
-  const tau = (y: number) => (S.w(y) > 0 ? (V * S.Q(y)) / (S.I * S.w(y)) : 0)
+  const tau = (y: number) => iShear(V, y, v.b, v.h, v.tf, kind === 'rect' ? v.b : v.tw)
   // Twist of the free end of an open thin section, J = Σ b t³/3 (only roughly right for a stocky rectangle)
   const J =
     kind === 'rect'
       ? (Math.max(v.b, v.h) * Math.min(v.b, v.h) ** 3) / 3
       : (2 * v.b * v.tf ** 3 + (v.h - v.tf) * v.tw ** 3) / 3
   const twist = (T * 1000 * 1000) / (80e3 * J) // radians over 1 m
-  const shown = Math.max(-0.5, Math.min(0.5, twist * 2))
+  const shown = Math.max(-0.5, Math.min(0.5, twist * 4))
 
   const geometry = useMemo(() => {
     const w = v.b * K,
@@ -122,7 +120,7 @@ export default function L10BeamShear() {
       grid={false}
       draw={draw}
       overlay={<div className="legend">twist exaggerated</div>}
-      readout={`\\tau_{max}=${fmt(tau(0), 1)}\\ \\text{MPa}\\quad e=${fmt(e, 1)}\\ \\text{mm}\\quad T=${fmt(Math.abs(T) < 1e-6 ? 0 : T, 1)}\\ \\text{N·m}\\quad \\text{${Math.abs(arm) < 1.5 ? 'bending without twist' : 'bending and twisting'}}`}
+      readout={`\\tau_{max}=${fmt(tau(0), 1)}\\ \\text{MPa}\\quad e=${fmt(e, 1)}\\ \\text{mm}\\quad T=${fmt(Math.abs(T) < 1e-6 ? 0 : T, 1)}\\ \\text{N·m}\\quad \\text{${v.V === 0 ? 'no load' : Math.abs(arm) < 1.5 ? 'bending without twist' : 'bending and twisting'}}`}
       controls={
         <>
           <Choice
@@ -232,7 +230,7 @@ export default function L10BeamShear() {
         dashed
       />
       <Label position={[load[0], load[1], load[2] + 0.2]}>V</Label>
-      <Label position={[-LENGTH / 2, 0, -1.8]}>fixed end</Label>
+      <Label position={[-LENGTH / 2, 0, 1.8]}>fixed end</Label>
     </LabSplit>
   )
 }

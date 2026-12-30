@@ -1,1 +1,87 @@
-<span class="tag">Members</span><h1 class="title">Column buckling</h1><p class="lede">Slender compression members fail by sideways instability long before the material yields.</p>
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 10 Columns</span><h1 class="title">Column buckling</h1><p class="lede">A slender column fails by bowing sideways at a load set by its stiffness and its ends, not by the strength of its material.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find Euler loads for four end conditions;</li>
+<li>use the effective length and slenderness;</li>
+<li>allow for an off-centre load with the secant formula.</li>
+</ul>
+<p>Read first: {{lesson:02}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Bow a compressed column a little. The load now has a lever arm and tries to bow it more; the bending stiffness tries to straighten it. At one load the two are exactly balanced, and above it the bow grows.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$P,\ P_{cr}$</td><td>compressive load and critical load</td><td>N</td></tr>
+<tr><td>$y(x)$</td><td>sideways deflection at height $x$</td><td>mm</td></tr>
+<tr><td>$k^2=P/EI$</td><td>load parameter</td><td>1/mm²</td></tr>
+<tr><td>$K,\ KL$</td><td>effective length factor and effective length</td><td>–, mm</td></tr>
+<tr><td>$r=\sqrt{I/A},\ \lambda=KL/r$</td><td>radius of gyration and slenderness</td><td>mm, –</td></tr>
+<tr><td>$e,\ c$</td><td>eccentricity of the load, distance to the extreme fibre</td><td>mm</td></tr>
+</table>
+<p>Use the smallest $I$ of the section unless the ends restrain that direction.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Straight, centrally loaded, elastic column (Euler).</b> Crookedness and eccentricity make it bend from the start.</li>
+<li><b>Stress below yield at $P_{cr}$.</b> Short columns crush or buckle inelastically first.</li>
+<li><b>Small deflections.</b> The theory gives the critical load, not the size of the bow.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Buckling as an eigenvalue problem</h2>
+<details class="deriv"><summary>Derivation · The general equation</summary>
+<ol class="steps">
+<li><div>$EI\,y''=M(x)$</div><div class="why">{{lesson:02}}</div></li>
+<li><div>$M''=-Py''$</div><div class="why">with no load along the column, moment changes only through the axial force's lever arm</div></li>
+<li><div>$y''''+k^2y''=0$</div><div class="why">combine</div></li>
+<li><div>$y=C_1\sin kx+C_2\cos kx+C_3x+C_4$</div><div class="why">general solution; four end conditions must be met</div></li>
+</ol>
+<p>Check: $y=0$ is always a solution. Buckling loads are those $k$ for which another exists.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Euler loads).</b> The smallest critical load is $P_{cr}=\dfrac{\pi^2EI}{(KL)^2}$ with $K=1$ (pinned–pinned), $2$ (fixed–free), $0.5$ (fixed–fixed) and $0.699$ (fixed–pinned).</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The four end conditions</summary>
+<ol class="steps">
+<li><div>$\text{pinned–pinned:}\ \sin kL=0\ \Rightarrow\ kL=\pi$</div><div class="why">$y=y''=0$ at both ends leave $C_1\sin kx$</div></li>
+<li><div>$\text{fixed–free:}\ \cos kL=0\ \Rightarrow\ kL=\tfrac\pi2$</div><div class="why">$y=y'=0$ at the foot, no moment and no sideways force at the top: $y=\delta(1-\cos kx)$</div></li>
+<li><div>$\text{fixed–fixed:}\ \cos kL=1\ \Rightarrow\ kL=2\pi$</div><div class="why">$y=y'=0$ at both ends: $y\propto1-\cos kx$</div></li>
+<li><div>$\text{fixed–pinned:}\ \tan kL=kL\ \Rightarrow\ kL=4.493$</div><div class="why">$y=y'=0$ at the foot, $y=y''=0$ at the top</div></li>
+</ol>
+<p>Check: $K=\pi/(kL)$. Each shape contains a piece that is a pinned column of length $KL$. The fixed–fixed condition also has other solutions, all at higher loads.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · The secant formula</summary>
+<p>Pinned column, load applied at distance $e$ from the axis at both ends. A fixed–free column is half of one, so there $KL=2L$ is exact; for fixed ends the formula with $KL$ is only a design approximation, with $e$ standing for an imperfection.</p>
+<ol class="steps">
+<li><div>$EI\,y''=-P\,(y+e)$</div><div class="why">moment of the off-centre load</div></li>
+<li><div>$y=e\Big(\tan\frac{kL}{2}\sin kx+\cos kx-1\Big)$</div><div class="why">solution with $y(0)=y(L)=0$</div></li>
+<li><div>$y_{max}+e=e\sec\frac{kL}{2}$</div><div class="why">put $x=L/2$</div></li>
+<li><div>$\sigma_{max}=\frac PA\Big[1+\frac{ec}{r^2}\sec\Big(\frac{KL}{2r}\sqrt{\frac{P}{EA}}\Big)\Big]$</div><div class="why">direct plus bending stress</div></li>
+</ol>
+<p>Check: as $P\to P_{cr}$ the angle tends to $\pi/2$ and the stress grows without limit. With $e=0$ it is $P/A$.</p>
+</details>
+
+<div class="key" data-label="Euler">$$P_{cr}=\frac{\pi^2EI}{(KL)^2},\qquad\sigma_{cr}=\frac{\pi^2E}{\lambda^2}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Change the ends at one length: fixed–free carries a quarter of pinned–pinned, fixed–fixed four times as much.</li>
+<li>Shorten the column until it is called stocky: yield now comes before buckling.</li>
+<li>Raise $e$: the load at first yield falls well below $P_{cr}$.</li>
+</ol>

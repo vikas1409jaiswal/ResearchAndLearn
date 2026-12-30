@@ -4,7 +4,7 @@ import { Note, Sl } from '@shared/components/Controls'
 import { LabSplit } from '@shared/components/Lab'
 import { C } from '@shared/draw'
 import { Arrow, Axes, Box, Label, Path } from '@shared/three/parts/basic'
-import { scale, unit, type Vec3 } from '@shared/three/math/vec'
+import { add, scale, unit, type Vec3 } from '@shared/three/math/vec'
 import { useDispose } from '@shared/three/useDispose'
 import { fmt, useVals } from '@shared/vals'
 import { cubeSection, normalFrom, principalStresses, traction } from '../lib/stress.ts'
@@ -165,7 +165,7 @@ export default function L14StressPoint() {
       </mesh>
       <Path points={[...corners, corners[0]]} color="#9db8ff" />
       <Arrow dir={n} len={1} color="#ffffff" th={0.018} head={0.12} />
-      <Label position={scale(n, 1.15)}>n</Label>
+      <Label position={add(scale(n, 1.15), [0, 0, 0.22])}>n</Label>
       {arrow(t, '#ffb347', 't')}
       {arrow(scale(n, normal), '#3ddc84', 'σₙ')}
       {arrow(shearVec, '#ff5560', 'τ')}

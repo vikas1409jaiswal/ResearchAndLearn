@@ -1,19 +1,57 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A plate with a central hole</h3>
+<p>$d/w=0.2$, gross stress 80 MPa.</p><p>$\sigma_{net}=100$ MPa, $K_t=2.51$, $\sigma_{max}$ is 251 MPa.</p>
+</div>
 
-<h2>1. Definition</h2>
-$$ K_t=\frac{\sigma_{max}}{\sigma_{nom}} $$
-<p>where $\sigma_{nom}$ is the stress on the net section ignoring the concentration, e.g. $P/[(w-d)t]$ for a plate with a hole. $K_t$ depends only on geometry (not on $E$ or $\sigma_y$) and is read from charts.</p>
-<p>For a central circular hole in a wide plate, $K_t=3$ based on the remote stress (Kirsch). Based on the net section, a common fit is $K_t=3.00-3.14\tfrac dw+3.667\left(\tfrac dw\right)^2-1.527\left(\tfrac dw\right)^3$.</p>
-<h2>2. Design consequences</h2>
-<ul><li>Brittle materials or fatigue: use the full $K_t$.</li>
-<li>Ductile materials, static load: local yielding redistributes load; the average stress governs.</li>
-<li>Reduce $K_t$ with large fillet radii, tapering, and relief grooves.</li></ul>
-<h3>Try this</h3>
-<ol><li>Slide $d/w$ from 0.05 to 0.6 and note the net-section $K_t$ fall from about 2.85 to 2.1.</li>
-<li>Increase the gross stress until local yield occurs while the nominal stress is still below $\sigma_y$.</li>
-<li>Read the stress decay along the ligament: at $y=2a$ it is only about 1.2 times the remote value.</li></ol>
-<details><summary>Check yourself · why do cracks start at holes and corners?</summary>These are the points of highest local stress; under cyclic load fatigue cracks nucleate where $\sigma_{max}$ is largest.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · Away from the edge</h3>
+<p>Wide plate, at $y=2a$ above the centre.</p><p>$\sigma_x/\sigma=1+1/8+3/32=1.22$: the peak has almost gone one radius from the edge.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Kirsch solution on the ligament</summary><p>For a circular hole of radius $a$ in an infinite plate under remote tension $\sigma$, on the line perpendicular to the load through the hole centre: $\sigma_x(y)=\dfrac\sigma2\left[2+\dfrac{a^2}{y^2}+\dfrac{3a^4}{y^4}\right]$ for $y\ge a$. At $y=a$: $\sigma/2\cdot(2+1+3)=3\sigma$. The excess decays as $(a/y)^2$ (St. Venant's principle).</p></details>
-<details class="deriv"><summary>Derivation · Net vs gross reference stress</summary><p>The net area is $(w-d)t$, so $\sigma_{net}=\sigma_{gross}\dfrac{w}{w-d}$. Using $\sigma_{net}$ as the reference reduces the apparent $K_t$ by the factor $(1-d/w)$ relative to the gross-section definition.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Ductile parts under steady load yield at the edge and share the load; brittle parts and fatigue loading feel $K_t$.</li>
+<li>An elliptical hole gives $1+2a/b$, so a crack is far more severe (stated; fracture mechanics treats it).</li>
+<li>Fillets of generous radius and relief holes lower the factor.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Applying $K_t$ to the gross stress when it was defined on the net.</b> Check the definition.</li>
+<li><b>Thinking a smaller hole is less severe.</b> The peak factor is the same.</li>
+<li><b>Using Kirsch's 3 for a hole as wide as half the plate.</b> Use the finite-width factor.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A wide plate with a small hole is pulled at 60 MPa. Find the peak stress.
+<details class="answer"><summary>Answer</summary>180 MPa.</details>
+<details class="solution"><summary>Solution</summary>$3\sigma$.</details></li>
+<li class="problem">The same hole under equal tension of 100 MPa in both directions.
+<details class="answer"><summary>Answer</summary>200 MPa.</details>
+<details class="solution"><summary>Solution</summary>Superpose: $3\sigma-\sigma=2\sigma$.</details></li>
+<li class="problem">Under pure shear $\tau=50$ MPa.
+<details class="answer"><summary>Answer</summary>200 MPa.</details>
+<details class="solution"><summary>Solution</summary>Tension 50 and compression 50 at right angles: $3(50)+50=4\tau$.</details></li>
+<li class="problem">A 100 × 10 mm plate with a 50 mm hole carries 50 kN. Find the peak stress.
+<details class="answer"><summary>Answer</summary>216 MPa.</details>
+<details class="solution"><summary>Solution</summary>Net stress 100 MPa, $K_t=2.16$.</details></li>
+<li class="problem">Find $\sigma_x/\sigma$ at $y=3a$.
+<details class="answer"><summary>Answer</summary>1.07.</details>
+<details class="solution"><summary>Solution</summary>$1+1/18+1/54$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Finite-element programs find concentration factors for any shape; the mesh must be refined until the peak stops changing.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 2. Kirsch’s derivation is given in books on the theory of elasticity.</p>
+</section>

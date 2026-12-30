@@ -26,7 +26,7 @@ export function drawMohr(
     g.lineTo(X(0), H - 12)
   }
   g.stroke()
-  text(g, 'σ (MPa)', W - 62, H / 2 - 6, C.axis, 12)
+  text(g, 'σ (MPa)', W - 62, H / 2 - 24, C.axis, 12)
   text(g, 'τ (MPa)', Math.min(Math.max(X(0) + 6, 6), W - 56), 20, C.axis, 12)
   circles.forEach((c, i) => {
     g.strokeStyle = [C.blue, C.cyan, C.purple][i]

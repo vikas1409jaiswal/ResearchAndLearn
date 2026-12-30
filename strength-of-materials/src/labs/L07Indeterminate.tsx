@@ -70,7 +70,15 @@ export default function L07Indeterminate() {
       g.fillRect(x0, y - 11, full, 22)
       wall(x0 - 6)
       wall(x0 + full + 6)
-      text(g, 'steel core in a copper tube, rigid end plates, 400 mm', W / 2, y + 62, C.text, 12, 'center')
+      text(
+        g,
+        'steel core (c) in a copper tube (t), rigid end plates, 400 mm',
+        W / 2,
+        y + 62,
+        C.text,
+        12,
+        'center',
+      )
       text(g, `P = ${v.P} kN`, W / 2, y - 46, C.orange, 12, 'center')
     }
     const base = y + 90 + (H - y - 110) / 2,
@@ -96,7 +104,7 @@ export default function L07Indeterminate() {
       readout={
         kind === 'walls'
           ? `N_1=${fmt(tidy(walls.N1 / 1000), 1)},\\ N_2=${fmt(tidy(walls.N2 / 1000), 1)}\\ \\text{kN}\\quad \\sigma_1=${fmt(tidy(s1), 1)},\\ \\sigma_2=${fmt(tidy(s2), 1)}\\ \\text{MPa}\\quad u=${fmt(tidy(walls.u), 3)}\\ \\text{mm}`
-          : `P_s=${fmt(tidy(shared.core / 1000), 1)},\\ P_c=${fmt(tidy(shared.tube / 1000), 1)}\\ \\text{kN}\\quad \\sigma_s=${fmt(tidy(s1), 1)},\\ \\sigma_c=${fmt(tidy(s2), 1)}\\ \\text{MPa}\\quad \\delta=${fmt(tidy(shared.delta), 3)}\\ \\text{mm}`
+          : `P_c=${fmt(tidy(shared.core / 1000), 1)},\\ P_t=${fmt(tidy(shared.tube / 1000), 1)}\\ \\text{kN}\\quad \\sigma_c=${fmt(tidy(s1), 1)},\\ \\sigma_t=${fmt(tidy(s2), 1)}\\ \\text{MPa}\\quad \\delta=${fmt(tidy(shared.delta), 3)}\\ \\text{mm}`
       }
       controls={
         <>

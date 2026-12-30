@@ -197,7 +197,7 @@ export default function L09Bending() {
         const s = most > 0 ? bend.stress(y, z) : 0
         const len = (1.2 * Math.abs(s)) / (most || 1)
         return (
-          <group key={i} position={P(y, z, s < 0 ? len : 0)}>
+          <group key={i} position={P(y, z)}>
             <Arrow
               dir={[s < 0 ? -1 : 1, 0, 0]}
               len={len}

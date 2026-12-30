@@ -3,12 +3,12 @@ import * as THREE from 'three'
 import { Note, Sl } from '@shared/components/Controls'
 import { LabSplit } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
-import { Arrow, Label, Path } from '@shared/three/parts/basic'
+import { Arrow, Label, Path, Pt, Seg } from '@shared/three/parts/basic'
 import type { Vec3 } from '@shared/three/math/vec'
-import { colorMap } from '@shared/three/math/color'
 import { useDispose } from '@shared/three/useDispose'
 import { fmt, lin, useVals } from '@shared/vals'
 import { curvedSection, hookStress } from '../lib/members.ts'
+import { stressColor } from './stressColor.ts'
 
 export default function L16Curved() {
   const [v, set] = useVals({ P: 20, ri: 40, h: 60, bi: 40, bo: 20 })
@@ -18,8 +18,9 @@ export default function L16Curved() {
   const rs = lin(v.ri, s.ro, 100)
   const most = Math.max(Math.abs(at(v.ri).curved), Math.abs(at(s.ro).curved), 1e-9)
 
-  // The hook: the section swept round the centre of curvature from the shank (angle 0) to the tip. The cut at
-  // the bottom (angle −90°) is the section under study; its face is coloured by the stress.
+  // The hook: the section swept round the centre of curvature from the tip (angle −180°) under the load to the
+  // shank on top (angle 90°). The section level with the centre (angle 0) is the one under study: the load, on a
+  // line through the centre, gives it the force P and the moment P r_c. Its face is coloured by the stress.
   const geometry = useMemo(() => {
     const section = curvedSection(v.ri, v.h, v.bi, v.bo)
     const scale = 2.2 / (v.ri + v.h)
@@ -31,7 +32,7 @@ export default function L16Curved() {
         [v.ri, v.bi / 2],
       ].map(([r, y]) => [r * scale * Math.cos(phi), y * scale, r * scale * Math.sin(phi)])
     const flat: number[] = []
-    const angles = lin(-Math.PI / 2, Math.PI, 60)
+    const angles = lin(-Math.PI, Math.PI / 2, 60)
     angles.slice(1).forEach((phi, i) => {
       const a = corners(angles[i]),
         b = corners(phi)
@@ -58,8 +59,8 @@ export default function L16Curved() {
       colors: number[] = []
     const steps = lin(v.ri, section.ro, 30)
     const vertex = (r: number, side: number) => {
-      flat.push(0, (side * section.width(r) * scale) / 2, -r * scale - 0.001)
-      colors.push(...colorMap(0.5 + hookStress(section, 1, r).curved / (2 * top)))
+      flat.push(r * scale, (side * section.width(r) * scale) / 2, 0)
+      colors.push(...stressColor(hookStress(section, 1, r).curved / top))
     }
     steps.slice(1).forEach((r, i) => {
       vertex(steps[i], -1)
@@ -93,7 +94,7 @@ export default function L16Curved() {
     <LabSplit
       title="Crane hook — stress in a curved beam"
       sub="the inner fibre carries more than the straight-beam formula says"
-      cam={{ dist: 8, az: -90, el: 0, target: [0, 0, 0] }}
+      cam={{ dist: 10.5, az: -90, el: 30, target: [0, 0, 0] }}
       grid={false}
       draw={draw}
       readout={`\\sigma_i=${fmt(at(v.ri).curved, 1)},\\ \\sigma_o=${fmt(at(s.ro).curved, 1)}\\ \\text{MPa}\\quad r_c=${fmt(s.rc, 1)},\\ R=${fmt(s.R, 1)},\\ e=${fmt(s.e, 2)}\\ \\text{mm}\\quad \\sigma_i/\\sigma_{i,straight}=${v.P > 0 ? fmt(at(v.ri).curved / at(v.ri).straight, 2) : '\\text{--}'}`}
@@ -167,24 +168,35 @@ export default function L16Curved() {
       }
     >
       <mesh geometry={geometry}>
-        <meshLambertMaterial color="#8fa3c7" side={THREE.DoubleSide} transparent opacity={0.75} />
+        <meshLambertMaterial
+          color="#8fa3c7"
+          side={THREE.DoubleSide}
+          transparent
+          opacity={0.35}
+          depthWrite={false}
+        />
       </mesh>
       <mesh geometry={face}>
         <meshBasicMaterial vertexColors side={THREE.DoubleSide} />
       </mesh>
       <Path
         points={[
-          [0, -v.bi * k, -s.R * k],
-          [0, v.bi * k, -s.R * k],
+          [s.R * k, -v.bi * k, 0.01],
+          [s.R * k, v.bi * k, 0.01],
         ]}
         color="#ffffff"
         width={3}
       />
-      <Label position={[0.6, 0, -s.R * k]}>r = R: neutral in bending</Label>
-      <Arrow dir={[0, 0, -1]} len={s.ro * k + 0.6} color="#ffb347" th={0.03} head={0.2} />
-      <Label position={[0.3, 0, -s.ro * k - 0.6]}>P</Label>
-      <Label position={[0, 0, 0.2]}>centre of curvature</Label>
-      <Label position={[s.rc * k, 0, 0.35]}>{`most stressed section below, ${fmt(most, 0)} MPa`}</Label>
+      <Seg a={[0, 0, s.rc * k]} b={[0, 0, s.ro * k + 0.3]} r={0.12} color="#8fa3c7" />
+      <group position={[0, 0, -v.ri * k]}>
+        <Arrow dir={[0, 0, -1]} len={1.6} color="#ffb347" th={0.03} head={0.2} />
+      </group>
+      <Label position={[0.3, 0, -v.ri * k - 1.6]}>P</Label>
+      <Pt p={[0, 0, 0]} r={0.05} />
+      <Label position={[-0.2, 0, 0.25]}>centre of curvature</Label>
+      <Label position={[s.R * k, 0, -0.45]}>r = R: neutral in bending</Label>
+      <Label position={[s.rc * k, 0, 0.9]}>{`most stressed section, ${fmt(most, 0)} MPa`}</Label>
+      <Label position={[0.5, 0, s.ro * k + 0.3]}>shank</Label>
     </LabSplit>
   )
 }

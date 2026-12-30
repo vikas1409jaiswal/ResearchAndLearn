@@ -13,11 +13,10 @@ const tidy = (x: number) => (Math.abs(x) < 1e-9 ? 0 : x)
 export default function L15Hooke() {
   const [v, set] = useVals({ sx: 100, sy: 0, sz: 0, E: 200, nu: 0.3 })
   const h = hooke(v.sx, v.sy, v.sz, v.E * 1000, v.nu)
-  const most = Math.max(Math.abs(h.ex), Math.abs(h.ey), Math.abs(h.ez))
-  // A round magnification that keeps the largest change of an edge at or below 30 %
-  const times = most > 0 ? Math.max(1, Math.floor(0.3 / most / 50) * 50) : 1
-  const size: Vec3 = [1.5 * (1 + times * h.ex), 1.5 * (1 + times * h.ey), 1.5 * (1 + times * h.ez)]
   const big = Math.max(Math.abs(v.sx), Math.abs(v.sy), Math.abs(v.sz), 1)
+  // Set by the largest stress over E, not by the strains, so that changing ν changes what is seen
+  const times = Math.max(1, Math.floor((0.2 * v.E * 1000) / big / 50) * 50)
+  const size: Vec3 = [1.5 * (1 + times * h.ex), 1.5 * (1 + times * h.ey), 1.5 * (1 + times * h.ez)]
   const faces: { axis: Vec3; value: number; half: number; color: string; name: string }[] = [
     { axis: [1, 0, 0], value: v.sx, half: size[0] / 2, color: '#ff5560', name: 'σx' },
     { axis: [0, 1, 0], value: v.sy, half: size[1] / 2, color: '#3ddc84', name: 'σy' },

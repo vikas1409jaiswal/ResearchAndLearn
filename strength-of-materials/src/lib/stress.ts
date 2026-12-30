@@ -100,8 +100,7 @@ export function cubeSection(n: Vec3, h: number): Vec3[] {
       }
   }
   if (points.length < 3) return points
-  const [a, , c] = points[0]
-  const b = points[0][1]
+  const [a, b, c] = points[0]
   const len = Math.hypot(a, b, c)
   const u: Vec3 = [a / len, b / len, c / len]
   const v: Vec3 = [n[1] * u[2] - n[2] * u[1], n[2] * u[0] - n[0] * u[2], n[0] * u[1] - n[1] * u[0]]

@@ -90,3 +90,17 @@ export function hookStress(s: ReturnType<typeof curvedSection>, P: number, r: nu
     straight: P / s.A + (P * s.rc * (s.rc - r)) / s.I,
   }
 }
+
+// ---- Shear in an I-section (a rectangle is the case tw = b) ----
+
+/** Shear stress at height y from the middle, b and h overall, under shear force V: τ = V Q / (I t), exactly */
+export function iShear(V: number, y: number, b: number, h: number, tf: number, tw: number) {
+  const half = h / 2,
+    web = half - tf
+  const I = (b * h ** 3 - (b - tw) * (h - 2 * tf) ** 3) / 12
+  const inFlange = Math.abs(y) > web
+  const Q = inFlange
+    ? (b * (half ** 2 - y ** 2)) / 2
+    : (b * (half ** 2 - web ** 2) + tw * (web ** 2 - y ** 2)) / 2
+  return (V * Q) / (I * (inFlange ? b : tw))
+}

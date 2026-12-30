@@ -1,1 +1,95 @@
-<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 11 Energy methods</span><h1 class="title">Strain energy, Castigliano and impact loading</h1><p class="lede">Energy balances give deflections and impact stresses without solving the elastic curve.</p>
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 11 Energy methods</span><h1 class="title">Energy methods and impact</h1><p class="lede">The work done by slowly applied loads is stored in the structure, and differentiating that store gives deflections without solving for the deflected shape.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>compute strain energy;</li>
+<li>use Castigliano's theorem and reciprocity;</li>
+<li>estimate the effect of a falling weight.</li>
+</ul>
+<p>Read first: {{lesson:02}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Load an elastic structure slowly. All the work goes into strain energy and comes back on unloading. The energy is a quadratic function of the loads, and its rate of change with one load is the movement under that load.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$U$</td><td>strain energy</td><td>J</td></tr>
+<tr><td>$P_i,\ \delta_i$</td><td>a load and the movement of its point in its direction</td><td>N, m</td></tr>
+<tr><td>$f_{ij}$</td><td>movement at $i$ per unit load at $j$</td><td>m/N</td></tr>
+<tr><td>$h$</td><td>height of fall of a weight $W$</td><td>m</td></tr>
+<tr><td>$n$</td><td>impact factor, greatest over static deflection</td><td>–</td></tr>
+</table>
+<p>A "load" may be a couple; its "movement" is then a rotation.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Linear elasticity and small displacements.</b> For a nonlinear structure the derivative of the strain energy with respect to load is not the deflection.</li>
+<li><b>Supports that do no work.</b> A yielding support stores or wastes energy.</li>
+<li><b>For impact: no energy lost, the structure light, its shape as under static load.</b> A heavy beam takes up momentum and waves; the estimate is usually on the high side.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Reciprocity, Castigliano's theorems and impact</h2>
+<details class="deriv"><summary>Derivation · Strain energy of bars, shafts and beams</summary>
+<ol class="steps">
+<li><div>$U=\tfrac12P\delta$</div><div class="why">work of a load that grows from zero with its deflection</div></li>
+<li><div>$U=\int\frac{N^2}{2AE}dx+\int\frac{M^2}{2EI}dx+\int\frac{T^2}{2GJ}dx$</div><div class="why">apply it to each slice</div></li>
+</ol>
+<p>Check: a bar under $P$ gives $P^2L/2AE=\tfrac12P\delta$.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Maxwell–Betti reciprocity).</b> In a linear elastic structure $f_{ij}=f_{ji}$: the movement at $i$ due to a unit load at $j$ equals the movement at $j$ due to a unit load at $i$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Reciprocity from the order of loading</summary>
+<ol class="steps">
+<li><div>$\delta_i=\sum_jf_{ij}P_j$</div><div class="why">linearity</div></li>
+<li><div>$U_{1\to2}=\tfrac12f_{11}P_1^2+\tfrac12f_{22}P_2^2+f_{12}P_1P_2$</div><div class="why">apply $P_1$ first; while $P_2$ grows, $P_1$ moves through $f_{12}P_2$</div></li>
+<li><div>$U_{2\to1}=\tfrac12f_{11}P_1^2+\tfrac12f_{22}P_2^2+f_{21}P_1P_2$</div><div class="why">the other order</div></li>
+<li><div>$f_{12}=f_{21}$</div><div class="why">the final state is the same, so the stored energy is</div></li>
+</ol>
+<p>Check: the frame of the lab: sideways movement per unit down load $=aH^2/2EI=$ down movement per unit side load.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Castigliano).</b> (First) writing $U$ in the movements, $\partial U/\partial\delta_i=P_i$. (Second) writing $U$ of a linear structure in the loads, $\partial U/\partial P_i=\delta_i$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Castigliano's theorems</summary>
+<ol class="steps">
+<li><div>$dU=\sum P_i\,d\delta_i\ \Rightarrow\ P_i=\frac{\partial U}{\partial\delta_i}$</div><div class="why">work of the loads in a small further movement</div></li>
+<li><div>$U=\tfrac12\sum\sum f_{ij}P_iP_j$</div><div class="why">linear structure</div></li>
+<li><div>$\frac{\partial U}{\partial P_k}=\tfrac12\sum_j(f_{kj}+f_{jk})P_j=\sum_jf_{kj}P_j=\delta_k$</div><div class="why">use reciprocity</div></li>
+</ol>
+<p>Check: a spring with $P=k\delta^3$ is not linear: $U=k\delta^4/4$ and $\partial U/\partial\delta=P$, but written in the load $U=P^{4/3}/4k^{1/3}$, whose derivative is $\delta/3$, not $\delta$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · A falling weight</summary>
+<ol class="steps">
+<li><div>$W(h+\delta_{max})=\tfrac12k\,\delta_{max}^2$</div><div class="why">energy lost by the weight equals energy stored; $k$ the stiffness at the struck point</div></li>
+<li><div>$\delta_{st}=W/k$</div><div class="why">static deflection</div></li>
+<li><div>$\delta_{max}=\delta_{st}\Big(1+\sqrt{1+\frac{2h}{\delta_{st}}}\Big)$</div><div class="why">positive root of the quadratic</div></li>
+</ol>
+<p>Check: $h=0$, a suddenly applied weight, doubles the static deflection.</p>
+</details>
+
+<div class="key" data-label="Impact factor">$$n=1+\sqrt{1+\frac{2h}{\delta_{st}}}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Set $F=0$: the arm end still moves sideways, because the column bends.</li>
+<li>Note $\delta_h$ for $P=2$, $F=0$, then $\delta_v$ for $P=0$, $F=2$: they are equal.</li>
+<li>Set $h=0$: the impact factor is exactly 2.</li>
+</ol>

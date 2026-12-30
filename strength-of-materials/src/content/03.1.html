@@ -1,1 +1,57 @@
-<h2>Key ideas</h2><ul><li>$P_{cr}=\dfrac{\pi^2EI}{(KL)^2}$ with effective length factor $K$: 1 (pinned–pinned), 0.7, 0.5, 2.</li><li>Slenderness $\lambda=KL/r$; Euler holds for large $\lambda$, short columns crush at $\sigma_yA$.</li></ul><h2>Derivations</h2><details class="deriv"><summary>Derivation · Euler load</summary><p>For a pinned column with deflection $y$: $EIy''=-Py$. The solution $y=\sin(n\pi x/L)$ satisfies the end conditions when $P=n^2\pi^2EI/L^2$; the smallest ($n=1$) is the critical load.</p></details>
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A slender rod</h3>
+<p>Steel, $d=40$ mm, $L=2$ m, pinned ends.</p><p>$I=1.257\times10^5$ mm⁴, $\lambda=200$, $P_{cr}=62.0$ kN, far below the yield load of 314 kN (for $\sigma_Y=250$ MPa).</p>
+</div>
+
+<div class="example">
+<h3>2 · The same rod loaded off centre</h3>
+<p>$e=2$ mm, $P=40$ kN.</p><p>$\sec(kL/2)=3.29$, $\sigma_{max}=31.8\,(1+0.4\times3.29)=73.7$ MPa, and the middle bows $e(\sec-1)=4.6$ mm.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Design curves join yield for short columns to Euler for long ones, because of residual stresses and crookedness.</li>
+<li>Ends are never perfectly fixed; codes use larger $K$ than the ideal ones.</li>
+<li>A brace at mid-height halves the effective length and raises the load four times.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using the larger $I$.</b> The column bows about the weak axis.</li>
+<li><b>Expecting a stronger steel to raise the Euler load.</b> Only $E$ enters.</li>
+<li><b>Applying Euler to short columns.</b> Compare $\sigma_{cr}$ with yield.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Below what slenderness does steel ($E=200$ GPa, $\sigma_Y=250$ MPa) yield before buckling?
+<details class="answer"><summary>Answer</summary>89.</details>
+<details class="solution"><summary>Solution</summary>$\pi\sqrt{E/\sigma_Y}$.</details></li>
+<li class="problem">The rod of example 1 used as a flagpole.
+<details class="answer"><summary>Answer</summary>15.5 kN.</details>
+<details class="solution"><summary>Solution</summary>$K=2$: a quarter of 62.0.</details></li>
+<li class="problem">The same rod with both ends fixed.
+<details class="answer"><summary>Answer</summary>248 kN.</details>
+<details class="solution"><summary>Solution</summary>Four times 62.0.</details></li>
+<li class="problem">A 30 × 50 mm bar, 2 m, pinned. Find $P_{cr}$.
+<details class="answer"><summary>Answer</summary>55.5 kN.</details>
+<details class="solution"><summary>Solution</summary>Weak axis $I=50\times30^3/12=112500$ mm⁴.</details></li>
+<li class="problem">How much does a brace at mid-height add to a pinned column?
+<details class="answer"><summary>Answer</summary>It makes the load four times as large.</details>
+<details class="solution"><summary>Solution</summary>The effective length halves.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Frames, plates and shells buckle too; their critical loads are eigenvalues found numerically.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 10.</p>
+</section>

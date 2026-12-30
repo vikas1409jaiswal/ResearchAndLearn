@@ -149,17 +149,19 @@ export default function L02Beam() {
             def="Young's modulus × second moment of area: resistance to bending."
             onChange={setEI}
           />
-          <Slider
-            label="s"
-            value={prop}
-            min={0.5}
-            max={L}
-            step={0.5}
-            unit=" m"
-            name="prop position"
-            def="Cantilever with a prop only: distance of the prop from the wall."
-            onChange={setSp}
-          />
+          {sup === 'prop' && (
+            <Slider
+              label="s"
+              value={prop}
+              min={0.5}
+              max={L}
+              step={0.5}
+              unit=" m"
+              name="prop position"
+              def="Cantilever with a prop only: distance of the prop from the wall."
+              onChange={setSp}
+            />
+          )}
           <Note>
             dM/dx = V and dV/dx = −w: the slope of each diagram is the value of the one above. Maximum moment
             occurs where V = 0 (or changes sign). The beam's colour shows how far each section has moved, and

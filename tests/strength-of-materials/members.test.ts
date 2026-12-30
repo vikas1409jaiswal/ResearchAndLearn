@@ -6,6 +6,7 @@ import {
   bredt,
   channel,
   curvedSection,
+  iShear,
   hookStress,
   shaft,
   skewBending,
@@ -70,4 +71,15 @@ test('propped cantilever', () => {
   const b = proppedCantilever({ P: 0, a: 1, w: 10, L: 4, EI: 1000 }, 4)
   near([b.R, b.RA, b.MA], [15, 25, -20], 1e-9)
   near([b.deflection(4), b.moment(4), b.shear(0)], [0, 0, 25], 1e-9)
+})
+
+test('I-section shear: a rectangle gives 1.5 V/A, and the stress carries the force', () => {
+  near(iShear(600, 0, 10, 20, 3, 10), (1.5 * 600) / 200, 1e-9)
+  let sum = 0
+  const [b, h, tf, tw] = [90, 160, 12, 8]
+  for (let i = 0; i < 16000; i++) {
+    const y = -80 + (i + 0.5) * 0.01
+    sum += iShear(1000, y, b, h, tf, tw) * (Math.abs(y) > 68 ? b : tw) * 0.01
+  }
+  near(sum, 1000, 0.01)
 })
