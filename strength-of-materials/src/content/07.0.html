@@ -1,1 +1,88 @@
-<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 2 Statically indeterminate problems; thermal stresses</span><h1 class="title">Statically indeterminate axial members and thermal stress</h1><p class="lede">When equilibrium is not enough, add the geometry of deformation.</p>
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 2 Stress and strain under axial loading</span><h1 class="title">Statically indeterminate bars</h1><p class="lede">When equilibrium alone cannot share out the load, the way the parts must fit together supplies the missing equation.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>recognise a statically indeterminate bar problem;</li>
+<li>solve it by compatibility of lengths;</li>
+<li>find thermal stresses, with and without a gap.</li>
+</ul>
+<p>Read first: {{lesson:06}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Two walls, one bar, one load: equilibrium gives one equation for two reactions. But the walls do not move, so the changes of length must add to a known amount. Each change depends on its force, and that closes the problem.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$N_1,\ N_2$</td><td>axial force in each segment, tension positive</td><td>N</td></tr>
+<tr><td>$f_i=L_i/A_iE_i$</td><td>flexibility of segment $i$</td><td>mm/N</td></tr>
+<tr><td>$\alpha$</td><td>coefficient of thermal expansion</td><td>1/°C</td></tr>
+<tr><td>$\Delta T$</td><td>rise of temperature</td><td>°C</td></tr>
+<tr><td>$g$</td><td>gap between bar end and wall before loading</td><td>mm</td></tr>
+</table>
+<p>The lab uses steel with $E=200$ GPa, $\alpha=12\times10^{-6}$; aluminium 70 GPa, $23\times10^{-6}$; copper 110 GPa, $17\times10^{-6}$.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Rigid walls and end plates.</b> Supports that give way take up part of the expansion and reduce the force.</li>
+<li><b>Elastic, uniform axial stress.</b> After yield the forces redistribute and these flexibilities no longer apply.</li>
+<li><b>The bar stays straight.</b> A slender bar in compression can buckle first, {{lesson:03}}.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The compatibility method</h2>
+<details class="deriv"><summary>Derivation · Change of length with temperature</summary>
+<ol class="steps">
+<li><div>$\delta_T=\alpha\,\Delta T\,L$</div><div class="why">free expansion, no stress</div></li>
+<li><div>$\delta_N=\frac{NL}{AE}=Nf$</div><div class="why">elastic stretch, {{lesson:06}}</div></li>
+<li><div>$\delta=Nf+\alpha\Delta T\,L$</div><div class="why">small strains add</div></li>
+</ol>
+<p>Check: a free bar has $N=0$ and simply expands.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Load at the junction of a bar between walls</summary>
+<p>Segment 1 is fixed to the left wall, the load $P$ acts to the right at the junction, both ends are attached.</p>
+<ol class="steps">
+<li><div>$N_1-N_2=P$</div><div class="why">equilibrium of the junction: one equation, two unknowns</div></li>
+<li><div>$N_1f_1+N_2f_2+(\alpha_1L_1+\alpha_2L_2)\Delta T=0$</div><div class="why">compatibility: the total length cannot change</div></li>
+<li><div>$N_1=\frac{Pf_2-(\alpha_1L_1+\alpha_2L_2)\Delta T}{f_1+f_2}$</div><div class="why">substitute $N_2=N_1-P$</div></li>
+</ol>
+<p>Check: equal segments and no heating give $N_1=P/2$, $N_2=-P/2$. A very stiff segment 1 ($f_1\to0$) takes all of $P$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · With a gap at one end</summary>
+<ol class="steps">
+<li><div>$\delta_{free}=Pf_1+(\alpha_1L_1+\alpha_2L_2)\Delta T$</div><div class="why">movement of the end with the right wall removed; then $N_2=0$</div></li>
+<li><div>$\delta_{free}\le g:\quad N_1=P,\ N_2=0$</div><div class="why">the gap stays open</div></li>
+<li><div>$\delta_{free}\gt g:\quad N_1f_1+(N_1-P)f_2+(\alpha_1L_1+\alpha_2L_2)\Delta T=g$</div><div class="why">the end moves exactly $g$</div></li>
+</ol>
+<p>Check: at $\delta_{free}=g$ both branches give the same forces.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Core in a tube</summary>
+<ol class="steps">
+<li><div>$P_c+P_t=P$</div><div class="why">equilibrium of an end plate</div></li>
+<li><div>$P_cf_c+\alpha_c\Delta T\,L=P_tf_t+\alpha_t\Delta T\,L$</div><div class="why">same change of length</div></li>
+<li><div>$P_c=\frac{Pf_t+(\alpha_t-\alpha_c)\Delta T\,L}{f_c+f_t}$</div><div class="why">solve</div></li>
+</ol>
+<p>Check: equal $\alpha$ and $P=0$ give no force: heating alone stresses only parts that want to expand differently.</p>
+</details>
+
+<div class="key" data-label="Thermal stress, fully restrained">$$\sigma=-E\,\alpha\,\Delta T$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Keep $P=60$, $\Delta T=0$: the steel is in tension and the aluminium in compression.</li>
+<li>Set $P=0$, $\Delta T=40$: both are in compression with no load at all.</li>
+<li>Set $g=0.5$ and $\Delta T=20$ with $P=0$: the gap stays open and there is no stress.</li>
+</ol>

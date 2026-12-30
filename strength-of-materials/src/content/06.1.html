@@ -1,19 +1,57 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Young’s modulus from a test</h3>
+<p>A 10 mm diameter specimen with a 50 mm gauge length stretches 0.080 mm under 25 kN, still elastic.</p><p>$s=25000/78.54=318$ MPa, $e=0.080/50=0.0016$, so $E=s/e=199$ GPa.</p>
+</div>
 
-<h2>1. Quantities</h2>
-$$ \sigma=\frac PA,\qquad \varepsilon=\frac{\delta}{L},\qquad \sigma=E\varepsilon\ \text{(Hooke)},\qquad \nu=-\frac{\varepsilon_{lat}}{\varepsilon_{axial}},\qquad \delta=\frac{PL}{AE}. $$
-<h2>2. Regions of the curve</h2>
-<ul><li><b>Elastic:</b> linear to the proportional limit; the slope is $E$. Fully recoverable.</li>
-<li><b>Yield:</b> $\sigma_y$; permanent deformation begins (for steel often a plateau; otherwise use the 0.2 % offset).</li>
-<li><b>Strain hardening</b> up to the ultimate strength $\sigma_u$, then <b>necking</b>: engineering stress falls.</li>
-<li><b>Unloading</b> from a plastic state follows a line of slope $E$, leaving a permanent set $\varepsilon_p=\varepsilon-\sigma/E$.</li></ul>
-<p>Ductility is the strain (or area reduction) at fracture; toughness is the area under the curve. Allowable stress design: $\sigma_{all}=\sigma_y/n$ (or $\sigma_u/n$) with factor of safety $n$.</p>
-<h3>Try this</h3>
-<ol><li>Move the strain slider past yield and read the permanent set shown.</li>
-<li>Raise $E$: only the initial slope changes, not the strengths.</li>
-<li>Reduce $\sigma_u-\sigma_y$: the material hardens less and necks earlier.</li></ol>
-<details><summary>Check yourself · why does the curve fall after $\sigma_u$?</summary>Engineering stress divides by the original area; once necking starts the true area shrinks faster than the load rises, so $P$ and $P/A_0$ fall even though true stress still grows.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · Ultimate load from the power law</h3>
+<p>$K=600$ MPa, $n=0.20$, diameter 12 mm.</p><p>Necking at $\varepsilon=0.20$: $\sigma=600\times0.2^{0.2}=435$ MPa, $s_u=435\,e^{-0.2}=356$ MPa. $P_{max}=356\times113.1=40.3$ kN. The engineering strain there is $e^{0.2}-1=0.221$.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Elongation of an axially loaded bar</summary><p>$\sigma=P/A$, $\varepsilon=\sigma/E=P/AE$ and $\delta=\varepsilon L=PL/AE$. For varying load or area, sum: $\delta=\sum P_iL_i/A_iE_i$ or integrate $\int P\,dx/AE$.</p></details>
-<details class="deriv"><summary>Derivation · Permanent set</summary><p>Unloading is elastic, so the stress drops by $\sigma$ along a line of slope $E$. The recovered strain is $\sigma/E$; what remains is $\varepsilon_p=\varepsilon-\sigma/E$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>After necking, the engineering strain depends on the gauge length chosen, so elongation at fracture is quoted with it.</li>
+<li>Brittle materials such as cast iron break before any yield or neck; their strength in compression is far above that in tension.</li>
+<li>Design uses $\sigma_{allow}=\sigma_{yield}/n_s$ (or ultimate over a larger factor), with $n_s$ the factor of safety.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using $s(1+e)$ in the neck.</b> The strain is no longer uniform; measure the neck area instead.</li>
+<li><b>Calling the ultimate strength the fracture stress.</b> The engineering stress at fracture is lower, and the true stress there is higher.</li>
+<li><b>Removing all the strain on unloading.</b> Only $\sigma/E$ is recovered.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A steel rod, 2 m long and 20 mm in diameter, carries 40 kN ($E=200$ GPa). Find the stress and elongation.
+<details class="answer"><summary>Answer</summary>127 MPa, 1.27 mm.</details>
+<details class="solution"><summary>Solution</summary>$s=40000/314.2=127.3$ MPa; $\delta=sL/E=127.3\times2000/200000=1.27$ mm.</details></li>
+<li class="problem">Before necking, $s=380$ MPa at $e=0.15$. Find the true stress and strain.
+<details class="answer"><summary>Answer</summary>437 MPa, 0.140.</details>
+<details class="solution"><summary>Solution</summary>$\sigma=380\times1.15=437$ MPa; $\varepsilon=\ln1.15=0.140$.</details></li>
+<li class="problem">For $K=800$ MPa and $n=0.25$, find the necking strain and the ultimate strength.
+<details class="answer"><summary>Answer</summary>0.25, 441 MPa.</details>
+<details class="solution"><summary>Solution</summary>$s_u=800\times0.25^{0.25}\times e^{-0.25}=800\times0.7071\times0.7788=441$ MPa.</details></li>
+<li class="problem">A bar is unloaded from $\sigma=350$ MPa at a total strain of 0.0100 ($E=200$ GPa). What strain remains?
+<details class="answer"><summary>Answer</summary>0.00825.</details>
+<details class="solution"><summary>Solution</summary>$\varepsilon_p=0.0100-350/200000=0.00825$.</details></li>
+<li class="problem">A 10 mm specimen breaks with a neck of 7 mm diameter. Find the true fracture strain.
+<details class="answer"><summary>Answer</summary>0.713.</details>
+<details class="solution"><summary>Solution</summary>$\varepsilon_f=\ln(A_0/A)=\ln(100/49)=0.713$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Toughness is the energy per unit volume to fracture, the area under the curve. Repeated loading far below yield can still break a part: that is fatigue, which this test does not measure.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 2.</p>
+</section>

@@ -1,0 +1,54 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A block under two stresses</h3>
+<p>Steel, $\sigma_x=120$, $\sigma_y=60$, $\sigma_z=0$ MPa, $E=200$ GPa, $\nu=0.3$.</p><p>$\varepsilon_x=510$, $\varepsilon_y=120$, $\varepsilon_z=-270$ millionths; $e=360$ millionths.</p>
+</div>
+
+<div class="example">
+<h3>2 · Squeezed in a rigid slot</h3>
+<p>Compressed by $\sigma_z=-100$ MPa while $\varepsilon_x=\varepsilon_y=0$, same steel.</p><p>$\sigma_x=\sigma_y=\dfrac{\nu}{1-\nu}\sigma_z=-42.9$ MPa, and $\varepsilon_z=\dfrac{\sigma_z-2\nu\sigma_x}{E}=-371$ millionths, stiffer than a free block.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Most metals have $\nu$ near 0.3, concrete near 0.2, rubber near 0.5, cork near 0.</li>
+<li>Materials with negative $\nu$ exist as specially structured foams and lattices.</li>
+<li>Temperature adds a strain $\alpha\Delta T$ to each normal strain, and nothing to the shear strains.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Writing $\varepsilon_x=\sigma_x/E$ when other stresses act.</b> Include the Poisson terms.</li>
+<li><b>Assuming plane stress gives no strain in $z$.</b> $\varepsilon_z=-\nu(\sigma_x+\sigma_y)/E$.</li>
+<li><b>Treating $E$, $G$, $\nu$ as three free constants.</b> Any two fix the third.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Aluminium has $E=70$ GPa and $\nu=0.33$. Find $G$ and $K$.
+<details class="answer"><summary>Answer</summary>26.3 and 68.6 GPa.</details>
+<details class="solution"><summary>Solution</summary>$G=70/2.66$; $K=70/(3\times0.34)$.</details></li>
+<li class="problem">A steel cube ($K=167$ GPa) is under 100 MPa fluid pressure. Find the change of volume.
+<details class="answer"><summary>Answer</summary>−600 millionths.</details>
+<details class="solution"><summary>Solution</summary>$e=-p/K=-100/167000$.</details></li>
+<li class="problem">$E=200$ GPa, $G=80$ GPa. Find $\nu$.
+<details class="answer"><summary>Answer</summary>0.25.</details>
+<details class="solution"><summary>Solution</summary>$\nu=E/2G-1$.</details></li>
+<li class="problem">Plane stress $\sigma_x=150$, $\sigma_y=-50$ MPa, $E=200$ GPa, $\nu=0.3$. Find the three strains.
+<details class="answer"><summary>Answer</summary>825, −475, −150 millionths.</details>
+<details class="solution"><summary>Solution</summary>$\varepsilon_x=(150+15)/200000$, $\varepsilon_y=(-50-45)/200000$, $\varepsilon_z=-0.3(100)/200000$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Without isotropy the law is a $6\times6$ matrix. Energy makes it symmetric, leaving 21 constants at most, 9 for an orthotropic material and 2 for an isotropic one (stated).</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 2.</p>
+</section>

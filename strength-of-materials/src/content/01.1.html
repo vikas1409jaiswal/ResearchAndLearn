@@ -1,1 +1,54 @@
-<h2>Key ideas</h2><ul><li>$\sigma_\theta=\dfrac{\sigma_x+\sigma_y}{2}+\dfrac{\sigma_x-\sigma_y}{2}\cos2\theta+\tau_{xy}\sin2\theta$.</li><li>Principal stresses $\sigma_{1,2}=\dfrac{\sigma_x+\sigma_y}{2}\pm R$, $R=\sqrt{\big(\tfrac{\sigma_x-\sigma_y}{2}\big)^2+\tau_{xy}^2}$.</li><li>Angles on the circle are double the physical angles.</li></ul><h2>Derivations</h2><details class="deriv"><summary>Derivation · Why the transformation is a circle</summary><p>Writing $\sigma_\theta-\sigma_{avg}=a\cos2\theta+b\sin2\theta$ and $\tau_\theta=-a\sin2\theta+b\cos2\theta$ with $a=\tfrac{\sigma_x-\sigma_y}{2},\,b=\tau_{xy}$, squaring and adding gives $(\sigma_\theta-\sigma_{avg})^2+\tau_\theta^2=a^2+b^2=R^2$.</p></details>
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A general plane stress</h3>
+<p>$\sigma_x=80$, $\sigma_y=-20$, $\tau_{xy}=40$ MPa.</p><p>$\sigma_{avg}=30$, $R=\sqrt{50^2+40^2}=64.0$, so $\sigma_1=94.0$, $\sigma_2=-34.0$ MPa, $\theta_p=19.3^\circ$. At $\theta=25^\circ$: $\sigma_{x'}=92.8$, $\tau_{x'y'}=-12.6$ MPa.</p>
+</div>
+
+<div class="example">
+<h3>2 · A thin cylinder</h3>
+<p>Principal stresses 100 and 50 MPa in the wall, zero through it.</p><p>In-plane maximum shear $25$ MPa, but $\tau_{abs\,max}=(100-0)/2=50$ MPa, on planes at $45^\circ$ through the wall.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Strain has the same circle with $\gamma/2$ in place of $\tau$, used to reduce strain-gauge rosette readings.</li>
+<li>The absolute maximum shear decides yield by Tresca's rule, {{lesson:11}}.</li>
+<li>The circle gives stresses at a point, not where in a body the worst point is.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Reading angles on the circle as angles of the element.</b> Angles on the circle are twice the real ones.</li>
+<li><b>Mixing shear sign conventions.</b> Choose the plotting rule before plotting the two faces.</li>
+<li><b>Taking $R$ as the maximum shear.</b> Compare with the zero third principal stress.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Pure shear of 50 MPa. Give the principal stresses and planes.
+<details class="answer"><summary>Answer</summary>±50 MPa at 45°.</details>
+<details class="solution"><summary>Solution</summary>Centre 0, radius 50.</details></li>
+<li class="problem">$\sigma_x=60$, $\sigma_y=20$, $\tau_{xy}=-20$ MPa. Find $\sigma_1,\sigma_2,\theta_p$.
+<details class="answer"><summary>Answer</summary>68.3, 11.7 MPa, −22.5°.</details>
+<details class="solution"><summary>Solution</summary>$\sigma_{avg}=40$, $R=\sqrt{800}=28.3$; $2\theta_p=\operatorname{atan2}(-20,20)=-45^\circ$.</details></li>
+<li class="problem">$\sigma_x=\sigma_y=70$ MPa, no shear. What does the circle look like?
+<details class="answer"><summary>Answer</summary>A point: every in-plane face has 70 MPa and no shear.</details>
+<details class="solution"><summary>Solution</summary>$R=0$.</details></li>
+<li class="problem">Principal stresses 90, 40, 0 MPa. Find the absolute maximum shear.
+<details class="answer"><summary>Answer</summary>45 MPa.</details>
+<details class="solution"><summary>Solution</summary>$(90-0)/2$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>In three dimensions with a general stress, find the principal stresses first ({{lesson:14}}), then draw the three circles.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 7.</p>
+</section>
