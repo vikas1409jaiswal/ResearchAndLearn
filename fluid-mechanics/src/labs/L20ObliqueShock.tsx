@@ -23,11 +23,13 @@ export default function L20ObliqueShock() {
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, W, H)
-    // The wedge and its shock
+    // The wedge and its shock. On a narrow screen it goes above the two charts.
+    const narrow = W < 520
+    const top2 = narrow ? H * 0.38 : 0
     const x0 = 6,
-      tip = W * 0.08,
-      base = H * 0.62,
-      len = W * 0.18
+      tip = narrow ? W * 0.3 : W * 0.08,
+      base = narrow ? H * 0.34 : H * 0.62,
+      len = narrow ? W * 0.4 : W * 0.18
     const t = v.d / deg
     g.fillStyle = '#8fa3c7'
     g.beginPath()
@@ -36,7 +38,7 @@ export default function L20ObliqueShock() {
     g.lineTo(tip + len, base)
     g.closePath()
     g.fill()
-    const ray = Math.min(len * 1.1, H * 0.5)
+    const ray = Math.min(len * 1.1, narrow ? H * 0.28 : H * 0.5)
     if (r.after) {
       const b = r.weak / deg
       line(
@@ -68,16 +70,19 @@ export default function L20ObliqueShock() {
       )
       text(g, `M₂ = ${fmt(r.after.M2)}`, tip + len * 0.5, base - len * Math.tan(t) - 28, C.cyan, 12)
     } else {
-      const bow: [number, number][] = lin(-1, 1, 30).map((s) => [tip - 24 + 46 * s * s, base - s * H * 0.3])
+      const bow: [number, number][] = lin(-1, 1, 30).map((s) => [
+        tip - 24 + 46 * s * s,
+        base - s * H * (narrow ? 0.22 : 0.3),
+      ])
       line(g, bow, C.red, 3)
-      text(g, 'detached bow shock', tip, base - H * 0.34, C.red, 12)
+      text(g, 'detached bow shock', tip, base - H * (narrow ? 0.25 : 0.34), C.red, 12)
     }
     arrow(g, x0, base - 40, tip - 14, base - 40, C.green, 3, 9)
     text(g, `M₁ = ${v.M.toFixed(1)}`, x0, base - 50, C.green, 12)
     // θ–β–M
     plotBox(
       g,
-      { x: W * 0.43, y: 30, w: W * 0.23, h: H - 90 },
+      { x: narrow ? 52 : W * 0.43, y: top2 + 20, w: narrow ? W * 0.5 - 66 : W * 0.23, h: H - top2 - 70 },
       [
         { x: th, y: betas, color: C.blue },
         ...(r.after
@@ -93,7 +98,12 @@ export default function L20ObliqueShock() {
     const top = Math.max(...polar.map((p) => p[1]))
     const box = plotBox(
       g,
-      { x: W * 0.72, y: 30, w: W * 0.25, h: H - 90 },
+      {
+        x: narrow ? W * 0.5 + 44 : W * 0.72,
+        y: top2 + 20,
+        w: narrow ? W * 0.5 - 56 : W * 0.25,
+        h: H - top2 - 70,
+      },
       [
         { x: polar.map((p) => p[0]), y: polar.map((p) => p[1]), color: C.purple, label: 'shock polar' },
         { x: [0, v.M], y: [0, v.M * Math.tan(t)], color: C.orange, dash: [3, 3] },
@@ -118,7 +128,7 @@ export default function L20ObliqueShock() {
   return (
     <Lab2D
       title="Wedge and shock polar"
-      sub="left: the wedge · middle: θ–β–M · right: where the velocity behind the shock can lie"
+      sub="the wedge, the θ–β–M curve, and where the velocity behind the shock can lie"
       draw={draw}
       readout={
         r.after

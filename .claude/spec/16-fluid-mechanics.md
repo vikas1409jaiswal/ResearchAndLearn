@@ -49,7 +49,7 @@ Reference: White, Fluid Mechanics.
 
 | Page | Lesson | Derive or prove | Lab |
 |---|---|---|---|
-| `07` | Pipe flow & losses | Darcy–Weisbach; log law and Colebrook equation | 3D: laminar and turbulent profile in a pipe |
+| `07` | Pipe flow & losses | Darcy–Weisbach; log law; Colebrook equation (an empirical fit, stated) | 3D: laminar and turbulent profile in a pipe |
 | `19` | Parallel pipes | Hardy Cross correction as Newton's method | 2D: pipe network solver |
 | `09` | Boundary layer | Prandtl's equations by order of magnitude; Blasius; von Kármán integral | 3D: growing layer on a plate |
 | new | Turbulence | Reynolds averaging; closure problem; mixing length | 3D: fluctuating velocity field and its mean |
