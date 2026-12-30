@@ -1,70 +1,150 @@
-<span class="tag">Textbook · White, Fluid Mechanics · Ch. 11 Turbomachinery</span><h1 class="title">Turbomachinery and Euler's equation</h1><p class="lede">Pumps and turbines change the swirl of the fluid. The torque needed for that change fixes the head, whatever happens inside.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 11 Turbomachinery</span>
+<h1 class="title">Turbomachinery and Euler's equation</h1>
+<p class="lede">
+  Pumps and turbines change the swirl of the fluid. The torque needed for that change fixes the head, whatever
+  happens inside.
+</p>
 
 <section data-part="goals">
-<h2>Goals</h2>
-<ul>
-<li>derive Euler's turbine equation;</li>
-<li>draw and use velocity triangles;</li>
-<li>say how blade angle shapes the head curve.</li>
-</ul>
-<p>It uses the angular form of {{lesson:06}}.</p>
+  <h2>Goals</h2>
+  <ul>
+    <li>derive Euler's turbine equation;</li>
+    <li>draw and use velocity triangles;</li>
+    <li>say how blade angle shapes the head curve.</li>
+  </ul>
+  <p>It uses the angular form of {{lesson:06}}.</p>
 </section>
 
 <section data-part="idea">
-<h2>The idea</h2>
-<p>A spinning impeller flings fluid outwards and drags it round. At the exit the fluid moves faster round the axis than it did at the entry. Giving it that angular momentum takes torque, and torque times speed is power.</p>
+  <h2>The idea</h2>
+  <p>
+    A spinning impeller flings fluid outwards and drags it round. At the exit the fluid moves faster round the
+    axis than it did at the entry. Giving it that angular momentum takes torque, and torque times speed is
+    power.
+  </p>
 </section>
 
 <section data-part="definitions">
-<h2>Symbols and conventions</h2>
-<table>
-<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
-<tr><td>$u=\omega r$</td><td>blade speed</td><td>m/s</td></tr>
-<tr><td>$V,\ W$</td><td>absolute velocity; velocity relative to the blade</td><td>m/s</td></tr>
-<tr><td>$V_\theta,\ V_r$</td><td>swirl and radial parts</td><td>m/s</td></tr>
-<tr><td>$\beta$</td><td>blade angle, from the tangent</td><td>degrees</td></tr>
-<tr><td>$b$</td><td>width of the passage</td><td>m</td></tr>
-<tr><td>$H$</td><td>head given to the fluid</td><td>m</td></tr>
-</table>
-
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$u=\omega r$</td>
+      <td>blade speed</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$V,\ W$</td>
+      <td>absolute velocity; velocity relative to the blade</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$V_\theta,\ V_r$</td>
+      <td>swirl and radial parts</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$\beta$</td>
+      <td>blade angle, from the tangent</td>
+      <td>degrees</td>
+    </tr>
+    <tr>
+      <td>$b$</td>
+      <td>width of the passage</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$H$</td>
+      <td>head given to the fluid</td>
+      <td>m</td>
+    </tr>
+  </table>
 </section>
 
 <section data-part="assumptions">
-<h2>Assumptions</h2>
-<ol>
-<li><b>Steady flow averaged round the circumference.</b></li>
-<li><b>Flow follows the blades</b> (infinitely many of them). Real impellers slip.</li>
-<li><b>No inlet swirl</b> for the simple form.</li>
-<li><b>No losses</b> in the ideal head.</li>
-</ol>
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Steady flow averaged round the circumference.</b></li>
+    <li><b>Flow follows the blades</b> (infinitely many of them). Real impellers slip.</li>
+    <li><b>No inlet swirl</b> for the simple form.</li>
+    <li><b>No losses</b> in the ideal head.</li>
+  </ol>
 </section>
 
 <section data-part="derivation">
-<h2>Euler's equation and the head curve</h2>
-<div class="key" data-label="Euler's turbomachine equation">$H=\dfrac{u_2V_{\theta2}-u_1V_{\theta1}}{g}$</div>
-<details class="deriv"><summary>Derivation · From angular momentum</summary>
-<ol class="steps">
-<li><div>$T=\dot m(r_2V_{\theta2}-r_1V_{\theta1})$</div><div class="why">net outflow of angular momentum about the axis; pressure on the circular surfaces has no moment</div></li>
-<li><div>$P=T\omega=\dot m(u_2V_{\theta2}-u_1V_{\theta1})$</div><div class="why">u = ωr</div></li>
-<li><div>$P=\dot mgH$</div><div class="why">definition of head</div></li>
-<li><div>$H=(u_2V_{\theta2}-u_1V_{\theta1})/g$</div><div class="why">equate</div></li>
-</ol>
-</details>
-<div class="key" data-label="Ideal head curve">$H=\dfrac{u_2}{g}\Big(u_2-\dfrac{Q\cot\beta_2}{2\pi r_2b_2}\Big)$</div>
-<details class="deriv"><summary>Derivation · The outlet triangle</summary>
-<ol class="steps">
-<li><div>$\vec V=\vec u+\vec W$</div><div class="why">velocity addition</div></li>
-<li><div>$W$ makes angle $\beta_2$ with the tangent</div><div class="why">the flow follows the blade</div></li>
-<li><div>$V_{r2}=Q/(2\pi r_2b_2)$</div><div class="why">continuity</div></li>
-<li><div>$V_{\theta2}=u_2-V_{r2}\cot\beta_2$</div><div class="why">geometry</div></li>
-<li><div>$H=u_2V_{\theta2}/g$</div><div class="why">no inlet swirl</div></li>
-</ol>
-</details>
+  <h2>Euler's equation and the head curve</h2>
+  <div class="key" data-label="Euler's turbomachine equation">
+    $H=\dfrac{u_2V_{\theta2}-u_1V_{\theta1}}{g}$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · From angular momentum</summary>
+    <ol class="steps">
+      <li>
+        <div>$T=\dot m(r_2V_{\theta2}-r_1V_{\theta1})$</div>
+        <div class="why">
+          net outflow of angular momentum about the axis; pressure on the circular surfaces has no moment
+        </div>
+      </li>
+      <li>
+        <div>$P=T\omega=\dot m(u_2V_{\theta2}-u_1V_{\theta1})$</div>
+        <div class="why">u = ωr</div>
+      </li>
+      <li>
+        <div>$P=\dot mgH$</div>
+        <div class="why">definition of head</div>
+      </li>
+      <li>
+        <div>$H=(u_2V_{\theta2}-u_1V_{\theta1})/g$</div>
+        <div class="why">equate</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Ideal head curve">
+    $H=\dfrac{u_2}{g}\Big(u_2-\dfrac{Q\cot\beta_2}{2\pi r_2b_2}\Big)$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · The outlet triangle</summary>
+    <ol class="steps">
+      <li>
+        <div>$\vec V=\vec u+\vec W$</div>
+        <div class="why">velocity addition</div>
+      </li>
+      <li>
+        <div>$W$ makes angle $\beta_2$ with the tangent</div>
+        <div class="why">the flow follows the blade</div>
+      </li>
+      <li>
+        <div>$V_{r2}=Q/(2\pi r_2b_2)$</div>
+        <div class="why">continuity</div>
+      </li>
+      <li>
+        <div>$V_{\theta2}=u_2-V_{r2}\cot\beta_2$</div>
+        <div class="why">geometry</div>
+      </li>
+      <li>
+        <div>$H=u_2V_{\theta2}/g$</div>
+        <div class="why">no inlet swirl</div>
+      </li>
+    </ol>
+  </details>
 </section>
 
 <h3>Try this</h3>
 <ol>
-<li><b>Predict</b> the head when the speed doubles. <b>Change</b> $N$. <b>Explain</b> with $u_2^2$ and the flow term.</li>
-<li><b>Predict</b> the slope of the curve for backward blades. <b>Set</b> $\beta_2$. <b>Explain</b> with $\cot\beta_2$.</li>
-<li><b>Predict</b> the red arrow for forward blades. <b>Change</b> $\beta_2$. <b>Explain</b> the large exit speed.</li>
+  <li>
+    <b>Predict</b> the head when the speed doubles. <b>Change</b> $N$. <b>Explain</b> with $u_2^2$ and the
+    flow term.
+  </li>
+  <li>
+    <b>Predict</b> the slope of the curve for backward blades. <b>Set</b> $\beta_2$. <b>Explain</b> with
+    $\cot\beta_2$.
+  </li>
+  <li>
+    <b>Predict</b> the red arrow for forward blades. <b>Change</b> $\beta_2$. <b>Explain</b> the large exit
+    speed.
+  </li>
 </ol>

@@ -1,71 +1,144 @@
-<span class="tag">Textbook · White, Fluid Mechanics · Ch. 10 Open-channel flow</span><h1 class="title">Uniform flow in channels</h1><p class="lede">Water running steadily down a long channel settles at one depth, where friction just balances the slope.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 10 Open-channel flow</span>
+<h1 class="title">Uniform flow in channels</h1>
+<p class="lede">
+  Water running steadily down a long channel settles at one depth, where friction just balances the slope.
+</p>
 
 <section data-part="goals">
-<h2>Goals</h2>
-<ul>
-<li>derive the Chézy and Manning formulas;</li>
-<li>find the normal depth of a channel;</li>
-<li>derive the best hydraulic section.</li>
-</ul>
-<p>It uses the friction ideas of {{lesson:07}}.</p>
+  <h2>Goals</h2>
+  <ul>
+    <li>derive the Chézy and Manning formulas;</li>
+    <li>find the normal depth of a channel;</li>
+    <li>derive the best hydraulic section.</li>
+  </ul>
+  <p>It uses the friction ideas of {{lesson:07}}.</p>
 </section>
 
 <section data-part="idea">
-<h2>The idea</h2>
-<p>The weight of the water has a component down the slope. The wetted bed and banks resist with a shear that grows with the square of the speed. In a long channel the two balance, and the depth no longer changes.</p>
+  <h2>The idea</h2>
+  <p>
+    The weight of the water has a component down the slope. The wetted bed and banks resist with a shear that
+    grows with the square of the speed. In a long channel the two balance, and the depth no longer changes.
+  </p>
 </section>
 
 <section data-part="definitions">
-<h2>Symbols and conventions</h2>
-<table>
-<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
-<tr><td>$A,\ P$</td><td>flow area and wetted perimeter</td><td>m², m</td></tr>
-<tr><td>$R=A/P$</td><td>hydraulic radius</td><td>m</td></tr>
-<tr><td>$S_0$</td><td>bed slope</td><td>–</td></tr>
-<tr><td>$C,\ n$</td><td>Chézy coefficient; Manning roughness</td><td>m^{1/2}/s, s/m^{1/3}</td></tr>
-<tr><td>$y_n,\ y_c$</td><td>normal and critical depth</td><td>m</td></tr>
-</table>
-
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$A,\ P$</td>
+      <td>flow area and wetted perimeter</td>
+      <td>m², m</td>
+    </tr>
+    <tr>
+      <td>$R=A/P$</td>
+      <td>hydraulic radius</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$S_0$</td>
+      <td>bed slope</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$C,\ n$</td>
+      <td>Chézy coefficient; Manning roughness</td>
+      <td>m^{1/2}/s, s/m^{1/3}</td>
+    </tr>
+    <tr>
+      <td>$y_n,\ y_c$</td>
+      <td>normal and critical depth</td>
+      <td>m</td>
+    </tr>
+  </table>
 </section>
 
 <section data-part="assumptions">
-<h2>Assumptions</h2>
-<ol>
-<li><b>Uniform, steady flow:</b> depth and speed do not change along the channel.</li>
-<li><b>Small slope</b>, so $\sin\alpha\approx S_0$.</li>
-<li><b>Fully rough turbulent flow.</b> Manning's $n$ does not allow for Reynolds number.</li>
-<li><b>Hydrostatic pressure</b> over each section.</li>
-</ol>
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Uniform, steady flow:</b> depth and speed do not change along the channel.</li>
+    <li><b>Small slope</b>, so $\sin\alpha\approx S_0$.</li>
+    <li><b>Fully rough turbulent flow.</b> Manning's $n$ does not allow for Reynolds number.</li>
+    <li><b>Hydrostatic pressure</b> over each section.</li>
+  </ol>
 </section>
 
 <section data-part="derivation">
-<h2>Chézy, Manning and the best section</h2>
-<div class="key" data-label="Chézy and Manning">$V=C\sqrt{RS_0},\qquad V=\dfrac1nR^{2/3}S_0^{1/2}$</div>
-<details class="deriv"><summary>Derivation · The force balance</summary>
-<ol class="steps">
-<li><div>$\rho gAL\sin\alpha=\tau_wPL$</div><div class="why">weight along the slope equals wall shear; end pressures cancel</div></li>
-<li><div>$\tau_w=\rho gRS_0$</div><div class="why">A/P = R and sin α ≈ S₀</div></li>
-<li><div>$\tau_w=\tfrac{f}{8}\rho V^2$</div><div class="why">Darcy friction</div></li>
-<li><div>$V=\sqrt{8g/f}\,\sqrt{RS_0}=C\sqrt{RS_0}$</div><div class="why">solve for V: Chézy</div></li>
-<li><div>$C=R^{1/6}/n$</div><div class="why">Manning's fit to measurements, an empirical step</div></li>
-</ol>
-</details>
-<div class="key" data-label="Best hydraulic section">$\text{rectangle: }b=2y;\qquad\text{trapezoid: half a regular hexagon}$</div>
-<details class="deriv"><summary>Derivation · Least wetted perimeter for a given area</summary>
-<ol class="steps">
-<li><div>$Q\propto A\,(A/P)^{2/3}$</div><div class="why">for fixed A, n and S₀ the flow is largest when P is smallest</div></li>
-<li><div>$P=A/y+2y$</div><div class="why">rectangle, b = A/y</div></li>
-<li><div>$dP/dy=-A/y^2+2=0\Rightarrow A=2y^2,\ b=2y$</div><div class="why">the minimum</div></li>
-<li><div>$P=A/y-my+2y\sqrt{1+m^2}$</div><div class="why">trapezoid</div></li>
-<li><div>$\partial P/\partial m=0\Rightarrow m=1/\sqrt3$</div><div class="why">banks at 60°</div></li>
-<li><div>$\partial P/\partial y=0\Rightarrow b=2y(\sqrt{1+m^2}-m)=2y/\sqrt3$</div><div class="why">bed equal to each bank: half a hexagon</div></li>
-</ol>
-</details>
+  <h2>Chézy, Manning and the best section</h2>
+  <div class="key" data-label="Chézy and Manning">$V=C\sqrt{RS_0},\qquad V=\dfrac1nR^{2/3}S_0^{1/2}$</div>
+  <details class="deriv">
+    <summary>Derivation · The force balance</summary>
+    <ol class="steps">
+      <li>
+        <div>$\rho gAL\sin\alpha=\tau_wPL$</div>
+        <div class="why">weight along the slope equals wall shear; end pressures cancel</div>
+      </li>
+      <li>
+        <div>$\tau_w=\rho gRS_0$</div>
+        <div class="why">A/P = R and sin α ≈ S₀</div>
+      </li>
+      <li>
+        <div>$\tau_w=\tfrac{f}{8}\rho V^2$</div>
+        <div class="why">Darcy friction</div>
+      </li>
+      <li>
+        <div>$V=\sqrt{8g/f}\,\sqrt{RS_0}=C\sqrt{RS_0}$</div>
+        <div class="why">solve for V: Chézy</div>
+      </li>
+      <li>
+        <div>$C=R^{1/6}/n$</div>
+        <div class="why">Manning's fit to measurements, an empirical step</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Best hydraulic section">
+    $\text{rectangle: }b=2y;\qquad\text{trapezoid: half a regular hexagon}$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Least wetted perimeter for a given area</summary>
+    <ol class="steps">
+      <li>
+        <div>$Q\propto A\,(A/P)^{2/3}$</div>
+        <div class="why">for fixed A, n and S₀ the flow is largest when P is smallest</div>
+      </li>
+      <li>
+        <div>$P=A/y+2y$</div>
+        <div class="why">rectangle, b = A/y</div>
+      </li>
+      <li>
+        <div>$dP/dy=-A/y^2+2=0\Rightarrow A=2y^2,\ b=2y$</div>
+        <div class="why">the minimum</div>
+      </li>
+      <li>
+        <div>$P=A/y-my+2y\sqrt{1+m^2}$</div>
+        <div class="why">trapezoid</div>
+      </li>
+      <li>
+        <div>$\partial P/\partial m=0\Rightarrow m=1/\sqrt3$</div>
+        <div class="why">banks at 60°</div>
+      </li>
+      <li>
+        <div>$\partial P/\partial y=0\Rightarrow b=2y(\sqrt{1+m^2}-m)=2y/\sqrt3$</div>
+        <div class="why">bed equal to each bank: half a hexagon</div>
+      </li>
+    </ol>
+  </details>
 </section>
 
 <h3>Try this</h3>
 <ol>
-<li><b>Predict</b> $y_n$ when the slope is multiplied by four. <b>Change</b> $S_0$. <b>Explain</b> with $\sqrt{S_0}$.</li>
-<li><b>Predict</b> the effect of weeds. <b>Raise</b> $n$. <b>Explain</b> the depth.</li>
-<li><b>Predict</b> when the flow becomes supercritical. <b>Steepen</b> the bed. <b>Explain</b> with $y_n$ and $y_c$.</li>
+  <li>
+    <b>Predict</b> $y_n$ when the slope is multiplied by four. <b>Change</b> $S_0$. <b>Explain</b> with
+    $\sqrt{S_0}$.
+  </li>
+  <li><b>Predict</b> the effect of weeds. <b>Raise</b> $n$. <b>Explain</b> the depth.</li>
+  <li>
+    <b>Predict</b> when the flow becomes supercritical. <b>Steepen</b> the bed. <b>Explain</b> with $y_n$ and
+    $y_c$.
+  </li>
 </ol>

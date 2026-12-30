@@ -1,83 +1,182 @@
-<span class="tag">Textbook · White, Fluid Mechanics · Ch. 9 Compressible flow</span><h1 class="title">Compressible flow in a nozzle</h1><p class="lede">In fast gas flow a duct must first narrow and then widen to keep speeding the gas up. A shock can stand inside it.</p>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 9 Compressible flow</span>
+<h1 class="title">Compressible flow in a nozzle</h1>
+<p class="lede">
+  In fast gas flow a duct must first narrow and then widen to keep speeding the gas up. A shock can stand
+  inside it.
+</p>
 
 <section data-part="goals">
-<h2>Goals</h2>
-<ul>
-<li>derive the area–velocity and area–Mach relations;</li>
-<li>derive the normal-shock relations;</li>
-<li>say how the flow changes as the back pressure falls.</li>
-</ul>
-<p>It uses the integral relations of {{lesson:25}} and Bernoulli's derivation, {{lesson:05}}.</p>
+  <h2>Goals</h2>
+  <ul>
+    <li>derive the area–velocity and area–Mach relations;</li>
+    <li>derive the normal-shock relations;</li>
+    <li>say how the flow changes as the back pressure falls.</li>
+  </ul>
+  <p>It uses the integral relations of {{lesson:25}} and Bernoulli's derivation, {{lesson:05}}.</p>
 </section>
 
 <section data-part="idea">
-<h2>The idea</h2>
-<p>Slow gas behaves like water: squeeze the duct and it speeds up. Near the speed of sound the density falls so fast that the area must grow to pass the same mass. So a throat lets the flow cross from subsonic to supersonic, and no more mass can pass once it does.</p>
+  <h2>The idea</h2>
+  <p>
+    Slow gas behaves like water: squeeze the duct and it speeds up. Near the speed of sound the density falls
+    so fast that the area must grow to pass the same mass. So a throat lets the flow cross from subsonic to
+    supersonic, and no more mass can pass once it does.
+  </p>
 </section>
 
 <section data-part="definitions">
-<h2>Symbols and conventions</h2>
-<table>
-<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
-<tr><td>$a=\sqrt{\gamma RT}$</td><td>speed of sound</td><td>m/s</td></tr>
-<tr><td>$M=V/a$</td><td>Mach number</td><td>–</td></tr>
-<tr><td>$p_0,\ T_0$</td><td>stagnation pressure and temperature</td><td>Pa, K</td></tr>
-<tr><td>$A^*$</td><td>area where $M=1$</td><td>m²</td></tr>
-<tr><td>$\gamma,\ R$</td><td>specific-heat ratio; gas constant</td><td>–, J/kg K</td></tr>
-<tr><td>$p_b$</td><td>back pressure behind the exit</td><td>Pa</td></tr>
-</table>
-
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$a=\sqrt{\gamma RT}$</td>
+      <td>speed of sound</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$M=V/a$</td>
+      <td>Mach number</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$p_0,\ T_0$</td>
+      <td>stagnation pressure and temperature</td>
+      <td>Pa, K</td>
+    </tr>
+    <tr>
+      <td>$A^*$</td>
+      <td>area where $M=1$</td>
+      <td>m²</td>
+    </tr>
+    <tr>
+      <td>$\gamma,\ R$</td>
+      <td>specific-heat ratio; gas constant</td>
+      <td>–, J/kg K</td>
+    </tr>
+    <tr>
+      <td>$p_b$</td>
+      <td>back pressure behind the exit</td>
+      <td>Pa</td>
+    </tr>
+  </table>
 </section>
 
 <section data-part="assumptions">
-<h2>Assumptions</h2>
-<ol>
-<li><b>Ideal gas with constant $\gamma$.</b> At high temperature it varies.</li>
-<li><b>One-dimensional flow:</b> uniform over each section, gentle area change.</li>
-<li><b>Adiabatic and frictionless</b>, hence isentropic, except across a shock.</li>
-<li><b>Steady flow.</b> Starting and unstart transients are not covered.</li>
-</ol>
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Ideal gas with constant $\gamma$.</b> At high temperature it varies.</li>
+    <li><b>One-dimensional flow:</b> uniform over each section, gentle area change.</li>
+    <li><b>Adiabatic and frictionless</b>, hence isentropic, except across a shock.</li>
+    <li><b>Steady flow.</b> Starting and unstart transients are not covered.</li>
+  </ol>
 </section>
 
 <section data-part="derivation">
-<h2>Area–Mach relation and the normal shock</h2>
-<div class="key" data-label="Area–velocity">$\dfrac{dA}{A}=(M^2-1)\dfrac{dV}{V}$</div>
-<details class="deriv"><summary>Derivation · The area–velocity relation</summary>
-<ol class="steps">
-<li><div>$\dfrac{d\rho}{\rho}+\dfrac{dV}{V}+\dfrac{dA}{A}=0$</div><div class="why">ρAV is constant</div></li>
-<li><div>$dp=-\rho V\,dV$</div><div class="why">momentum along the duct</div></li>
-<li><div>$dp=a^2d\rho$</div><div class="why">isentropic flow; definition of the speed of sound</div></li>
-<li><div>$\dfrac{d\rho}{\rho}=-M^2\dfrac{dV}{V}$</div><div class="why">combine the last two</div></li>
-<li><div>$\dfrac{dA}{A}=(M^2-1)\dfrac{dV}{V}$</div><div class="why">insert in the first</div></li>
-</ol>
-</details>
-<p>So the speed rises in a shrinking duct if $M\lt1$ and in a widening one if $M>1$; $M=1$ only at a throat.</p>
-<div class="key" data-label="Area–Mach">$\dfrac{A}{A^*}=\dfrac1M\Big[\dfrac{2}{\gamma+1}\Big(1+\dfrac{\gamma-1}{2}M^2\Big)\Big]^{\frac{\gamma+1}{2(\gamma-1)}}$</div>
-<details class="deriv"><summary>Derivation · Area–Mach relation</summary>
-<ol class="steps">
-<li><div>$T_0/T=1+\tfrac{\gamma-1}{2}M^2$</div><div class="why">energy: c_pT + V²/2 is constant</div></li>
-<li><div>$p_0/p=(T_0/T)^{\gamma/(\gamma-1)},\ \rho_0/\rho=(T_0/T)^{1/(\gamma-1)}$</div><div class="why">isentropic relations</div></li>
-<li><div>$\dfrac{A}{A^*}=\dfrac{\rho^*a^*}{\rho V}$</div><div class="why">equal mass flow at the two sections</div></li>
-<li><div>$\dfrac{A}{A^*}=\dfrac1M\Big[\dfrac{2}{\gamma+1}\dfrac{T_0}{T}\Big]^{\frac{\gamma+1}{2(\gamma-1)}}$</div><div class="why">substitute ρ and a</div></li>
-</ol>
-</details>
-<div class="key" data-label="Normal shock">$\dfrac{p_2}{p_1}=1+\dfrac{2\gamma}{\gamma+1}(M_1^2-1),\quad M_2^2=\dfrac{(\gamma-1)M_1^2+2}{2\gamma M_1^2-(\gamma-1)}$</div>
-<details class="deriv"><summary>Derivation · Across a normal shock</summary>
-<ol class="steps">
-<li><div>$\rho_1V_1=\rho_2V_2,\quad p_1+\rho_1V_1^2=p_2+\rho_2V_2^2,\quad T_{01}=T_{02}$</div><div class="why">mass, momentum and energy over a thin control volume of constant area</div></li>
-<li><div>$p(1+\gamma M^2)=\text{equal on both sides}$</div><div class="why">because ρV² = γpM²</div></li>
-<li><div>$T\big(1+\tfrac{\gamma-1}{2}M^2\big)=\text{equal}$</div><div class="why">energy</div></li>
-<li><div>$\dfrac{pM}{\sqrt T}=\text{equal}$</div><div class="why">mass, with ρ = p/RT and V = Ma</div></li>
-<li><div>$M_2^2=\dfrac{(\gamma-1)M_1^2+2}{2\gamma M_1^2-(\gamma-1)}$</div><div class="why">eliminate p and T; the other root is M₂ = M₁, no shock</div></li>
-<li><div>$p_2/p_1=(1+\gamma M_1^2)/(1+\gamma M_2^2)$</div><div class="why">from the momentum relation</div></li>
-</ol>
-<p>Entropy rises only if M₁ > 1: an expansion shock would break the second law.</p>
-</details>
+  <h2>Area–Mach relation and the normal shock</h2>
+  <div class="key" data-label="Area–velocity">$\dfrac{dA}{A}=(M^2-1)\dfrac{dV}{V}$</div>
+  <details class="deriv">
+    <summary>Derivation · The area–velocity relation</summary>
+    <ol class="steps">
+      <li>
+        <div>$\dfrac{d\rho}{\rho}+\dfrac{dV}{V}+\dfrac{dA}{A}=0$</div>
+        <div class="why">ρAV is constant</div>
+      </li>
+      <li>
+        <div>$dp=-\rho V\,dV$</div>
+        <div class="why">momentum along the duct</div>
+      </li>
+      <li>
+        <div>$dp=a^2d\rho$</div>
+        <div class="why">isentropic flow; definition of the speed of sound</div>
+      </li>
+      <li>
+        <div>$\dfrac{d\rho}{\rho}=-M^2\dfrac{dV}{V}$</div>
+        <div class="why">combine the last two</div>
+      </li>
+      <li>
+        <div>$\dfrac{dA}{A}=(M^2-1)\dfrac{dV}{V}$</div>
+        <div class="why">insert in the first</div>
+      </li>
+    </ol>
+  </details>
+  <p>
+    So the speed rises in a shrinking duct if $M\lt1$ and in a widening one if $M>1$; $M=1$ only at a throat.
+  </p>
+  <div class="key" data-label="Area–Mach">
+    $\dfrac{A}{A^*}=\dfrac1M\Big[\dfrac{2}{\gamma+1}\Big(1+\dfrac{\gamma-1}{2}M^2\Big)\Big]^{\frac{\gamma+1}{2(\gamma-1)}}$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Area–Mach relation</summary>
+    <ol class="steps">
+      <li>
+        <div>$T_0/T=1+\tfrac{\gamma-1}{2}M^2$</div>
+        <div class="why">energy: c_pT + V²/2 is constant</div>
+      </li>
+      <li>
+        <div>$p_0/p=(T_0/T)^{\gamma/(\gamma-1)},\ \rho_0/\rho=(T_0/T)^{1/(\gamma-1)}$</div>
+        <div class="why">isentropic relations</div>
+      </li>
+      <li>
+        <div>$\dfrac{A}{A^*}=\dfrac{\rho^*a^*}{\rho V}$</div>
+        <div class="why">equal mass flow at the two sections</div>
+      </li>
+      <li>
+        <div>
+          $\dfrac{A}{A^*}=\dfrac1M\Big[\dfrac{2}{\gamma+1}\dfrac{T_0}{T}\Big]^{\frac{\gamma+1}{2(\gamma-1)}}$
+        </div>
+        <div class="why">substitute ρ and a</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Normal shock">
+    $\dfrac{p_2}{p_1}=1+\dfrac{2\gamma}{\gamma+1}(M_1^2-1),\quad M_2^2=\dfrac{(\gamma-1)M_1^2+2}{2\gamma
+    M_1^2-(\gamma-1)}$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Across a normal shock</summary>
+    <ol class="steps">
+      <li>
+        <div>$\rho_1V_1=\rho_2V_2,\quad p_1+\rho_1V_1^2=p_2+\rho_2V_2^2,\quad T_{01}=T_{02}$</div>
+        <div class="why">mass, momentum and energy over a thin control volume of constant area</div>
+      </li>
+      <li>
+        <div>$p(1+\gamma M^2)=\text{equal on both sides}$</div>
+        <div class="why">because ρV² = γpM²</div>
+      </li>
+      <li>
+        <div>$T\big(1+\tfrac{\gamma-1}{2}M^2\big)=\text{equal}$</div>
+        <div class="why">energy</div>
+      </li>
+      <li>
+        <div>$\dfrac{pM}{\sqrt T}=\text{equal}$</div>
+        <div class="why">mass, with ρ = p/RT and V = Ma</div>
+      </li>
+      <li>
+        <div>$M_2^2=\dfrac{(\gamma-1)M_1^2+2}{2\gamma M_1^2-(\gamma-1)}$</div>
+        <div class="why">eliminate p and T; the other root is M₂ = M₁, no shock</div>
+      </li>
+      <li>
+        <div>$p_2/p_1=(1+\gamma M_1^2)/(1+\gamma M_2^2)$</div>
+        <div class="why">from the momentum relation</div>
+      </li>
+    </ol>
+    <p>Entropy rises only if M₁ > 1: an expansion shock would break the second law.</p>
+  </details>
 </section>
 
 <h3>Try this</h3>
 <ol>
-<li><b>Predict</b> when the throat chokes. <b>Lower</b> $p_b/p_0$ from 1. <b>Explain</b> with $P_1$.</li>
-<li><b>Predict</b> which way the shock moves. <b>Lower</b> $p_b$ further. <b>Explain</b> why a stronger shock loses more pressure.</li>
-<li><b>Predict</b> the design exit Mach number for a larger exit. <b>Change</b> $A_e/A^*$. <b>Explain</b> with the area–Mach curve.</li>
+  <li><b>Predict</b> when the throat chokes. <b>Lower</b> $p_b/p_0$ from 1. <b>Explain</b> with $P_1$.</li>
+  <li>
+    <b>Predict</b> which way the shock moves. <b>Lower</b> $p_b$ further. <b>Explain</b> why a stronger shock
+    loses more pressure.
+  </li>
+  <li>
+    <b>Predict</b> the design exit Mach number for a larger exit. <b>Change</b> $A_e/A^*$. <b>Explain</b> with
+    the area–Mach curve.
+  </li>
 </ol>

@@ -1,54 +1,94 @@
 <section data-part="examples">
-<h2>Worked examples</h2>
-<div class="example">
-<h3>1 · Choked mass flow</h3>
-<p>Air at $p_0=500$ kPa, $T_0=300$ K through a 10 cm² throat: $\dot m=0.0404\,p_0A^*/\sqrt{T_0}=0.0404\times5\times10^5\times0.001/17.32=1.17$ kg/s.</p>
-</div>
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Choked mass flow</h3>
+    <p>
+      Air at $p_0=500$ kPa, $T_0=300$ K through a 10 cm² throat: $\dot
+      m=0.0404\,p_0A^*/\sqrt{T_0}=0.0404\times5\times10^5\times0.001/17.32=1.17$ kg/s.
+    </p>
+  </div>
 
-<div class="example">
-<h3>2 · Shock at Mach 2 (exam level)</h3>
-<p>Air, $M_1=2$, $p_1=50$ kPa. Find $M_2$, $p_2$.</p>
-<p>$M_2^2=(0.4\times4+2)/(2.8\times4-0.4)=0.333$, $M_2=0.577$. $p_2=50\times(1+1.167\times3)=225$ kPa.</p>
-</div>
+  <div class="example">
+    <h3>2 · Shock at Mach 2 (exam level)</h3>
+    <p>Air, $M_1=2$, $p_1=50$ kPa. Find $M_2$, $p_2$.</p>
+    <p>$M_2^2=(0.4\times4+2)/(2.8\times4-0.4)=0.333$, $M_2=0.577$. $p_2=50\times(1+1.167\times3)=225$ kPa.</p>
+  </div>
 </section>
 
 <section data-part="limits">
-<h2>Limits and uses</h2>
-<ul>
-<li>As $M\to0$, $AV$ is constant: the incompressible result.</li>
-<li>A real shock is a few mean free paths thick, and in ducts it interacts with the boundary layer.</li>
-<li>Rocket engines, steam turbine nozzles and safety valves are designed with these relations.</li>
-</ul>
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>As $M\to0$, $AV$ is constant: the incompressible result.</li>
+    <li>A real shock is a few mean free paths thick, and in ducts it interacts with the boundary layer.</li>
+    <li>Rocket engines, steam turbine nozzles and safety valves are designed with these relations.</li>
+  </ul>
 </section>
 
 <section data-part="mistakes">
-<h2>Common mistakes</h2>
-<ul>
-<li><b>Using $p_0$ unchanged across a shock.</b> Stagnation pressure falls; stagnation temperature does not.</li>
-<li><b>Thinking lower back pressure always means more flow.</b> Not after choking.</li>
-</ul>
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>Using $p_0$ unchanged across a shock.</b> Stagnation pressure falls; stagnation temperature does not.
+    </li>
+    <li><b>Thinking lower back pressure always means more flow.</b> Not after choking.</li>
+  </ul>
 </section>
 
 <section data-part="practice">
-<h2>Practice problems</h2>
-<ol>
-<li class="problem">Find the speed of sound in air at 288 K.
-<details class="answer"><summary>Answer</summary>340 m/s</details>
-<details class="solution"><summary>Solution</summary>$\sqrt{1.4\times287\times288}$.</details></li>
-<li class="problem">Find $T/T_0$ at $M=1$ for air.
-<details class="answer"><summary>Answer</summary>0.833</details>
-<details class="solution"><summary>Solution</summary>$1/1.2$.</details></li>
-<li class="problem">Find $p/p_0$ at the throat of a choked air nozzle.
-<details class="answer"><summary>Answer</summary>0.528</details>
-<details class="solution"><summary>Solution</summary>$1.2^{-3.5}$.</details></li>
-<li class="problem">Across a shock with $M_1=3$ in air, find $p_2/p_1$.
-<details class="answer"><summary>Answer</summary>10.33</details>
-<details class="solution"><summary>Solution</summary>$1+(2.8/2.4)\times8$.</details></li>
-</ol>
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Find the speed of sound in air at 288 K.
+      <details class="answer">
+        <summary>Answer</summary>
+        340 m/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\sqrt{1.4\times287\times288}$.
+      </details>
+    </li>
+    <li class="problem">
+      Find $T/T_0$ at $M=1$ for air.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.833
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1/1.2$.
+      </details>
+    </li>
+    <li class="problem">
+      Find $p/p_0$ at the throat of a choked air nozzle.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.528
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1.2^{-3.5}$.
+      </details>
+    </li>
+    <li class="problem">
+      Across a shock with $M_1=3$ in air, find $p_2/p_1$.
+      <details class="answer">
+        <summary>Answer</summary>
+        10.33
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1+(2.8/2.4)\times8$.
+      </details>
+    </li>
+  </ol>
 </section>
 
 <section data-part="further">
-<h2>Going further</h2>
-<p>Fanno flow (friction) and Rayleigh flow (heating) drive $M$ towards 1 in ducts of constant area, and choke them too.</p>
-<p class="source">Source for further reading: White, Fluid Mechanics, Ch. 9.</p>
+  <h2>Going further</h2>
+  <p>
+    Fanno flow (friction) and Rayleigh flow (heating) drive $M$ towards 1 in ducts of constant area, and choke
+    them too.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 9.</p>
 </section>

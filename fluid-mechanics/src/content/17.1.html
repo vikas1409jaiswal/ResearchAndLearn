@@ -1,53 +1,94 @@
 <section data-part="examples">
-<h2>Worked examples</h2>
-<div class="example">
-<h3>1 · Head of an impeller</h3>
-<p>$N=1450$ rpm, $r_2=0.15$ m, $b_2=20$ mm, $\beta_2=25^\circ$, $Q=0.05$ m³/s: $u_2=22.8$, $V_{r2}=2.65$, $V_{\theta2}=22.8-2.65\cot25^\circ=17.1$ m/s, $H=39.7$ m.</p>
-</div>
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Head of an impeller</h3>
+    <p>
+      $N=1450$ rpm, $r_2=0.15$ m, $b_2=20$ mm, $\beta_2=25^\circ$, $Q=0.05$ m³/s: $u_2=22.8$, $V_{r2}=2.65$,
+      $V_{\theta2}=22.8-2.65\cot25^\circ=17.1$ m/s, $H=39.7$ m.
+    </p>
+  </div>
 
-<div class="example">
-<h3>2 · Power of a turbine (exam level)</h3>
-<p>Water enters a runner with $u_1=20$, $V_{\theta1}=18$ m/s and leaves with no swirl, $Q=2$ m³/s. Find the head used and the power.</p>
-<p>$H=u_1V_{\theta1}/g=36.7$ m, $P=\rho gQH=1000\times2\times360=720$ kW.</p>
-</div>
+  <div class="example">
+    <h3>2 · Power of a turbine (exam level)</h3>
+    <p>
+      Water enters a runner with $u_1=20$, $V_{\theta1}=18$ m/s and leaves with no swirl, $Q=2$ m³/s. Find the
+      head used and the power.
+    </p>
+    <p>$H=u_1V_{\theta1}/g=36.7$ m, $P=\rho gQH=1000\times2\times360=720$ kW.</p>
+  </div>
 </section>
 
 <section data-part="limits">
-<h2>Limits and uses</h2>
-<ul>
-<li>The Pelton wheel of {{lesson:06}} is this equation with $r_1=r_2$.</li>
-<li>Real head is lower by slip and losses; hydraulic efficiencies reach about 90 %.</li>
-</ul>
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>The Pelton wheel of {{lesson:06}} is this equation with $r_1=r_2$.</li>
+    <li>Real head is lower by slip and losses; hydraulic efficiencies reach about 90 %.</li>
+  </ul>
 </section>
 
 <section data-part="mistakes">
-<h2>Common mistakes</h2>
-<ul>
-<li><b>Using the relative velocity in Euler's equation.</b> It needs the absolute swirl $V_\theta$.</li>
-<li><b>Measuring $\beta$ from the radius</b> in one place and from the tangent in another.</li>
-</ul>
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Using the relative velocity in Euler's equation.</b> It needs the absolute swirl $V_\theta$.</li>
+    <li><b>Measuring $\beta$ from the radius</b> in one place and from the tangent in another.</li>
+  </ul>
 </section>
 
 <section data-part="practice">
-<h2>Practice problems</h2>
-<ol>
-<li class="problem">Find $u$ at 1000 rpm and radius 0.2 m.
-<details class="answer"><summary>Answer</summary>20.9 m/s</details>
-<details class="solution"><summary>Solution</summary>$\omega r$.</details></li>
-<li class="problem">$u_2=20$, $V_{\theta2}=15$ m/s, no inlet swirl. Find $H$.
-<details class="answer"><summary>Answer</summary>30.6 m</details>
-<details class="solution"><summary>Solution</summary>$300/9.81$.</details></li>
-<li class="problem">For radial blades, how does ideal head vary with $Q$?
-<details class="answer"><summary>Answer</summary>not at all</details>
-<details class="solution"><summary>Solution</summary>$\cot90^\circ=0$.</details></li>
-<li class="problem">What torque turns 50 kg/s from no swirl to $rV_\theta=3$ m²/s?
-<details class="answer"><summary>Answer</summary>150 N·m</details>
-<details class="solution"><summary>Solution</summary>$\dot mrV_\theta$.</details></li>
-</ol>
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Find $u$ at 1000 rpm and radius 0.2 m.
+      <details class="answer">
+        <summary>Answer</summary>
+        20.9 m/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\omega r$.
+      </details>
+    </li>
+    <li class="problem">
+      $u_2=20$, $V_{\theta2}=15$ m/s, no inlet swirl. Find $H$.
+      <details class="answer">
+        <summary>Answer</summary>
+        30.6 m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $300/9.81$.
+      </details>
+    </li>
+    <li class="problem">
+      For radial blades, how does ideal head vary with $Q$?
+      <details class="answer">
+        <summary>Answer</summary>
+        not at all
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\cot90^\circ=0$.
+      </details>
+    </li>
+    <li class="problem">
+      What torque turns 50 kg/s from no swirl to $rV_\theta=3$ m²/s?
+      <details class="answer">
+        <summary>Answer</summary>
+        150 N·m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\dot mrV_\theta$.
+      </details>
+    </li>
+  </ol>
 </section>
 
 <section data-part="further">
-<h2>Going further</h2>
-<p>The specific speed $N\sqrt Q/H^{3/4}$ picks the shape of the machine: radial for high head, axial for high flow.</p>
-<p class="source">Source for further reading: White, Fluid Mechanics, Ch. 11.</p>
+  <h2>Going further</h2>
+  <p>
+    The specific speed $N\sqrt Q/H^{3/4}$ picks the shape of the machine: radial for high head, axial for high
+    flow.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 11.</p>
 </section>

@@ -63,7 +63,7 @@ export const groups: Group[] = [
       { id: '18', title: 'Pump & system curves', sub: 'White Ch.11 · affinity laws', standard: 1 },
     ],
   },
-  { name: 'Test yourself', pages: [{ id: '08', title: 'Concept quiz', sub: '27 questions · progress' }] },
+  { name: 'Test yourself', pages: [{ id: '08', title: 'Concept quiz', sub: '79 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'fluid-mechanics',
