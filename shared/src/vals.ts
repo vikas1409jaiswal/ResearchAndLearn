@@ -17,7 +17,8 @@ export function useRaf(cb: (dt: number, t: number) => void, active = true) {
       last = performance.now()
     const t0 = last
     const loop = (now: number) => {
-      f.current(Math.min((now - last) / 1000, 0.1), (now - t0) / 1000)
+      // The stamp of the first frame can be older than `last`: time never runs backwards
+      f.current(Math.max(0, Math.min((now - last) / 1000, 0.1)), Math.max(0, (now - t0) / 1000))
       last = now
       id = requestAnimationFrame(loop)
     }

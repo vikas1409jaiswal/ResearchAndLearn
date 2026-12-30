@@ -1,0 +1,133 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · A Chebyshev bound</h3>
+    <p>A process has mean 100 and standard deviation 5. Bound the chance of a value outside 85 to 115.</p>
+    $$ P(|X-100|\ge15)\le\frac{25}{225}=\frac19 $$
+    <p>For a normal process the true value is 0.0027: the bound holds for every law, so it is loose.</p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Normal approximation</h3>
+    <p>A fair coin is tossed 400 times. Estimate $P(\text{heads}\ge220)$.</p>
+    <p>
+      $\mu=200$, $\sigma=10$. With the half-step correction, $z=(219.5-200)/10=1.95$, so
+      $P\approx1-\Phi(1.95)=0.026$.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>3 · Sample size (exam level)</h3>
+    <p>
+      How many measurements with $\sigma=2$ mm are needed for the mean to be within 0.5 mm of $\mu$ with
+      probability 0.95?
+    </p>
+    $$ 1.96\,\frac{2}{\sqrt n}\le0.5\ \Rightarrow\ \sqrt n\ge7.84\ \Rightarrow\ n=62 $$
+    <p>Chebyshev would demand $4/(n\cdot0.25)\le0.05$, $n=320$.</p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      <b>Strong law (stated):</b> with probability 1 the sequence $\bar X_n$ itself converges to $\mu$; it
+      needs only a finite mean.
+    </li>
+    <li>
+      <b>Error of the approximation (stated, Berry–Esseen):</b> at most a constant times $E|Y|^3/\sqrt n$.
+    </li>
+    <li><b>Tails:</b> far from the mean the relative error can be large even for large $n$.</li>
+    <li>
+      <b>Use:</b> the normal law of measurement noise, shot noise, and the accuracy $1/\sqrt n$ of Monte
+      Carlo.
+    </li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>“After many heads a tail is due.”</b> The coin has no memory; the excess is diluted, not repaid.
+    </li>
+    <li><b>“The data become normal when $n$ is large.”</b> The distribution of the <em>mean</em> does.</li>
+    <li><b>Using $\sigma$ where $\sigma/\sqrt n$ is meant.</b> The mean scatters less than one value.</li>
+    <li><b>Applying the theorem without finite variance.</b> Heavy tails break it.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      $\sigma=12$, $n=36$. Find the standard deviation of the mean.
+      <details class="answer">
+        <summary>Answer</summary>
+        2.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $12/\sqrt{36}$.
+      </details>
+    </li>
+    <li class="problem">
+      Bound $P(|X-\mu|\ge3\sigma)$.
+      <details class="answer">
+        <summary>Answer</summary>
+        At most 1/9.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Chebyshev with $k=3\sigma$.
+      </details>
+    </li>
+    <li class="problem">
+      Mean of $Y\ge0$ is 4. Bound $P(Y\ge20)$.
+      <details class="answer">
+        <summary>Answer</summary>
+        At most 0.2.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Markov: $4/20$.
+      </details>
+    </li>
+    <li class="problem">
+      By what factor must $n$ grow to halve the scatter of the mean?
+      <details class="answer">
+        <summary>Answer</summary>
+        4.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        It falls as $1/\sqrt n$.
+      </details>
+    </li>
+    <li class="problem">
+      Binomial $n=100$, $p=0.2$: mean and standard deviation.
+      <details class="answer">
+        <summary>Answer</summary>
+        20 and 4.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $np$ and $\sqrt{np(1-p)}$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>Why the normal curve and no other.</b> Add two independent normal variables and the sum is normal
+    again. A limit of standardised sums must have this stability, since a sum of $2n$ terms is two sums of
+    $n$. Among laws of finite variance only the normal one has it. Without finite variance there are other
+    stable laws.
+  </p>
+  <p class="source">
+    Ross, Introduction to Probability and Statistics for Engineers and Scientists, Ch. 6, distributions of
+    sampling statistics, and the central limit theorem.
+  </p>
+</section>

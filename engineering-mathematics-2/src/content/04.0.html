@@ -1,0 +1,207 @@
+<span class="tag"
+  >Textbook · Ross, Introduction to Probability and Statistics for Engineers and Scientists · Ch. 3 Elements
+  of probability</span
+>
+<h1 class="title">Probability and Bayes' theorem</h1>
+<p class="lede">
+  Three rules define probability; Bayes’ theorem turns the probability of the evidence given a cause into the
+  probability of the cause given the evidence.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>state the axioms and derive the basic rules from them;</li>
+    <li>define conditional probability and independence;</li>
+    <li>prove and apply the law of total probability and Bayes' theorem.</li>
+  </ul>
+  <p>This lesson needs only sets and arithmetic.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    An experiment has a set of possible outcomes. A probability shares out one unit of weight over them.
+    Learning that an event $F$ happened throws away every outcome outside $F$; the weights that remain are
+    scaled up to total one again. That scaling is the whole of conditional probability.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$S$</td>
+      <td>sample space: the set of all outcomes</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$E,F$</td>
+      <td>events: subsets of $S$; $E^c$ is “not $E$”, $EF$ is “both”</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$P(E)$</td>
+      <td>probability of $E$</td>
+      <td>— (0 to 1)</td>
+    </tr>
+    <tr>
+      <td>$P(E\mid F)$</td>
+      <td>probability of $E$ given $F$, $P(EF)/P(F)$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>independent</td>
+      <td>$P(EF)=P(E)P(F)$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$H_1,\dots,H_n$</td>
+      <td>hypotheses: disjoint events that cover $S$</td>
+      <td>—</td>
+    </tr>
+  </table>
+  <p>Probabilities are pure numbers. A percentage is the same number times 100.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>A fixed sample space.</b> The question “what could have happened” must be settled first.</li>
+    <li><b>Countable additivity.</b> Needed for events made of infinitely many pieces.</li>
+    <li><b>$P(F)\gt0$ for conditioning.</b> Otherwise the ratio is not defined.</li>
+    <li><b>Disjoint and exhaustive hypotheses.</b> Overlapping causes would be counted twice.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>The axioms, conditional probability and Bayes' theorem</h2>
+  <div class="theorem">
+    <p>
+      <b>Axioms.</b> (1) $0\le P(E)\le1$. (2) $P(S)=1$. (3) For disjoint events $E_1,E_2,\dots$:
+      $P\big(\bigcup E_i\big)=\sum P(E_i)$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The basic rules follow from the axioms</summary>
+    <ol class="steps">
+      <li>
+        <div>$1=P(S)=P(E)+P(E^c)$</div>
+        <div class="why">$E$ and $E^c$ are disjoint and cover $S$</div>
+      </li>
+      <li>
+        <div>$E\subseteq F:\ \ P(F)=P(E)+P(FE^c)\ge P(E)$</div>
+        <div class="why">split $F$ into two disjoint parts</div>
+      </li>
+      <li>
+        <div>$P(E\cup F)=P(E)+P(E^cF)$</div>
+        <div class="why">$E\cup F$ is $E$ plus the part of $F$ outside it</div>
+      </li>
+      <li>
+        <div>$P(F)=P(EF)+P(E^cF)$</div>
+        <div class="why">split $F$</div>
+      </li>
+      <li>
+        <div>$P(E\cup F)=P(E)+P(F)-P(EF)$</div>
+        <div class="why">eliminate $P(E^cF)$</div>
+      </li>
+    </ol>
+    <p>Check: for one die, "even or above 4" is $\{2,4,5,6\}$: $\tfrac36+\tfrac26-\tfrac16=\tfrac46$.</p>
+  </details>
+
+  <div class="key" data-label="Addition rule">$$P(E\cup F)=P(E)+P(F)-P(EF)$$</div>
+
+  <details class="deriv">
+    <summary>Derivation · Conditional probability satisfies the axioms</summary>
+    <ol class="steps">
+      <li>
+        <div>$0\le P(EF)\le P(F)\ \Rightarrow\ 0\le P(E\mid F)\le1$</div>
+        <div class="why">$EF$ is part of $F$</div>
+      </li>
+      <li>
+        <div>$P(S\mid F)=P(SF)/P(F)=1$</div>
+        <div class="why">$SF=F$</div>
+      </li>
+      <li>
+        <div>$P\Big(\bigcup E_i\,\Big|\,F\Big)=\dfrac{\sum P(E_iF)}{P(F)}=\sum P(E_i\mid F)$</div>
+        <div class="why">the sets $E_iF$ are disjoint</div>
+      </li>
+    </ol>
+    <p>Check: so every rule proved above holds with "$\mid F$" added throughout.</p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (total probability and Bayes).</b> Let $H_1,\dots,H_n$ be disjoint, cover $S$ and have
+      $P(H_i)\gt0$. Then $P(E)=\sum_iP(E\mid H_i)P(H_i)$, and if $P(E)\gt0$, $P(H_k\mid E)=\dfrac{P(E\mid
+      H_k)P(H_k)}{P(E)}$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Total probability and Bayes' theorem</summary>
+    <ol class="steps">
+      <li>
+        <div>$E=EH_1\cup EH_2\cup\dots\cup EH_n$</div>
+        <div class="why">the hypotheses cover $S$; the pieces are disjoint</div>
+      </li>
+      <li>
+        <div>$P(E)=\sum P(EH_i)$</div>
+        <div class="why">additivity</div>
+      </li>
+      <li>
+        <div>$P(EH_i)=P(E\mid H_i)P(H_i)$</div>
+        <div class="why">definition of conditional probability</div>
+      </li>
+      <li>
+        <div>$P(H_k\mid E)=\dfrac{P(EH_k)}{P(E)}=\dfrac{P(E\mid H_k)P(H_k)}{\sum_iP(E\mid H_i)P(H_i)}$</div>
+        <div class="why">the same product, read the other way round</div>
+      </li>
+    </ol>
+    <p>Check: adding $P(H_k\mid E)$ over all $k$ gives 1.</p>
+  </details>
+
+  <div class="key" data-label="Bayes' theorem">
+    $$P(H_k\mid E)=\frac{P(E\mid H_k)\,P(H_k)}{\sum_iP(E\mid H_i)\,P(H_i)}$$
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Independence of complements</summary>
+    <ol class="steps">
+      <li>
+        <div>$P(EF^c)=P(E)-P(EF)$</div>
+        <div class="why">split $E$ by $F$</div>
+      </li>
+      <li>
+        <div>$=P(E)-P(E)P(F)$</div>
+        <div class="why">$E$ and $F$ independent</div>
+      </li>
+      <li>
+        <div>$=P(E)\,P(F^c)$</div>
+        <div class="why">so $E$ and $F^c$ are independent too</div>
+      </li>
+    </ol>
+    <p>
+      Check: disjoint events with positive probability are never independent, since $P(EF)=0\ne P(E)P(F)$.
+    </p>
+  </details>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>
+    Set $P(C)=0.001$, sensitivity and specificity 0.99. The test is good, and yet only about 9 in 100
+    positives have the condition.
+  </li>
+  <li>Raise the prior to 0.2 with the same test: now 96 in 100 positives are real.</li>
+  <li>
+    Hold the prior low and raise the specificity towards 1: the orange block vanishes and the posterior tends
+    to 1.
+  </li>
+</ol>

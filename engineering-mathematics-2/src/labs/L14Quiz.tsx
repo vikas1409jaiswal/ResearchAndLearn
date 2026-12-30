@@ -5,6 +5,11 @@ export const TOPICS = [
   ['01', 'Analytic functions', '01'],
   ['02', 'Contour integrals', '02'],
   ['03', 'Conformal maps', '03'],
+  ['04', 'Probability', '04'],
+  ['05', 'Random variables', '05'],
+  ['06', 'Limit theorems', '06'],
+  ['07', 'Estimation', '07'],
+  ['08', 'Regression and processes', '08'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 
 export default function L14Quiz() {

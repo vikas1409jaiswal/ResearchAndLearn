@@ -1,0 +1,224 @@
+<span class="tag"
+  >Textbook · Ross, Introduction to Probability and Statistics for Engineers and Scientists · Ch. 7 Parameter
+  estimation and Ch. 8 Hypothesis testing</span
+>
+<h1 class="title">Estimation and testing</h1>
+<p class="lede">
+  From a sample, estimate the unknown number, say how far the estimate may be off, and decide whether a claim
+  survives the data.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>find maximum-likelihood estimators;</li>
+    <li>prove the Cramér–Rao bound on the variance of an unbiased estimator;</li>
+    <li>derive the t, χ² and F statistics and use them in tests.</li>
+  </ul>
+  <p>Read first: {{lesson:05}} and {{lesson:06}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    The data are fixed and the parameter is unknown. The likelihood asks, for each value of the parameter, how
+    probable the data would have been; the best estimate is the value that makes them most probable. No
+    unbiased method can beat a certain variance, set by how sharply the likelihood is peaked.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\theta$</td>
+      <td>the unknown parameter</td>
+      <td>that of the quantity</td>
+    </tr>
+    <tr>
+      <td>$L(\theta)$</td>
+      <td>likelihood, $\prod_if(x_i;\theta)$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$\hat\theta$</td>
+      <td>an estimator: a function of the sample</td>
+      <td>as $\theta$</td>
+    </tr>
+    <tr>
+      <td>$I(\theta)$</td>
+      <td>Fisher information of one value, $E[(\partial_\theta\ln f)^2]$</td>
+      <td>1 per $\theta$ squared</td>
+    </tr>
+    <tr>
+      <td>$\bar X,\ S^2$</td>
+      <td>sample mean and variance, $S^2=\sum(X_i-\bar X)^2/(n-1)$</td>
+      <td>as $X$ and its square</td>
+    </tr>
+    <tr>
+      <td>$\alpha,\ p$</td>
+      <td>level of a test; probability of data at least as extreme if the claim is true</td>
+      <td>—</td>
+    </tr>
+  </table>
+  <p>
+    The statistics $t$, $\chi^2$ and $F$ are pure numbers: each divides a quantity by one of the same unit.
+  </p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>A random sample.</b> Independent values from the law under study.</li>
+    <li>
+      <b>Regularity.</b> The support of $f$ does not depend on $\theta$, so that derivative and integral may
+      be exchanged.
+    </li>
+    <li><b>Unbiasedness, for the bound.</b> A biased estimator can have smaller error.</li>
+    <li><b>Normal population, for $t$, $\chi^2$ and $F$.</b> $\chi^2$ and $F$ are sensitive to this.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Likelihood, the Cramér–Rao bound and three tests</h2>
+  <details class="deriv">
+    <summary>Derivation · Maximum likelihood for a normal sample</summary>
+    <ol class="steps">
+      <li>
+        <div>$\ln L=-\dfrac n2\ln(2\pi\sigma^2)-\dfrac{1}{2\sigma^2}\sum(x_i-\mu)^2$</div>
+        <div class="why">logarithm of the product of densities</div>
+      </li>
+      <li>
+        <div>$\partial_\mu\ln L=\dfrac1{\sigma^2}\sum(x_i-\mu)=0\ \Rightarrow\ \hat\mu=\bar x$</div>
+        <div class="why">it is a maximum: $\ln L$ is a downward parabola in $\mu$</div>
+      </li>
+      <li>
+        <div>$\partial_{\sigma^2}\ln L=-\dfrac{n}{2\sigma^2}+\dfrac{\sum(x_i-\bar x)^2}{2\sigma^4}=0$</div>
+        <div class="why">differentiate with $\hat\mu$ inserted</div>
+      </li>
+      <li>
+        <div>$\hat\sigma^2=\dfrac1n\sum(x_i-\bar x)^2$</div>
+        <div class="why">divisor $n$, so it is slightly biased</div>
+      </li>
+    </ol>
+    <p>Check: for $n=1$ it gives $\hat\sigma^2=0$, plainly too small: hence $S^2$ uses $n-1$.</p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (Cramér–Rao).</b> Under the regularity condition, every unbiased estimator of $\theta$ from
+      $n$ values has $\mathrm{Var}(\hat\theta)\ge1/(nI(\theta))$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The Cramér–Rao bound</summary>
+    <p>Write $U=\partial_\theta\ln L$, the score.</p>
+    <ol class="steps">
+      <li>
+        <div>$E[U]=\int\dfrac{\partial_\theta L}{L}L\,dx=\partial_\theta\int L\,dx=0$</div>
+        <div class="why">the total probability is 1 for every $\theta$</div>
+      </li>
+      <li>
+        <div>$\mathrm{Var}(U)=nI(\theta)$</div>
+        <div class="why">a sum of $n$ independent scores, each with mean 0</div>
+      </li>
+      <li>
+        <div>$\int\hat\theta\,L\,dx=\theta$</div>
+        <div class="why">unbiasedness</div>
+      </li>
+      <li>
+        <div>$\int\hat\theta\,\partial_\theta L\,dx=1$</div>
+        <div class="why">differentiate in $\theta$</div>
+      </li>
+      <li>
+        <div>$E[\hat\theta U]=1,\ \text{so}\ \mathrm{Cov}(\hat\theta,U)=1$</div>
+        <div class="why">$E[U]=0$</div>
+      </li>
+      <li>
+        <div>$1\le\mathrm{Var}(\hat\theta)\,\mathrm{Var}(U)$</div>
+        <div class="why">the correlation is at most 1 in size</div>
+      </li>
+    </ol>
+    <p>Check: for a normal mean $I=1/\sigma^2$, the bound is $\sigma^2/n$, and $\bar X$ attains it.</p>
+  </details>
+
+  <div class="key" data-label="Cramér–Rao bound">$$\mathrm{Var}(\hat\theta)\ge\frac1{n\,I(\theta)}$$</div>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (sampling from a normal law).</b> $(n-1)S^2/\sigma^2$ has the $\chi^2$ law with $n-1$ degrees
+      of freedom and is independent of $\bar X$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The χ² law of the sample variance</summary>
+    <p>The $\chi^2_k$ law is by definition that of a sum of squares of $k$ independent standard normals.</p>
+    <ol class="steps">
+      <li>
+        <div>$Z_i=(X_i-\mu)/\sigma,\qquad\mathbf Y=Q\mathbf Z$</div>
+        <div class="why">$Q$ orthogonal, first row $(1,\dots,1)/\sqrt n$</div>
+      </li>
+      <li>
+        <div>$Y_1,\dots,Y_n\ \text{are independent standard normals}$</div>
+        <div class="why">the joint density depends only on $|\mathbf z|^2$, which a rotation keeps</div>
+      </li>
+      <li>
+        <div>$Y_1=\sqrt n\,\bar Z$</div>
+        <div class="why">the first row</div>
+      </li>
+      <li>
+        <div>$\sum(Z_i-\bar Z)^2=\sum Z_i^2-n\bar Z^2=\sum_{i=2}^nY_i^2$</div>
+        <div class="why">$|\mathbf Y|=|\mathbf Z|$</div>
+      </li>
+    </ol>
+    <p>Check: its mean is $n-1$, so $E[S^2]=\sigma^2$: $S^2$ is unbiased.</p>
+  </details>
+
+  <details class="deriv">
+    <summary>Derivation · The t and F statistics</summary>
+    <ol class="steps">
+      <li>
+        <div>$t_k=\dfrac{Z}{\sqrt{\chi^2_k/k}},\quad Z\ \text{independent of}\ \chi^2_k$</div>
+        <div class="why">definition of Student’s law</div>
+      </li>
+      <li>
+        <div>$\dfrac{\bar X-\mu}{S/\sqrt n}=\dfrac{(\bar X-\mu)\sqrt n/\sigma}{\sqrt{S^2/\sigma^2}}$</div>
+        <div class="why">divide above and below by $\sigma/\sqrt n$</div>
+      </li>
+      <li>
+        <div>$\sim t_{n-1}$</div>
+        <div class="why">
+          numerator standard normal, denominator from the theorem above, the two independent
+        </div>
+      </li>
+      <li>
+        <div>$F=\dfrac{S_1^2/\sigma_1^2}{S_2^2/\sigma_2^2}\sim F_{n_1-1,\,n_2-1}$</div>
+        <div class="why">
+          a ratio of independent $\chi^2$, each divided by its degrees of freedom: the definition of $F$
+        </div>
+      </li>
+    </ol>
+    <p>Check: as $n\to\infty$, $S\to\sigma$ and $t$ becomes the standard normal.</p>
+  </details>
+
+  <div class="key" data-label="The t statistic">
+    $$t=\frac{\bar x-\mu_0}{s/\sqrt n},\qquad n-1\ \text{degrees of freedom}$$
+  </div>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>
+    At 95 % about 3 of the 60 intervals are red. Change the run number: the red ones move, their number stays
+    small.
+  </li>
+  <li>Change the level to 80 %: the intervals shorten and many more miss.</li>
+  <li>Raise $n$ from 16 to 64: every interval is half as wide, but the share that misses is unchanged.</li>
+</ol>

@@ -10,6 +10,16 @@ export const groups: Group[] = [
       { id: '03', title: 'Conformal mapping', sub: 'angles, bilinear maps', standard: 1 },
     ],
   },
+  {
+    name: 'B · Probability and statistics',
+    pages: [
+      { id: '04', title: 'Probability', sub: 'Bayes’ theorem', standard: 1 },
+      { id: '05', title: 'Random variables', sub: 'expectation, joint laws', standard: 1 },
+      { id: '06', title: 'Limit theorems', sub: 'law of large numbers, CLT', standard: 1 },
+      { id: '07', title: 'Estimation and testing', sub: 'likelihood, t and χ²', standard: 1 },
+      { id: '08', title: 'Regression and processes', sub: 'least squares, Markov, Poisson', standard: 1 },
+    ],
+  },
   { name: 'Test yourself', pages: [{ id: '14', title: 'Concept quiz', sub: 'progress' }] },
 ]
 export const cfg = {
@@ -19,6 +29,11 @@ export const cfg = {
     '01': lazy(() => import('./labs/L01Analytic')),
     '02': lazy(() => import('./labs/L02Contour')),
     '03': lazy(() => import('./labs/L03Sphere')),
+    '04': lazy(() => import('./labs/L04Bayes')),
+    '05': lazy(() => import('./labs/L05Joint')),
+    '06': lazy(() => import('./labs/L06Galton')),
+    '07': lazy(() => import('./labs/L07Intervals')),
+    '08': lazy(() => import('./labs/L08Chain')),
     '14': lazy(() => import('./labs/L14Quiz')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

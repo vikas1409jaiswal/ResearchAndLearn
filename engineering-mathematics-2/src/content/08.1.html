@@ -1,0 +1,118 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Fit a line</h3>
+    <p>Fit $y=a+bx$ to $(0,1),(1,2),(2,2)$.</p>
+    <p>$\bar x=1$, $\bar y=5/3$, $S_{xx}=2$, $\sum(x_i-\bar x)(y_i-\bar y)=1$.</p>
+    $$ b=\tfrac12,\qquad a=\tfrac53-\tfrac12=\tfrac76 $$
+  </div>
+
+  <div class="example">
+    <h3>2 · A two-state machine (exam level)</h3>
+    <p>
+      A running machine breaks in a day with probability 0.1; a broken one is repaired with probability 0.5.
+      What share of days does it run in the long run?
+    </p>
+    <p>$\pi P=\pi$ gives $0.1\,\pi_r=0.5\,\pi_b$, so $\pi_r=5\pi_b$ and $\pi_r=5/6$.</p>
+  </div>
+
+  <div class="example">
+    <h3>3 · Arrivals</h3>
+    <p>Calls arrive at 3 per hour. Find the chance of none in 20 minutes, and of exactly 2 in an hour.</p>
+    $$ e^{-1}=0.368,\qquad e^{-3}\frac{3^2}{2}=0.224 $$
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li><b>Extrapolation:</b> a fitted line says nothing safe outside the range of the data.</li>
+    <li><b>Correlation and cause:</b> regression finds association only.</li>
+    <li><b>Periodic chains</b> have a stationary distribution but need not tend to it.</li>
+    <li><b>Use:</b> calibration of sensors, reliability of repairable systems, queues and packet traffic.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Fitting a line without plotting.</b> A curve or one stray point can dominate.</li>
+    <li><b>Writing $P\pi$ for row vectors.</b> With this convention it is $\pi P$.</li>
+    <li><b>Using $\lambda$ and $t$ in different time units.</b> Only $\lambda t$ enters.</li>
+    <li><b>“The bus is overdue, so it will come soon.”</b> An exponential waiting time has no memory.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      For $P$ with rows $(0.5,0.5)$ and $(0.25,0.75)$ find $\pi$.
+      <details class="answer">
+        <summary>Answer</summary>
+        (1/3, 2/3).
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $0.5\pi_1=0.25\pi_2$.
+      </details>
+    </li>
+    <li class="problem">
+      Data exactly on $y=3-2x$: what is the slope estimate?
+      <details class="answer">
+        <summary>Answer</summary>
+        −2.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        The residuals are zero.
+      </details>
+    </li>
+    <li class="problem">
+      $\lambda=2$ per minute. Mean waiting time.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.5 minute.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1/\lambda$.
+      </details>
+    </li>
+    <li class="problem">
+      Mean number of events in 5 s at 0.4 per second.
+      <details class="answer">
+        <summary>Answer</summary>
+        2.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\lambda t$.
+      </details>
+    </li>
+    <li class="problem">
+      $\sigma=2$, $S_{xx}=16$. Standard deviation of the slope.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.5.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\sigma/\sqrt{S_{xx}}$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>PageRank.</b> A surfer who follows links, and now and then jumps to a random page, is a Markov chain
+    with all entries positive. The theorem above guarantees one stationary distribution, and repeated
+    multiplication finds it: the rank of each page.
+  </p>
+  <p class="source">
+    Ross, Introduction to Probability and Statistics for Engineers and Scientists, Ch. 9, regression; and
+    Ross, Introduction to Probability Models, on Markov chains and the Poisson process.
+  </p>
+</section>

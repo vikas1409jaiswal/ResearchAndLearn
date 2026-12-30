@@ -1,0 +1,126 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Uniform variable</h3>
+    <p>Find the mean and variance of $X$ uniform on $(0,1)$.</p>
+    $$ E[X]=\int_0^1x\,dx=\tfrac12,\qquad E[X^2]=\tfrac13,\qquad\mathrm{Var}=\tfrac13-\tfrac14=\tfrac1{12} $$
+  </div>
+
+  <div class="example">
+    <h3>2 · A transformation</h3>
+    <p>$X$ is uniform on $(0,1)$. Find the density of $Y=-\ln X/\lambda$.</p>
+    <p>
+      $x=e^{-\lambda y}$, $|dx/dy|=\lambda e^{-\lambda y}$, so $f_Y(y)=\lambda e^{-\lambda y}$ for $y\gt0$:
+      the exponential law. This is how a computer draws it.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>3 · Minimum risk (exam level)</h3>
+    <p>
+      Two returns have $\sigma=2$ and $\sigma=3$ and $\rho=0.5$. Which mix $aX+(1-a)Y$ has the least variance?
+    </p>
+    $$ V(a)=4a^2+9(1-a)^2+2a(1-a)(0.5)(6)=7a^2-12a+9 $$
+    <p>$V'(a)=0$ gives $a=6/7$, $V=27/7\approx3.86$, less than either alone.</p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li><b>Zero correlation is not independence:</b> $X$ symmetric and $Y=X^2$ have covariance 0.</li>
+    <li>
+      <b>Normal pair:</b> here, and only in such special families, zero correlation does mean independence.
+    </li>
+    <li>
+      <b>Moment generating function:</b> $M(t)=E[e^{tX}]$ gives $E[X^n]=M^{(n)}(0)$ when it exists near 0.
+    </li>
+    <li><b>Use:</b> the tolerance of an assembly of independent parts adds in squares, not directly.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Adding standard deviations.</b> Add variances, and only for uncorrelated variables.</li>
+    <li><b>Reading a density as a probability.</b> A density can exceed 1.</li>
+    <li><b>Forgetting the derivative in a change of variable.</b> The total probability would not stay 1.</li>
+    <li>
+      <b>Writing $\mathrm{Var}(X-Y)=\mathrm{Var}X-\mathrm{Var}Y$.</b> For independent variables it is the sum.
+    </li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      $E[X]=3$, $\mathrm{Var}X=4$. Find the mean and variance of $5-2X$.
+      <details class="answer">
+        <summary>Answer</summary>
+        −1 and 16.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $5-6$ and $(-2)^2\cdot4$.
+      </details>
+    </li>
+    <li class="problem">
+      Find the variance of one fair die.
+      <details class="answer">
+        <summary>Answer</summary>
+        35/12.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $91/6-(7/2)^2$.
+      </details>
+    </li>
+    <li class="problem">
+      $f(x)=cx$ on $(0,2)$. Find $c$ and $E[X]$.
+      <details class="answer">
+        <summary>Answer</summary>
+        1/2 and 4/3.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $2c=1$; $\int_0^2x^2/2=4/3$.
+      </details>
+    </li>
+    <li class="problem">
+      Independent $X,Y$ with variances 9 and 16. Find the standard deviation of $X+Y$.
+      <details class="answer">
+        <summary>Answer</summary>
+        5.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\sqrt{25}$.
+      </details>
+    </li>
+    <li class="problem">
+      $\sigma_X=2$, $\sigma_Y=5$, $\rho=0.3$. Find the covariance.
+      <details class="answer">
+        <summary>Answer</summary>
+        3.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $0.3\cdot2\cdot5$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>Conditional mean as best prediction.</b> Of all functions $h(X)$, the one that makes $E[(Y-h(X))^2]$
+    smallest is $E[Y\mid X]$: for each $x$ the mean is the point of least mean squared distance. The white
+    line in the lab is that predictor, and for a normal pair it is straight.
+  </p>
+  <p class="source">
+    Ross, Introduction to Probability and Statistics for Engineers and Scientists, Ch. 4, random variables and
+    expectation.
+  </p>
+</section>

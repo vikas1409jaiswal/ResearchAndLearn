@@ -1,0 +1,210 @@
+<span class="tag"
+  >Textbook · Ross, Introduction to Probability and Statistics for Engineers and Scientists · Ch. 4 Random
+  variables and expectation</span
+>
+<h1 class="title">Random variables</h1>
+<p class="lede">
+  A random variable turns outcomes into numbers; its mean, variance and joint law summarise what matters.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>use distribution and density functions;</li>
+    <li>prove the rules for expectation, variance and covariance;</li>
+    <li>find the density of a transformed variable and a conditional density.</li>
+  </ul>
+  <p>
+    Read first: {{lesson:04}} and {{lesson:engineering-mathematics-1/03}} (double integrals and the Jacobian).
+  </p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Instead of asking which outcome occurred, ask for a number read from it: the lifetime of a bearing, the
+    error of a measurement. Its density shows where the number is likely to fall. The mean is the balance
+    point of that density and the variance its moment of inertia about the mean, exactly as in mechanics.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$F_X(x)$</td>
+      <td>distribution function, $P(X\le x)$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$f_X(x)$</td>
+      <td>density: $P(a\lt X\lt b)=\int_a^bf_X\,dx$</td>
+      <td>1 per unit of $X$</td>
+    </tr>
+    <tr>
+      <td>$E[X]=\mu$</td>
+      <td>expectation, $\int x f_X\,dx$ or $\sum xP(X=x)$</td>
+      <td>that of $X$</td>
+    </tr>
+    <tr>
+      <td>$\mathrm{Var}(X)=\sigma^2$</td>
+      <td>variance, $E[(X-\mu)^2]$</td>
+      <td>that of $X$ squared</td>
+    </tr>
+    <tr>
+      <td>$\mathrm{Cov}(X,Y)$</td>
+      <td>covariance, $E[(X-\mu_X)(Y-\mu_Y)]$</td>
+      <td>product of the two</td>
+    </tr>
+    <tr>
+      <td>$\rho$</td>
+      <td>correlation, $\mathrm{Cov}/(\sigma_X\sigma_Y)$</td>
+      <td>—</td>
+    </tr>
+  </table>
+  <p>A density has the inverse unit of its variable, so that $f\,dx$ is a pure number.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>The integrals converge absolutely.</b> The Cauchy distribution has no mean.</li>
+    <li><b>A density exists.</b> For discrete variables, replace integrals by sums.</li>
+    <li><b>Monotonic, differentiable transformation.</b> Otherwise add the contributions of each branch.</li>
+    <li><b>Finite variance for covariance.</b> Otherwise the product need not have a mean.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Expectation, variance and transformations</h2>
+  <div class="theorem">
+    <p><b>Theorem (linearity).</b> $E[aX+bY+c]=aE[X]+bE[Y]+c$, whether or not $X$ and $Y$ are independent.</p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Expectation is linear</summary>
+    <p>Use the joint density $f(x,y)$ and the rule $E[g(X,Y)]=\iint g f$ (stated).</p>
+    <ol class="steps">
+      <li>
+        <div>$E[aX+bY+c]=\iint(ax+by+c)f(x,y)\,dx\,dy$</div>
+        <div class="why">the rule with $g=ax+by+c$</div>
+      </li>
+      <li>
+        <div>$=a\iint xf+b\iint yf+c\iint f$</div>
+        <div class="why">integrals are linear</div>
+      </li>
+      <li>
+        <div>$\int f(x,y)\,dy=f_X(x),\qquad\iint f=1$</div>
+        <div class="why">integrating out one variable leaves the density of the other</div>
+      </li>
+      <li>
+        <div>$=aE[X]+bE[Y]+c$</div>
+        <div class="why">insert</div>
+      </li>
+    </ol>
+    <p>Check: the mean of the sum of two dice is $3.5+3.5=7$.</p>
+  </details>
+
+  <details class="deriv">
+    <summary>Derivation · Variance and covariance</summary>
+    <ol class="steps">
+      <li>
+        <div>$\mathrm{Var}(X)=E[X^2-2\mu X+\mu^2]=E[X^2]-\mu^2$</div>
+        <div class="why">linearity, with $\mu$ a constant</div>
+      </li>
+      <li>
+        <div>$\mathrm{Var}(aX+b)=a^2\mathrm{Var}(X)$</div>
+        <div class="why">the shift $b$ cancels in $aX+b-E[aX+b]$</div>
+      </li>
+      <li>
+        <div>$\mathrm{Var}(X+Y)=\mathrm{Var}X+\mathrm{Var}Y+2\,\mathrm{Cov}(X,Y)$</div>
+        <div class="why">square $(X-\mu_X)+(Y-\mu_Y)$ and take the mean</div>
+      </li>
+      <li>
+        <div>$\text{independent}\Rightarrow E[XY]=E[X]E[Y]$</div>
+        <div class="why">the joint density is $f_X(x)f_Y(y)$, so the double integral factorises</div>
+      </li>
+      <li>
+        <div>$\Rightarrow\mathrm{Cov}=E[XY]-\mu_X\mu_Y=0$</div>
+        <div class="why">so variances of independent variables add</div>
+      </li>
+    </ol>
+    <p>Check: $Y=-X$ gives $\mathrm{Var}(X+Y)=2\sigma^2-2\sigma^2=0$.</p>
+  </details>
+
+  <div class="key" data-label="Variance of a sum">
+    $$\mathrm{Var}(X+Y)=\mathrm{Var}X+\mathrm{Var}Y+2\,\mathrm{Cov}(X,Y)$$
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The correlation lies between −1 and 1</summary>
+    <ol class="steps">
+      <li>
+        <div>$0\le E\big[(t(X-\mu_X)+(Y-\mu_Y))^2\big]$</div>
+        <div class="why">a square has a non-negative mean</div>
+      </li>
+      <li>
+        <div>$=t^2\sigma_X^2+2t\,\mathrm{Cov}+\sigma_Y^2$</div>
+        <div class="why">expand</div>
+      </li>
+      <li>
+        <div>$\mathrm{Cov}^2\le\sigma_X^2\sigma_Y^2$</div>
+        <div class="why">a quadratic in $t$ that is never negative has a discriminant at most 0</div>
+      </li>
+    </ol>
+    <p>Check: equality needs $Y-\mu_Y=-t(X-\mu_X)$: all the probability on a straight line.</p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (change of variable).</b> If $Y=g(X)$ with $g$ strictly monotonic and differentiable,
+      $f_Y(y)=f_X\big(g^{-1}(y)\big)\,\Big|\dfrac{d}{dy}g^{-1}(y)\Big|$. For pairs the derivative becomes the
+      Jacobian determinant of the inverse map.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The density of a transformed variable</summary>
+    <ol class="steps">
+      <li>
+        <div>$g\ \text{increasing}:\ F_Y(y)=P(X\le g^{-1}(y))=F_X(g^{-1}(y))$</div>
+        <div class="why">the two events are the same</div>
+      </li>
+      <li>
+        <div>$f_Y=f_X(g^{-1}(y))\,(g^{-1})'(y)$</div>
+        <div class="why">differentiate by the chain rule</div>
+      </li>
+      <li>
+        <div>$g\ \text{decreasing}:\ F_Y(y)=1-F_X(g^{-1}(y))$</div>
+        <div class="why">the inequality turns round</div>
+      </li>
+      <li>
+        <div>$f_Y=f_X(g^{-1}(y))\,|(g^{-1})'(y)|$</div>
+        <div class="why">the minus sign cancels the negative derivative</div>
+      </li>
+    </ol>
+    <p>Check: $Y=2X$ spreads the density twice as wide and halves its height.</p>
+  </details>
+
+  <div class="key" data-label="Conditional density">$$f_{Y\mid X}(y\mid x)=\frac{f(x,y)}{f_X(x)}$$</div>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>
+    Set $\rho=0$ and equal spreads: the contour lines are circles. Raise $\rho$: they become tilted ellipses.
+  </li>
+  <li>
+    Move $x_0$: the red slice slides along, keeping its width. For a normal pair the conditional spread does
+    not depend on $x_0$.
+  </li>
+  <li>
+    Raise $\rho$ to 0.9: the conditional spread shrinks to 0.44 of $\sigma_Y$. Knowing $X$ now says a lot
+    about $Y$.
+  </li>
+</ol>

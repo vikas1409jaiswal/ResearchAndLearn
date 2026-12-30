@@ -1,0 +1,236 @@
+<span class="tag"
+  >Textbook · Ross, Introduction to Probability and Statistics for Engineers and Scientists · Ch. 9
+  Regression, and Markov chains and Poisson processes from Ross, Introduction to Probability Models</span
+>
+<h1 class="title">Regression and random processes</h1>
+<p class="lede">
+  Fit a straight line by least squares, then follow quantities that change at random in time.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>derive the normal equations of least squares and the variance of the slope;</li>
+    <li>prove how a Markov chain evolves and why it forgets its start;</li>
+    <li>derive the Poisson law and the exponential waiting time.</li>
+  </ul>
+  <p>Read first: {{lesson:07}} and {{lesson:engineering-mathematics-1/06}} (eigenvalues).</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Regression asks which line misses the data least. A random process is a family of random variables indexed
+    by time. The two simplest have a short memory: a Markov chain remembers only where it is, and a Poisson
+    process does not remember how long it has waited.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$y=X\beta+\varepsilon$</td>
+      <td>linear model: $X$ holds the known inputs, $\varepsilon$ the noise</td>
+      <td>as $y$</td>
+    </tr>
+    <tr>
+      <td>$\hat\beta$</td>
+      <td>least-squares estimate</td>
+      <td>$y$ per unit of input</td>
+    </tr>
+    <tr>
+      <td>$P_{ij}$</td>
+      <td>probability of going from state $i$ to state $j$ in one step</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$\pi_k$</td>
+      <td>row vector of the state probabilities after $k$ steps</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$N(t)$</td>
+      <td>number of events up to time $t$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$\lambda$</td>
+      <td>mean number of events per unit time</td>
+      <td>1/s</td>
+    </tr>
+  </table>
+  <p>For $y=a+bx$, $b$ has the unit of $y$ per unit of $x$ and $a$ the unit of $y$.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>Noise with mean 0, equal variance, uncorrelated.</b> Then least squares is the best linear unbiased
+      estimator (Gauss–Markov, stated).
+    </li>
+    <li><b>Columns of $X$ independent.</b> Otherwise the normal equations have no unique solution.</li>
+    <li><b>Constant transition probabilities.</b> A chain whose rules change in time is not covered.</li>
+    <li><b>Events one at a time, in independent intervals.</b> These define the Poisson process.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Least squares, Markov chains and the Poisson process</h2>
+  <details class="deriv">
+    <summary>Derivation · The normal equations</summary>
+    <ol class="steps">
+      <li>
+        <div>$S(\beta)=|y-X\beta|^2$</div>
+        <div class="why">the sum of squared misses</div>
+      </li>
+      <li>
+        <div>$S(\hat\beta+d)=S(\hat\beta)-2d^TX^T(y-X\hat\beta)+|Xd|^2$</div>
+        <div class="why">expand the square</div>
+      </li>
+      <li>
+        <div>$X^T(y-X\hat\beta)=0$</div>
+        <div class="why">
+          then $S(\hat\beta+d)=S(\hat\beta)+|Xd|^2\ge S(\hat\beta)$, a minimum; otherwise a small $d$ lowers
+          $S$
+        </div>
+      </li>
+      <li>
+        <div>$\hat\beta=(X^TX)^{-1}X^Ty$</div>
+        <div class="why">$X^TX$ is invertible when the columns are independent</div>
+      </li>
+      <li>
+        <div>
+          $\text{for a line:}\quad b=\dfrac{\sum(x_i-\bar x)(y_i-\bar y)}{\sum(x_i-\bar x)^2},\quad a=\bar
+          y-b\bar x$
+        </div>
+        <div class="why">solve the two equations</div>
+      </li>
+    </ol>
+    <p>Check: points exactly on a line give that line, with $S=0$.</p>
+  </details>
+
+  <div class="key" data-label="Normal equations">$$X^TX\,\hat\beta=X^Ty$$</div>
+
+  <details class="deriv">
+    <summary>Derivation · Mean and variance of the slope</summary>
+    <ol class="steps">
+      <li>
+        <div>$b=\sum c_iy_i,\qquad c_i=(x_i-\bar x)/S_{xx}$</div>
+        <div class="why">the numerator may use $y_i$ alone because $\sum(x_i-\bar x)=0$</div>
+      </li>
+      <li>
+        <div>$\sum c_i=0,\quad\sum c_ix_i=1,\quad\sum c_i^2=1/S_{xx}$</div>
+        <div class="why">here $S_{xx}=\sum(x_i-\bar x)^2$</div>
+      </li>
+      <li>
+        <div>$E[b]=\sum c_i(a+\beta x_i)=\beta$</div>
+        <div class="why">unbiased</div>
+      </li>
+      <li>
+        <div>$\mathrm{Var}(b)=\sigma^2\sum c_i^2=\sigma^2/S_{xx}$</div>
+        <div class="why">uncorrelated noise</div>
+      </li>
+    </ol>
+    <p>Check: spreading the inputs further apart makes the slope more certain.</p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (Markov chain).</b> $\pi_k=\pi_0P^k$. If some power of $P$ has all entries positive, there is
+      exactly one $\pi$ with $\pi=\pi P$, and $\pi_k\to\pi$ from every start.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · How the distribution evolves and settles</summary>
+    <p>Proof for a $P$ whose own entries are all at least $\delta\gt0$, with $m$ states.</p>
+    <ol class="steps">
+      <li>
+        <div>$\pi_{k+1}(j)=\sum_i\pi_k(i)P_{ij}$</div>
+        <div class="why">total probability over the present state</div>
+      </li>
+      <li>
+        <div>$\pi_k=\pi_0P^k$</div>
+        <div class="why">repeat</div>
+      </li>
+      <li>
+        <div>$d=\mu-\nu\ \Rightarrow\ \sum d_i=0$</div>
+        <div class="why">$\mu,\nu$ two distributions</div>
+      </li>
+      <li>
+        <div>$(dP)_j=\sum_id_i(P_{ij}-\delta)$</div>
+        <div class="why">subtracting $\delta$ changes nothing because $\sum d_i=0$</div>
+      </li>
+      <li>
+        <div>$\sum_j|(dP)_j|\le(1-m\delta)\sum_i|d_i|$</div>
+        <div class="why">all $P_{ij}-\delta\ge0$, and each row of them sums to $1-m\delta$</div>
+      </li>
+      <li>
+        <div>$\pi_k\to\pi,\ \ \pi=\pi P,\ \text{unique}$</div>
+        <div class="why">
+          a contraction on the distributions has exactly one fixed point, reached from every start
+        </div>
+      </li>
+    </ol>
+    <p>Check: each column of the lab's matrix also sums to 1, so $\pi=(\tfrac13,\tfrac13,\tfrac13)$.</p>
+  </details>
+
+  <div class="key" data-label="Stationary distribution">$$\pi=\pi P,\qquad\sum_i\pi_i=1$$</div>
+
+  <details class="deriv">
+    <summary>Derivation · The Poisson process</summary>
+    <p>
+      In a short time $h$ one event has probability $\lambda h+o(h)$, two or more $o(h)$, and separate
+      intervals are independent. Write $p_n(t)=P(N(t)=n)$.
+    </p>
+    <ol class="steps">
+      <li>
+        <div>$p_0(t+h)=p_0(t)(1-\lambda h)+o(h)$</div>
+        <div class="why">no event by $t+h$: none by $t$ and none after</div>
+      </li>
+      <li>
+        <div>$p_0'=-\lambda p_0,\ \ p_0=e^{-\lambda t}$</div>
+        <div class="why">let $h\to0$, with $p_0(0)=1$</div>
+      </li>
+      <li>
+        <div>$p_n'=-\lambda p_n+\lambda p_{n-1}$</div>
+        <div class="why">either $n$ already, or $n-1$ and one more</div>
+      </li>
+      <li>
+        <div>$(e^{\lambda t}p_n)'=\lambda e^{\lambda t}p_{n-1}$</div>
+        <div class="why">integrating factor</div>
+      </li>
+      <li>
+        <div>$p_n(t)=e^{-\lambda t}\dfrac{(\lambda t)^n}{n!}$</div>
+        <div class="why">induction on $n$, with $p_n(0)=0$ for $n\ge1$</div>
+      </li>
+      <li>
+        <div>$P(T\gt t)=p_0(t)=e^{-\lambda t}$</div>
+        <div class="why">the waiting time to the first event is exponential</div>
+      </li>
+    </ol>
+    <p>Check: $\sum_np_n=e^{-\lambda t}e^{\lambda t}=1$.</p>
+  </details>
+
+  <div class="key" data-label="Poisson law">$$P(N(t)=n)=e^{-\lambda t}\frac{(\lambda t)^n}{n!}$$</div>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>
+    Watch the thin white bars: from the red state the probabilities become one third each, sooner when $s$ is
+    moderate.
+  </li>
+  <li>Set $s=0.95$: the walker sits for long stretches and the approach is slow.</li>
+  <li>
+    Set $s=0$ and $q=1$: the walk goes round in turn and the probabilities never settle. No power of $P$ is
+    positive.
+  </li>
+</ol>
