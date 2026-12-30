@@ -1,5 +1,7 @@
 // One app for every course: home page at /, each course at /<slug>/
 import react from '@vitejs/plugin-react'
+import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'vite'
 import catalogueTools from './tools/catalogue.cjs'
@@ -57,12 +59,43 @@ const site = {
   },
 }
 
+// Writes the offline worker with the pages of this build; its version changes when any file does
+const offline = {
+  name: 'offline',
+  apply: 'build',
+  generateBundle: {
+    order: 'post',
+    handler(_, bundle) {
+      const names = Object.keys(bundle).sort()
+      const built = names.filter((n) => n.endsWith('.html'))
+      const worker = readFileSync(at('./sw.js'), 'utf8')
+      const version = createHash('sha256')
+        .update(worker)
+        .update(names.join())
+        .update(built.map((n) => String(bundle[n].source)).join())
+        .digest('hex')
+        .slice(0, 12)
+      // The home page is the way into everything: its files are kept from the start
+      const home = [...String(bundle['index.html'].source).matchAll(/(?:src|href)="\.\/(assets\/[^"]+)"/g)]
+      this.emitFile({
+        type: 'asset',
+        fileName: 'sw.js',
+        source: worker
+          .replace('__VERSION__', version)
+          .replace('__PAGES__', () => JSON.stringify(built))
+          .replace('__HOME__', () => JSON.stringify(home.map((m) => m[1])))
+          .replace('__ASSETS__', () => JSON.stringify(names.filter((n) => n.startsWith('assets/')))),
+      })
+    },
+  },
+}
+
 const pages = ['index.html', ...courses.map((c) => `${c}/index.html`)]
 
 export default defineConfig({
   base: './',
   appType: 'mpa',
-  plugins: [react(), catalogue, site],
+  plugins: [react(), catalogue, site, offline],
   resolve: { alias: { '@shared': at('./shared/src') } },
   optimizeDeps: { entries: pages },
   build: { rolldownOptions: { input: pages.map((p) => at(`./${p}`)) }, chunkSizeWarningLimit: 1500 },

@@ -20,6 +20,7 @@ export default function L11Spatial() {
       controls={
         <>
           <Choice
+            label="Robot"
             value={key}
             options={KEYS.map((k) => [k, PRESETS[k].title] as [PresetKey, string])}
             onChange={setKey}

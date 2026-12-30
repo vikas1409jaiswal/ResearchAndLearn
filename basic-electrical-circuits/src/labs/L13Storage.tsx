@@ -89,6 +89,7 @@ export default function L13Storage() {
       controls={
         <>
           <Choice
+            label="Energy storage element"
             value={v.el}
             options={[
               ['C', 'capacitor (driven by current)'],
@@ -97,6 +98,7 @@ export default function L13Storage() {
             onChange={(x) => set('el', x)}
           />
           <Choice
+            label="Source waveform"
             value={v.wave}
             options={[
               ['square', 'square'],

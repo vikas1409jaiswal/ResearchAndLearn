@@ -87,8 +87,8 @@ export const cfg = {
     '27': lazy(() => import('./labs/L27SrRace')),
     '17': lazy(() => import('./labs/L17Quiz')),
   } as Record<string, React.ComponentType>,
-  content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<
+  content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<
     string,
-    string
+    () => Promise<string>
   >,
 }

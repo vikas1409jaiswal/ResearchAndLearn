@@ -98,6 +98,7 @@ export default function L21Latch() {
       controls={
         <>
           <Choice
+            label="Storage element"
             value={v.kind}
             options={[
               ['dlatch', 'D latch (level)'],

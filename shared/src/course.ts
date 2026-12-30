@@ -19,8 +19,8 @@ export interface CourseConfig {
   groups: Group[]
   /** id -> lab component (pages without one show only their text) */
   labs: Record<string, ComponentType>
-  /** import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) */
-  content: Record<string, string>
+  /** import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }): each text loads when asked for */
+  content: Record<string, () => Promise<string>>
   /** Questions for practice, tests and revision; a course without them has only its quiz */
   practice?: Question[]
 }

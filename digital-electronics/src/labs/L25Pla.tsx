@@ -141,6 +141,7 @@ export default function L25Pla() {
       controls={
         <>
           <Choice
+            label="Logic function"
             value={v.fn}
             options={[
               ['fa', 'full adder (S, Cout)'],

@@ -110,6 +110,7 @@ export default function L02Gates() {
       controls={
         <>
           <Choice
+            label="Logic gate"
             value={gate}
             options={(Object.keys(GATES) as G[]).map((k) => [k, k] as [G, string])}
             onChange={setGate}

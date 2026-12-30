@@ -64,6 +64,7 @@ export default function L08FreqResp() {
       controls={
         <>
           <Choice
+            label="System"
             value={kind}
             onChange={setKind}
             options={[

@@ -252,6 +252,7 @@ export default function L25Redundancy() {
             onChange={(x) => set('k', x)}
           />
           <Choice
+            label="Secondary task"
             value={v.sec as 'none'}
             options={[
               ['none', 'no 2nd task'],

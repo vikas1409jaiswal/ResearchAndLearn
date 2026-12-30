@@ -83,6 +83,7 @@ export default function L10SteadyState() {
       controls={
         <>
           <Choice
+            label="System type"
             value={ty}
             options={[
               ['0', 'type 0'],
@@ -92,6 +93,7 @@ export default function L10SteadyState() {
             onChange={setTy}
           />
           <Choice
+            label="Input signal"
             value={inp}
             options={[
               ['step', 'step'],

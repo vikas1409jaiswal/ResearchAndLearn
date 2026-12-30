@@ -137,6 +137,7 @@ export default function L01IdealGas() {
       controls={
         <>
           <Choice
+            label="Process"
             value={proc}
             options={[
               ['isothermal', 'Isothermal (T const)'],
@@ -151,6 +152,7 @@ export default function L01IdealGas() {
             }}
           />
           <Choice
+            label="Gas"
             value={gas}
             options={(Object.keys(GAS) as G[]).map(
               (k) => [k, `${GAS[k][0]} (γ = ${GAS[k][1]})`] as [G, string],

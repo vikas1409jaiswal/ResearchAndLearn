@@ -83,6 +83,7 @@ export default function L18FourierSeries() {
       controls={
         <>
           <Choice
+            label="Waveform"
             value={v.kind}
             options={[
               ['square', 'square'],

@@ -60,6 +60,7 @@ export default function L16Filters() {
       controls={
         <>
           <Choice
+            label="Filter type"
             value={v.type}
             options={[
               ['lp', 'low-pass (across C)'],

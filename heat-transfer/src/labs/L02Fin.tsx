@@ -65,6 +65,7 @@ export default function L02Fin() {
       controls={
         <>
           <Choice
+            label="Fin material"
             value={mat}
             options={(Object.keys(MAT) as M[]).map(
               (x) => [x, `${MAT[x][0]} (k=${MAT[x][1]})`] as [M, string],

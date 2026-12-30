@@ -10,7 +10,7 @@ const JOBS = 4
 const EVERYWHERE = [
   /^shared\//,
   /^tests\/(browser|support)\//,
-  /^(package(-lock)?\.json|vite\.config\.mjs|catalogue\.json|tools\/(catalogue\.cjs|site-index\.mts))$/,
+  /^(package(-lock)?\.json|vite\.config\.mjs|sw\.js|catalogue\.json|tools\/(catalogue\.cjs|site-index\.mts))$/,
   /^(home\/|index\.html$)/, // the home page is opened with any course
   /^\.github\/workflows\//,
 ]

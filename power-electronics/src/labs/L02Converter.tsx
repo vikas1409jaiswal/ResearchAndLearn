@@ -93,6 +93,7 @@ export default function L02Converter() {
       controls={
         <>
           <Choice
+            label="Converter topology"
             value={topo}
             options={[
               ['buck', 'Buck (step-down)'],

@@ -16,6 +16,8 @@ export interface Counts {
 export function watch(): void {
   const w = window as unknown as Watched
   w.problems = []
+  // "Print lesson" is pressed like any button, and must not open a print dialog
+  window.print = () => {}
   // Quizzes and challenges draw lots: the same ones in every run
   let seed = 7
   Math.random = () => (seed = (seed * 16807) % 2147483647) / 2147483647

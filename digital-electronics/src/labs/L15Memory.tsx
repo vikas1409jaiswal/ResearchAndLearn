@@ -100,6 +100,7 @@ export function RomLab() {
             onChange={setAddr}
           />
           <Choice
+            label="Memory contents"
             value={con}
             options={[
               ['square', 'x² table'],

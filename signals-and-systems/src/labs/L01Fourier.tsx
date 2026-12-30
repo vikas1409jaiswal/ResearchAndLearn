@@ -77,6 +77,7 @@ export default function L01Fourier() {
       controls={
         <>
           <Choice
+            label="Waveform"
             value={wave}
             options={[
               ['square', 'Square wave'],

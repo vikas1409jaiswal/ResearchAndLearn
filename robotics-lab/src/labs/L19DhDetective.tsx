@@ -34,6 +34,8 @@ function newGame() {
   return { key, P, tests }
 }
 
+const NAMES = { th: 'theta', d: 'd', a: 'a', al: 'alpha' } as const
+
 export default function L19DhDetective() {
   const [game, setGame] = useState(newGame)
   const { P, tests } = game
@@ -157,7 +159,11 @@ export default function L19DhDetective() {
               <tr key={i}>
                 <td>{i + 1}</td>
                 <td>
-                  <select value={r.t} onChange={(e) => upd(i, { t: e.target.value as 'R' | 'P' })}>
+                  <select
+                    aria-label={`joint type, joint ${i + 1}`}
+                    value={r.t}
+                    onChange={(e) => upd(i, { t: e.target.value as 'R' | 'P' })}
+                  >
                     <option>R</option>
                     <option>P</option>
                   </select>
@@ -165,6 +171,7 @@ export default function L19DhDetective() {
                 {(['th', 'd', 'a', 'al'] as const).map((k) => (
                   <td key={k}>
                     <input
+                      aria-label={`${NAMES[k]}, joint ${i + 1}`}
                       type="number"
                       step="any"
                       value={r[k]}

@@ -25,6 +25,8 @@ const fromPreset = (k: PresetKey): Row[] =>
     q: PRESETS[k].q0[i],
   }))
 
+const NAMES = { th: 'theta', d: 'd', a: 'a', al: 'alpha' } as const
+
 export default function L16Playground() {
   const [data, setData] = useState<Row[]>(() => fromPreset('articulated'))
   const [preset, setPreset] = useState<PresetKey>('articulated')
@@ -145,7 +147,11 @@ export default function L16Playground() {
               <tr key={i}>
                 <td>{i + 1}</td>
                 <td>
-                  <select value={r.t} onChange={(e) => upd(i, { t: e.target.value as 'R' | 'P' })}>
+                  <select
+                    aria-label={`joint type, joint ${i + 1}`}
+                    value={r.t}
+                    onChange={(e) => upd(i, { t: e.target.value as 'R' | 'P' })}
+                  >
                     <option>R</option>
                     <option>P</option>
                   </select>
@@ -153,6 +159,7 @@ export default function L16Playground() {
                 {(['th', 'd', 'a', 'al'] as const).map((k) => (
                   <td key={k}>
                     <input
+                      aria-label={`${NAMES[k]}, joint ${i + 1}`}
                       type="number"
                       step="any"
                       value={r[k]}
@@ -180,7 +187,11 @@ export default function L16Playground() {
           + add joint
         </button>{' '}
         Load preset:{' '}
-        <select value={preset} onChange={(e) => loadPreset(e.target.value as PresetKey)}>
+        <select
+          aria-label="Robot preset"
+          value={preset}
+          onChange={(e) => loadPreset(e.target.value as PresetKey)}
+        >
           {(Object.keys(PRESETS) as PresetKey[]).map((k) => (
             <option key={k} value={k}>
               {PRESETS[k].title}

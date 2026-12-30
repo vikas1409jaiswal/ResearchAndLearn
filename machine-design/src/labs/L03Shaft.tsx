@@ -83,6 +83,7 @@ export default function L03Shaft() {
       controls={
         <>
           <Choice
+            label="Shaft material"
             value={mat}
             options={(Object.keys(MAT) as Mt[]).map(
               (x) => [x, `${MAT[x][0]} (Sy=${MAT[x][1]})`] as [Mt, string],

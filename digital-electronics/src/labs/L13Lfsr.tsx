@@ -148,6 +148,7 @@ export default function L13Lfsr() {
       controls={
         <>
           <Choice
+            label="Counter type"
             value={kind}
             options={[
               ['lfsr', 'LFSR (XOR feedback)'],

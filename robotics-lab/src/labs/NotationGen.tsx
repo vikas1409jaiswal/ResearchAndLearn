@@ -10,6 +10,7 @@ export default function NotationGen() {
     <div className="calc">
       <b>Matrix generator</b> — axis{' '}
       <Choice
+        label="Rotation axis"
         value={ax}
         options={[
           ['x', 'x'],

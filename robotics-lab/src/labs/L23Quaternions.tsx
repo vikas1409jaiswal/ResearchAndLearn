@@ -44,6 +44,7 @@ export default function L23Quaternions() {
         controls={
           <>
             <Choice
+              label="Demonstration"
               value={v.mode}
               options={[
                 ['axis', 'axis–angle'],
@@ -121,6 +122,7 @@ export default function L23Quaternions() {
       controls={
         <>
           <Choice
+            label="Demonstration"
             value={v.mode}
             options={[
               ['axis', 'axis–angle'],

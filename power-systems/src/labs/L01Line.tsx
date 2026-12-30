@@ -74,6 +74,7 @@ export default function L01Line() {
       controls={
         <>
           <Choice
+            label="Load power factor"
             value={kind}
             options={[
               ['lag', 'Lagging load (inductive)'],

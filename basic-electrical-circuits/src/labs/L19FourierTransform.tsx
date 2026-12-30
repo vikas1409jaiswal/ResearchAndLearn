@@ -56,6 +56,7 @@ export default function L19FourierTransform() {
       controls={
         <>
           <Choice
+            label="Signal"
             value={v.kind}
             options={[
               ['rect', 'rectangular pulse'],

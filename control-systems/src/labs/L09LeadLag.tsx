@@ -105,6 +105,7 @@ export default function L09LeadLag() {
       controls={
         <>
           <Choice
+            label="Compensator"
             value={kind}
             options={[
               ['none', 'gain only'],

@@ -117,6 +117,7 @@ export default function L22CounterDesign() {
       controls={
         <>
           <Choice
+            label="Count sequence"
             value={v.seq}
             options={[
               ['mod6', 'count 0→5'],
@@ -127,6 +128,7 @@ export default function L22CounterDesign() {
             onChange={(x) => set('seq', x)}
           />
           <Choice
+            label="Flip-flop type"
             value={v.ff}
             options={[
               ['jk', 'JK flip-flops'],

@@ -131,6 +131,7 @@ export default function L02bWorkspaceGallery() {
         controls={
           <>
             <Choice
+              label="Robot"
               value={key}
               options={KEYS.map((k) => [k, PRESETS[k].title] as [PresetKey, string])}
               onChange={choose}
@@ -168,6 +169,7 @@ export default function L02bWorkspaceGallery() {
         controls={
           <>
             <Choice
+              label="View"
               value={mode}
               options={[
                 ['all', 'Full 3D cloud'],
@@ -177,6 +179,7 @@ export default function L02bWorkspaceGallery() {
               onChange={setMode}
             />
             <Choice
+              label="Point colouring"
               value={col}
               options={[
                 ['height', 'Colour by height'],

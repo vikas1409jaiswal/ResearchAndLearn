@@ -60,6 +60,7 @@ export default function L18PumpSystem() {
       controls={
         <>
           <Choice
+            label="Pump arrangement"
             value={v.cfg}
             options={[
               ['one', 'one pump'],

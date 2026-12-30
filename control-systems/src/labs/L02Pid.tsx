@@ -117,6 +117,7 @@ export default function L02Pid() {
       controls={
         <>
           <Choice
+            label="Plant"
             value={plant}
             options={(Object.keys(PLANTS) as Plant[]).map((k) => [k, PLANTS[k][0]] as [Plant, string])}
             onChange={setPlant}

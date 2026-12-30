@@ -68,6 +68,7 @@ export default function L11OutputStage() {
       controls={
         <>
           <Choice
+            label="Amplifier class"
             value={cls}
             onChange={setCls}
             options={[

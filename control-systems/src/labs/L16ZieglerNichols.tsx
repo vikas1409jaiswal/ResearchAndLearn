@@ -93,6 +93,7 @@ export default function L16ZieglerNichols() {
       controls={
         <>
           <Choice
+            label="Controller type"
             value={v.rule}
             options={[
               ['p', 'P'],

@@ -113,6 +113,7 @@ export default function L11Sensitivity() {
             onChange={setB}
           />
           <Choice
+            label="Signal path"
             value={sig}
             options={[
               ['dist', 'disturbance → output'],

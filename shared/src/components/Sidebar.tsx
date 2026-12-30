@@ -8,7 +8,7 @@ export function Sidebar({ cfg, open, close }: { cfg: CourseConfig; open: boolean
   const { title, subtitle } = courseFacts(cfg.slug)
   const numbers = lessonNumbers(cfg.groups)
   return (
-    <nav id="side" className={open ? 'open' : ''}>
+    <nav id="side" aria-label="Course" className={open ? 'open' : ''}>
       <h1>{title}</h1>
       <div className="sub">{subtitle}</div>
       <a href="../" style={{ fontSize: 12.5, display: 'block', margin: '4px 0 8px' }}>

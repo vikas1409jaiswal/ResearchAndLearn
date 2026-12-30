@@ -84,6 +84,7 @@ export default function L02Convolution() {
       controls={
         <>
           <Choice
+            label="Signal x"
             value={x}
             options={[
               ['rect', 'x: rectangle'],
@@ -93,6 +94,7 @@ export default function L02Convolution() {
             onChange={setX}
           />
           <Choice
+            label="Impulse response h"
             value={h}
             options={[
               ['rect', 'h: rectangle'],

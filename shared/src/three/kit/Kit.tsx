@@ -46,6 +46,7 @@ export default function Kit() {
       </p>
       <p>
         <Choice
+          label="Example"
           value={key}
           options={(Object.keys(EXAMPLES) as Key[]).map((k) => [k, EXAMPLES[k].name])}
           onChange={setKey}

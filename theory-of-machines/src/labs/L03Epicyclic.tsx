@@ -120,6 +120,7 @@ export default function L03Epicyclic() {
       controls={
         <>
           <Choice
+            label="Fixed member"
             value={mode}
             options={[
               ['ring', 'Ring fixed (sun → carrier)'],

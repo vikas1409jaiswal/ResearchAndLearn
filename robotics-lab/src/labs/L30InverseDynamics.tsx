@@ -133,6 +133,7 @@ export default function L30InverseDynamics() {
             onChange={(x) => set('m2', x)}
           />
           <Choice
+            label="Plotted joint"
             value={v.joint as '1' | '2'}
             options={[
               ['1', 'plot joint 1'],
@@ -141,6 +142,7 @@ export default function L30InverseDynamics() {
             onChange={(x) => set('joint', x)}
           />
           <Choice
+            label="Gravity"
             value={v.grav as 'on' | 'off'}
             options={[
               ['on', 'gravity on'],

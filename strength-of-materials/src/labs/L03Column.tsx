@@ -102,6 +102,7 @@ export default function L03Column() {
       controls={
         <>
           <Choice
+            label="End conditions"
             value={end}
             options={(Object.keys(ENDS) as E[]).map(
               (k) => [k, `${ENDS[k][0]} (K = ${ENDS[k][1]})`] as [E, string],

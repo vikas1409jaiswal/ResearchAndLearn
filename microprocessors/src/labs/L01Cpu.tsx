@@ -232,6 +232,7 @@ export default function L01Cpu() {
       controls={
         <>
           <Choice
+            label="Program"
             value={prog}
             options={Object.entries(PROGS).map(([k, v]) => [k, v.name] as [string, string])}
             onChange={(v) => {

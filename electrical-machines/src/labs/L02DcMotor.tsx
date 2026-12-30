@@ -74,6 +74,7 @@ export default function L02DcMotor() {
       controls={
         <>
           <Choice
+            label="Motor type"
             value={kind}
             options={[
               ['shunt', 'Shunt (constant flux)'],

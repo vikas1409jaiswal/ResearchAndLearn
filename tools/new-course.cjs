@@ -95,11 +95,11 @@ w(
 )
 w(
   'src/main.tsx',
-  `import 'katex/dist/katex.min.css'\nimport { StrictMode } from 'react'\nimport { createRoot } from 'react-dom/client'\nimport * as THREE from 'three'\nimport { CourseApp } from '@shared/CourseApp'\nimport '@shared/styles.css'\nimport { cfg } from './lessons'\n\nTHREE.Object3D.DEFAULT_UP.set(0, 0, 1) // Z up for any 3D lab\ncreateRoot(document.getElementById('root')!).render(\n  <StrictMode>\n    <CourseApp cfg={cfg} />\n  </StrictMode>,\n)\n`,
+  `import 'katex/dist/katex.min.css'\nimport { StrictMode } from 'react'\nimport { createRoot } from 'react-dom/client'\nimport { CourseApp } from '@shared/CourseApp'\nimport '@shared/styles.css'\nimport { cfg } from './lessons'\n\ncreateRoot(document.getElementById('root')!).render(\n  <StrictMode>\n    <CourseApp cfg={cfg} />\n  </StrictMode>,\n)\n`,
 )
 w(
   'src/lessons.ts',
-  `import { lazy, type Group } from '@shared/CourseApp'\n\nexport const groups: Group[] = [{ name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] }]\nexport const cfg = {\n  slug: '${slug}',\n  groups,\n  labs: {\n    // '01': lazy(() => import('./labs/L01')),\n  } as Record<string, React.ComponentType>,\n  content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<\n    string,\n    string\n  >,\n}\nvoid lazy\n`,
+  `import { lazy, type Group } from '@shared/CourseApp'\n\nexport const groups: Group[] = [{ name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] }]\nexport const cfg = {\n  slug: '${slug}',\n  groups,\n  labs: {\n    // '01': lazy(() => import('./labs/L01')),\n  } as Record<string, React.ComponentType>,\n  content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<\n    string,\n    () => Promise<string>\n  >,\n}\nvoid lazy\n`,
 )
 w(
   'src/content/home.0.html',

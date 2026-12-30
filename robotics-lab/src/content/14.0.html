@@ -17,7 +17,7 @@
 <tr><td>linear</td><td>$\tau$</td><td>positions only — velocity jumps at both ends (infinite acceleration)</td></tr>
 <tr><td>cubic</td><td>$3\tau^2-2\tau^3$</td><td>$s,\dot s$: start/end at rest ($\dot s(0)=\dot s(1)=0$)</td></tr>
 <tr><td>quintic</td><td>$10\tau^3-15\tau^4+6\tau^5$</td><td>$s,\dot s,\ddot s$: rest <i>and</i> zero acceleration at both ends</td></tr></table>
-<details><summary>Derivation of the cubic</summary>
+<details class="deriv"><summary>Derivation of the cubic</summary>
 $q(t)=a_0+a_1t+a_2t^2+a_3t^3$ with $q(0)=q_0,\ \dot q(0)=0,\ q(t_f)=q_f,\ \dot q(t_f)=0$ gives $a_0=q_0,\ a_1=0,\ a_2=\frac{3(q_f-q_0)}{t_f^2},\ a_3=-\frac{2(q_f-q_0)}{t_f^3}$.</details>
 <p>Peak velocity of the cubic is $1.5\,\Delta q/t_f$ at mid-time; for the quintic it is $1.875\,\Delta q/t_f$. Peak acceleration scales with $\Delta q/t_f^2$ — <b>halving the time quadruples the torque you need</b>.</p>
 

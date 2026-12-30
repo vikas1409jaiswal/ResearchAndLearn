@@ -137,6 +137,7 @@ export default function L09BoundaryLayer() {
       controls={
         <>
           <Choice
+            label="Fluid"
             value={fl}
             options={[
               ['air', 'air'],

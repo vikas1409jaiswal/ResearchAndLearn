@@ -83,6 +83,7 @@ export default function L12DiffEq() {
       controls={
         <>
           <Choice
+            label="Input signal"
             value={inp}
             onChange={setInp}
             options={[

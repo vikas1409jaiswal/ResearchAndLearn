@@ -79,6 +79,7 @@ export default function L03Timer() {
       controls={
         <>
           <Choice
+            label="Timer mode"
             value={mode}
             options={[
               ['16', 'Mode 1: 16-bit timer'],

@@ -83,6 +83,7 @@ export default function L04Exchanger() {
       controls={
         <>
           <Choice
+            label="Flow arrangement"
             value={fl}
             options={[
               ['counter', 'Counter-flow'],

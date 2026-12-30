@@ -78,6 +78,7 @@ export default function L16Streamlines() {
       controls={
         <>
           <Choice
+            label="Body shape"
             value={v.mode}
             options={[
               ['oval', 'Rankine oval'],

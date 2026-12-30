@@ -97,6 +97,7 @@ export default function L14Trajectory() {
             onChange={(x) => set('tf', x)}
           />
           <Choice
+            label="Time profile"
             value={v.prof as Prof}
             options={[
               ['quintic', 'quintic'],
@@ -106,6 +107,7 @@ export default function L14Trajectory() {
             onChange={(x) => set('prof', x)}
           />
           <Choice
+            label="Path space"
             value={v.mode as 'joint' | 'cart'}
             options={[
               ['joint', 'joint-space'],

@@ -71,6 +71,7 @@ export default function L07FtPairs() {
       controls={
         <>
           <Choice
+            label="Transform pair"
             value={kind}
             onChange={setKind}
             options={[
