@@ -8,7 +8,7 @@ import { at, courses, read } from '../support/courses.ts'
 import { groupsIn } from '../support/groups.ts'
 import { known, notDefined, sortOut, type Failure } from './known.ts'
 import { selfCheck } from './selfCheck.ts'
-import { screenshots, visit, type Result } from './visit.ts'
+import { screenshots, visit, visitHome, type Result } from './visit.ts'
 
 const PAGES_PER_TAB = 10
 const TABS = Math.min(6, Math.max(2, Math.floor(availableParallelism() / 2)))
@@ -49,6 +49,8 @@ await Promise.all(
       results.push(await visit(browser, url, run.course, run.ids))
   }),
 )
+// The home page is part of every run
+results.push(await visitHome(browser, url, Object.keys(JSON.parse(read('catalogue.json')).orders)))
 await browser.close()
 await server.close()
 

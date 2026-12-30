@@ -74,4 +74,5 @@ pages), and check it with `npm run lessons -- <course>`. In formulas write `\lt`
 ```
 
 Every derivation and proof needs `<ol class="steps">`, and every step a reason. The checker wants at least two
-examples, two mistakes and four problems. A link to a part of a page is `#/<id>/<part>`.
+examples, two mistakes and four problems. A link to a part of a page is `#/<id>/<part>`. Link the lessons needed first in `goals` with `{{lesson:07}}`, or
+`{{lesson:heat-transfer/07}}` for another course: they are listed at the top of the page.

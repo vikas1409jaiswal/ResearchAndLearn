@@ -12,7 +12,7 @@ import {
   liveSlugs,
   problems,
 } from '../support/catalogue.ts'
-import { list, read } from '../support/courses.ts'
+import { list, read, filesIn } from '../support/courses.ts'
 import { groupsIn } from '../support/groups.ts'
 import { inTempRepo, runNode } from '../support/run.ts'
 
@@ -253,22 +253,28 @@ interface Card {
   home: string
   live: boolean
   lessons: number
+  labs3d: number
+  needs: string[]
+  pages: unknown[]
 }
 interface Plugin {
   name?: string
-  transformIndexHtml: (html: string, context: { path: string }) => string
+  transformIndexHtml: (html: string, context: { path: string }) => { html: string }
+  load: (id: string) => string
 }
 const { default: config } = await import('../../vite.config.mjs')
-const plugin = (config.plugins.flat(Infinity) as Plugin[]).find((p) => p?.name === 'catalogue')!
+const named = (name: string) => (config.plugins.flat(Infinity) as Plugin[]).find((p) => p?.name === name)!
+const plugin = named('catalogue')
 
-const homeText = () => plugin.transformIndexHtml('/*CATALOGUE*/ null', { path: '/index.html' })
-const homeData = (): { orders: Catalogue['orders']; courses: Card[] } => JSON.parse(homeText())
+const homeText = () => named('site').load('\0virtual:home')
+const homeData = (): { orders: Catalogue['orders']; courses: Card[] } =>
+  JSON.parse(homeText().replace('export default ', ''))
 
 test('the home page gets every course once, and the study orders', () => {
   const { orders, courses } = homeData()
   assert.deepEqual(orders, catalogue.orders)
   assert.deepEqual(
-    courses.map(({ lessons: _, live: isLive, ...card }) => ({
+    courses.map(({ lessons: _, labs3d: _3d, needs: _n, pages: _p, live: isLive, ...card }) => ({
       ...card,
       status: isLive ? 'live' : 'planned',
     })),
@@ -338,7 +344,9 @@ test('lessons are the pages without the overview, quiz and progress pages', () =
 
 test('the tab title of every live course comes from the catalogue', () => {
   for (const course of live) {
-    const html = plugin.transformIndexHtml(read(`${course}/index.html`), { path: `/${course}/index.html` })
+    const { html } = plugin.transformIndexHtml(read(`${course}/index.html`), {
+      path: `/${course}/index.html`,
+    })
     const title = catalogue.courses[course].title.replaceAll('&', '&amp;')
     assert.ok(html.includes(`<title>${title}</title>`), course)
   }
@@ -356,7 +364,7 @@ test('a changed title reaches the home page and the tab, and cannot break out of
     assert.equal(homeData().courses.find((c) => c.slug === 'thermodynamics')?.title, title)
     assert.doesNotMatch(homeText(), /<\/script|<!--/i)
     assert.equal(
-      plugin.transformIndexHtml('<title>{{title}}</title>', { path: '/thermodynamics/index.html' }),
+      plugin.transformIndexHtml('<title>{{title}}</title>', { path: '/thermodynamics/index.html' }).html,
       '<title>A &amp; B &lt;/title&gt;&lt;/script&gt;&lt;!-- $&amp;</title>',
     )
   } finally {
@@ -377,8 +385,8 @@ test('no live course writes its title, subtitle or branch in its own files', () 
 })
 
 test('the home page and the Vite config hold no course list of their own', () => {
-  const home = read('index.html')
-  assert.equal(home.split('/*CATALOGUE*/ null').length, 2, 'one place for the catalogue')
+  const home = ['index.html', ...filesIn('home', /\.(tsx?|css)$/).map((f) => f.path)].map(read).join('\n')
+  assert.ok(home.includes("from 'virtual:home'"), 'the courses come from the build')
   assert.doesNotMatch(home, /PLANNED/)
   const vite = read('vite.config.mjs')
   assert.doesNotMatch(vite, /robotics/i)

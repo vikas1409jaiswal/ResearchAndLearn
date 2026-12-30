@@ -5,7 +5,8 @@ const fs = require('fs'),
 const root = path.join(__dirname, '..')
 const courses = require('../package.json').workspaces.filter((w) => w !== 'shared')
 const tsc = path.join(path.dirname(require.resolve('typescript/package.json')), 'bin', 'tsc')
-const failed = courses.filter((c) => {
+// The home page is not a workspace but is checked like a course
+const failed = [...courses, 'home'].filter((c) => {
   const app = path.join(root, c, 'tsconfig.app.json')
   const config = fs.existsSync(app) ? app : path.join(root, c, 'tsconfig.json')
   return spawnSync(process.execPath, [tsc, '--noEmit', '-p', config], { stdio: 'inherit' }).status !== 0

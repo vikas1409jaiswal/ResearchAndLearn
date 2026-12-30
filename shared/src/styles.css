@@ -1,20 +1,15 @@
 
 :root{
-  --bg:#fafaf7; --panel:#ffffff; --ink:#1d2430; --muted:#5c6675; --line:#e3e1d8;
-  --accent:#2457c5; --accent-soft:#e8effc; --note:#fff7dd; --note-line:#e8c860;
-  --own:#eef6ee; --own-line:#8cbf8c; --warn:#fdecea; --warn-line:#e08a82;
-  --code:#f1efe8; --canvas:#101827;
+  color-scheme:light dark;
+  --bg:light-dark(#fafaf7,#14171c); --panel:light-dark(#ffffff,#1b1f26); --ink:light-dark(#1d2430,#e6e8ec); --muted:light-dark(#5c6675,#9aa4b2); --line:light-dark(#e3e1d8,#2c323c);
+  --accent:light-dark(#2457c5,#7ea3ff); --accent-soft:light-dark(#e8effc,#222c44); --note:light-dark(#fff7dd,#3a3318); --note-line:light-dark(#e8c860,#a68a2a);
+  --own:light-dark(#eef6ee,#1c2e1f); --own-line:light-dark(#8cbf8c,#4f8a58); --warn:light-dark(#fdecea,#3a1f1d); --warn-line:light-dark(#e08a82,#a5524b);
+  --code:light-dark(#f1efe8,#242932); --canvas:light-dark(#101827,#0a0e17);
   --x:#e5484d; --y:#30a46c; --z:#3e63dd;
   --side:270px;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --bg:#14171c; --panel:#1b1f26; --ink:#e6e8ec; --muted:#9aa4b2; --line:#2c323c;
-    --accent:#7ea3ff; --accent-soft:#222c44; --note:#3a3318; --note-line:#a68a2a;
-    --own:#1c2e1f; --own-line:#4f8a58; --warn:#3a1f1d; --warn-line:#a5524b;
-    --code:#242932; --canvas:#0a0e17;
-  }
-}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
@@ -196,3 +191,22 @@ details.deriv[open] summary{margin-bottom:6px}
   .lab.two .split .view{min-height:300px}
 }
 .lab .view .play{position:absolute;right:10px;bottom:10px;z-index:6;font:inherit;font-size:13px;padding:4px 12px;border-radius:7px;border:1px solid #3a4a6a;background:#0b1220ee;color:#e6e8ec;cursor:pointer}
+
+/* search */
+#find{position:fixed;top:10px;right:12px;z-index:30;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:5px 10px;font:inherit;font-size:14px;cursor:pointer}
+#find kbd{border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:12px;color:var(--muted)}
+dialog.search{width:min(620px,calc(100vw - 24px));max-height:min(560px,calc(100vh - 80px));margin:60px auto auto;padding:0;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);flex-direction:column}
+dialog.search[open]{display:flex}
+dialog.search .inner{display:flex;flex-direction:column;min-height:0;padding:12px}
+dialog.search::backdrop{background:rgb(0 0 0 / .5)}
+dialog.search input{width:100%;font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+dialog.search .count{margin:6px 2px 0;color:var(--muted);font-size:14px}
+dialog.search ul{list-style:none;margin:6px 0 0;padding:0;overflow:auto}
+dialog.search li a{display:block;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink)}
+dialog.search li[aria-selected=true] a{background:var(--accent-soft)}
+dialog.search li small{display:block;color:var(--muted);font-size:12.5px}
+/* links between lessons, theme control */
+.related{font-size:14px;display:flex;flex-wrap:wrap;gap:4px 14px}
+.related b{color:var(--muted);font-weight:600}
+.theme{display:block;font-size:12.5px;color:var(--muted);margin:0 0 4px}
+.theme select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 4px}

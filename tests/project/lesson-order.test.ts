@@ -207,7 +207,7 @@ function withoutComments({ path, code }: File): string {
 function typedNumbers(file: File): string[] {
   if (!/lesson/i.test(file.code)) return []
   const isHtml = file.path.endsWith('.html')
-  const text = isHtml ? file.code.replace(/\{\{lesson:[\w-]+\}\}/gi, '') : withoutComments(file)
+  const text = isHtml ? file.code.replace(/\{\{lesson:(?:[\w-]+\/)?[\w-]+\}\}/gi, '') : withoutComments(file)
   const patterns = [
     /\blessons?(?:\s|&nbsp;|<\/?(?:b|i|em|strong|span)\b[^>]*>|\{' '\}|[(#])*\d+/gi,
     isHtml
@@ -256,7 +256,9 @@ test('the search for typed numbers reports them, but not references, comments an
 /** Ids that a file refers to as a lesson; a placeholder that cannot be read counts as an id. */
 function references({ path, code }: File): string[] {
   if (path.endsWith('.html'))
-    return [...code.matchAll(/\{\{\s*lesson([^}]*)\}\}/gi)].map((m) => m[1].match(/^:([\w-]+)$/)?.[1] ?? m[0])
+    return [...code.matchAll(/\{\{\s*lesson([^}]*)\}\}/gi)]
+      .filter((m) => !/^:[\w-]+\/[\w-]+$/.test(m[1])) // another course: checked below
+      .map((m) => m[1].match(/^:([\w-]+)$/)?.[1] ?? m[0])
   const patterns = [/<LessonLink\s+id="([^"]*)"/g, /\blesson: ['"]([^'"]*)['"]/g]
   return patterns.flatMap((pattern) => [...code.matchAll(pattern)].map((m) => m[1]))
 }
@@ -406,4 +408,26 @@ test('Strength of Materials: the topic "Torsion" links to torsion of shafts', ()
   const { sources } = all.find((c) => c.course === 'strength-of-materials')!
   const topics = sources.flatMap(({ code }) => topicsIn(code))
   assert.equal(topics.find(({ name }) => name === 'Torsion')?.lesson, '08')
+})
+
+/** Links to a lesson of another course whose course or page does not exist. */
+const brokenCrossReferences = (files: File[], known: (course: string, id: string) => boolean): string[] =>
+  files.flatMap(({ path, code }) =>
+    [...code.matchAll(/\{\{lesson:([\w-]+)\/([\w-]+)\}\}/gi)]
+      .filter(([, course, id]) => !known(course, id))
+      .map(([, course, id]) => `${path} -> ${course}/${id}`),
+  )
+
+test('every link to another course leads to a lesson there', () => {
+  const known = (course: string, id: string) =>
+    all.some(({ groups }, i) => courses[i] === course && lessonNumbers(groups).has(id))
+  assert.deepEqual(
+    inAll(({ content }) => brokenCrossReferences(content, known)),
+    [],
+  )
+  const files = [{ path: 'a.html', code: '{{lesson:a/01}} {{lesson:a/99}} {{lesson:b/01}} {{lesson:01}}' }]
+  assert.deepEqual(
+    brokenCrossReferences(files, (c, id) => c === 'a' && id === '01'),
+    ['a.html -> a/99', 'a.html -> b/01'],
+  )
 })

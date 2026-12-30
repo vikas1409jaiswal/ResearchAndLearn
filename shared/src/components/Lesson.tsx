@@ -1,9 +1,13 @@
+/// <reference path="../virtual.d.ts" />
 import { Suspense, useEffect } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
+import links from 'virtual:links'
 import { fillTitle } from '../catalogue'
 import { lessonNumbers, numberedTitle, pagePath, type CourseConfig } from '../course'
 import { fillLessons } from '../courseText'
 import { headingsIn, splitAtParts } from '../lessonParts'
+import type { Ref } from '../site'
+import { recordVisit } from '../visits'
 import { Prose } from './Prose'
 
 /** Scrolls to a part of the page, or to the top when there is no such part. */
@@ -23,6 +27,28 @@ function LabLoaded({ part }: { part: string }) {
   return null
 }
 
+/** The lessons this one needs or is needed by, within the course and across courses. */
+function Related({ label, refs, course }: { label: string; refs?: Ref[]; course: string }) {
+  if (!refs?.length) return null
+  return (
+    <p className="related">
+      <b>{label}</b>
+      {refs.map((r) => {
+        const text = `${r.number ? `${r.number} · ` : ''}${r.title}`
+        return r.course === course ? (
+          <Link key={r.id} to={pagePath(r.id)}>
+            {text}
+          </Link>
+        ) : (
+          <a key={`${r.course}/${r.id}`} href={`../${r.course}/#/${r.id}`}>
+            {text} <small>({r.courseTitle})</small>
+          </a>
+        )
+      })}
+    </p>
+  )
+}
+
 /** One page: text, lab, more text, and links to the pages before and after it. */
 export function Lesson({ cfg }: { cfg: CourseConfig }) {
   const { id = 'home', '*': part = '' } = useParams()
@@ -32,6 +58,11 @@ export function Lesson({ cfg }: { cfg: CourseConfig }) {
   // `key` also changes when the same part is chosen again
   const visit = part ? key : ''
   useEffect(() => goTo(part), [id, part, visit])
+  const numbers = lessonNumbers(cfg.groups)
+  const isLesson = numbers.has(id)
+  useEffect(() => {
+    if (isLesson) recordVisit(cfg.slug, id)
+  }, [cfg.slug, id, isLesson])
   if (i < 0)
     return (
       <main>
@@ -40,8 +71,11 @@ export function Lesson({ cfg }: { cfg: CourseConfig }) {
     )
   const Lab = cfg.labs[id]
   const text = (part: 0 | 1) =>
-    fillLessons(fillTitle(cfg.content[`./content/${id}.${part}.html`] ?? '', cfg.slug), cfg.groups)
-  const numbers = lessonNumbers(cfg.groups)
+    fillLessons(
+      fillTitle(cfg.content[`./content/${id}.${part}.html`] ?? '', cfg.slug),
+      cfg.groups,
+      (key) => links.pages[key],
+    )
   const before = text(0),
     after = text(1)
   const standard = pages[i].standard === 1
@@ -63,6 +97,8 @@ export function Lesson({ cfg }: { cfg: CourseConfig }) {
   return (
     <main key={id}>
       <Prose html={head} />
+      <Related label="Needs" refs={links.needs[`${cfg.slug}/${id}`]} course={cfg.slug} />
+      <Related label="Used later in" refs={links.used[`${cfg.slug}/${id}`]} course={cfg.slug} />
       {standard && (
         <nav className="onpage" aria-label="On this page">
           <b>On this page</b>

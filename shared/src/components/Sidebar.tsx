@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom'
 import { courseFacts } from '../catalogue'
 import { lessonNumbers, numberedTitle, pagePath, type CourseConfig } from '../course'
+import { ThemeSelect } from './ThemeSelect'
 
 /** Course menu. On a small screen it is shown only while `open`. */
 export function Sidebar({ cfg, open, close }: { cfg: CourseConfig; open: boolean; close: () => void }) {
@@ -13,6 +14,7 @@ export function Sidebar({ cfg, open, close }: { cfg: CourseConfig; open: boolean
       <a href="../" style={{ fontSize: 12.5, display: 'block', margin: '4px 0 8px' }}>
         ← All courses
       </a>
+      <ThemeSelect />
       {cfg.groups.map((g) => (
         <div key={g.name}>
           <h4>{g.name}</h4>
