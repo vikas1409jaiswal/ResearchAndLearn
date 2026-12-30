@@ -17,13 +17,13 @@ export default function L06Momentum() {
   const [v, set] = useVals({ V: 30, d: 50, th: 165, share: 0.5 })
   const u = v.share * v.V
   const r = pelton(v.V, v.d / 1000, v.th, u)
-  const clock = useClock(20)
+  const clock = useClock(3600)
   const spin = (clock.t * u) / 15
   const th = (v.th * Math.PI) / 180
   // A cup: half of a torus-like surface, split in two by the ridge the jet hits
   const cup = (side: number): Vec3[][] =>
     lin(0, th, 14).map((a) =>
-      lin(-0.25, 0.25, 4).map((w): Vec3 => [-0.4 * Math.sin(a), side * 0.4 * (1 - Math.cos(a)), w]),
+      lin(-0.25, 0.25, 4).map((w): Vec3 => [0.4 * Math.sin(a), side * 0.4 * (1 - Math.cos(a)), w]),
     )
   // The jet comes along +x at the bottom of the wheel, z = −WHEEL
   const jet = v.d / 500
@@ -35,7 +35,9 @@ export default function L06Momentum() {
       const rel = v.V - u
       const dx = u + rel * Math.cos(th),
         dy = side * rel * Math.sin(th)
-      dots.push([0.05 + (dx / v.V) * s * 1.8, side * 0.35 + (dy / v.V) * s * 1.8, -WHEEL])
+      // from the lip of the cup
+      const lip = [0.4 * Math.sin(th), side * 0.4 * (1 - Math.cos(th))]
+      dots.push([lip[0] + (dx / v.V) * s * 1.8, lip[1] + (dy / v.V) * s * 1.8, -WHEEL])
     }
 
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
@@ -147,13 +149,13 @@ export default function L06Momentum() {
             />
           ))}
       </group>
-      <group position={[0.25, 0, -WHEEL]}>
+      <group position={[0, 0, -WHEEL]}>
         <GridSurface rows={cup(1)} color={() => '#e8c36a'} />
         <GridSurface rows={cup(-1)} color={() => '#e8c36a'} />
       </group>
       <Seg a={[-3.8, 0, -WHEEL]} b={[-3.3, 0, -WHEEL]} r={jet + 0.08} color="#8fa3c7" />
       <Particles points={dots} r={Math.max(0.03, jet / 2)} color="#7fe0ff" />
-      <Vector at={[0.3, 0, -WHEEL]} v={[Math.min(1.6, r.F / 1500), 0, 0]} color="#ff5560" th={0.05} />
+      <Vector at={[0.45, 0, -WHEEL]} v={[Math.min(1.6, r.F / 1500), 0, 0]} color="#ff5560" th={0.05} />
       <Vector at={[0, 0, -WHEEL - 0.6]} v={[u / 30, 0, 0]} color="#3ddc84" />
       <Label position={[-3.5, 0, -WHEEL + 0.45]}>nozzle</Label>
       <Label position={[0.9, 0, -WHEEL - 0.6]}>u</Label>

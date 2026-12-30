@@ -51,7 +51,10 @@ function VenturiLab() {
       dots.push([x, share * radius(x) * Math.cos(a), share * radius(x) * Math.sin(a)])
     }
   }
-  const pressure = (x: number) => 50 + (500 * (r.v1 ** 2 - speed(x) ** 2)) / 1000
+  // Water boils at about -99 kPa gauge; Bernoulli no longer holds below that
+  const ideal = (x: number) => 50 + (500 * (r.v1 ** 2 - speed(x) ** 2)) / 1000
+  const cavitates = xs.some((x) => ideal(x) < -99)
+  const pressure = (x: number) => Math.max(-99, ideal(x))
 
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
@@ -72,7 +75,7 @@ function VenturiLab() {
       cam={{ dist: 8, az: -90, el: 12, target: [0, 0, 0] }}
       grid={false}
       draw={draw}
-      readout={`v_1=${fmt(r.v1)},\\ v_2=${fmt(r.v2)}\\ \\text{m/s}\\qquad p_1-p_2=\\tfrac12\\rho(v_2^2-v_1^2)=${fmt(r.dp / 1000)}\\ \\text{kPa}`}
+      readout={`v_1=${fmt(r.v1)},\\ v_2=${fmt(r.v2)}\\ \\text{m/s}\\qquad p_1-p_2=\\tfrac12\\rho(v_2^2-v_1^2)=${fmt(r.dp / 1000)}\\ \\text{kPa}${cavitates ? '\\quad\\text{the water would cavitate at the throat}' : ''}`}
       controls={
         <>
           <Sl

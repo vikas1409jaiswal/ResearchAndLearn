@@ -1,4 +1,4 @@
-import { Note, Sl, Slider } from '@shared/components/Controls'
+import { Btn, Note, Sl, Slider } from '@shared/components/Controls'
 import { Lab, Lab2D } from '@shared/components/Lab'
 import { Label, Path } from '@shared/three/parts/basic'
 import { GridSurface } from '@shared/three/parts/GridSurface'
@@ -76,6 +76,9 @@ function WingLab() {
             max={12}
             step={1}
           />
+          <Btn on={clock.playing} onClick={clock.toggle}>
+            {clock.playing ? 'Pause' : 'Play'}
+          </Btn>
           <Note>
             The white line is the bound vortex; the coloured spirals are the trailing vortices. They push the
             air behind the wing downwards, which tilts the lift back: that is induced drag.

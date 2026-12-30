@@ -1,4 +1,5 @@
 // Viscous flow (group C). SI units throughout.
+import { bisect } from './bisect.ts'
 import { cdiv, cmul, type Cx } from '@shared/numeric'
 import { G } from './statics.ts'
 
@@ -26,15 +27,6 @@ export function headLoss(Q: number, D: number, L: number, eps: number, nu = 1e-6
   return (swameeJain((V * D) / nu, eps / D) * (L / D) * (V * V)) / (2 * G)
 }
 
-function bisect(rises: (x: number) => boolean, lo: number, hi: number) {
-  for (let i = 0; i < 60; i++) {
-    const m = (lo + hi) / 2
-    if (rises(m)) hi = m
-    else lo = m
-  }
-  return (lo + hi) / 2
-}
-
 /** The flow a pipe carries for a friction head h. */
 export const flowFor = (h: number, D: number, L: number, eps: number) =>
   bisect((q) => headLoss(q, D, L, eps) >= h, 0, 2)
@@ -42,7 +34,7 @@ export const flowFor = (h: number, D: number, L: number, eps: number) =>
 /** Two pipes side by side: the common head loss and each share of the total flow Q. */
 export function parallel(Q: number, a: [number, number], b: [number, number], eps: number) {
   const carried = (h: number) => flowFor(h, a[0], a[1], eps) + flowFor(h, b[0], b[1], eps)
-  const h = bisect((x) => carried(x) >= Q, 0, 2000)
+  const h = bisect((x) => carried(x) >= Q, 0, 1e6)
   return { h, Q1: flowFor(h, a[0], a[1], eps), Q2: flowFor(h, b[0], b[1], eps) }
 }
 
@@ -84,7 +76,7 @@ export const plateCf = (ReL: number) =>
   ReL < RE_TRANSITION ? 1.328 / Math.sqrt(ReL) : 0.074 / ReL ** 0.2 - 1742 / ReL
 
 /** Law of the wall: speed over the friction speed at the wall distance y+. */
-export const wallLaw = (yPlus: number) => (yPlus < 11.06 ? yPlus : Math.log(yPlus) / 0.41 + 5)
+export const wallLaw = (yPlus: number) => (yPlus < 10.8 ? yPlus : Math.log(yPlus) / 0.41 + 5)
 
 /**
  * A velocity fluctuation made of a few travelling waves, each with its amplitude vector at right angles to
@@ -110,9 +102,20 @@ export function fluctuation(x: number, y: number, z: number, t: number, U: numbe
 export const mixingStress = (rho: number, y: number, dudy: number, kappa = 0.41) =>
   rho * (kappa * y) ** 2 * Math.abs(dudy) * dudy
 
-/** Drag coefficient of a smooth sphere (Clift–Gauvin), good up to Re ≈ 3×10⁵. */
-export const sphereCd = (Re: number) =>
-  Re < 1e-6 ? 1e6 : (24 / Re) * (1 + 0.15 * Re ** 0.687) + 0.42 / (1 + 42500 / Re ** 1.16)
+const cliftGauvin = (Re: number) => (24 / Re) * (1 + 0.15 * Re ** 0.687) + 0.42 / (1 + 42500 / Re ** 1.16)
+
+/**
+ * Drag coefficient of a smooth sphere: Clift–Gauvin up to Re = 2.5×10⁵, then straight lines in log Re
+ * through typical measured points of the drag crisis (0.1 at 4×10⁵, 0.18 at 10⁶).
+ */
+export function sphereCd(Re: number) {
+  const R = Math.max(Re, 1e-12)
+  if (R <= 2.5e5) return cliftGauvin(R)
+  const between = (a: number, b: number, from: number, to: number) =>
+    from + ((to - from) * Math.log(R / a)) / Math.log(b / a)
+  if (R <= 4e5) return between(2.5e5, 4e5, cliftGauvin(2.5e5), 0.1)
+  return R < 1e6 ? between(4e5, 1e6, 0.1, 0.18) : 0.18
+}
 
 /** Terminal speed of a sphere of diameter d and density rs falling in a fluid of density rho. */
 export function terminal(d: number, rs: number, rho: number, nu: number) {

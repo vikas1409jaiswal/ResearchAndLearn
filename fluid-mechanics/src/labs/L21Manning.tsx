@@ -61,7 +61,7 @@ export default function L21Manning() {
       cam={{ dist: 10, az: -35, el: 24, target: [0, 0, 0.5] }}
       grid={false}
       draw={draw}
-      readout={`y_n=${fmt(yn)}\\ \\text{m}\\quad y_c=${fmt(yc)}\\ \\text{m}\\quad V=${fmt(V)}\\ \\text{m/s}\\quad R=${fmt(ch.A(yn) / ch.P(yn))}\\ \\text{m}\\quad Fr=${fmt(Fr)}`}
+      readout={`y_n=${fmt(yn)}\\ \\text{m}\\quad y_c=${fmt(yc)}\\ \\text{m}\\quad V=${fmt(V)}\\ \\text{m/s}\\quad R=${fmt(ch.A(yn) / ch.P(yn))}\\ \\text{m}\\quad Fr=${fmt(Fr)}${yn > 20 ? '\\quad\\text{no practical depth: the channel is far too small for this flow}' : ''}`}
       controls={
         <>
           <Sl

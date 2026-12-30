@@ -18,7 +18,7 @@ function SphereFlowLab() {
   const Cd = sphereCd(Re)
   // Creeping flow is symmetric fore and aft; a wake opens behind as Re grows
   const wake = Math.min(1, Math.max(0, (v.logRe - 1) / 1.5))
-  const separation = v.logRe > 4.6 ? 120 : 80 + 40 * (1 - wake)
+  const separation = v.logRe > 5.5 ? 120 : 80 + 40 * (1 - wake)
   const field = (p: Vec3): Vec3 => {
     const r = Math.hypot(p[1], p[2])
     const [ux, ur] = stokesSphere(p[0], r, A, 1)
@@ -31,7 +31,7 @@ function SphereFlowLab() {
   const bend = (p: Vec3): Vec3 => {
     const behind = Math.min(1, Math.max(0, p[0] / A))
     const r = Math.hypot(p[1], p[2])
-    const grow = r > 0 ? Math.hypot(r, wake * behind * (v.logRe > 4.6 ? 0.6 : 0.95)) / r : 1
+    const grow = r > 0 ? Math.hypot(r, wake * behind * (v.logRe > 5.5 ? 0.6 : 0.95)) / r : 1
     return [p[0], p[1] * grow, p[2] * grow]
   }
   const lines = seeds.map((s) => fieldLine(field, s, 0.12, 80, (p) => p[0] < 4).map(bend))
@@ -47,7 +47,7 @@ function SphereFlowLab() {
     A * Math.sin(th) * Math.cos(a),
     A * Math.sin(th) * Math.sin(a),
   ])
-  const res = lin(-1, 5.5, 90).map((e) => 10 ** e)
+  const res = lin(-1, 6, 140).map((e) => 10 ** e)
 
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
@@ -56,21 +56,21 @@ function SphereFlowLab() {
       g,
       { x: 52, y: 30, w: W - 72, h: H - 80 },
       [
-        { x: res, y: res.map(sphereCd), color: C.orange, label: 'measured (fit)' },
+        { x: res, y: res.map(sphereCd), color: C.orange, label: 'measured' },
         { x: res, y: res.map((r) => 24 / r), color: C.blue, label: 'Stokes 24/Re', dash: [4, 4] },
       ],
       {
         logx: true,
         logy: true,
-        xr: [0.1, 3e5],
-        yr: [0.3, 300],
+        xr: [0.1, 1e6],
+        yr: [0.05, 300],
         xlabel: 'Reynolds number',
         ylabel: 'drag coefficient',
       },
     )
     g.fillStyle = '#fff'
     g.beginPath()
-    g.arc(box.X(Re), box.Y(Math.min(300, Math.max(0.3, Cd))), 6, 0, 7)
+    g.arc(box.X(Re), box.Y(Math.min(300, Math.max(0.05, Cd))), 6, 0, 7)
     g.fill()
   }
 
@@ -92,7 +92,7 @@ function SphereFlowLab() {
             name="Reynolds number"
             def="Reynolds number on the diameter, on a log scale: 0 means Re = 1 and 5 means Re = 100 000."
             min={-1}
-            max={5.3}
+            max={6}
             step={0.1}
           />
           <Note>

@@ -12,11 +12,9 @@ export default function L20ObliqueShock() {
   const th = betas.map((b) => deflection(v.M, b / deg) * deg)
   // Shock polar: the downstream velocity, in units of the upstream speed of sound
   const polar = betas.map((b) => {
-    const t = deflection(v.M, b / deg)
-    const n = v.M * Math.sin(b / deg)
-    const M2n = Math.sqrt((0.4 * n * n + 2) / (2.8 * n * n - 0.4))
-    const T = ((2.8 * n * n - 0.4) * (0.4 * n * n + 2)) / (5.76 * n * n)
-    const V = (M2n / Math.sin(b / deg - t)) * Math.sqrt(T)
+    const t = deflection(v.M, b / deg),
+      s = r.state(b / deg)
+    const V = s.M2 * Math.sqrt(s.T)
     return [V * Math.cos(t), V * Math.sin(t)]
   })
 
@@ -110,7 +108,7 @@ export default function L20ObliqueShock() {
       ],
       { xlabel: 'u₂ / a₁', ylabel: 'v₂ / a₁', xr: [0, v.M], yr: [0, top * 1.4] },
     )
-    for (const [p, c] of polar.length && r.after
+    for (const [p, c] of r.after
       ? ([
           [r.weak, C.green],
           [r.strong, C.red],

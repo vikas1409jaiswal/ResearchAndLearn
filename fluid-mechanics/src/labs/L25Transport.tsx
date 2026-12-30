@@ -23,6 +23,13 @@ export default function L25Transport() {
       for (let k = 0; k < 4; k++) dots.push([X(shift + (i + 0.5) / 12), -0.45 + j * 0.3, -0.45 + k * 0.3])
   const inside = dots.filter((p) => p[0] < X(1))
   const out = dots.filter((p) => p[0] >= X(1))
+  // Other fluid, which was upstream of the box at t = 0
+  const incoming: Vec3[] = dots
+    .flatMap(([x, y, z]): Vec3[] => [
+      [x - S, y, z],
+      [x - 2 * S, y, z],
+    ])
+    .filter((p) => p[0] >= X(0) && p[0] < X(Math.min(1, shift)))
 
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
@@ -54,7 +61,7 @@ export default function L25Transport() {
   return (
     <LabSplit
       title="A system passing through a control volume"
-      sub="the orange and blue marks are the same fluid; the glass box stays put"
+      sub="orange: the system still inside · red: the part that has left · blue: other fluid that has come in"
       cam={{ dist: 9, az: -75, el: 18, target: [0, 0, 0] }}
       grid={false}
       draw={draw}
@@ -79,7 +86,7 @@ export default function L25Transport() {
             k="s"
             label="\partial b/\partial x"
             name="gradient of the property"
-            def="How fast the amount per volume grows along the duct. The outflow carries more than the inflow when it is positive."
+            def="How fast the amount per unit mass grows along the duct (the density is 1 kg/m³). The outflow carries more than the inflow when it is positive."
             min={-0.5}
             max={2}
             step={0.1}
@@ -91,7 +98,7 @@ export default function L25Transport() {
             k="r"
             label="\partial b/\partial t"
             name="local rate of change"
-            def="How fast the amount per volume grows at a fixed point."
+            def="How fast the amount per unit mass grows at a fixed point."
             min={-0.4}
             max={1}
             step={0.1}
@@ -111,6 +118,7 @@ export default function L25Transport() {
       <Box size={[S, 1.3, 1.3]} position={[X(0.5), 0, 0]} color="#4da3ff" opacity={0.15} />
       <Particles points={inside} r={0.07} color="#ffb347" />
       <Particles points={out} r={0.07} color="#ff5560" />
+      <Particles points={incoming} r={0.07} color="#4da3ff" />
       <Label position={[X(0.5), 0, 1]}>control volume (fixed)</Label>
       <Label position={[X(shift + 0.5), 0, -1]}>system (moves)</Label>
       <Label position={[X(1) + 0.4, 0, 0.8]}>out</Label>

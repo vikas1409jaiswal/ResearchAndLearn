@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Choice, Note, Sl } from '@shared/components/Controls'
+import { Btn, Choice, Note, Sl } from '@shared/components/Controls'
 import { LabSplit } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
 import { Box, Label, Path, arcPoints } from '@shared/three/parts/basic'
@@ -16,12 +16,12 @@ const S = 5 // picture units for one metre
 export default function L24RigidBody() {
   const [mode, setMode] = useState<Mode>('spin')
   const [v, set] = useVals({ w: 7, R: 0.25, h: 0.25, ax: 3, az: 0 })
-  const clock = useClock(2)
+  const clock = useClock(3600)
   const p = spinning(v.w, v.R, v.h)
   const slope = surfaceSlope(v.ax, v.az)
   // With the floor bare the paraboloid is cut off at z = 0
   const z = (r: number) => Math.max(0, p.height(r))
-  const turn = mode === 'spin' ? (clock.t * v.w) % (2 * Math.PI) : 0
+  const turn = mode === 'spin' ? clock.t * v.w : 0
   const half = 0.45 // half length of the tank in metres
   const bowl: Vec3[][] = lin(0, v.R, 14).map((r) =>
     lin(0, 2 * Math.PI, 36).map((a): Vec3 => [r * Math.cos(a) * S, r * Math.sin(a) * S, z(r) * S]),
@@ -55,7 +55,7 @@ export default function L24RigidBody() {
   const readout =
     mode === 'spin'
       ? `z(r)=h_0-\\dfrac{\\omega^2R^2}{4g}+\\dfrac{\\omega^2r^2}{2g}\\qquad z_{centre}=${fmt(Math.max(0, p.centre), 3)}\\ \\text{m}\\quad z_{wall}=${fmt(p.rim, 3)}\\ \\text{m}${p.dry ? '\\quad\\text{floor bare: formula no longer holds}' : ''}`
-      : `\\tan\\theta=\\dfrac{a_x}{g+a_z}=${fmt(slope, 3)}\\qquad \\theta=${fmt((Math.atan(slope) * 180) / Math.PI, 1)}^\\circ`
+      : `\\tan\\theta=\\dfrac{a_x}{g+a_z}=${fmt(slope, 3)}\\qquad \\theta=${fmt((Math.atan(slope) * 180) / Math.PI, 1)}^\\circ${v.h < Math.abs(slope) * half ? '\\quad\\text{floor bare: the surface is clipped}' : ''}`
 
   return (
     <LabSplit
@@ -143,6 +143,11 @@ export default function L24RigidBody() {
             step={0.01}
             unit=" m"
           />
+          {mode === 'spin' && (
+            <Btn on={clock.playing} onClick={clock.toggle}>
+              {clock.playing ? 'Pause' : 'Play'}
+            </Btn>
+          )}
           <Note>
             Once the liquid turns or accelerates as one solid piece there is no shear, so pressure balances
             gravity and acceleration together, and the surface stands at right angles to their sum.

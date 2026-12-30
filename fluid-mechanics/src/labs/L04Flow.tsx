@@ -13,10 +13,13 @@ import { arrow, C, line, text } from '@shared/draw'
 
 function ElementLab() {
   const [v, set] = useVals({ e: 0, a: 1, b: -1, U: 0.5 })
-  const clock = useClock(3)
-  const t = clock.t
+  // Stop before the stretching carries the element out of view
+  const growth = Math.sqrt(Math.max(0, v.e * v.e + v.a * v.b))
+  const span = growth > 0 ? Math.min(3, 1.2 / growth) : 3
+  const clock = useClock(span)
+  const t = Math.min(clock.t, span)
   const el = element(v.e, v.a, v.b)
-  const shift = v.U * (t - 1.5)
+  const shift = v.U * (t - span / 2)
   const at = (x: number, y: number, z: number): Vec3 => {
     const [px, py] = el.move(x, y, t)
     return [px + shift, py, z]

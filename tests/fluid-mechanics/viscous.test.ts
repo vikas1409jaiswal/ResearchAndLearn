@@ -58,6 +58,13 @@ test('flat plate: Blasius values', () => {
 
 test('wall law, mixing length and fluctuations with no mean', () => {
   near(wallLaw(5), 5)
+  near(wallLaw(10.799), wallLaw(10.801), 0.01)
+  // very lossy pipes still share the whole flow, and the sphere shows the drag crisis
+  const lossy = parallel(0.15, [0.05, 500], [0.05, 500], 0.00015)
+  near(lossy.Q1 + lossy.Q2, 0.15, 1e-6)
+  near(sphereCd(4e5), 0.1)
+  assert.ok(sphereCd(2e5) > 0.4)
+  near(sphereCd(1e-8) * 1e-8, 24, 0.01)
   near(wallLaw(1000), 21.85, 0.01)
   near(mixingStress(1000, 0.01, 25), 10.51, 0.01)
   let sum = 0

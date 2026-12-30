@@ -1,14 +1,6 @@
 // Compressible flow, open channels and machines (group D). SI units; gamma is the specific-heat ratio.
+import { bisect } from './bisect.ts'
 import { G } from './statics.ts'
-
-function bisect(rises: (x: number) => boolean, lo: number, hi: number) {
-  for (let i = 0; i < 60; i++) {
-    const m = (lo + hi) / 2
-    if (rises(m)) hi = m
-    else lo = m
-  }
-  return (lo + hi) / 2
-}
 
 /** A/A* at Mach M. */
 export const areaRatio = (M: number, k = 1.4) =>
@@ -139,7 +131,7 @@ export function channel(b: number, m: number) {
     P,
     T,
     flow,
-    normalDepth: (Q: number, S: number, n: number) => bisect((y) => flow(y, S, n) >= Q, 1e-6, 100),
+    normalDepth: (Q: number, S: number, n: number) => bisect((y) => flow(y, S, n) >= Q, 1e-6, 1e5),
     criticalDepth: (Q: number) => bisect((y) => (Q * Q * T(y)) / (G * A(y) ** 3) <= 1, 1e-6, 100),
     froude: (y: number, Q: number) => Q / A(y) / Math.sqrt((G * A(y)) / T(y)),
   }

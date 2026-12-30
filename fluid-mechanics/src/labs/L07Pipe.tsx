@@ -23,7 +23,7 @@ const R = 1.2 // pipe radius in the picture
 export default function L07Pipe() {
   const [fl, setFl] = useState<F>('water')
   const [v, set] = useVals({ D: 50, Q: 2, L: 100, eps: 0.05 })
-  const clock = useClock(6)
+  const clock = useClock(3600)
   const [, rho, mu] = FL[fl]
   const Dm = v.D / 1000,
     V = v.Q / 1000 / ((Math.PI * Dm * Dm) / 4)
