@@ -1,0 +1,92 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 10 Vector integral calculus (double and triple integrals)</span><h1 class="title">Multiple integrals</h1><p class="lede">Cut a region into small cells, add them up, and when the cells are curved, measure how much each was stretched.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>set up double and triple integrals and choose the order of integration;</li>
+<li>derive the Jacobian and change variables;</li>
+<li>integrate in polar, cylindrical and spherical coordinates.</li>
+</ul>
+<p>Read first: {{lesson:02}} (partial derivatives).</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A single integral adds lengths times heights. A triple integral adds small volumes times a density. In a round region, boxes fit badly: cells bounded by circles and rays fit exactly. But a cell far from the axis is larger than one near it, although both span the same angle. The Jacobian is that size factor.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\iint_R f\,dA,\ \iiint_V f\,dV$</td><td>limit of the sums of $f$ times the area or volume of small cells</td><td>unit of $f$ × m² or m³</td></tr>
+<tr><td>$x=x(u,v),\ y=y(u,v)$</td><td>change of variables, one to one inside the region</td><td>m</td></tr>
+<tr><td>$J$</td><td>Jacobian $\dfrac{\partial(x,y)}{\partial(u,v)}=x_uy_v-x_vy_u$</td><td>area per unit $u$ per unit $v$</td></tr>
+<tr><td>$r,\theta,z$</td><td>cylindrical coordinates</td><td>m, rad, m</td></tr>
+<tr><td>$\rho,\phi,\theta$</td><td>spherical coordinates: distance from the origin, angle from the $+z$ axis, angle round it</td><td>m, rad, rad</td></tr>
+<tr><td>$dV$</td><td>volume of one cell</td><td>m³</td></tr>
+<tr><td>$n$</td><td>in the lab, number of parts in each direction</td><td>none</td></tr>
+</table>
+<p>Angles are in radians. Every limit of an inner integral may depend only on the variables outside it.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>$f$ continuous on a bounded region.</b> An unbounded $f$ or region gives an improper integral, whose value can depend on how the limit is taken.</li>
+<li><b>Smooth boundary made of finitely many pieces.</b> Then the cells cut by the boundary add up to nothing in the limit.</li>
+<li><b>The change of variables is one to one inside.</b> Otherwise parts of the region are counted twice.</li>
+<li><b>$J\ne0$ inside.</b> Where $J=0$ cells collapse; this is allowed only on the edge, as at $r=0$.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Iterated integrals and the change of variables</h2>
+<p><b>Fubini's theorem</b> (stated without proof): for continuous $f$ on a rectangle $[a,b]\times[c,d]$, the double integral equals $\int_a^b\big(\int_c^d f\,dy\big)dx$, and equals the same in the other order. The idea is that the sum over cells can be added column by column or row by row (Kreyszig Ch. 10).</p>
+
+<div class="theorem">
+<p><b>Theorem (change of variables).</b> If $(u,v)\mapsto(x,y)$ has continuous derivatives, is one to one and has $J\ne0$ inside $S$, mapping $S$ onto $R$, then $\iint_R f\,dx\,dy=\iint_S f(x(u,v),y(u,v))\,|J|\,du\,dv$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The area factor |J|</summary>
+<p>The argument below shows where the factor comes from; the full proof that the errors vanish in the sum is in Kreyszig Ch. 10.</p>
+<ol class="steps">
+<li><div>$S\ \text{is cut into rectangles}\ du\times dv$</div><div class="why">their images cover $R$</div></li>
+<li><div>$\mathbf r(u+du,v)-\mathbf r(u,v)\approx(x_u,\,y_u)\,du$</div><div class="why">first-order Taylor expansion along $u$</div></li>
+<li><div>$\mathbf r(u,v+dv)-\mathbf r(u,v)\approx(x_v,\,y_v)\,dv$</div><div class="why">the same along $v$</div></li>
+<li><div>$dA\approx|(x_u du)(y_v dv)-(x_v dv)(y_u du)|$</div><div class="why">area of the parallelogram on two vectors is the size of their determinant</div></li>
+<li><div>$dA=|J|\,du\,dv$</div><div class="why">factor out $du\,dv$</div></li>
+<li><div>$\sum f\,dA=\sum f\,|J|\,du\,dv\to\iint_S f\,|J|\,du\,dv$</div><div class="why">the sum over cells becomes the integral</div></li>
+</ol>
+<p>Check: for a linear map the images are exact parallelograms and $|J|$ is the determinant of the matrix.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Polar and cylindrical coordinates</summary>
+<ol class="steps">
+<li><div>$x=r\cos\theta,\quad y=r\sin\theta$</div><div class="why">definition</div></li>
+<li><div>$J=\begin{vmatrix}\cos\theta&-r\sin\theta\\\sin\theta&r\cos\theta\end{vmatrix}$</div><div class="why">partial derivatives</div></li>
+<li><div>$J=r\cos^2\theta+r\sin^2\theta=r$</div><div class="why">expand</div></li>
+<li><div>$dV=r\,dr\,d\theta\,dz$</div><div class="why">the $z$ direction is not stretched</div></li>
+</ol>
+</details>
+
+<details class="deriv"><summary>Derivation · Spherical coordinates</summary>
+<ol class="steps">
+<li><div>$r=\rho\sin\phi,\quad z=\rho\cos\phi$</div><div class="why">in the half-plane through the axis, $(\rho,\phi)$ are polar coordinates of $(z,r)$</div></li>
+<li><div>$dr\,dz=\rho\,d\rho\,d\phi$</div><div class="why">the polar result, applied in that half-plane</div></li>
+<li><div>$dV=r\,dr\,d\theta\,dz=(\rho\sin\phi)\,\rho\,d\rho\,d\phi\,d\theta$</div><div class="why">cylindrical element, then substitute</div></li>
+<li><div>$dV=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta$</div><div class="why">collect</div></li>
+</ol>
+<p>Check: $\int_0^{2\pi}\!\int_0^\pi\!\int_0^a\rho^2\sin\phi\,d\rho\,d\phi\,d\theta=2\pi\cdot2\cdot a^3/3=\tfrac43\pi a^3$.</p>
+</details>
+
+<div class="key" data-label="Volume elements">$$dA=r\,dr\,d\theta,\quad dV_{cyl}=r\,dr\,d\theta\,dz,\quad dV_{sph}=\rho^2\sin\phi\,d\rho\,d\phi\,d\theta$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>In cylindrical coordinates move the marked cell outwards: its volume grows in proportion to the radius, and the estimate $r\,dr\,d\theta\,dz$ at the middle radius is exact.</li>
+<li>In spherical coordinates move the cell from near the axis to the equator: it grows as $\sin\phi$.</li>
+<li>Raise $n$: the cells shrink and the relative error of the spherical estimate drops quickly.</li>
+</ol>

@@ -1,0 +1,99 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 9 Vector differential calculus</span><h1 class="title">Multivariable calculus</h1><p class="lede">A function of two variables is a landscape: the gradient points uphill, and second derivatives tell a hilltop from a pass.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find partial derivatives, the gradient and the tangent plane;</li>
+<li>classify a stationary point with the Hessian test, and know why the test works;</li>
+<li>find an extreme value under a constraint with a Lagrange multiplier.</li>
+</ul>
+<p>Read first: {{lesson:01}} (Taylor's theorem).</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Stand on a hillside. Each direction has its own slope. The gradient collects the slopes east and north in one vector, and from these two every other slope follows. At a top, a bottom or a pass the ground is level, so the gradient is zero; how the surface then bends decides which of the three it is. If you may only walk along a fence, you stop climbing where the fence runs along a contour line.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$f(x,y)$</td><td>a function of two variables; its graph is the surface $z=f$</td><td>any</td></tr>
+<tr><td>$f_x,\ f_y$</td><td>partial derivative: differentiate in one variable, keeping the other fixed</td><td>unit of $f$ per unit of $x$</td></tr>
+<tr><td>$\nabla f$</td><td>gradient, $(f_x,f_y)$</td><td>unit of $f$ per unit length</td></tr>
+<tr><td>$D_{\mathbf u}f$</td><td>slope in the direction of the unit vector $\mathbf u$</td><td>as above</td></tr>
+<tr><td>$H$</td><td>Hessian matrix $\begin{pmatrix}f_{xx}&f_{xy}\\f_{xy}&f_{yy}\end{pmatrix}$</td><td>unit of $f$ per length²</td></tr>
+<tr><td>$g(x,y)=0$</td><td>the constraint</td><td>—</td></tr>
+<tr><td>$\lambda$</td><td>Lagrange multiplier</td><td>unit of $f$ per unit of $g$</td></tr>
+<tr><td>$a,b,c,r$</td><td>in the lab, $f=\tfrac12(ax^2+2bxy+cy^2)$ and the constraint circle $x^2+y^2=r^2$</td><td>none</td></tr>
+</table>
+<p>Here $x$ and $y$ are lengths or pure numbers of the same kind, so that $\nabla f$ is a vector in their plane.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Continuous second derivatives.</b> Then $f_{xy}=f_{yx}$; without it the Hessian need not be symmetric.</li>
+<li><b>An inner point.</b> On the edge of a region a maximum need not have zero gradient.</li>
+<li><b>$\nabla g\ne0$ on the constraint.</b> At a corner or a crossing of the constraint curve Lagrange’s condition can miss the extreme.</li>
+<li><b>$\det H\ne0$ for the test.</b> With a zero determinant higher terms decide, and the test is silent.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Gradient, second-derivative test and Lagrange multipliers</h2>
+<details class="deriv"><summary>Derivation · The gradient and the tangent plane</summary>
+<ol class="steps">
+<li><div>$\phi(t)=f(x+tu_1,\,y+tu_2),\quad u_1^2+u_2^2=1$</div><div class="why">walk along the direction $\mathbf u$</div></li>
+<li><div>$D_{\mathbf u}f=\phi'(0)=f_xu_1+f_yu_2=\nabla f\cdot\mathbf u$</div><div class="why">chain rule, valid for continuous partial derivatives</div></li>
+<li><div>$D_{\mathbf u}f=|\nabla f|\cos\alpha$</div><div class="why">dot product with a unit vector at angle $\alpha$ to the gradient</div></li>
+<li><div>$\max D_{\mathbf u}f=|\nabla f|\ \text{at}\ \alpha=0$</div><div class="why">the gradient points along steepest ascent</div></li>
+<li><div>$D_{\mathbf u}f=0\ \text{along a contour},\ \text{so}\ \nabla f\perp\text{contour}$</div><div class="why">$f$ does not change along a contour line</div></li>
+<li><div>$z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)$</div><div class="why">the plane with the same value and the same two slopes: the tangent plane</div></li>
+</ol>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (second-derivative test).</b> Let $\nabla f=0$ at $P$ and $D=f_{xx}f_{yy}-f_{xy}^2$ there. If $D\gt0$ and $f_{xx}\gt0$, $P$ is a local minimum; if $D\gt0$ and $f_{xx}\lt0$, a local maximum; if $D\lt0$, a saddle point.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The Hessian test</summary>
+<ol class="steps">
+<li><div>$\phi(t)=f(P+t\,(h,k))$</div><div class="why">along any line through $P$</div></li>
+<li><div>$\phi(1)=\phi(0)+\phi'(0)+\tfrac12\phi''(\theta),\quad0\lt\theta\lt1$</div><div class="why">Taylor's theorem with $n=1$</div></li>
+<li><div>$\phi'(0)=\nabla f(P)\cdot(h,k)=0$</div><div class="why">$P$ is stationary</div></li>
+<li><div>$\phi''=Q=f_{xx}h^2+2f_{xy}hk+f_{yy}k^2$</div><div class="why">chain rule twice, with $f_{xy}=f_{yx}$; evaluated at a point near $P$</div></li>
+<li><div>$Q=f_{xx}\left(h+\dfrac{f_{xy}}{f_{xx}}k\right)^2+\dfrac{D}{f_{xx}}k^2$</div><div class="why">complete the square, when $f_{xx}\ne0$</div></li>
+<li><div>$D\gt0:\ Q\ \text{has the sign of}\ f_{xx}\ \text{for all}\ (h,k)\ne0$</div><div class="why">both squares have that sign; by continuity this holds near $P$</div></li>
+<li><div>$D\lt0:\ Q\ \text{takes both signs}$</div><div class="why">the two squares have opposite signs: up in one direction, down in another</div></li>
+</ol>
+<p>If $f_{xx}=0$ and $D\lt0$ then $f_{xy}\ne0$, and $Q=2f_{xy}hk+f_{yy}k^2$ still takes both signs.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Lagrange).</b> If $f$ has an extreme on the curve $g=0$ at a point where $\nabla g\ne0$, then there is a number $\lambda$ with $\nabla f=\lambda\nabla g$ there.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Lagrange multipliers</summary>
+<ol class="steps">
+<li><div>$\mathbf r(t)\ \text{runs along}\ g=0,\quad\mathbf r(0)=P,\ \mathbf r'(0)\ne0$</div><div class="why">possible because $\nabla g\ne0$ (implicit function theorem)</div></li>
+<li><div>$\nabla g\cdot\mathbf r'(0)=0$</div><div class="why">differentiate $g(\mathbf r(t))=0$</div></li>
+<li><div>$\dfrac{d}{dt}f(\mathbf r(t))\Big|_0=\nabla f\cdot\mathbf r'(0)=0$</div><div class="why">an extreme of $f$ along the curve</div></li>
+<li><div>$\nabla f\parallel\nabla g$</div><div class="why">in a plane, two vectors both at right angles to $\mathbf r'(0)$ are parallel</div></li>
+<li><div>$\nabla f=\lambda\nabla g,\qquad g=0$</div><div class="why">three equations for $x$, $y$ and $\lambda$</div></li>
+</ol>
+</details>
+
+<div class="key" data-label="Gradient and tests">$$D_{\mathbf u}f=\nabla f\cdot\mathbf u,\quad D=f_{xx}f_{yy}-f_{xy}^2,\quad\nabla f=\lambda\nabla g$$</div>
+
+<p>For the surface of the lab, $f=\tfrac12(ax^2+2bxy+cy^2)$ on $x^2+y^2=r^2$, Lagrange's condition reads $H\mathbf x=2\lambda\mathbf x$: the extremes lie along the eigenvectors of $H$ (a later lesson), and their values are $\tfrac12\mu r^2$ for the two eigenvalues $\mu$.</p>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Defaults give a bowl. Raise $|b|$ until $ac-b^2$ changes sign: the bowl turns into a saddle and the contours turn from ellipses into hyperbolas.</li>
+<li>Move the point and watch the gradient arrow: it always crosses the contour lines at right angles and grows where they crowd together.</li>
+<li>Change the radius of the circle: the red and blue points stay in the same directions and their values grow as $r^2$.</li>
+</ol>

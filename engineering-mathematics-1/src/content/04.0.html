@@ -1,0 +1,104 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 9 and 10 Vector calculus</span><h1 class="title">Vector calculus: Green, Stokes and Gauss</h1><p class="lede">What happens inside a region can be read off its boundary.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>compute divergence, curl, line integrals and flux;</li>
+<li>prove Green's theorem and Gauss's theorem, and obtain Stokes' theorem from Green's;</li>
+<li>choose the easier side of each theorem.</li>
+</ul>
+<p>Read first: {{lesson:02}} (gradient) and {{lesson:03}} (multiple integrals).</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Think of a flowing fluid. The divergence at a point says how much fluid is created there per unit volume; the curl says how fast a tiny paddle wheel would turn. Add the sources inside a closed surface and you must get what leaves through it. Add the little rotations over a surface and the inner ones cancel between neighbours, leaving only the flow round the rim.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\mathbf F=(P,Q,R)$</td><td>vector field with continuous derivatives</td><td>for a velocity, m/s</td></tr>
+<tr><td>$\nabla\cdot\mathbf F$</td><td>divergence, $P_x+Q_y+R_z$</td><td>unit of $F$ per m</td></tr>
+<tr><td>$\nabla\times\mathbf F$</td><td>curl, $(R_y-Q_z,\ P_z-R_x,\ Q_x-P_y)$</td><td>unit of $F$ per m</td></tr>
+<tr><td>$\oint_C\mathbf F\cdot d\mathbf r$</td><td>circulation round a closed curve $C$</td><td>unit of $F$ × m</td></tr>
+<tr><td>$\iint_S\mathbf F\cdot\mathbf n\,dS$</td><td>flux through a surface with unit normal $\mathbf n$</td><td>unit of $F$ × m²</td></tr>
+<tr><td>$w,\ k$</td><td>in the lab, $\mathbf F=(x^3/3-wy,\ y^3/3+wx,\ kz)$</td><td>none</td></tr>
+<tr><td>$R,\ c,\ \beta$</td><td>in the lab, radius of the sphere and disc, position of the centre along $x$, tilt of the disc</td><td>m, m, °</td></tr>
+</table>
+<p>Signs: the normal of a closed surface points outwards. For an open surface, the normal and the sense of the rim follow the right-hand rule: walking the rim with your head along $\mathbf n$, the surface is on your left.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Continuous first derivatives on the region and its boundary.</b> The field $(-y,x)/(x^2+y^2)$ has zero curl but circulation $2\pi$ round the origin, where it is not defined.</li>
+<li><b>A closed surface for Gauss.</b> An open surface does not enclose a volume.</li>
+<li><b>An orientable surface for Stokes.</b> A Möbius strip has no consistent normal.</li>
+<li><b>Piecewise smooth boundaries.</b> Corners are allowed; a fractal edge is not.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The three integral theorems</h2>
+<div class="theorem">
+<p><b>Green's theorem.</b> For a plane region $D$ with boundary $C$ run anticlockwise: $\oint_C(P\,dx+Q\,dy)=\iint_D(Q_x-P_y)\,dA$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Proof of Green's theorem</summary>
+<p>Take $D=\{a\le x\le b,\ g_1(x)\le y\le g_2(x)\}$, which can also be described with $x$ between two functions of $y$. Other regions are cut into such pieces, and the integrals along the cuts cancel.</p>
+<ol class="steps">
+<li><div>$\iint_D P_y\,dA=\int_a^b\!\int_{g_1}^{g_2}P_y\,dy\,dx$</div><div class="why">Fubini's theorem</div></li>
+<li><div>$=\int_a^b\big[P(x,g_2)-P(x,g_1)\big]dx$</div><div class="why">fundamental theorem of calculus in $y$</div></li>
+<li><div>$\oint_C P\,dx=\int_a^b P(x,g_1)\,dx+\int_b^a P(x,g_2)\,dx$</div><div class="why">bottom edge left to right, top edge right to left; on the vertical sides $dx=0$</div></li>
+<li><div>$\oint_C P\,dx=-\iint_D P_y\,dA$</div><div class="why">compare the two lines</div></li>
+<li><div>$\oint_C Q\,dy=\iint_D Q_x\,dA$</div><div class="why">the same with $x$ and $y$ exchanged; the exchange reverses the sense, hence the plus</div></li>
+<li><div>$\oint_C(P\,dx+Q\,dy)=\iint_D(Q_x-P_y)\,dA$</div><div class="why">add</div></li>
+</ol>
+</details>
+
+<div class="theorem">
+<p><b>Gauss's divergence theorem.</b> For a volume $V$ with closed surface $S$ and outward normal: $\oiint_S\mathbf F\cdot\mathbf n\,dS=\iiint_V\nabla\cdot\mathbf F\,dV$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Proof of Gauss's theorem</summary>
+<p>Take $V$ that every line along an axis enters and leaves once; other volumes are cut into such pieces, and the fluxes through the cuts cancel.</p>
+<ol class="steps">
+<li><div>$V=\{g_1(x,y)\le z\le g_2(x,y),\ (x,y)\in D\}$</div><div class="why">description along $z$</div></li>
+<li><div>$\iiint_V R_z\,dV=\iint_D\big[R(x,y,g_2)-R(x,y,g_1)\big]dA$</div><div class="why">integrate over $z$ first</div></li>
+<li><div>$\text{on the top}\ n_z\,dS=+dA,\ \text{on the bottom}\ n_z\,dS=-dA$</div><div class="why">the projection of a surface element on the $xy$ plane; on vertical sides $n_z=0$</div></li>
+<li><div>$\oiint_S R\,n_z\,dS=\iiint_V R_z\,dV$</div><div class="why">so the two expressions agree</div></li>
+<li><div>$\oiint_S P\,n_x\,dS=\iiint_V P_x\,dV,\quad\oiint_S Q\,n_y\,dS=\iiint_V Q_y\,dV$</div><div class="why">the same along $x$ and along $y$</div></li>
+<li><div>$\oiint_S\mathbf F\cdot\mathbf n\,dS=\iiint_V\nabla\cdot\mathbf F\,dV$</div><div class="why">add the three</div></li>
+</ol>
+</details>
+
+<div class="theorem">
+<p><b>Stokes' theorem.</b> For an oriented surface $S$ with rim $C$: $\oint_C\mathbf F\cdot d\mathbf r=\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Stokes' theorem from Green's</summary>
+<p>For a surface $z=g(x,y)$ over a plane region $D$, with $\mathbf n$ upwards and $g$ twice continuously differentiable. A general surface is a union of such patches.</p>
+<ol class="steps">
+<li><div>$\oint_C P\,dx+Q\,dy+R\,dz=\oint_{C_D}(P+Rg_x)\,dx+(Q+Rg_y)\,dy$</div><div class="why">on the surface $dz=g_x dx+g_y dy$, with $P,Q,R$ taken at $z=g$</div></li>
+<li><div>$=\iint_D\Big[\partial_x(Q+Rg_y)-\partial_y(P+Rg_x)\Big]dA$</div><div class="why">Green's theorem in $D$</div></li>
+<li><div>$\partial_x(Q+Rg_y)=Q_x+Q_zg_x+(R_x+R_zg_x)g_y+Rg_{yx}$</div><div class="why">chain rule</div></li>
+<li><div>$\partial_y(P+Rg_x)=P_y+P_zg_y+(R_y+R_zg_y)g_x+Rg_{xy}$</div><div class="why">chain rule</div></li>
+<li><div>$\text{difference}=-(R_y-Q_z)g_x-(P_z-R_x)g_y+(Q_x-P_y)$</div><div class="why">$g_{xy}=g_{yx}$ and the $R_z$ terms cancel</div></li>
+<li><div>$=\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS$</div><div class="why">$\mathbf n\,dS=(-g_x,-g_y,1)\,dA$ for this surface</div></li>
+</ol>
+</details>
+
+<div class="key" data-label="Integral theorems">$$\oiint\mathbf F\cdot\mathbf n\,dS=\iiint\nabla\cdot\mathbf F\,dV,\qquad\oint\mathbf F\cdot d\mathbf r=\iint(\nabla\times\mathbf F)\cdot\mathbf n\,dS$$</div>
+
+<p>For the field of the lab, $\nabla\cdot\mathbf F=x^2+y^2+k$ and $\nabla\times\mathbf F=(0,0,2w)$. The lab adds up the surface and line integrals patch by patch and compares them with $\tfrac43\pi R^3(c^2+\tfrac25R^2+k)$ and $2w\pi R^2\cos\beta$.</p>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Move the sphere along $x$: the flux rises with $c^2$, because it moves into stronger sources. The numerical flux follows the volume integral.</li>
+<li>Tilt the disc to 90°: the circulation falls to zero, because the curl now lies in the plane of the disc.</li>
+<li>Change $k$: the flux changes, the circulation does not. A source without rotation has no curl.</li>
+</ol>
