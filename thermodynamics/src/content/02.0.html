@@ -1,1 +1,92 @@
-<span class="tag">Cycles</span><h1 class="title">Heat-engine cycles</h1><p class="lede">A cycle returns to its start; net work is the enclosed area and efficiency is net work over heat in.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 9 Gas power systems</span><h1 class="title">Heat-engine cycles: Otto, Diesel and Brayton</h1><p class="lede">Three idealised loops stand for the petrol engine, the diesel engine and the gas turbine. Each has an efficiency that depends on one or two numbers of the design.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>trace the three cycles on a p–v diagram;</li>
+<li>derive their efficiencies;</li>
+<li>compare them and say what limits each.</li>
+</ul>
+<p>This lesson uses the processes of {{lesson:01}} and the Carnot bound of {{lesson:20}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Compress cold gas, heat it, let it expand, then get rid of the leftover heat. Expanding hot gas gives more work than compressing cold gas costs. The more the gas is compressed before heating, the hotter it is when the heat arrives and the less of that heat is left over.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$r=v_1/v_2$</td><td>compression ratio</td><td>–</td></tr>
+<tr><td>$r_c=v_3/v_2$</td><td>cut-off ratio of the Diesel cycle</td><td>–</td></tr>
+<tr><td>$r_p=p_2/p_1$</td><td>pressure ratio of the Brayton cycle</td><td>–</td></tr>
+<tr><td>$q_{in},\ q_{out},\ w$</td><td>heat added, heat rejected and net work per kg</td><td>kJ/kg</td></tr>
+<tr><td>$\eta=w/q_{in}$</td><td>thermal efficiency</td><td>–</td></tr>
+</table>
+<p>Temperatures in kelvin; $c_v=0.718$ and $c_p=1.005$ kJ/(kg K) for air.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>The working fluid is air throughout, an ideal gas with constant specific heats.</b> Real gas is hot combustion products whose specific heats are higher, which lowers the efficiency.</li>
+<li><b>Combustion is replaced by heat addition, exhaust by heat rejection.</b> Intake and exhaust strokes cost pumping work.</li>
+<li><b>All processes reversible.</b> Friction, heat loss and finite burning time round off the corners.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The efficiencies</h2>
+<details class="deriv"><summary>Derivation · Otto: heat at constant volume</summary>
+<ol class="steps">
+<li><div>$q_{in}=c_v(T_3-T_2),\quad q_{out}=c_v(T_4-T_1)$</div><div class="why">no work during either heat exchange</div></li>
+<li><div>$\frac{T_2}{T_1}=r^{\gamma-1}=\frac{T_3}{T_4}$</div><div class="why">two adiabats between the same two volumes</div></li>
+<li><div>$\frac{T_4-T_1}{T_3-T_2}=\frac{T_1}{T_2}$</div><div class="why">since $T_4/T_1=T_3/T_2$</div></li>
+<li><div>$\eta=1-r^{1-\gamma}$</div><div class="why">from $\eta=1-q_{out}/q_{in}$</div></li>
+</ol>
+<p>$r=1$ gives zero efficiency. The peak temperature does not appear.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Diesel: heat at constant pressure</summary>
+<ol class="steps">
+<li><div>$q_{in}=c_p(T_3-T_2),\quad q_{out}=c_v(T_4-T_1)$</div><div class="why">constant pressure in, constant volume out</div></li>
+<li><div>$T_2=T_1r^{\gamma-1},\quad T_3=T_2r_c$</div><div class="why">adiabat, then constant pressure</div></li>
+<li><div>$T_4=T_1r_c^{\gamma}$</div><div class="why">adiabat from $v_3$ back to $v_1$</div></li>
+<li><div>$\eta=1-\frac{r_c^{\gamma}-1}{\gamma\,(r_c-1)\,r^{\gamma-1}}$</div><div class="why">substitute</div></li>
+</ol>
+<p>As $r_c\to1$ the fraction $(r_c^\gamma-1)/(\gamma(r_c-1))\to1$ and the Otto result returns.</p>
+</details>
+
+<div class="theorem">
+<p><b>At one compression ratio Otto beats Diesel.</b> For the same $r$ and any cut-off ratio $r_c\gt1$, $\eta_{Diesel}\lt\eta_{Otto}$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Proof</summary>
+<ol class="steps">
+<li><div>$\eta_{Diesel}=1-F\,r^{1-\gamma},\quad F=\frac{r_c^{\gamma}-1}{\gamma(r_c-1)}$</div><div class="why">the Diesel result</div></li>
+<li><div>$r_c^{\gamma}-1\gt\gamma(r_c-1)$</div><div class="why">$x^\gamma$ is convex for $\gamma\gt1$: it lies above its tangent at $x=1$</div></li>
+<li><div>$F\gt1$</div><div class="why">so more heat is rejected</div></li>
+</ol>
+<p>The "same $r$" matters. Diesel engines compress only air, do not knock, and run at $r$ near 18 against 9 for petrol: in practice they are the more efficient.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Brayton: heat at constant pressure, both ways</summary>
+<ol class="steps">
+<li><div>$q_{in}=c_p(T_3-T_2),\quad q_{out}=c_p(T_4-T_1)$</div><div class="why">combustor and cooling</div></li>
+<li><div>$\frac{T_2}{T_1}=r_p^{(\gamma-1)/\gamma}=\frac{T_3}{T_4}$</div><div class="why">two adiabats between the same two pressures</div></li>
+<li><div>$\eta=1-r_p^{-(\gamma-1)/\gamma}$</div><div class="why">as for Otto</div></li>
+<li><div>$r_{p,\,opt}=\Big(\frac{T_3}{T_1}\Big)^{\gamma/(2(\gamma-1))}$</div><div class="why">the ratio of greatest work: set $dw/dT_2=0$, which gives $T_2=\sqrt{T_1T_3}$</div></li>
+</ol>
+<p>At $r_p$ so large that $T_2=T_3$ the efficiency is highest, the Carnot value, and the work is zero.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Otto: raise $T_3$. The loop grows and the work rises; the efficiency stays.</li>
+<li>Diesel: raise the cut-off ratio and watch the efficiency fall.</li>
+<li>Gas turbine: raise $r_p$ to 24 and see how much of the loop is left when $T_3$ is 1200 K.</li>
+</ol>

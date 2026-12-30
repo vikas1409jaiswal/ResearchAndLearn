@@ -1,224 +1,180 @@
-import { useState } from 'react'
-import { Btn, Note, Slider } from '@shared/components/Controls'
+import { Btn, Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
-import { Tsat, cpSteam, hf, hfg, sf, sfg, sg, superheat } from '../lib/steam'
+import { fmt, lin, useVals } from '@shared/vals'
+import { desuperheating, heating, reheatRegen, type Water } from '../lib/plant.ts'
+import { Tsat, sf, sg, superheat } from '../lib/steam.ts'
 
-/** State at (p MPa, s): wet or superheated. */
-function atS(p: number, s: number) {
-  const Ts = Tsat(p)
-  if (s <= sg(Ts)) {
-    const x = (s - sf(Ts)) / sfg(Ts)
-    return { h: hf(Ts) + x * hfg(Ts), T: Ts, s, x }
-  }
-  const cp = cpSteam(p),
-    T = (Ts + 273.15) * Math.exp((s - sg(Ts)) / cp) - 273.15
-  return { h: hf(Ts) + hfg(Ts) + cp * (T - Ts), T, s, x: 1 }
-}
 export default function L09ReheatRegen() {
-  const [pb, setPb] = useState(12),
-    [Tt, setTt] = useState(520),
-    [pm, setPm] = useState(2),
-    [pc, setPc] = useState(0.01),
-    [rh, setRh] = useState(true),
-    [rg, setRg] = useState(true),
-    [et, setEt] = useState(0.88)
-  const Tc = Tsat(pc),
-    Tm = Tsat(pm)
-  const s1 = superheat(pb, Tt),
-    expand = (p: number, h0: number, s0: number) => {
-      const i = atS(p, s0)
-      return { ...i, h: h0 - et * (h0 - i.h) }
-    }
-  const st2 = expand(pm, s1.h, s1.s) // HP turbine exit (after losses)
-  // real exit state at pm : find T/quality from h2 (approx by interpolating along the isobar)
-  const h2 = st2.h,
-    hg_m = hf(Tm) + hfg(Tm)
-  const x2 = h2 < hg_m ? (h2 - hf(Tm)) / hfg(Tm) : 1,
-    T2r = h2 < hg_m ? Tm : Tm + (h2 - hg_m) / cpSteam(pm),
-    s2 = h2 < hg_m ? sf(Tm) + x2 * sfg(Tm) : sg(Tm) + cpSteam(pm) * Math.log((T2r + 273.15) / (Tm + 273.15))
-  const h3in = rh ? superheat(pm, Tt) : { h: h2, s: s2 } // after reheat (state 3)
-  const e3 = atS(pc, h3in.s),
-    h4 = h3in.h - et * (h3in.h - e3.h),
-    x4 = Math.min(1, Math.max(0, (h4 - hf(Tc)) / hfg(Tc)))
-  const h5 = hf(Tc),
-    wp1 = 0.001 * (rg ? pm - pc : pb - pc) * 1000,
-    h6 = h5 + wp1
-  const h7 = hf(Tm),
-    y = rg ? (h7 - h6) / (h2 - h6) : 0,
-    wp2 = rg ? 0.001 * (pb - pm) * 1000 : 0,
-    h8 = rg ? h7 + wp2 : h6
-  const qin = s1.h - h8 + (rh ? (1 - y) * (h3in.h - h2) : 0)
-  const wt = s1.h - h2 + (1 - y) * (h3in.h - h4),
-    wnet = wt - (1 - y) * wp1 - wp2,
-    eta = wnet / qin
-  // baseline: simple Rankine at same pb, Tt, pc
-  const b2 = atS(pc, s1.s),
-    bh2 = s1.h - et * (s1.h - b2.h),
-    bwp = 0.001 * (pb - pc) * 1000,
-    beta = (s1.h - bh2 - bwp) / (s1.h - (hf(Tc) + bwp)),
-    xPlain = Math.min(1, (bh2 - hf(Tc)) / hfg(Tc))
+  const [v, set] = useVals({
+    pb: 12,
+    Tt: 520,
+    pm: 2,
+    pc: 0.01,
+    eta: 0.88,
+    rh: true as boolean,
+    rg: true as boolean,
+  })
+  const o = { pb: v.pb, pm: v.pm, pc: v.pc, Tt: v.Tt, eta: v.eta }
+  const c = reheatRegen(o, v.rh, v.rg),
+    plain = reheatRegen(o, false, false)
+
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, W, H)
-    const L = 70,
-      T = 24,
-      w = W * 0.55 - 70,
-      h = H - 80,
-      sMax = 10,
-      TmX = 700,
-      X = (s: number) => L + (s / sMax) * w,
-      Y = (t: number) => T + h - (t / TmX) * h
-    g.strokeStyle = '#26324a'
-    g.fillStyle = C.axis
-    g.font = '11px sans-serif'
-    for (let t = 0; t <= 700; t += 100) {
+    const L = 46,
+      T = 20,
+      w = W - 62,
+      h = H - 66
+    const X = (s: number) => L + (s / 9.5) * w,
+      Y = (t: number) => T + h - (t / 650) * h
+    g.strokeStyle = C.grid
+    g.lineWidth = 1
+    for (let t = 0; t <= 600; t += 100) {
       g.beginPath()
       g.moveTo(L, Y(t))
       g.lineTo(L + w, Y(t))
       g.stroke()
-      g.fillText(String(t), 36, Y(t) + 4)
+      text(g, String(t), L - 8, Y(t) + 4, C.axis, 11, 'right')
     }
-    for (let s = 0; s <= 10; s += 2) g.fillText(String(s), X(s) - 4, T + h + 14)
-    g.fillText('s (kJ/kg·K)', L + w / 2 - 25, T + h + 32)
-    g.fillText('T (°C)', 8, T - 6)
-    g.strokeStyle = C.axis
-    g.lineWidth = 2
-    g.beginPath()
-    for (let t = 0; t <= 373; t += 4) g[t ? 'lineTo' : 'moveTo'](X(sf(t)), Y(t))
-    g.stroke()
-    g.beginPath()
-    for (let t = 373; t >= 0; t -= 4) g.lineTo(X(sg(t)), Y(t))
-    g.stroke()
-    const Tb = Tsat(pb),
-      path: [number, number][] = [[sf(Tc), Tc]]
-    for (let k = 0; k <= 12; k++)
-      path.push([sf(Tc) + (sf(Tb) - sf(Tc)) * (k / 12), Tc + (Tb - Tc) * (k / 12)])
-    path.push([sg(Tb), Tb])
-    for (let k = 1; k <= 12; k++) {
-      const T_ = Tb + ((Tt - Tb) * k) / 12
-      path.push([superheat(pb, T_).s, T_])
+    for (let s = 0; s <= 8; s += 2) text(g, String(s), X(s), T + h + 15, C.axis, 11, 'center')
+    text(g, 's [kJ/(kg K)]', L + w / 2, T + h + 32, C.axis, 11, 'center')
+    text(g, 'T [°C]', 6, 14, C.axis, 11)
+    const line = (points: [number, number][], color: string, width: number, dash: number[] = []) => {
+      g.strokeStyle = color
+      g.lineWidth = width
+      g.setLineDash(dash)
+      g.beginPath()
+      points.forEach(([s, t], i) => (i ? g.lineTo(X(s), Y(t)) : g.moveTo(X(s), Y(t))))
+      g.stroke()
+      g.setLineDash([])
     }
-    path.push([s2, T2r])
-    if (rh) {
-      for (let k = 1; k <= 8; k++) {
-        const T_ = T2r + ((Tt - T2r) * k) / 8
-        path.push([s2 + (h3in.s - s2) * (k / 8), T_])
-      }
-    }
-    path.push([sf(Tc) + x4 * sfg(Tc), Tc])
-    path.push([sf(Tc), Tc])
-    g.fillStyle = 'rgba(91,140,255,.18)'
-    g.strokeStyle = C.blue
-    g.lineWidth = 3
-    g.beginPath()
-    path.forEach(([s, t], i) => (i ? g.lineTo(X(s), Y(t)) : g.moveTo(X(s), Y(t))))
-    g.fill()
-    g.stroke()
-    text(g, rg ? `bleed fraction y = ${y.toFixed(3)}` : 'no regeneration', L + 12, T + 20, C.text, 12)
-    const bx = W * 0.62,
-      bw = W - bx - 24,
-      mk = (i: number, v: number, col: string, lab: string) => {
-        g.fillStyle = col
-        g.fillRect(bx + 10 + i * (bw / 2.2), 60 + (1 - v / 0.5) * (H - 160), bw / 3, (v / 0.5) * (H - 160))
-        text(g, lab, bx + 4 + i * (bw / 2.2), H - 80, C.text, 11)
-        text(
-          g,
-          (v * 100).toFixed(1) + '%',
-          bx + 10 + i * (bw / 2.2),
-          54 + (1 - v / 0.5) * (H - 160),
-          C.text,
-          12,
-        )
-      }
-    mk(0, beta, C.axis, 'plain Rankine')
-    mk(1, eta, C.green, 'this cycle')
-    text(g, 'thermal efficiency', bx, 24, C.text, 12)
-    text(
-      g,
-      `exit quality: plain ${xPlain.toFixed(2)} → ${x4.toFixed(2)}`,
-      bx,
-      H - 44,
-      x4 < 0.88 ? C.red : C.green,
-      12,
+    const temps = [...lin(1, 370, 50), 373.9]
+    line(
+      [
+        ...temps.map((t): [number, number] => [sf(t), t]),
+        ...[...temps].reverse().map((t): [number, number] => [sg(t), t]),
+      ],
+      C.axis,
+      1.5,
     )
+    const point = (s: Water): [number, number] => [s.s, s.T]
+    // High-pressure turbine, reheater, low-pressure turbine
+    line([point(c.one), point(c.two)], C.red, 3)
+    if (v.rh) {
+      const Ts = Tsat(v.pm)
+      const from = Math.max(c.two.T, Ts)
+      const dry: [number, number][] = lin(from, Math.max(v.Tt, from), 20).map((t) => [
+        superheat(v.pm, t).s,
+        t,
+      ])
+      line([point(c.two), ...(c.two.x < 1 ? [[sg(Ts), Ts] as [number, number]] : []), ...dry], C.orange, 3)
+    }
+    line([point(c.r), point(c.four)], C.red, 3)
+    line([point(c.four), ...desuperheating(v.pc, c.four.T), point(c.five)], C.blue, 3)
+    line([point(c.five), point(c.six), point(c.seven), point(c.eight)], C.green, 3)
+    line(heating(v.pb, c.eight.T, c.one.T), C.orange, 3)
+    if (v.rg) line([point(c.two), point(c.seven)], C.cyan, 2, [5, 4])
+    const names: [Water, string, number, number][] = [
+      [c.one, '1', 8, -4],
+      [c.two, '2', 8, 4],
+      [c.four, '4', 8, 14],
+      [c.five, '5', -14, 12],
+      [c.seven, '7', -14, 0],
+    ]
+    if (v.rh) names.push([c.r, '3', 8, -4])
+    names.forEach(([s, n, dx, dy]) => text(g, n, X(s.s) + dx, Y(s.T) + dy, C.text, 13))
+    if (v.rg) {
+      text(
+        g,
+        `bled y = ${c.y.toFixed(3)}`,
+        X((c.two.s + c.seven.s) / 2),
+        Y(c.seven.T) - 8,
+        C.cyan,
+        12,
+        'center',
+      )
+      text(g, `1 − y = ${(1 - c.y).toFixed(3)} goes on`, L + 12, T + 14, C.text, 12)
+    }
   }
+
   return (
     <Lab2D
-      title="Reheat and regenerative (open feed-water heater) Rankine cycle"
-      sub="how real power plants raise η and dry the exhaust"
+      title="Reheat and regeneration on the T–s diagram"
+      sub="one reheat and one open feed-water heater at the same pressure"
       draw={draw}
-      readout={`w_{net}=${wnet.toFixed(0)},\\ q_{in}=${qin.toFixed(0)}\\ \\text{kJ/kg}\\qquad \\eta=${(eta * 100).toFixed(1)}\\%\\ (\\text{plain: }${(beta * 100).toFixed(1)}\\%)\\qquad x_{exit}=${x4.toFixed(2)}${rg ? `\\qquad y=\\dfrac{h_7-h_6}{h_2-h_6}=${y.toFixed(3)}` : ''}`}
+      readout={`\\eta=${fmt(c.eta * 100, 1)}\\%\\ (\\text{simple }${fmt(plain.eta * 100, 1)}\\%)\\quad w=${fmt(c.w, 0)}\\ \\text{kJ/kg}\\quad y=${fmt(c.y, 3)}\\quad x_4=${fmt(c.four.x, 2)}`}
       controls={
         <>
-          <Slider
-            label="p_b"
-            name="boiler pressure"
-            def="Boiler (HP turbine inlet) pressure."
-            value={pb}
-            min={4}
-            max={20}
-            step={0.5}
-            unit=" MPa"
-            onChange={setPb}
-          />
-          <Slider
-            label="T_t"
-            name="turbine inlet temperature"
-            def="Temperature of the steam entering the HP turbine and, if reheating, the LP turbine."
-            value={Tt}
-            min={400}
-            max={620}
-            step={10}
-            unit=" °C"
-            onChange={setTt}
-          />
-          <Slider
+          <Btn on={v.rh} onClick={() => set('rh', !v.rh)}>
+            Reheat {v.rh ? 'ON' : 'OFF'}
+          </Btn>
+          <Btn on={v.rg} onClick={() => set('rg', !v.rg)}>
+            Feed heating {v.rg ? 'ON' : 'OFF'}
+          </Btn>
+          <Sl
+            v={v}
+            set={set}
+            k="pm"
             label="p_m"
             name="intermediate pressure"
-            def="Pressure at which the steam leaves the HP turbine: reheat and bleed (feed-water heating) both happen here. A good value is about 15–25 % of the boiler pressure."
-            value={pm}
-            min={0.3}
-            max={8}
+            def="Pressure of the reheater and of the bleed to the feed-water heater."
+            min={0.2}
+            max={6}
             step={0.1}
             unit=" MPa"
-            onChange={setPm}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="pb"
+            label="p_b"
+            name="boiler pressure"
+            def="Pressure in the boiler."
+            min={8}
+            max={16}
+            step={0.5}
+            unit=" MPa"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="Tt"
+            label="T_t"
+            name="steam temperature"
+            def="Temperature after the boiler and after the reheater."
+            min={400}
+            max={600}
+            step={10}
+            unit=" °C"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="pc"
             label="p_c"
             name="condenser pressure"
-            def="Condenser pressure."
-            value={pc}
+            def="Pressure in the condenser."
             min={0.005}
-            max={0.05}
+            max={0.1}
             step={0.005}
             unit=" MPa"
-            onChange={setPc}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="eta"
             label="\eta_t"
-            name="turbine efficiency"
-            def="Isentropic efficiency of both turbine stages."
-            value={et}
-            min={0.7}
+            name="turbine isentropic efficiency"
+            def="Applied to each of the two turbine stages."
+            min={0.6}
             max={1}
             step={0.01}
             unit=""
-            onChange={setEt}
           />
-          <div style={{ display: 'flex', gap: 6 }}>
-            <Btn on={rh} onClick={() => setRh(!rh)}>
-              Reheat {rh ? 'ON' : 'OFF'}
-            </Btn>
-            <Btn on={rg} onClick={() => setRg(!rg)}>
-              Regen {rg ? 'ON' : 'OFF'}
-            </Btn>
-          </div>
           <Note>
-            Reheat sends the partly-expanded steam back to the boiler: it adds heat at high temperature and
-            keeps the final steam dry (blue loop reaches the dome edge further right). Regeneration bleeds a
-            fraction y of steam to warm the feed-water, so less heat is added at low temperature — raising the
-            average temperature of heat addition and η. Compare with the plain cycle bar.
+            The dashed line is the bled steam, which condenses in the heater and warms the rest of the feed
+            water. The pumps are so small on this diagram that states 6 and 8 sit on top of 5 and 7.
           </Note>
         </>
       }

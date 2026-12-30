@@ -1,1 +1,75 @@
-<span class="tag">Cycles</span><h1 class="title">Rankine steam cycle</h1><p class="lede">The practical vapour power cycle: pump, boiler, turbine, condenser.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 8 Vapor power systems</span><h1 class="title">The Rankine steam cycle</h1><p class="lede">Most of the world’s electricity passes through one loop: boil water, expand the steam through a turbine, condense it and pump it back.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find the four states of a Rankine cycle;</li>
+<li>compute work, heat and efficiency;</li>
+<li>say what boiler and condenser pressure do and why.</li>
+</ul>
+<p>This lesson uses the steam tables of {{lesson:10}}, the devices of {{lesson:19}} and {{lesson:12}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Pumping a liquid takes very little work, because its volume is small. That is why the cycle condenses all the steam before raising its pressure. The efficiency depends on two temperatures: the average at which heat goes in, and the one at which it comes out.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>states 1, 2, 3, 4</td><td>turbine inlet, turbine exhaust, condensate, boiler inlet</td><td>–</td></tr>
+<tr><td>$w_t,\ w_p$</td><td>turbine and pump work per kg</td><td>kJ/kg</td></tr>
+<tr><td>$q_{in},\ q_{out}$</td><td>heat added in the boiler and rejected in the condenser</td><td>kJ/kg</td></tr>
+<tr><td>$x_2$</td><td>quality of the exhaust</td><td>–</td></tr>
+<tr><td>$\bar T_h=q_{in}/(s_1-s_4)$</td><td>mean temperature of heat addition</td><td>K</td></tr>
+<tr><td>$p_b,\ p_c$</td><td>boiler and condenser pressure</td><td>MPa</td></tr>
+</table>
+<p>Pump work $v\,\Delta p$ with $v=0.001$ m³/kg: each MPa costs 1 kJ/kg.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>No pressure loss in boiler, condenser and pipes.</b> Real losses lower the output by a few per cent.</li>
+<li><b>Adiabatic turbine and pump.</b> Heat loss from the casing is small in large units.</li>
+<li><b>Water incompressible in the pump.</b> Above about 15 MPa the error reaches a few tenths of a kJ/kg.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>States, efficiency and the mean temperature</h2>
+<details class="deriv"><summary>Derivation · The energy balances round the loop</summary>
+<ol class="steps">
+<li><div>$q_{in}=h_1-h_4$</div><div class="why">boiler: no work</div></li>
+<li><div>$w_t=h_1-h_2$</div><div class="why">adiabatic turbine</div></li>
+<li><div>$q_{out}=h_2-h_3$</div><div class="why">condenser</div></li>
+<li><div>$w_p=h_4-h_3\approx v_f(p_b-p_c)$</div><div class="why">for a liquid $dh=v\,dp$ on an isentrope</div></li>
+<li><div>$\eta=\frac{w_t-w_p}{q_{in}}=1-\frac{q_{out}}{q_{in}}$</div><div class="why">energy round a cycle</div></li>
+</ol>
+<p>$q_{in}-q_{out}=w_t-w_p$ follows by adding the four lines.</p>
+</details>
+
+<div class="theorem">
+<p><b>Mean-temperature form.</b> For the ideal cycle (reversible turbine and pump), with condensation in the wet region, $\eta=1-T_c/\bar T_h$, where $T_c$ is the condenser temperature.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Proof, and the effect of the pressures</summary>
+<ol class="steps">
+<li><div>$q_{out}=T_c\,(s_2-s_3)$</div><div class="why">condensing at constant pressure in the wet region is at constant $T_c$</div></li>
+<li><div>$s_2=s_1,\quad s_3=s_4$</div><div class="why">turbine and pump are isentropic</div></li>
+<li><div>$q_{in}=\bar T_h\,(s_1-s_4)$</div><div class="why">definition of $\bar T_h$</div></li>
+<li><div>$\eta=1-\frac{T_c}{\bar T_h}$</div><div class="why">divide</div></li>
+</ol>
+<p>Lower $p_c$ lowers $T_c$; higher $p_b$ and more superheat raise $\bar T_h$: each raises $\eta$. With a real turbine $s_2\gt s_1$, more heat is rejected and the formula overstates $\eta$.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Lower $p_c$ to 0.005 MPa: the blue line drops and the efficiency rises, but $x_2$ falls.</li>
+<li>Raise $p_b$ to 16 MPa at 550 °C: the efficiency rises, but the exhaust gets wetter and $x_2$ falls.</li>
+<li>Lower $T_t$ below the boiling point: the turbine takes saturated steam and the exhaust is very wet.</li>
+</ol>

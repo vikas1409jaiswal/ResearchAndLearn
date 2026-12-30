@@ -1,1 +1,52 @@
-<h2>Key ideas</h2><ul><li>Carnot: $\eta=1-T_c/T_h$, the ceiling for any engine between two reservoirs.</li><li>Otto: $\eta=1-r^{1-\gamma}$. Diesel: $\eta=1-\dfrac{r_c^\gamma-1}{\gamma(r_c-1)r^{\gamma-1}}$. Brayton: $\eta=1-r_p^{-(\gamma-1)/\gamma}$.</li><li>Raising the average temperature of heat addition (or lowering that of rejection) raises efficiency.</li></ul><h2>Derivations</h2><details class="deriv"><summary>Derivation · Otto efficiency</summary><p>Heat in $q_{in}=c_v(T_3-T_2)$, out $q_{out}=c_v(T_4-T_1)$. Using $T_2/T_1=T_3/T_4=r^{\gamma-1}$: $\eta=1-\dfrac{T_4-T_1}{T_3-T_2}=1-\dfrac{1}{r^{\gamma-1}}$.</p></details>
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Otto</h3>
+<p>$r=9$, $T_1=300$ K, $T_3=1800$ K. $T_2=300\times9^{0.4}=722$ K, $q_{in}=0.718\times1078=774$ kJ/kg, $\eta=1-9^{-0.4}=58.5$ %, $w=452$ kJ/kg.</p>
+</div>
+
+<div class="example">
+<h3>2 · Diesel</h3>
+<p>$r=18$, $r_c=2$. $T_2=953$ K, $T_3=1907$ K, $q_{in}=1.005\times953=958$ kJ/kg, $\eta=63.2$ %, $w=605$ kJ/kg.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Knock limits $r$ in petrol engines.</li>
+<li>Blade materials limit $T_3$ in gas turbines, and the compressor takes about half the turbine work.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using $c_p$ for heat added at constant volume.</b> Otto uses $c_v$ on both heat exchanges.</li>
+<li><b>Expecting the peak temperature to change the ideal efficiency.</b> In Otto and Brayton it changes only the work.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find the Otto efficiency at $r=8$.
+<details class="answer"><summary>Answer</summary>56.5 %</details>
+<details class="solution"><summary>Solution</summary>$1-8^{-0.4}=0.565$.</details></li>
+<li class="problem">Find the Brayton efficiency at $r_p=8$.
+<details class="answer"><summary>Answer</summary>44.8 %</details>
+<details class="solution"><summary>Solution</summary>$1-8^{-0.2857}=0.448$.</details></li>
+<li class="problem">Find the Diesel efficiency at $r=16$, $r_c=2$.
+<details class="answer"><summary>Answer</summary>61.4 %</details>
+<details class="solution"><summary>Solution</summary>$1-(2^{1.4}-1)/(1.4\times16^{0.4})=1-1.639/4.244=0.614$.</details></li>
+<li class="problem">$T_1=300$ K, $T_3=1400$ K: find the pressure ratio of greatest work.
+<details class="answer"><summary>Answer</summary>14.8</details>
+<details class="solution"><summary>Solution</summary>$(1400/300)^{1.75}=14.8$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+Regenerators, intercoolers and reheat bring the gas turbine closer to a Carnot loop.
+<p class="source">Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 9.</p>
+</section>

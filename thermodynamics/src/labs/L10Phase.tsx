@@ -1,99 +1,115 @@
-import { Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
+import { useMemo } from 'react'
+import { Note, Sl } from '@shared/components/Controls'
+import { LabSplit } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
-import { Tsat, hf, hfg } from '../lib/steam'
+import { Path, Pt } from '@shared/three/parts/basic'
+import type { Vec3 } from '@shared/three/math/vec'
 import { fmt, lin, useVals } from '@shared/vals'
+import { isotherm, saturatedVolumes, waterState } from '../lib/phase.ts'
+import { Psat, TCRIT, Tsat, hf, hg } from '../lib/steam.ts'
+import { Frame } from './Frame.tsx'
+import { GridSurface } from './GridSurface.tsx'
 
-/** Temperature of water/steam at pressure p (MPa) and enthalpy h (kJ/kg): liquid cp≈4.2, dome plateau, vapour cp from steam model. */
-function state(p: number, h: number) {
-  const Ts = Tsat(p),
-    hl = hf(Ts),
-    hv = hl + hfg(Ts),
-    cpv = 2.1 + 0.14 * p
-  if (h <= hl) return { T: Math.min(Ts, (h / hl) * Ts), x: 0, phase: 'compressed liquid' }
-  if (h >= hv) return { T: Ts + (h - hv) / cpv, x: 1, phase: 'superheated vapour' }
-  return { T: Ts, x: (h - hl) / hfg(Ts), phase: 'saturated mixture' }
-}
+// The box of the picture: v and p on logarithmic scales, T linear
+const X = (v: number) => (Math.log10(v) + 3) * 0.8 - 2
+const Y = (T: number) => ((T - 20) / 500) * 3.2 - 1.6
+const Z = (p: number) => (Math.log10(Math.max(p, 0.002)) + 2.7) * 0.6
+const at = (v: number, T: number, p: number): Vec3 => [X(v), Y(T), Z(p)]
+
+const TEMPS = lin(20, 520, 25)
+const COLORS = ['#3f6fd8', '#e0902f', '#38a877']
+
 export default function L10Phase() {
-  const [v, set] = useVals({ p: 1, hh: 0.45 })
+  const [v, set] = useVals({ p: 1, along: 0.45 })
   const Ts = Tsat(v.p),
-    hl = hf(Ts),
-    hv = hl + hfg(Ts),
-    hmax = hv + 700
-  const h = v.hh * hmax,
-    st = state(v.p, h)
-  const vf = 0.001,
-    vg = ((0.4615 * (Ts + 273.15)) / (v.p * 1000)) * 0.93,
-    vmix =
-      st.phase === 'saturated mixture'
-        ? vf + st.x * (vg - vf)
-        : st.phase === 'superheated vapour'
-          ? (vg * (st.T + 273.15)) / (Ts + 273.15)
-          : vf
+    low = hf(Ts),
+    high = hg(Ts),
+    h = v.along * (high + 700)
+  const st = waterState(v.p, h)
+
+  const rows = useMemo(() => TEMPS.map((T) => isotherm(T).map(([vv, p]) => at(vv, T, p))), [])
+  const dome = useMemo(() => {
+    const temps = [...lin(20, 350, 22), 360, 370, TCRIT]
+    const side = (k: 0 | 1) => temps.map((T) => at(saturatedVolumes(T)[k], T, Psat(T)))
+    return [...side(0), ...side(1).reverse()]
+  }, [])
+  const here = isotherm(st.T).map(([vv, p]) => at(vv, st.T, p))
+  const point = at(st.v, st.T, v.p)
+
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, W, H)
-    const hs = lin(0, hmax, 120)
-    const { X, Y } = plotBox(
+    const hmax = high + 700
+    const hs = lin(0.02 * hmax, hmax, 80)
+    const ts = hs.map((q) => waterState(v.p, q).T)
+    const top = Math.max(500, ...ts) * 1.05
+    const box = plotBox(
       g,
-      { x: 60, y: 24, w: W - 90, h: H - 80 },
-      [{ x: hs, y: hs.map((q) => state(v.p, q).T), color: C.blue, label: `heating at p = ${v.p} MPa` }],
-      {
-        xlabel: 'h  [kJ/kg]  (heat added at constant pressure)',
-        ylabel: 'T [°C]',
-        xr: [0, hmax],
-        yr: [0, 500],
-      },
+      { x: 52, y: 24, w: W - 70, h: H - 70 },
+      [{ x: hs.map((q) => q / 1000), y: ts, color: C.blue, label: `p = ${v.p} MPa` }],
+      { xlabel: 'h [MJ/kg]', ylabel: 'T [°C]', xr: [0, hmax / 1000], yr: [0, top] },
     )
     g.fillStyle = 'rgba(91,140,255,.12)'
-    g.fillRect(X(hl), Y(500), X(hv) - X(hl), Y(0) - Y(500))
-    text(g, 'wet region: T stays at Tsat', X(hl) + 8, Y(Ts) - 10, C.text, 12)
-    text(g, 'liquid', X(hl) / 2 - 16, Y(Ts) + 22, C.axis, 12)
-    text(g, 'vapour', X(hv) + 30, Y(Ts) + 40, C.axis, 12)
+    g.fillRect(box.X(low / 1000), box.Y(top), box.X(high / 1000) - box.X(low / 1000), box.Y(0) - box.Y(top))
     g.fillStyle = C.orange
     g.beginPath()
-    g.arc(X(h), Y(st.T), 7, 0, 7)
+    g.arc(box.X(h / 1000), box.Y(st.T), 6, 0, 7)
     g.fill()
-    text(g, `x = ${st.x.toFixed(2)}`, X(h) + 10, Y(st.T) + 22, C.orange, 12)
+    text(g, 'wet region', box.X(low / 1000) + 6, box.Y(Ts) - 10, C.text, 11)
   }
+
   return (
-    <Lab2D
-      title="Phase change at constant pressure"
-      sub="liquid → wet mixture → superheated vapour; quality x"
+    <LabSplit
+      title="Phase change on the p–v–T surface"
+      sub="blue liquid, orange mixture, green vapour; p and v are on logarithmic scales"
+      cam={{ dist: 8, az: -60, el: 24, target: [0, 0, 1] }}
+      grid={false}
       draw={draw}
-      readout={`T_{sat}=${fmt(Ts, 1)}^\\circ\\text{C}\\quad h_f=${fmt(hl, 0)},\\ h_{fg}=${fmt(hv - hl, 0)}\\quad \\text{${st.phase}}\\quad T=${fmt(st.T, 1)}^\\circ\\text{C}\\quad x=${st.x.toFixed(2)}\\quad v\\approx${fmt(vmix, 4)}\\ \\text{m}^3/\\text{kg}`}
+      readout={`T=${fmt(st.T, 1)}^\\circ\\text{C}\\quad v=${fmt(st.v, 4)}\\ \\text{m}^3/\\text{kg}\\quad x=${fmt(st.x, 2)}\\quad \\text{${st.phase}}\\quad h_f=${fmt(low, 0)},\\ h_g=${fmt(high, 0)}`}
       controls={
         <>
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="p"
             label="p"
             name="pressure"
             def="Constant pressure at which heat is added."
-            value={v.p}
             min={0.01}
             max={10}
             step={0.01}
             unit=" MPa"
-            onChange={(x) => set('p', x)}
           />
-          <Slider
-            label="h"
-            name="heat added (position)"
-            def="Position along the heating path from cold liquid to hot vapour."
-            value={v.hh}
+          <Sl
+            v={v}
+            set={set}
+            k="along"
+            label="h/h_{max}"
+            name="heat added"
+            def="Position along the heating path, from cold liquid to superheated vapour."
             min={0.02}
             max={1}
             step={0.01}
             unit=""
-            onChange={(x) => set('hh', x)}
           />
           <Note>
-            Heating at constant pressure raises T until the liquid reaches saturation (h = h_f). Then T stays
-            fixed at T_sat while h grows by h_fg: the mixture quality x = (h − h_f)/h_fg is the mass fraction
-            of vapour. After h_g only the vapour heats up. Higher pressure raises T_sat and shrinks h_fg; at
-            22 MPa the plateau vanishes (critical point). Steam properties here are fitted approximations.
+            The red curve is the isotherm through the state; the white dot is the state. Across the orange
+            region p and T stay fixed while v grows. The white line is the saturation dome, and its top is the
+            critical point. Properties are IAPWS-IF97; the surface near the critical point is drawn from table
+            values.
           </Note>
         </>
       }
-    />
+    >
+      <GridSurface
+        rows={rows}
+        color={(j, i) => COLORS[TEMPS[j] >= TCRIT ? 2 : Math.floor(i / 16)]}
+        opacity={0.85}
+      />
+      <Path points={dome} color="#ffffff" width={2} />
+      <Path points={here} color="#ff5560" width={3} />
+      <Pt p={point} r={0.08} color="#ffffff" />
+      <Frame from={[-2, -1.6, 0]} to={[2.2, 1.7, 2.5]} names={['log v', 'T', 'log p']} />
+    </LabSplit>
   )
 }

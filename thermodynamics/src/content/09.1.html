@@ -1,12 +1,52 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Reheat and regeneration together</h3>
+<p>At 12 MPa, 520 °C, 2 MPa, 10 kPa and $\eta_t=0.88$ the lab gives: simple 36.8 %, reheat only 38.1 %, heater only 39.6 %, both 40.4 %, with $y=0.258$.</p>
+</div>
 
-<h2>Key ideas</h2>
-<ul><li>Efficiency rises when the average temperature of heat addition rises or heat rejection falls. Higher boiler pressure helps but wets the exhaust.</li>
-<li><b>Reheat:</b> after partial expansion (HP turbine) the steam goes back to the boiler and is heated to $T_t$ again, then expands to the condenser pressure. It keeps the exhaust dry ($x\ge0.88$) and modestly raises $\eta$ — also raises net work per kg.</li>
-<li><b>Regeneration (open feed-water heater):</b> a fraction $y$ of steam is bled at pressure $p_m$ and mixes with the feed-water, heating it to saturation. Energy balance on the heater: $y\,h_2+(1-y)h_6=h_7\Rightarrow y=\dfrac{h_7-h_6}{h_2-h_6}$.</li>
-<li>Net work: $w_{net}=(h_1-h_2)+(1-y)(h_3-h_4)-(1-y)w_{p1}-w_{p2}$; heat in: $q_{in}=(h_1-h_8)+(1-y)(h_3-h_2)$.</li></ul>
-<h3>Try this</h3><ol><li>Reheat and regen both off: plain Rankine efficiency (grey bar).</li><li>Switch only reheat on: $\eta$ rises slightly, exit quality moves toward 1.</li><li>Switch only regen on: $\eta$ rises more clearly, and $y$ appears.</li><li>Both on: the best combination. Change $p_m$: the efficiency has a broad optimum around 15–25 % of $p_b$.</li><li>Lower $\eta_t$ to 0.75 and see the dry-steam benefit of reheat.</li></ol>
-<details><summary>Check yourself · $h_2=2900$, $h_6=200$, $h_7=600$: bleed fraction?</summary>$y=(600-200)/(2900-200)=0.148$.</details>
-<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
-<details class="deriv"><summary>Derivation · Why regeneration helps</summary><p>Without it, heat is added to the compressed liquid starting at the low condenser-side temperature. Bleeding steam does the low-temperature heating of the liquid using steam that would otherwise reject heat in the condenser, so all remaining external heat is added at higher temperatures — the cycle approaches Carnot's.</p></details>
-<details class="deriv"><summary>Derivation · Mixing chamber energy balance</summary><p>Open FWH, adiabatic, mixing: in: $y\,h_2+(1-y)h_6$; out: $1\cdot h_7$ (saturated liquid at $p_m$). Hence $y(h_2-h_6)=h_7-h_6$.</p></details>
+<div class="example">
+<h3>2 · One heater, ideal</h3>
+<p>8 MPa, 500 °C, heater at 0.7 MPa, condenser 10 kPa: $h_2=2770$, $h_6=192.5$, $h_7=697$. $y=504.5/2577.5=0.196$, and the efficiency rises from 39.4 % to 42.1 %.</p>
+</div>
+</section>
 
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>More heaters approach the reversible limit, with diminishing returns.</li>
+<li>Too low a reheat pressure leaves superheated exhaust and wastes heat in the condenser.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using the full mass flow in the low-pressure turbine.</b> Only $1-y$ goes through it.</li>
+<li><b>Thinking the bled steam is a loss.</b> Its latent heat goes into the feed water instead of the cooling water.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">$h_2=2700$, $h_6=200$, $h_7=700$ kJ/kg. Find $y$.
+<details class="answer"><summary>Answer</summary>0.2</details>
+<details class="solution"><summary>Solution</summary>$500/2500=0.2$.</details></li>
+<li class="problem">A two-stage gas turbine runs from 900 kPa to 100 kPa. Find the best reheat pressure.
+<details class="answer"><summary>Answer</summary>300 kPa</details>
+<details class="solution"><summary>Solution</summary>$\sqrt{900\times100}=300$ kPa.</details></li>
+<li class="problem">Why does reheat dry the exhaust?
+<details class="answer"><summary>Answer</summary>it raises the entropy</details>
+<details class="solution"><summary>Solution</summary>The second expansion starts at higher entropy, so it ends further right on the T–s diagram.</details></li>
+<li class="problem">Why does a heater raise the efficiency?
+<details class="answer"><summary>Answer</summary>higher mean temperature</details>
+<details class="solution"><summary>Solution</summary>The boiler now receives hotter water, so the mean temperature of heat addition is higher.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+Closed feed-water heaters keep the streams apart and need only a drain, not another pump.
+<p class="source">Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 8.</p>
+</section>

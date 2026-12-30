@@ -1,1 +1,77 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 3 Evaluating properties</span><h1 class="title">Phase change, quality and property tables</h1><p class="lede">Pure substances change phase at constant temperature when heated at constant pressure. Quality tells you how far through the change you are.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 3 Evaluating properties</span><h1 class="title">Phase change, quality and property tables</h1><p class="lede">Heat water at a fixed pressure and its temperature stops rising while it boils. Knowing how far the boiling has gone takes a property that temperature and pressure cannot give.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find the phase of water from two properties;</li>
+<li>use the quality and the lever rule for a mixture;</li>
+<li>count how many properties fix a state.</li>
+</ul>
+<p>This is the first lesson of the course.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Heated at constant pressure, a liquid warms, then boils at one temperature while liquid turns into vapour, then the vapour warms. While two phases are present, temperature and pressure go together: fixing one fixes the other. The missing information is how much of the mass is vapour.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$x=m_g/(m_f+m_g)$</td><td>quality: the mass fraction of vapour in a two-phase mixture</td><td>–</td></tr>
+<tr><td>$v_f,\ v_g,\ v_{fg}=v_g-v_f$</td><td>specific volume of saturated liquid and vapour, and their difference</td><td>m³/kg</td></tr>
+<tr><td>$h_f,\ h_g,\ h_{fg}$</td><td>the same for enthalpy; $h_{fg}$ is the latent heat</td><td>kJ/kg</td></tr>
+<tr><td>$T_{sat}(p)$</td><td>boiling temperature at pressure $p$</td><td>°C</td></tr>
+<tr><td>$F,\ C,\ P,\ R$</td><td>degrees of freedom, components, phases, independent reactions</td><td>–</td></tr>
+</table>
+<p>1 MPa = 1000 kPa. Enthalpy and entropy of water are counted from the saturated liquid near 0 °C.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>A pure substance.</b> A mixture such as air does not boil at one temperature.</li>
+<li><b>Equilibrium.</b> Superheated liquid and supercooled vapour can exist for a short time and are not in any table.</li>
+<li><b>No surface or field effects.</b> In very small droplets surface tension changes the saturation pressure.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Mixtures, the lever rule and the phase rule</h2>
+<p>At a fixed pressure a state is a <b>compressed liquid</b> when $h\lt h_f$, a <b>saturated mixture</b> when $h_f\le h\le h_g$, and a <b>superheated vapour</b> when $h\gt h_g$. The boundary of the two-phase region is the <b>saturation dome</b>. Its top is the <b>critical point</b> (22.06 MPa, 373.9 °C for water), above which there is no difference between liquid and vapour.</p>
+
+<details class="deriv"><summary>Derivation · The lever rule</summary>
+<ol class="steps">
+<li><div>$V=m_fv_f+m_gv_g$</div><div class="why">volume adds over the two phases, each at its saturated value</div></li>
+<li><div>$v=\frac{V}{m}=(1-x)v_f+x\,v_g$</div><div class="why">divide by $m=m_f+m_g$</div></li>
+<li><div>$v=v_f+x\,v_{fg}\quad\Longrightarrow\quad x=\frac{v-v_f}{v_g-v_f}$</div><div class="why">rearrange</div></li>
+<li><div>$m_f\,(v-v_f)=m_g\,(v_g-v)$</div><div class="why">multiply out: the masses balance like weights on a lever, the heavier side having the shorter arm</div></li>
+</ol>
+<p>$x=0$ at $v=v_f$ and $x=1$ at $v=v_g$. The same form holds for $u$, $h$ and $s$, because they also add over the phases.</p>
+</details>
+
+<div class="theorem">
+<p><b>Gibbs phase rule.</b> A system of $C$ components in $P$ phases, in equilibrium, with no chemical reaction and no work other than expansion, has $F=C-P+2$ intensive properties that can be chosen independently. With $R$ independent reactions, $F=C-R-P+2$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Proof of the phase rule</summary>
+<p>Count the intensive variables, then subtract the conditions that equilibrium imposes on them.</p>
+<ol class="steps">
+<li><div>$P\,(C+1)$</div><div class="why">each phase has its own $T$, $p$ and $C-1$ independent mole fractions</div></li>
+<li><div>$T^{(1)}=\dots=T^{(P)},\quad p^{(1)}=\dots=p^{(P)}$</div><div class="why">thermal and mechanical equilibrium: $2(P-1)$ equations</div></li>
+<li><div>$\mu_i^{(1)}=\dots=\mu_i^{(P)},\quad i=1,\dots,C$</div><div class="why">no component gains by moving between phases: $C(P-1)$ equations</div></li>
+<li><div>$F=P(C+1)-(C+2)(P-1)=C-P+2$</div><div class="why">variables less equations</div></li>
+<li><div>$F=C-R-P+2$</div><div class="why">each independent reaction adds one equilibrium equation</div></li>
+</ol>
+<p>Water, $C=1$: one phase gives $F=2$ ($T$ and $p$ free), boiling gives $F=1$ ($T$ fixes $p$), the triple point gives $F=0$. The reaction hypothesis matters: for CaCO₃ ⇌ CaO + CO₂ there are three species and three phases, and leaving out $R=1$ would give $F=2$. In fact $F=1$: the CO₂ pressure is set by the temperature alone.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Set $p=0.1$ MPa and raise $h$: the temperature stays near 99.6 °C across a wide wet region.</li>
+<li>Raise the pressure to 10 MPa: the wet region is at about 311 °C and much narrower, both in the plot and on the surface.</li>
+<li>Inside the wet region, watch $x$ and $v$ rise together in the readout.</li>
+</ol>

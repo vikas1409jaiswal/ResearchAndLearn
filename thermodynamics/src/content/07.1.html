@@ -1,14 +1,52 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Constants for nitrogen</h3>
+<p>With $T_c=126.2$ K and $p_c=3.39$ MPa: $b=RT_c/(8p_c)=3.87\times10^{-5}$ m³/mol and $a=27R^2T_c^2/(64p_c)=0.137$ Pa m⁶/mol².</p>
+</div>
 
-<h2>Key ideas</h2>
-$$ \Big(P+\frac{a}{v^2}\Big)(v-b)=RT\quad\Longrightarrow\quad P_r=\frac{8T_r}{3v_r-1}-\frac{3}{v_r^2} $$
-<ul><li>$a/v^2$ accounts for molecular attraction (reduces pressure); $b$ for finite molecular volume.</li>
-<li>Critical point: $\Big(\dfrac{\partial P}{\partial v}\Big)_T=\Big(\dfrac{\partial^2P}{\partial v^2}\Big)_T=0$ gives $v_c=3b$, $T_c=\dfrac{8a}{27Rb}$, $P_c=\dfrac{a}{27b^2}$ and $Z_c=\dfrac{P_cv_c}{RT_c}=\dfrac38$ (experimentally about 0.27).</li>
-<li>For $T\lt T_c$ the cubic gives an S-shaped isotherm. Part of it ($\partial P/\partial v>0$) is mechanically unstable; the real isotherm is the horizontal line fixed by the <b>Maxwell equal-area rule</b>.</li>
-<li>Compressibility $Z=Pv/RT$: below 1 where attraction dominates (moderate pressure), above 1 at very high pressure.</li>
-<li>The law of corresponding states: all fluids behave nearly the same in reduced variables.</li></ul>
-<h3>Try this</h3><ol><li>$T_r=0.9$: the isotherm has a loop. The green Maxwell line cuts it; slide $v_r$ across the plateau and read the quality.</li><li>Raise $T_r\to1$: the plateau shrinks to a point (critical).</li><li>$T_r=1.2$: no phase change at all — supercritical fluid.</li><li>At $T_r\approx1$, large $v_r$: $Z\to1$ (ideal gas).</li></ol>
-<details><summary>Check yourself · why does the vdW isotherm below $T_c$ show a loop?</summary>The model is a single analytic equation; it cannot represent two coexisting phases. Between the local minimum and maximum $\partial P/\partial v>0$ — a compression that lowers pressure, thermodynamically unstable. Nature splits into liquid and vapour instead.</details>
-<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
-<details class="deriv"><summary>Derivation · Critical constants</summary><p>$P=\dfrac{RT}{v-b}-\dfrac{a}{v^2}$. $\partial P/\partial v=-\dfrac{RT}{(v-b)^2}+\dfrac{2a}{v^3}=0$ and $\partial^2P/\partial v^2=\dfrac{2RT}{(v-b)^3}-\dfrac{6a}{v^4}=0$. Dividing: $\dfrac{v-b}{2}=\dfrac{v}{3}\cdot\dfrac{1}{1}\Rightarrow v_c=3b$. Back-substitute: $T_c=\dfrac{8a}{27Rb}$, $P_c=\dfrac{a}{27b^2}$.</p></details>
-<details class="deriv"><summary>Derivation · Maxwell construction</summary><p>At equilibrium the Gibbs energies of liquid and vapour are equal. Along the isotherm $dg=v\,dP$, so $\int_l^g v\,dP=0$. Integrating by parts, this is the statement that the areas enclosed above and below the horizontal line $P=P_{sat}$ are equal: $\int_{v_l}^{v_g}(P-P_{sat})\,dv=0$.</p></details>
+<div class="example">
+<h3>2 · A state above the critical temperature</h3>
+<p>At $T_r=1.2$, $v_r=2$: $p_r=9.6/5-3/4=1.17$, and $Z=3p_rv_r/(8T_r)=0.731$. The ideal-gas law would overstate the pressure by 37 %.</p>
+</div>
+</section>
 
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>For large $v$, $Z\approx1+(b-a/RT)/v$, so the first departure from ideal behaviour vanishes at the Boyle temperature $a/(Rb)=3.375\,T_c$.</li>
+<li>Water vapour near saturation is poorly described: use tables.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Reading the loop as real states.</b> Parts with rising pressure on compression cannot exist, and the flat Maxwell line replaces the whole loop.</li>
+<li><b>Taking the equal-area line halfway between the minimum and maximum.</b> The areas are made equal, not the pressure differences. At $T_r=0.9$ the halfway pressure is 0.572 and the equal-area pressure 0.647.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find $p_r$ at $T_r=1.1$, $v_r=1$.
+<details class="answer"><summary>Answer</summary>1.4</details>
+<details class="solution"><summary>Solution</summary>$p_r=8.8/2-3=1.4$.</details></li>
+<li class="problem">At $T_r=0.9$, $v_f=0.603$ and $v_g=2.349$. Find the quality at $v_r=1.5$.
+<details class="answer"><summary>Answer</summary>0.51</details>
+<details class="solution"><summary>Solution</summary>$x=(1.5-0.603)/(2.349-0.603)=0.51$.</details></li>
+<li class="problem">Show that $b=v_c/3$ and give $a$ in terms of $p_c$ and $v_c$.
+<details class="answer"><summary>Answer</summary>$a=3p_cv_c^2$</details>
+<details class="solution"><summary>Solution</summary>From $v_c=3b$ and $p_c=a/(27b^2)=a/(3v_c^2)$.</details></li>
+<li class="problem">Find $Z$ at the critical point from the reduced equation.
+<details class="answer"><summary>Answer</summary>3/8</details>
+<details class="solution"><summary>Solution</summary>$Z=3p_rv_r/(8T_r)$ with all three equal to 1.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+Cubic equations such as Redlich–Kwong and Peng–Robinson improve on van der Waals and use the same equal-area rule.
+<p class="source">Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 11.</p>
+</section>

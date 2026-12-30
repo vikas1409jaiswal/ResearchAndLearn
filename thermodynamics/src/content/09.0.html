@@ -1,1 +1,73 @@
-<span class="tag">Textbook extra · Çengel Ch. 10 · Nag Ch. 9</span><h1 class="title">Reheat & regeneration in the Rankine cycle</h1><p class="lede">Two refinements that every large steam plant uses.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 8 Reheat and regeneration</span><h1 class="title">Reheat and regeneration</h1><p class="lede">Two changes to the simple steam cycle: warm the steam again halfway down the turbine, and use some of it to warm the water going to the boiler.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>compute a cycle with reheat and with a feed-water heater;</li>
+<li>find the bleed fraction from a heater balance;</li>
+<li>choose an intermediate pressure.</li>
+</ul>
+<p>This lesson extends the steam cycle, with the mixing chamber of {{lesson:19}} and the turbine efficiency of {{lesson:12}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Start from the cycle of {{lesson:03}}. Reheat keeps the exhaust dry and adds work. Regeneration attacks the weakest part of the simple cycle: heating cold water with a hot fire. Steam that has already done some work condenses and warms the water instead, so the fire supplies heat only at higher temperature.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$y$</td><td>fraction of the flow bled to the heater</td><td>–</td></tr>
+<tr><td>$p_m$</td><td>intermediate pressure of reheater and bleed</td><td>MPa</td></tr>
+<tr><td>states 1, 2, 3, 4</td><td>turbine inlet, high-pressure exhaust, after reheat, low-pressure exhaust</td><td>–</td></tr>
+<tr><td>states 5, 6, 7, 8</td><td>condensate, after pump 1, heater exit, after pump 2</td><td>–</td></tr>
+<tr><td>open heater</td><td>a chamber where bled steam and feed water mix</td><td>–</td></tr>
+</table>
+<p>All balances per kg of steam leaving the boiler.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>The heater is adiabatic and its outlet is saturated liquid.</b> Real heaters leave the water a few kelvin below saturation.</li>
+<li><b>One heater at the reheat pressure.</b> Plants use six or more heaters at their own pressures.</li>
+<li><b>No pressure drop in the reheater.</b> A drop of several per cent is usual.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The heater balance and the best intermediate pressure</h2>
+<details class="deriv"><summary>Derivation · The feed-water heater</summary>
+<ol class="steps">
+<li><div>$y\,h_2+(1-y)\,h_6=1\cdot h_7$</div><div class="why">adiabatic mixing without work: enthalpy in equals out</div></li>
+<li><div>$y=\frac{h_7-h_6}{h_2-h_6}$</div><div class="why">solve</div></li>
+<li><div>$w_t=(h_1-h_2)+(1-y)(h_3-h_4)$</div><div class="why">only the unbled part passes the low-pressure turbine</div></li>
+<li><div>$q_{in}=(h_1-h_8)+(1-y)(h_3-h_2)$</div><div class="why">boiler and reheater; $h_3$ is the state after reheating</div></li>
+</ol>
+<p>If $h_7=h_6$ nothing is bled and the simple cycle returns.</p>
+</details>
+
+<div class="theorem">
+<p><b>Best reheat pressure for an ideal gas.</b> Two reversible turbines of an ideal gas with constant $c_p$, from $p_1$ to $p_2$, with reheat to the inlet temperature between them, give the most work when $p_m=\sqrt{p_1p_2}$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Proof</summary>
+<ol class="steps">
+<li><div>$w=c_pT_1\Big[2-\Big(\tfrac{p_m}{p_1}\Big)^k-\Big(\tfrac{p_2}{p_m}\Big)^k\Big],\quad k=\tfrac{\gamma-1}{\gamma}$</div><div class="why">add the two isentropic expansions</div></li>
+<li><div>$a=\Big(\tfrac{p_m}{p_1}\Big)^k,\ b=\Big(\tfrac{p_2}{p_m}\Big)^k,\quad ab=\Big(\tfrac{p_2}{p_1}\Big)^k$</div><div class="why">their product does not depend on $p_m$</div></li>
+<li><div>$a+b\ge2\sqrt{ab}$</div><div class="why">arithmetic and geometric means, equal when $a=b$</div></li>
+<li><div>$a=b\ \Longleftrightarrow\ p_m=\sqrt{p_1p_2}$</div><div class="why">so the work is greatest there</div></li>
+</ol>
+<p>If the reheat temperature $T_3$ differs from $T_1$ the best point moves to $\sqrt{p_1p_2}\,(T_3/T_1)^{1/(2k)}$. Steam is not an ideal gas: plants reheat at about a quarter of the boiler pressure.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Switch reheat on: $x_4$ rises from 0.85 to 0.97.</li>
+<li>Switch feed heating on alone: the efficiency rises although the work per kg falls.</li>
+<li>Move $p_m$ and watch $y$: a higher bleed pressure needs more steam.</li>
+</ol>

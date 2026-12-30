@@ -1,118 +1,174 @@
-import { Note, Slider } from '@shared/components/Controls'
+import { Btn, Note, Sl } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
+import { useClock } from '@shared/three/useClock'
 import { fmt, lin, useVals } from '@shared/vals'
+import { filledT, fillingT, tankMass } from '../lib/devices.ts'
 
-const cp = 1.005,
-  cv = 0.718,
-  g = cp / cv
 export default function L15TankFill() {
-  const [v, set] = useVals({ p1: 0.1, p2: 1, Tin: 300, T0: 300 })
-  const pin = 1 // supply (MPa); tank filled until p2 (≤ supply)
-  // Fixed volume, m = pV/(RT). Energy: m2 cv T2 = m1 cv T1 + (m2−m1) cp Tin  =>  T2 = p2 / (p1/T1 + cv (p2−p1)/(cp Tin))
-  const T2 = (p1: number, p2: number) => p2 / (p1 / v.T0 + ((p2 - p1) * cv) / (cp * v.Tin))
-  const T2f = T2(v.p1, v.p2),
-    Tcool = v.T0,
-    pCool = (v.p2 * Tcool) / T2f
-  const mFrac = (p1: number, p2: number) => p2 / T2(p1, p2) / (p1 / v.T0)
-  const ps = lin(Math.max(v.p1 + 0.02, 0.05), pin, 60)
-  const draw = (gx: CanvasRenderingContext2D, W: number, H: number) => {
-    gx.fillStyle = C.bg
-    gx.fillRect(0, 0, W, H)
-    const { X, Y } = plotBox(
-      gx,
-      { x: 60, y: 24, w: W * 0.58, h: H - 80 },
-      [
-        { x: ps, y: ps.map((p) => T2(v.p1, p)), color: C.red, label: 'T₂ right after filling' },
-        { x: ps, y: ps.map(() => v.T0), color: C.axis, label: 'ambient T₀', dash: [4, 4] },
-      ],
+  const [v, set] = useVals({ p1: 0.1, p2: 0.8, Tin: 300, T0: 300, V: 0.5, m: 0.5 })
+  // The valve closes at p2; the supply line must be above it
+  const p2 = Math.max(v.p2, v.p1 + 0.01)
+  const T2 = filledT(v.p1, p2, v.T0, v.Tin)
+  const m1 = tankMass(v.p1, v.V, v.T0),
+    m2 = tankMass(p2, v.V, T2),
+    time = (m2 - m1) / v.m
+  const clock = useClock(8)
+  // The fill is played in six seconds whatever its real length
+  const f = Math.min(1, clock.t / 6)
+  const at = (share: number) => {
+    const m = m1 + (m2 - m1) * share
+    const T = fillingT(m, m1, v.T0, v.Tin)
+    return { m, T, p: (m * 0.287 * T) / (1000 * v.V) }
+  }
+  const now = at(f)
+
+  const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
+    g.fillStyle = C.bg
+    g.fillRect(0, 0, W, H)
+    const shares = lin(0, 1, 60)
+    const ts = shares.map((s) => s * time)
+    const lw = W * 0.64,
+      h = (H - 110) / 2
+    const temps = shares.map((s) => at(s).T)
+    const top = plotBox(
+      g,
+      { x: 56, y: 24, w: lw - 70, h },
+      [{ x: ts, y: shares.map((s) => at(s).p), color: C.blue, label: 'p [MPa]' }],
+      { xr: [0, Math.max(time, 0.1)], yr: [0, 1.05] },
+    )
+    const bottom = plotBox(
+      g,
+      { x: 56, y: h + 64, w: lw - 70, h },
+      [{ x: ts, y: temps, color: C.red, label: 'T [K]' }],
       {
-        xlabel: 'final tank pressure p₂ [MPa]',
-        ylabel: 'gas temperature [K]',
-        xr: [Math.max(v.p1 + 0.02, 0.05), pin],
-        yr: [v.T0 - 50, Math.max(v.T0 + 250, T2(v.p1, pin) + 20)],
+        xr: [0, Math.max(time, 0.1)],
+        yr: [Math.min(v.T0, v.Tin) - 20, Math.max(...temps) + 30],
+        xlabel: 'time [s]',
       },
     )
-    gx.fillStyle = C.orange
-    gx.beginPath()
-    gx.arc(X(v.p2), Y(T2f), 6, 0, 7)
-    gx.fill()
-    // tank cartoon: fill level ∝ mass ratio
-    const tx = 60 + W * 0.58 + 50,
-      tw = W - tx - 30,
-      th = H - 160,
-      ty = 50
-    gx.strokeStyle = C.axis
-    gx.lineWidth = 3
-    gx.strokeRect(tx, ty, tw, th)
-    const m1f = v.p1 / v.T0,
-      m2f = v.p2 / T2f,
-      mx = Math.max(m2f, m1f)
-    gx.fillStyle = 'rgba(91,140,255,.35)'
-    gx.fillRect(tx, ty + th * (1 - m2f / mx), tw, (th * m2f) / mx)
-    gx.fillStyle = 'rgba(255,179,71,.6)'
-    gx.fillRect(tx, ty + th * (1 - m1f / mx), tw, 3)
-    text(gx, 'gas mass (final)', tx, ty - 8, C.text, 12)
-    text(gx, `m₂/m₁ = ${mFrac(v.p1, v.p2).toFixed(1)}`, tx, ty + th + 20, C.text, 12)
-    text(gx, `cooled to T₀: ${pCool.toFixed(2)} MPa`, tx, ty + th + 42, C.orange, 12)
+    for (const [box, value] of [
+      [top, now.p],
+      [bottom, now.T],
+    ] as const) {
+      g.fillStyle = C.orange
+      g.beginPath()
+      g.arc(box.X(f * time), box.Y(value), 6, 0, 7)
+      g.fill()
+    }
+    // The tank, its gas as dots: more dots for more mass
+    const tx = lw + 20,
+      tw = Math.max(W - tx - 20, 40),
+      th = H - 130,
+      ty = 46
+    g.strokeStyle = C.text
+    g.lineWidth = 3
+    g.strokeRect(tx, ty, tw, th)
+    g.fillStyle = C.blue
+    const dots = Math.round((now.m / m2) * 160)
+    for (let i = 0; i < dots; i++) {
+      // A fixed scatter, the same for every frame
+      const scatter = (k: number) => Math.abs(Math.sin(k) * 43758.5453) % 1
+      g.beginPath()
+      g.arc(
+        tx + 6 + scatter(i * 12.9898 + 1) * (tw - 12),
+        ty + 6 + scatter(i * 78.233 + 2) * (th - 12),
+        2.5,
+        0,
+        7,
+      )
+      g.fill()
+    }
+    text(g, `${fmt(now.m, 2)} kg`, tx + tw / 2, ty + th + 20, C.text, 12, 'center')
+    text(g, `${fmt(now.T, 0)} K`, tx + tw / 2, ty + th + 38, C.red, 12, 'center')
   }
+
   return (
     <Lab2D
-      title="Transient (uniform-state) filling of a rigid tank"
-      sub="control-volume energy balance with a single inlet"
+      title="Filling a rigid tank"
+      sub="constant mass flow from a line at constant temperature; no heat lost"
       draw={draw}
-      readout={`m_2u_2=m_1u_1+(m_2-m_1)h_{in}\\Rightarrow T_2=${fmt(T2f, 1)}\\ \\text{K}\\quad (T_2=\\gamma T_{in}\\ \\text{if evacuated: }${fmt(g * v.Tin, 0)}\\ \\text{K})\\quad m_2/m_1=${fmt(mFrac(v.p1, v.p2), 2)}\\quad p_{cooled}=${fmt(pCool, 3)}\\ \\text{MPa}`}
+      readout={`T_2=${fmt(T2, 1)}\\ \\text{K}\\quad t=${fmt(time, 1)}\\ \\text{s}\\quad p_{cooled}=${fmt((p2 * v.T0) / T2, 3)}\\ \\text{MPa}`}
       controls={
         <>
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="p1"
             label="p_1"
-            name="initial tank pressure"
-            def="Pressure in the tank before filling, at ambient temperature T₀."
-            value={v.p1}
+            name="initial pressure"
+            def="Pressure in the tank before the valve opens."
             min={0.001}
             max={0.5}
-            step={0.005}
+            step={0.001}
             unit=" MPa"
-            onChange={(x) => set('p1', x)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="p2"
             label="p_2"
-            name="final tank pressure"
-            def="Pressure at which the inlet valve is closed (supply is at 1 MPa)."
-            value={v.p2}
+            name="final pressure"
+            def="The valve closes at this pressure (at least 0.01 MPa above the initial pressure)."
             min={0.05}
             max={1}
             step={0.01}
             unit=" MPa"
-            onChange={(x) => set('p2', Math.max(x, v.p1 + 0.01))}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="Tin"
             label="T_{in}"
-            name="supply temperature"
-            def="Temperature of the supply line gas."
-            value={v.Tin}
+            name="line temperature"
+            def="Temperature of the gas in the supply line."
             min={250}
             max={400}
             step={5}
             unit=" K"
-            onChange={(x) => set('Tin', x)}
           />
-          <Slider
-            label="T_0"
+          <Sl
+            v={v}
+            set={set}
+            k="T0"
+            label="T_1"
             name="initial temperature"
-            def="Initial gas temperature in the tank."
-            value={v.T0}
+            def="Temperature of the gas in the tank before filling, equal to the surroundings."
             min={250}
             max={350}
             step={5}
             unit=" K"
-            onChange={(x) => set('T0', x)}
           />
+          <Sl
+            v={v}
+            set={set}
+            k="V"
+            label="V"
+            name="tank volume"
+            def="Volume of the rigid tank."
+            min={0.1}
+            max={2}
+            step={0.1}
+            unit=" m³"
+          />
+          <Sl
+            v={v}
+            set={set}
+            k="m"
+            label="\dot m"
+            name="filling rate"
+            def="Mass flow rate through the valve, taken as constant."
+            min={0.1}
+            max={2}
+            step={0.1}
+            unit=" kg/s"
+          />
+          <Btn on={clock.playing} onClick={clock.toggle}>
+            {clock.playing ? 'Pause' : 'Play'}
+          </Btn>
           <Note>
-            No mass leaves, so dm/dt = ṁ_in and d(mu)/dt = ṁ_in h_in. The flow work that pushes gas in becomes
-            internal energy, so an adiabatic fill heats the gas above the supply temperature (up to γT_in for
-            an initially empty tank). As the gas cools to ambient the pressure drops — a cylinder filled "to 1
-            MPa" reads less once it cools.
+            The flow work done by the line on the entering gas becomes internal energy, so the tank ends
+            hotter than the line. When it later cools to T₁ the pressure falls.
           </Note>
         </>
       }

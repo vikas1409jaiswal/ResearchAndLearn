@@ -1,1 +1,75 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 6 The second law of thermodynamics · isentropic efficiencies</span><h1 class="title">Isentropic efficiency of turbines and compressors</h1><p class="lede">Real machines are irreversible. Isentropic efficiency compares them with the ideal, reversible adiabatic machine.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 6 Isentropic efficiencies</span><h1 class="title">Isentropic efficiency of turbines and compressors</h1><p class="lede">A real turbine gives less work than the ideal one and a real compressor takes more. One number for each says how far they are from ideal.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>define and use the isentropic efficiencies;</li>
+<li>find actual exit states and entropy generated;</li>
+<li>explain why isobars spread apart on T–s and h–s charts.</li>
+</ul>
+<p>This lesson uses entropy generation from {{lesson:05}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>The ideal adiabatic machine keeps entropy constant: a vertical line on the T–s chart. Friction and mixing push the real exit to the right along the same outlet pressure. There the temperature is higher than ideal, so a turbine has given up less and a compressor has had to put in more.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$2s$</td><td>the exit state reached at the same pressure with no entropy generated</td><td>–</td></tr>
+<tr><td>$\eta_t,\ \eta_c$</td><td>isentropic efficiency of a turbine and of a compressor</td><td>–</td></tr>
+<tr><td>$r_p$</td><td>ratio of the higher to the lower pressure</td><td>–</td></tr>
+<tr><td>$s_{gen}$</td><td>entropy generated per kg</td><td>kJ/(kg K)</td></tr>
+</table>
+<p>Work per kg in kJ/kg, counted positive for both machines in this lesson.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Adiabatic, steady, no change of kinetic energy.</b> A cooled compressor can beat the adiabatic ideal; use the isothermal efficiency.</li>
+<li><b>Ideal gas with constant $c_p$.</b> For steam read $h_{2s}$ from tables.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Efficiencies and the spreading of isobars</h2>
+<p>$$\eta_t=\frac{h_1-h_2}{h_1-h_{2s}},\qquad\eta_c=\frac{h_{2s}-h_1}{h_2-h_1}.$$ Both are written so that they are at most 1.</p>
+
+<details class="deriv"><summary>Derivation · Exit temperature and entropy generated</summary>
+<ol class="steps">
+<li><div>$0=c_p\ln\frac{T_{2s}}{T_1}-R\ln\frac{p_2}{p_1}$</div><div class="why">no change of entropy to state 2s</div></li>
+<li><div>$T_{2s}=T_1\Big(\frac{p_2}{p_1}\Big)^{(\gamma-1)/\gamma}$</div><div class="why">with $R/c_p=(\gamma-1)/\gamma$</div></li>
+<li><div>$T_2=T_1-\eta_t(T_1-T_{2s})\quad\text{or}\quad T_2=T_1+\frac{T_{2s}-T_1}{\eta_c}$</div><div class="why">from the definitions with $h=c_pT$</div></li>
+<li><div>$s_{gen}=s_2-s_1=c_p\ln\frac{T_2}{T_{2s}}$</div><div class="why">states 2 and 2s have the same pressure</div></li>
+</ol>
+<p>At $\eta=1$, $T_2=T_{2s}$ and $s_{gen}=0$.</p>
+</details>
+
+<div class="theorem">
+<p><b>Isobars diverge.</b> For an ideal gas with constant $c_p$, two isobars on a T–s chart have slope $T/c_p$, and their vertical distance at one entropy is proportional to the temperature: it grows with $s$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Proof on T–s and h–s</summary>
+<ol class="steps">
+<li><div>$\Big(\frac{\partial T}{\partial s}\Big)_p=\frac{T}{c_p}$</div><div class="why">from $T\,ds=c_p\,dT$ at constant pressure</div></li>
+<li><div>$\frac{T_B}{T_A}=\Big(\frac{p_B}{p_A}\Big)^{(\gamma-1)/\gamma}=k$</div><div class="why">at one value of $s$</div></li>
+<li><div>$T_B-T_A=(k-1)\,T_A$</div><div class="why">and $T_A$ rises with $s$ along its isobar</div></li>
+<li><div>$\Big(\frac{\partial h}{\partial s}\Big)_p=T$</div><div class="why">on h–s the slope is the temperature itself, larger on the upper isobar, so they spread there too</div></li>
+</ol>
+<p>For an incompressible liquid an isentrope does not change the temperature: its isobars coincide on T–s, and the theorem, which used the gas law, does not apply.</p>
+</details>
+
+<p>Because of the spreading, the ideal work of an expansion done in stages, each starting from the actual state left by the one before, adds up to more than the ideal work of a single expansion. This is the <b>reheat factor</b> of multistage turbines.</p>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Turbine, $T_1=1000$ K, $r_p=6$, $\eta=0.85$: ideal exit 599 K, actual 660 K.</li>
+<li>Switch to compressor: raising the efficiency lowers both the work and the exit temperature.</li>
+<li>Set $\eta=1$: the two lines coincide and $s_{gen}=0$.</li>
+</ol>

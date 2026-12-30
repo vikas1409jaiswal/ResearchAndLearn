@@ -1,16 +1,52 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Turbine</h3>
+<p>$T_1=1000$ K, $r_p=6$, $\eta_t=0.85$. $T_{2s}=1000/6^{0.2857}=599.3$ K, $T_2=1000-0.85\times400.7=659.4$ K, $w=1.005\times340.6=342$ kJ/kg and $s_{gen}=1.005\ln(659.4/599.3)=0.096$ kJ/(kg K).</p>
+</div>
 
-<h2>1. Definitions</h2>
-$$ \eta_t=\frac{w_{actual}}{w_s}=\frac{h_1-h_2}{h_1-h_{2s}},\qquad \eta_c=\frac{w_s}{w_{actual}}=\frac{h_{2s}-h_1}{h_2-h_1},\qquad\eta_{nozzle}=\frac{V_2^2/2}{(V_2^2/2)_s}. $$
-<p>For an ideal gas with constant $c_p$: $T_{2s}=T_1\,(p_2/p_1)^{(\gamma-1)/\gamma}$ and $T_2=T_1\mp\eta_{(t)}(T_1-T_{2s})$.</p>
-<h2>2. Entropy generation</h2>
-<p>The actual exit state lies on the same isobar but to the right of 2s: $s_2-s_1=c_p\ln(T_2/T_{2s})>0$. For an adiabatic machine this equals $s_{gen}$.</p>
-<h3>Try this</h3>
-<ol><li>Turbine, $T_1=1000$ K, $r_p=6$: ideal $T_{2s}=599$ K; with $\eta=0.85$, $T_2=659$ K.</li>
-<li>Switch to compressor: raising the efficiency lowers both the work and the exit temperature.</li>
-<li>Set $\eta=1$: $s_{gen}=0$ and the red and green lines coincide.</li></ol>
-<details><summary>Check yourself · why is the compressor efficiency defined upside down?</summary>A compressor <em>uses</em> work, so the ideal is the smallest work; putting the ideal in the numerator keeps $\eta\le1$.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · Compressor</h3>
+<p>$T_1=300$ K, $r_p=6$, $\eta_c=0.85$. $T_{2s}=500.6$ K, $T_2=300+200.6/0.85=536$ K, $w=1.005\times236=237$ kJ/kg.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Isentropic temperature relation</summary><p>Ideal gas, $ds=c_p\,dT/T-R\,dp/p=0$ gives $\ln(T_2/T_1)=(R/c_p)\ln(p_2/p_1)$, and $R/c_p=(\gamma-1)/\gamma$.</p></details>
-<details class="deriv"><summary>Derivation · Entropy production in a real machine</summary><p>Adiabatic, steady: $s_{gen}=s_2-s_1=c_p\ln(T_2/T_1)-R\ln(p_2/p_1)$. Since $s_{2s}=s_1$, subtract to get $s_2-s_{2s}=c_p\ln(T_2/T_{2s})$ at the same pressure.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Two machines with the same isentropic efficiency but different pressure ratios are not equally good; polytropic (small-stage) efficiency compares them fairly.</li>
+<li>A nozzle uses $\eta_n=V_2^2/V_{2s}^2$.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using the same formula for both machines.</b> For a compressor the ideal work is on top; for a turbine it is underneath.</li>
+<li><b>Taking $T_2=\eta T_{2s}$.</b> The efficiency multiplies the temperature <em>change</em>, not the temperature.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A turbine takes air from 1200 K through $r_p=8$ and leaves it at 750 K. Find $\eta_t$.
+<details class="answer"><summary>Answer</summary>0.84</details>
+<details class="solution"><summary>Solution</summary>$T_{2s}=1200/8^{0.2857}=662$ K; $\eta=450/538=0.84$.</details></li>
+<li class="problem">A compressor with $r_p=4$ takes air from 290 K to 450 K. Find $\eta_c$.
+<details class="answer"><summary>Answer</summary>0.88</details>
+<details class="solution"><summary>Solution</summary>$T_{2s}=290\times4^{0.2857}=431$ K; $\eta=141/160=0.88$.</details></li>
+<li class="problem">A nozzle with $\eta_n=0.95$ has an ideal exit speed of 500 m/s. Find the real one.
+<details class="answer"><summary>Answer</summary>487 m/s</details>
+<details class="solution"><summary>Solution</summary>$V=\sqrt{0.95}\times500=487$ m/s.</details></li>
+<li class="problem">Why can an adiabatic exit never lie left of 2s?
+<details class="answer"><summary>Answer</summary>it needs $s_{gen}\lt0$</details>
+<details class="solution"><summary>Solution</summary>$s_2-s_1=s_{gen}\ge0$ for an adiabatic device.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+Modern turbine stages reach isentropic efficiencies near 90 %; small turbochargers are far lower.
+<p class="source">Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 6.</p>
+</section>

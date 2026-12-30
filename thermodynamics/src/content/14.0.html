@@ -1,1 +1,67 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 12 Psychrometrics</span><h1 class="title">Psychrometrics: moist air, dew point and cooling coils</h1><p class="lede">Air conditioning is applied thermodynamics of an air–water-vapour mixture.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 12 Psychrometric applications</span><h1 class="title">Psychrometrics: moist air</h1><p class="lede">Air carries water vapour. How much it can hold depends on temperature, and that governs dew, drying and air conditioning.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find humidity ratio, dew point and wet-bulb temperature;</li>
+<li>read the psychrometric chart;</li>
+<li>balance a cooling and dehumidifying coil.</li>
+</ul>
+<p>This lesson uses the saturation pressure of {{lesson:10}} and the mixtures of {{lesson:16}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Moist air is dry air plus a little vapour, each with its own partial pressure. The vapour pressure cannot exceed the saturation pressure at the air temperature. Cool the air and that limit falls; when it reaches the vapour pressure present, water appears.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$p_v,\ p_g$</td><td>vapour pressure, and saturation pressure at the air temperature</td><td>kPa</td></tr>
+<tr><td>$\phi=p_v/p_g$</td><td>relative humidity</td><td>–</td></tr>
+<tr><td>$\omega=m_v/m_a$</td><td>humidity ratio, kg of water per kg of dry air</td><td>–</td></tr>
+<tr><td>$T_{dp},\ T_{wb}$</td><td>dew-point and wet-bulb temperature</td><td>°C</td></tr>
+<tr><td>$h$</td><td>enthalpy per kg of dry air, $1.006T+\omega(2501+1.86T)$</td><td>kJ/kg</td></tr>
+</table>
+<p>All balances are per kg of dry air, which passes through a process unchanged.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Ideal gases at 101.325 kPa.</b> At altitude use the local pressure: the chart shifts.</li>
+<li><b>The wet-bulb thermometer reads the adiabatic saturation temperature.</b> This holds well for water in air, not for other pairs.</li>
+<li><b>Condensate leaves at the coil outlet temperature.</b> Its enthalpy is small in any case.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Humidity and adiabatic saturation</h2>
+<details class="deriv"><summary>Derivation · The humidity relations</summary>
+<ol class="steps">
+<li><div>$\omega=\frac{m_v}{m_a}=\frac{M_v\,p_v}{M_a\,p_a}$</div><div class="why">ideal gases in the same volume at the same temperature</div></li>
+<li><div>$\omega=\frac{0.622\,p_v}{p-p_v}$</div><div class="why">$M_v/M_a=18.02/28.97$ and $p_a=p-p_v$</div></li>
+<li><div>$p_v=\phi\,p_g(T),\qquad p_g(T_{dp})=p_v$</div><div class="why">definitions: cooling at constant $p$ and $\omega$ keeps $p_v$</div></li>
+</ol>
+<p>$\phi=0$ gives $\omega=0$; at $\phi=1$ the dew point equals the air temperature.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Adiabatic saturation</summary>
+<ol class="steps">
+<li><div>$\dot m_{w}=\dot m_a(\omega_s-\omega)$</div><div class="why">a long insulated duct with water: the air leaves saturated at $T_s$</div></li>
+<li><div>$h+(\omega_s-\omega)\,h_f(T_s)=h_s$</div><div class="why">energy: make-up water enters at $T_s$</div></li>
+<li><div>$\omega=\frac{c_{pa}(T_s-T)+\omega_s\,h_{fg}(T_s)}{h_g(T)-h_f(T_s)}$</div><div class="why">solve: two thermometers give the humidity</div></li>
+</ol>
+<p>Saturated inlet air gives $T_s=T$. The evaporation is fed by the air itself, so $T_s\le T$.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>At 30 °C and 50 % read a dew point near 18 °C.</li>
+<li>Lower the coil below the dew point and condensate appears in the readout.</li>
+<li>Set $\phi=1$: dry-bulb, wet-bulb and dew point coincide.</li>
+</ol>

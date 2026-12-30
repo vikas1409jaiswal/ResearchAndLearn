@@ -1,151 +1,132 @@
-import { Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
+import { Note, Sl } from '@shared/components/Controls'
+import { LabSplit } from '@shared/components/Lab'
 import { C, plotBox, text } from '@shared/draw'
+import { Label, Path } from '@shared/three/parts/basic'
+import { Legend } from '@shared/three/parts/text'
+import { cssColor } from '@shared/three/math/color'
+import type { Vec3 } from '@shared/three/math/vec'
 import { fmt, lin, useVals } from '@shared/vals'
+import { THROAT, area, nozzle } from '../lib/nozzle.ts'
+import { GridSurface } from './GridSurface.tsx'
 
-const areaRatio = (M: number, g: number) =>
-  (1 / M) * Math.pow((2 / (g + 1)) * (1 + ((g - 1) / 2) * M * M), (g + 1) / (2 * (g - 1)))
-const pRatio = (M: number, g: number) => Math.pow(1 + ((g - 1) / 2) * M * M, -g / (g - 1))
-const Ff = (M: number, g: number) => M * Math.pow(1 + ((g - 1) / 2) * M * M, -(g + 1) / (2 * (g - 1)))
-/** Mach number for a given A/A* on the subsonic (sup=false) or supersonic branch. */
-function machFromArea(ar: number, g: number, sup: boolean) {
-  let lo = sup ? 1 : 0.01,
-    hi = sup ? 8 : 1
-  for (let i = 0; i < 60; i++) {
-    const m = (lo + hi) / 2,
-      f = areaRatio(m, g) - ar
-    if (sup ? f < 0 : f > 0) lo = m
-    else hi = m
-  }
-  return (lo + hi) / 2
-}
+/** Position along the axis in the picture for x from 0 to 1. */
+const along = (x: number) => -2.2 + 4.4 * x
+const MACH_TOP = 3.5
+
 export default function L11Nozzle() {
-  const [v, set] = useVals({ ar: 2, pb: 0.3, g: 1.4 })
-  const Ma = machFromArea(v.ar, v.g, false),
-    Mc = machFromArea(v.ar, v.g, true)
-  const pa = pRatio(Ma, v.g),
-    pc = pRatio(Mc, v.g),
-    pstar = pRatio(1, v.g)
-  let regime: string, Me: number, mflow: number
-  if (v.pb >= pa) {
-    Me = Math.sqrt((2 / (v.g - 1)) * (Math.pow(v.pb, -(v.g - 1) / v.g) - 1))
-    regime = 'subsonic everywhere'
-    mflow = (v.ar * Ff(Me, v.g)) / Ff(1, v.g)
-  } else if (v.pb > pc) {
-    Me = NaN
-    regime = 'choked, normal shock in the diverging part'
-    mflow = 1
-  } else {
-    Me = Mc
-    regime =
-      v.pb < pc - 1e-3
-        ? 'choked, supersonic exit (under-expanded: waves outside)'
-        : 'choked, shock-free supersonic exit (design)'
-    mflow = 1
-  }
+  const [v, set] = useVals({ ar: 2, pb: 0.7, g: 1.4 })
+  const flow = nozzle(v.ar, v.pb, v.g)
+  // Two places just either side of the shock, so that the jump is drawn sharp
+  const jump = flow.shockAt === null ? [] : [flow.shockAt - 1e-4, flow.shockAt + 1e-4]
+  const xs = [...lin(0, 1, 60), THROAT, ...jump].sort((a, b) => a - b)
+  const states = xs.map((x) => flow.at(x))
+
+  // Three quarters of the wall, so that the inside can be seen
+  const angles = lin(-0.25 * Math.PI, 1.25 * Math.PI, 36)
+  const rows: Vec3[][] = angles.map((t) =>
+    xs.map((x) => {
+      const r = 0.6 * Math.sqrt(area(x, v.ar))
+      return [along(x), r * Math.cos(t), r * Math.sin(t)]
+    }),
+  )
+  const ring = (x: number): Vec3[] =>
+    lin(0, 2 * Math.PI, 48).map((t) => {
+      const r = 0.6 * Math.sqrt(area(x, v.ar))
+      return [along(x), r * Math.cos(t), r * Math.sin(t)]
+    })
+
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, W, H)
-    const M = lin(0.05, 3, 150)
-    const { X, Y } = plotBox(
+    const h = (H - 100) / 2
+    const top = plotBox(
       g,
-      { x: 60, y: 24, w: W * 0.55, h: H - 80 },
-      [
-        { x: M, y: M.map((m) => Math.min(areaRatio(m, v.g), 5)), color: C.blue, label: 'A/A*' },
-        { x: M, y: M.map((m) => pRatio(m, v.g) * 5), color: C.orange, label: 'p/p₀ (×5)' },
-      ],
-      { xlabel: 'Mach number M', yr: [0, 5], xr: [0, 3] },
+      { x: 48, y: 24, w: W - 66, h },
+      [{ x: xs, y: states.map((s) => s.p), color: C.orange, label: 'p/p₀' }],
+      { xr: [0, 1], yr: [0, 1.05] },
     )
-    g.strokeStyle = C.green
+    const bottom = plotBox(
+      g,
+      { x: 48, y: h + 58, w: W - 66, h },
+      [{ x: xs, y: states.map((s) => s.M), color: C.blue, label: 'M' }],
+      { xr: [0, 1], yr: [0, MACH_TOP], xlabel: 'distance along the nozzle' },
+    )
     g.setLineDash([4, 4])
+    g.strokeStyle = C.green
     g.beginPath()
-    g.moveTo(X(1), Y(0))
-    g.lineTo(X(1), Y(5))
+    g.moveTo(bottom.X(0), bottom.Y(1))
+    g.lineTo(bottom.X(1), bottom.Y(1))
+    g.stroke()
+    g.strokeStyle = C.red
+    g.beginPath()
+    g.moveTo(top.X(0), top.Y(v.pb))
+    g.lineTo(top.X(1), top.Y(v.pb))
     g.stroke()
     g.setLineDash([])
-    text(g, 'M = 1 at the throat', X(1) + 6, Y(4.6), C.green, 11)
-    if (Number.isFinite(Me)) {
-      g.fillStyle = C.red
-      g.beginPath()
-      g.arc(X(Me), Y(Math.min(areaRatio(Me, v.g), 5)), 6, 0, 7)
-      g.fill()
-    }
-    // nozzle sketch
-    const nx = 60 + W * 0.55 + 30,
-      nw = W - nx - 20,
-      cy = H / 2 - 20
-    g.strokeStyle = C.axis
-    g.lineWidth = 2
-    const rad = (s: number) =>
-      14 +
-      22 * (s < 0.35 ? 1 - (s / 0.35) * 0.6 : 0.4 + ((s - 0.35) / 0.65) * (Math.sqrt(v.ar) - 0.4) * 0.9 + 0)
-    g.beginPath()
-    for (let i = 0; i <= 40; i++) {
-      const s = i / 40
-      g[i ? 'lineTo' : 'moveTo'](nx + s * nw, cy - rad(s))
-    }
-    g.stroke()
-    g.beginPath()
-    for (let i = 0; i <= 40; i++) {
-      const s = i / 40
-      g[i ? 'lineTo' : 'moveTo'](nx + s * nw, cy + rad(s))
-    }
-    g.stroke()
-    text(g, 'inlet', nx, cy + 60, C.axis, 11)
-    text(g, 'throat', nx + 0.35 * nw - 14, cy + 60, C.axis, 11)
-    text(g, 'exit', nx + nw - 22, cy + 60, C.axis, 11)
-    text(g, `p_a=${pa.toFixed(2)}  p_c=${pc.toFixed(3)}  p*=${pstar.toFixed(3)}`, nx, cy + 100, C.text, 12)
-    text(g, 'p_b/p₀ = ' + v.pb.toFixed(2), nx, cy + 120, C.red, 12)
+    text(g, 'p_b/p₀', top.X(0.02), top.Y(v.pb) - 5, C.red, 11)
+    text(g, 'M = 1', bottom.X(0.02), bottom.Y(1) - 5, C.green, 11)
   }
+
   return (
-    <Lab2D
+    <LabSplit
       title="Converging–diverging nozzle"
-      sub="area–velocity, choking and exit regimes"
+      sub="the wall is coloured by the local Mach number; the white ring is the throat, the red ring a shock"
+      cam={{ dist: 8, az: -75, el: 18, target: [0, 0, 0] }}
+      grid={false}
       draw={draw}
-      readout={`\\text{${regime}}\\quad ${Number.isFinite(Me) ? `M_e=${fmt(Me)}` : 'M_e\\text{ depends on shock position}'}\\quad \\dot m/\\dot m_{max}=${fmt(mflow, 3)}\\quad p^*/p_0=${fmt(pstar, 3)}`}
+      overlay={<Legend title="Mach number" min={0} max={MACH_TOP} unit="" />}
+      readout={`\\text{${flow.regime}}\\quad M_{exit}=${fmt(flow.at(1).M, 2)}\\quad p_{exit}/p_0=${fmt(flow.at(1).p, 3)}\\quad \\dot m/\\dot m_{max}=${fmt(flow.flow, 3)}`}
       controls={
         <>
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="ar"
             label="A_e/A_t"
-            name="exit-to-throat area ratio"
-            def="Geometry of the nozzle."
-            value={v.ar}
+            name="exit area ratio"
+            def="Exit area over throat area."
             min={1.1}
-            max={4}
+            max={3}
             step={0.05}
             unit=""
-            onChange={(x) => set('ar', x)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="pb"
             label="p_b/p_0"
             name="back-pressure ratio"
-            def="Ambient (back) pressure divided by stagnation pressure."
-            value={v.pb}
+            def="Pressure outside the exit divided by the stagnation pressure."
             min={0.02}
             max={1}
             step={0.01}
             unit=""
-            onChange={(x) => set('pb', x)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="g"
             label="\gamma"
             name="specific-heat ratio"
             def="cp/cv of the gas."
-            value={v.g}
             min={1.1}
             max={1.67}
             step={0.01}
             unit=""
-            onChange={(x) => set('g', x)}
           />
           <Note>
-            Lower the back pressure: first the flow speeds up and the throat approaches M = 1 (p_a). Below p_a
-            the nozzle is choked — the mass flow stops rising. Between p_a and the design value p_c a normal
-            shock sits in the diverging part. At p_c the flow is smoothly supersonic; below it the jet is
-            under-expanded. The blue curve has two branches (subsonic and supersonic) for every A/A* above 1.
+            Chokes below p_b/p₀ = {flow.pa.toFixed(3)}. A shock stands at the exit at {flow.pExit.toFixed(3)}{' '}
+            and the shock-free design is at {flow.pc.toFixed(3)}. Between these two the adjustment happens in
+            the jet outside, which is not drawn.
           </Note>
         </>
       }
-    />
+    >
+      <GridSurface rows={rows} color={(_, i) => cssColor(states[i].M / MACH_TOP)} />
+      <Path points={ring(THROAT)} color="#ffffff" width={3} />
+      {flow.shockAt !== null && <Path points={ring(flow.shockAt)} color="#ff5560" width={5} />}
+      <Label position={[-2.6, 0, 0]}>inlet</Label>
+      <Label position={[2.6, 0, 0]}>exit</Label>
+    </LabSplit>
   )
 }

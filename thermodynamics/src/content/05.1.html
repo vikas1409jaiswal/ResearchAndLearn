@@ -1,13 +1,52 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · The two bodies of the lab</h3>
+<p>$C_A=1$, $C_B=1.5$ kJ/K at 600 and 300 K. $T_f=420$ K. $S_{gen}=\ln0.7+1.5\ln1.4=0.148$ kJ/K, and $T_0S_{gen}=44.4$ kJ at 300 K. A reversible engine would have ended at 396 K with 60.4 kJ of work.</p>
+</div>
 
-<h2>Key ideas</h2>
-<ul><li>Clausius: $\oint\dfrac{\delta Q}{T}\le0$; entropy $dS=\dfrac{\delta Q_{rev}}T$ is a property and for an isolated system $\Delta S=S_{gen}\ge0$.</li>
-<li>Entropy balance for a closed system: $\Delta S=\displaystyle\int\dfrac{\delta Q}{T_b}+S_{gen}$, with $S_{gen}=0$ reversible, $>0$ irreversible, $<0$ impossible.</li>
-<li>Heat transfer across a finite $\Delta T$ is irreversible. For bodies of heat capacity $C=mc$: $T_f=\dfrac{C_AT_A+C_BT_B}{C_A+C_B}$, $\ \Delta S_A=C_A\ln\dfrac{T_f}{T_A}$, $\Delta S_B=C_B\ln\dfrac{T_f}{T_B}$.</li>
-<li>Gouy–Stodola: lost work (exergy destroyed) $W_{lost}=T_0S_{gen}$ where $T_0$ is the environment temperature.</li>
-<li>A reversible engine between the bodies would finish at $T_{f,rev}=T_A^{C_A/(C_A+C_B)}T_B^{C_B/(C_A+C_B)}$ (the weighted geometric mean) and deliver $W_{max}=C_A(T_A-T_{f,rev})+C_B(T_B-T_{f,rev})$.</li></ul>
-<h3>Try this</h3><ol><li>Default (2 kg at 600 K, 3 kg at 300 K): note $S_{gen}>0$ and that $\Delta S_A<0$ but $\Delta S_B$ is larger.</li><li>Bring $T_A$ down toward $T_B$: all quantities shrink to zero.</li><li>Raise $T_0$: lost work grows, the energy is unchanged but its <i>quality</i> falls.</li><li>Compare $T_f$ with $T_{f,rev}$: the reversible route sends more heat out as work, so the bodies end up colder.</li></ol>
-<details><summary>Check yourself · why can't $S_{gen}$ be negative?</summary>If it were, a process could reduce the entropy of an isolated system — e.g. heat flowing spontaneously from cold to hot, a Clausius violation. $S_{gen}\ge0$ is the second law's quantitative form.</details>
-<h2>Derivations</h2><p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
-<details class="deriv"><summary>Derivation · Entropy generated in the two-body equalisation</summary><p>Treat the pair as isolated: $\Delta S=S_{gen}$. Each body is an incompressible solid: $\Delta S_i=\int C_i\,dT/T=C_i\ln(T_f/T_i)$. Sum: $S_{gen}=C_A\ln\dfrac{T_f}{T_A}+C_B\ln\dfrac{T_f}{T_B}$. By Jensen's inequality (the arithmetic mean $\ge$ the geometric mean) this is non-negative, zero only when $T_A=T_B$.</p></details>
-<details class="deriv"><summary>Derivation · Reversible final temperature</summary><p>Set $\Delta S_{total}=0$ with a Carnot engine between the bodies: $C_A\ln(T_{f}/T_A)+C_B\ln(T_{f}/T_B)=0\Rightarrow\ln T_f=\dfrac{C_A\ln T_A+C_B\ln T_B}{C_A+C_B}$. The energy balance then gives the work: $W=Q_A-Q_B$.</p></details>
+<div class="example">
+<h3>2 · Heat through a wall</h3>
+<p>100 kJ passes from 600 K to 300 K. $S_{gen}=100(1/300-1/600)=0.167$ kJ/K, so with $T_0=300$ K the lost work is 50 kJ: exactly what a Carnot engine between the two could have given.</p>
+</div>
+</section>
 
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>A very small temperature difference gives almost no generation, but needs a very large exchanger.</li>
+<li>$S_{gen}$ depends on the path; $\Delta S$ of the system does not.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Saying entropy can never decrease.</b> A cooling body loses entropy. What cannot decrease is the total for an isolated system.</li>
+<li><b>Using $\delta Q/T$ with the system temperature for an irreversible process.</b> That integral is not $\Delta S$. Find $\Delta S$ along a reversible path between the same states.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">500 kJ flows from 1000 K to 400 K. $T_0=300$ K. Find the lost work.
+<details class="answer"><summary>Answer</summary>225 kJ</details>
+<details class="solution"><summary>Solution</summary>$S_{gen}=500(1/400-1/1000)=0.75$ kJ/K; $300\times0.75=225$ kJ.</details></li>
+<li class="problem">A cycle takes 1000 kJ at 500 K and rejects 500 kJ at 300 K. Is it possible?
+<details class="answer"><summary>Answer</summary>no</details>
+<details class="solution"><summary>Solution</summary>$\oint\delta Q/T=1000/500-500/300=+0.33\gt0$.</details></li>
+<li class="problem">1 kg of water ($c=4.18$) is heated from 273 to 373 K by a reservoir at 373 K. Find $S_{gen}$.
+<details class="answer"><summary>Answer</summary>0.184 kJ/K</details>
+<details class="solution"><summary>Solution</summary>Water: $4.18\ln(373/273)=1.3046$. Reservoir: $-418/373=-1.1206$. Sum 0.184 kJ/K.</details></li>
+<li class="problem">Air at 300 K is throttled from 800 to 100 kPa. Find $s_{gen}$.
+<details class="answer"><summary>Answer</summary>0.597 kJ/(kg K)</details>
+<details class="solution"><summary>Solution</summary>$s_{gen}=-R\ln(p_2/p_1)=0.287\ln8=0.597$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+Statistical mechanics reads entropy as the logarithm of the number of microscopic arrangements.
+<p class="source">Source for further reading: Moran & Shapiro, Fundamentals of Engineering Thermodynamics, Ch. 5 and 6.</p>
+</section>

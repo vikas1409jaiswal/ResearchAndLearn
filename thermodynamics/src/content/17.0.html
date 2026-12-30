@@ -1,1 +1,74 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 13 Reacting mixtures and combustion · chemical equilibrium</span><h1 class="title">Chemical equilibrium and the equilibrium constant</h1><p class="lede">Reactions do not run to completion: they stop where the Gibbs function of the mixture is minimum.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 14 Chemical and phase equilibrium</span><h1 class="title">Chemical equilibrium</h1><p class="lede">Many reactions stop part way. Where they stop is where the Gibbs function of the mixture is smallest.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find the equilibrium constant from the Gibbs function;</li>
+<li>solve for the composition;</li>
+<li>predict the effect of temperature and pressure.</li>
+</ul>
+<p>This lesson uses entropy from {{lesson:05}} and mixtures from {{lesson:16}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A reaction that runs releases or takes up energy and also changes the mixing. At fixed temperature and pressure it can only move to lower Gibbs function. A little product is always favourable at the start, because mixing it in gains much entropy, so the minimum lies between pure reactant and pure product.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\alpha$</td><td>share of the reactant that has split</td><td>–</td></tr>
+<tr><td>$\mu_i=\mu_i^\circ+R_uT\ln(p_i/p^\circ)$</td><td>chemical potential of an ideal gas</td><td>kJ/kmol</td></tr>
+<tr><td>$\nu_i$</td><td>stoichiometric coefficient, positive for products</td><td>–</td></tr>
+<tr><td>$\Delta G^\circ=\sum\nu_i\mu_i^\circ$</td><td>change of Gibbs function at the standard pressure of 1 atm</td><td>kJ/mol</td></tr>
+<tr><td>$K_p$</td><td>equilibrium constant</td><td>–</td></tr>
+<tr><td>$\Delta H^\circ$</td><td>enthalpy of reaction, 57.2 for N₂O₄ → 2NO₂</td><td>kJ/mol</td></tr>
+</table>
+<p>Pressures in atm, divided by the standard 1 atm so that $K_p$ has no unit.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Ideal gases.</b> At high pressure use fugacities.</li>
+<li><b>Fixed temperature and total pressure.</b> At fixed volume the Helmholtz function is the one that is smallest.</li>
+<li><b>$\Delta H^\circ$ constant over the range.</b> Over hundreds of kelvin it changes slowly.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>From minimum Gibbs function to the equilibrium constant</h2>
+<div class="theorem">
+<p><b>Condition of equilibrium.</b> At fixed $T$ and $p$ a closed system can only lower $G$; at equilibrium $\sum\nu_i\mu_i=0$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Proof</summary>
+<ol class="steps">
+<li><div>$dU=\delta Q-p\,dV,\quad T\,dS\ge\delta Q$</div><div class="why">first and second law at temperature $T$</div></li>
+<li><div>$dG=d(U+pV-TS)\le0\quad(T,p\ \text{fixed})$</div><div class="why">combine</div></li>
+<li><div>$dG=\sum\mu_i\,dn_i=\Big(\sum\nu_i\mu_i\Big)d\xi$</div><div class="why">amounts change only through the reaction, by $dn_i=\nu_i\,d\xi$</div></li>
+<li><div>$\sum\nu_i\mu_i=0$</div><div class="why">at a minimum $G$ is flat in $\xi$</div></li>
+</ol>
+<p>If the sum is negative the reaction goes forwards, lowering $G$; if positive, backwards.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · The equilibrium constant and van’t Hoff</summary>
+<ol class="steps">
+<li><div>$\sum\nu_i\mu_i^\circ+R_uT\sum\nu_i\ln\frac{p_i}{p^\circ}=0$</div><div class="why">insert the ideal-gas potential</div></li>
+<li><div>$K_p=\prod\Big(\frac{p_i}{p^\circ}\Big)^{\nu_i}=e^{-\Delta G^\circ/R_uT}$</div><div class="why">depends on $T$ only</div></li>
+<li><div>$\frac{d\ln K_p}{dT}=\frac{\Delta H^\circ}{R_uT^2}$</div><div class="why">differentiate, with $d(\Delta G^\circ/T)/dT=-\Delta H^\circ/T^2$</div></li>
+<li><div>$K_p=\frac{4\alpha^2P}{1-\alpha^2}\ \Rightarrow\ \alpha=\sqrt{\frac{K_p}{K_p+4P}}$</div><div class="why">for N₂O₄ ⇌ 2NO₂: $y_{NO_2}=2\alpha/(1+\alpha)$</div></li>
+</ol>
+<p>Large $K_p$ gives $\alpha\to1$; large $P$ gives $\alpha\to0$.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Move $\alpha$ to either side of the minimum: the readout says which way the reaction goes.</li>
+<li>Raise $T$: the minimum moves to more NO₂.</li>
+<li>Raise $P$ to 10 atm: it moves back towards N₂O₄.</li>
+</ol>

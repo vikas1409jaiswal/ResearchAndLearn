@@ -1,1 +1,71 @@
-<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 12 Ideal gas mixture and psychrometric applications</span><h1 class="title">Ideal-gas mixtures: Dalton and mixing entropy</h1><p class="lede">Describe a mixture with mole fractions, partial pressures and mixture properties.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 12 Ideal gas mixtures</span><h1 class="title">Ideal-gas mixtures</h1><p class="lede">Each gas in a mixture behaves as though the others were not there. Yet mixing cannot be undone for nothing.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find partial pressures, volumes and mixture properties;</li>
+<li>derive the entropy of mixing;</li>
+<li>find the least work needed to separate a mixture.</li>
+</ul>
+<p>This lesson uses ideal gases from {{lesson:01}} and entropy from {{lesson:05}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Ideal-gas molecules do not feel each other. So the pressure of a mixture is the sum of what each gas would exert alone. Removing a partition lets each gas spread into a larger volume, and that spreading is what raises the entropy.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$y_i=n_i/n$</td><td>mole fraction</td><td>–</td></tr>
+<tr><td>$p_i,\ V_i$</td><td>partial pressure and partial volume</td><td>kPa, m³</td></tr>
+<tr><td>$M=\sum y_iM_i$</td><td>molar mass of the mixture</td><td>kg/kmol</td></tr>
+<tr><td>$w_i=y_iM_i/M$</td><td>mass fraction</td><td>–</td></tr>
+<tr><td>$R_u$</td><td>universal gas constant, 8.314</td><td>J/(mol K)</td></tr>
+</table>
+<p>Molar quantities are weighted with mole fractions, quantities per kg with mass fractions.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Every gas and the mixture are ideal.</b> At high pressure the unlike molecules interact and volumes do not simply add.</li>
+<li><b>No reaction.</b> A reaction changes the amounts: see chemical equilibrium.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Dalton, Amagat and the entropy of mixing</h2>
+<details class="deriv"><summary>Derivation · Dalton and Amagat</summary>
+<ol class="steps">
+<li><div>$pV=nR_uT,\quad n=\sum n_i$</div><div class="why">the mixture is an ideal gas of $n$ moles</div></li>
+<li><div>$p_i=\frac{n_iR_uT}{V}=y_ip,\qquad\sum p_i=p$</div><div class="why">each gas alone in $V$ at $T$ (Dalton)</div></li>
+<li><div>$V_i=\frac{n_iR_uT}{p}=y_iV,\qquad\sum V_i=V$</div><div class="why">each gas alone at $p$ and $T$ (Amagat)</div></li>
+</ol>
+<p>For ideal gases both laws are exact and say the same thing, $y_i=p_i/p=V_i/V$. For real gases they give different answers.</p>
+</details>
+
+<div class="theorem">
+<p><b>Entropy of mixing.</b> Different ideal gases, initially apart at one $T$ and $p$, mixed adiabatically at constant total volume, gain $\Delta S=-R_u\sum n_i\ln y_i>0$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Proof</summary>
+<ol class="steps">
+<li><div>$\Delta U=0\ \Rightarrow\ T\ \text{unchanged}$</div><div class="why">no heat, no work, and $u$ depends on $T$ only</div></li>
+<li><div>$\Delta S_i=-n_iR_u\ln\frac{p_i}{p}$</div><div class="why">each gas goes from $p$ to its partial pressure at constant $T$</div></li>
+<li><div>$\Delta S=-R_u\sum n_i\ln y_i$</div><div class="why">entropy adds, each gas as if alone (Gibbs–Dalton)</div></li>
+<li><div>$W_{min}=T_0\,\Delta S$</div><div class="why">to unmix reversibly with surroundings at $T_0=T$</div></li>
+</ol>
+<p>With one gas, $y=1$ and $\Delta S=0$. The word "different" is essential: removing a partition between two amounts of the <em>same</em> gas changes nothing, although the formula applied blindly would give $-R_u\sum n_i\ln y_i>0$ (the Gibbs paradox).</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Watch the two colours spread after one second.</li>
+<li>Set $y_A=0.5$: the entropy of mixing is largest, 5.76 J/(mol K).</li>
+<li>Choose the same gas on both sides: the readout shows zero.</li>
+</ol>

@@ -1,0 +1,84 @@
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 7 Exergy analysis</span><h1 class="title">Exergy</h1><p class="lede">A megajoule in a flame and a megajoule in warm cooling water are the same energy and very different resources. Exergy measures the difference.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find the exergy of heat, of a closed system and of a flowing stream;</li>
+<li>write an exergy balance;</li>
+<li>say where a plant really loses its fuel.</li>
+</ul>
+<p>This lesson uses the lost work of {{lesson:05}} and the flow balance of {{lesson:19}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Work can be had from anything that is out of balance with the surroundings: hotter, colder, at another pressure. Exergy is the most work obtainable while the thing comes to balance. It is not conserved: every irreversibility destroys some.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$T_0,\ p_0$</td><td>temperature and pressure of the surroundings (the dead state)</td><td>K, kPa</td></tr>
+<tr><td>$\Phi$</td><td>exergy of a closed system</td><td>kJ</td></tr>
+<tr><td>$\phi=\Phi/m$</td><td>specific closed-system exergy</td><td>kJ/kg</td></tr>
+<tr><td>$\psi$</td><td>specific flow exergy of a stream</td><td>kJ/kg</td></tr>
+<tr><td>$X_Q=Q(1-T_0/T)$</td><td>exergy carried by heat $Q$ at temperature $T$</td><td>kJ</td></tr>
+<tr><td>$I=T_0S_{gen}$</td><td>exergy destroyed</td><td>kJ</td></tr>
+<tr><td>$\varepsilon$</td><td>second-law efficiency: exergy wanted over exergy used</td><td>–</td></tr>
+</table>
+<p>Subscript 0 marks the value of a property at the dead state.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Surroundings so large that $T_0,\ p_0$ do not change.</b> A lake warmed by a plant changes slowly; seasonal $T_0$ changes the numbers.</li>
+<li><b>Chemical exergy left out.</b> For fuels it is the largest part, close to the heating value.</li>
+<li><b>Motion and height as given.</b> Kinetic and potential energy are pure exergy and add directly.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Exergy of a system, of a stream, and its balance</h2>
+<details class="deriv"><summary>Derivation · Exergy of a closed system</summary>
+<ol class="steps">
+<li><div>$\delta W=-dU+\delta Q_0$</div><div class="why">let the system move to the dead state, exchanging heat only with the surroundings</div></li>
+<li><div>$\delta Q_0\le T_0\,dS$</div><div class="why">entropy balance: the most heat is taken when the change is reversible</div></li>
+<li><div>$\delta W_{useful}=\delta W-p_0\,dV$</div><div class="why">part of the work only pushes back the atmosphere</div></li>
+<li><div>$\Phi=(U-U_0)+p_0(V-V_0)-T_0(S-S_0)$</div><div class="why">integrate from the state to the dead state</div></li>
+</ol>
+<p>At the dead state $\Phi=0$. A vacuum vessel has $U=S=0$ relative to nothing inside and $\Phi=p_0V$: work can be had by letting the air in.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Flow exergy</summary>
+<ol class="steps">
+<li><div>$\psi=\phi+(p-p_0)v$</div><div class="why">a stream can also deliver the net flow work</div></li>
+<li><div>$\psi=(h-h_0)-T_0(s-s_0)$</div><div class="why">insert $\phi$ and $h=u+pv$; add $V^2/2+gz$ if present</div></li>
+</ol>
+<p>For heat from a source at $T$, a Carnot engine gives $Q(1-T_0/T)$, the exergy of heat. Below $T_0$ the factor is negative: the exergy flows against the heat.</p>
+</details>
+
+<div class="theorem">
+<p><b>Exergy balance.</b> For a closed system, and for a control volume in steady flow, exergy in by heat, work and flow, less the increase stored, equals the exergy destroyed $T_0S_{gen}$, which is never negative.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Proof</summary>
+<ol class="steps">
+<li><div>$U_2-U_1=\sum_jQ_j-W,\quad S_2-S_1=\sum_j\int\frac{\delta Q_j}{T_j}+S_{gen}$</div><div class="why">closed system: energy and entropy balances</div></li>
+<li><div>$\Phi_2-\Phi_1=\sum_j\int\Big(1-\frac{T_0}{T_j}\Big)\delta Q_j-\big[W-p_0(V_2-V_1)\big]-T_0S_{gen}$</div><div class="why">energy plus $p_0\,\Delta V$ less $T_0$ times entropy</div></li>
+<li><div>$0=\sum_j\dot Q_j-\dot W+\sum\dot m_ih_i-\sum\dot m_eh_e$</div><div class="why">energy balance</div></li>
+<li><div>$0=\sum_j\frac{\dot Q_j}{T_j}+\sum\dot m_is_i-\sum\dot m_es_e+\dot S_{gen}$</div><div class="why">entropy balance</div></li>
+<li><div>$0=\sum_j\Big(1-\frac{T_0}{T_j}\Big)\dot Q_j-\dot W+\sum\dot m_i\psi_i-\sum\dot m_e\psi_e-T_0\dot S_{gen}$</div><div class="why">energy less $T_0$ times entropy; the constants $h_0,\ s_0$ cancel since mass is conserved</div></li>
+</ol>
+<p>With $\dot S_{gen}=0$ exergy is conserved. The sign of the last term comes from the second law and from nothing else.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Raise the steam temperature $T_h$: the boiler strip narrows and the work widens.</li>
+<li>Lower the condenser towards $T_0$: the condenser strip almost vanishes although it still rejects much heat.</li>
+<li>Raise the gas temperature: less is destroyed in combustion, more in passing the heat to the steam.</li>
+</ol>
