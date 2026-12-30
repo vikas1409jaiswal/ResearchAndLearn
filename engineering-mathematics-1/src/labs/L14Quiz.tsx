@@ -6,6 +6,9 @@ export const TOPICS = [
   ['02', 'Multivariable', '02'],
   ['03', 'Integrals', '03'],
   ['04', 'Vector calculus', '04'],
+  ['05', 'Linear systems', '05'],
+  ['06', 'Eigenvalues', '06'],
+  ['07', 'SVD', '07'],
 ].map(([id, name, lesson]) => ({ id, name, lesson }))
 
 export default function L14Quiz() {

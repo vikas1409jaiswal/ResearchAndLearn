@@ -1,0 +1,70 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Factor and solve</h3>
+<p>Solve $2x+y=5$, $4x+3y=11$ with $LU$.</p>
+$$ \ell_{21}=2,\quad L=\begin{pmatrix}1&0\\2&1\end{pmatrix},\ U=\begin{pmatrix}2&1\\0&1\end{pmatrix} $$
+<p>$L\mathbf c=\mathbf b$ gives $\mathbf c=(5,1)$; $U\mathbf x=\mathbf c$ gives $y=1$, $x=2$.</p>
+</div>
+
+<div class="example">
+<h3>2 · A system with a parameter (exam level)</h3>
+<p>For which $\lambda,\mu$ has $x+y+z=6$, $x+2y+3z=10$, $x+2y+\lambda z=\mu$ no, one or many solutions?</p>
+<p>Subtract row 1 from rows 2 and 3, then row 2 from row 3:</p>
+$$ (\lambda-3)z=\mu-10 $$
+<p>One solution if $\lambda\ne3$. Many if $\lambda=3$ and $\mu=10$ (rank 2 for both). None if $\lambda=3$ and $\mu\ne10$ (ranks 2 and 3).</p>
+</div>
+
+<div class="example">
+<h3>3 · A null space</h3>
+<p>Find $N(A)$ for $A=\begin{pmatrix}1&2&3\\2&4&6\end{pmatrix}$.</p>
+<p>Elimination leaves one pivot: $r=1$, so the nullity is 2. With $y,z$ free, $x=-2y-3z$: the basis is $(-2,1,0)$ and $(-3,0,1)$.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Ill-conditioning:</b> nearly parallel planes meet at a point that moves far when a coefficient changes a little. The condition number of {{lesson:07}} measures this.</li>
+<li><b>Cost:</b> elimination takes about $n^3/3$ multiplications. Large sparse systems from finite elements use iterative methods instead.</li>
+<li><b>Rank in practice:</b> with measured data, rank is decided by how many singular values stand clearly above the noise, not by exact zeros.</li>
+<li><b>Use:</b> Kirchhoff's laws for a circuit, and the equilibrium of a truss, are linear systems.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>“As many equations as unknowns, so one solution.”</b> The equations may repeat or contradict each other.</li>
+<li><b>Changing the right-hand side and eliminating $A$ again.</b> Keep $L$ and $U$; only two triangular solves are needed.</li>
+<li><b>Column operations on the augmented matrix.</b> They change the unknowns; only row operations keep the solutions.</li>
+<li><b>Counting non-zero rows before elimination is finished.</b> The rank is the number of pivots.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find the rank of $\begin{pmatrix}1&2\\3&6\end{pmatrix}$.
+<details class="answer"><summary>Answer</summary>1.</details>
+<details class="solution"><summary>Solution</summary>The second row is three times the first.</details></li>
+<li class="problem">A $3\times5$ matrix has rank 3. What is its nullity?
+<details class="answer"><summary>Answer</summary>2.</details>
+<details class="solution"><summary>Solution</summary>$5-3=2$.</details></li>
+<li class="problem">Solve $x+y=3$, $y+z=5$, $x+z=4$.
+<details class="answer"><summary>Answer</summary>$(1,2,3)$.</details>
+<details class="solution"><summary>Solution</summary>Add all three: $x+y+z=6$; subtract each equation from it.</details></li>
+<li class="problem">Find $L$ and $U$ for $\begin{pmatrix}1&2\\3&8\end{pmatrix}$.
+<details class="answer"><summary>Answer</summary>$\ell_{21}=3$, $U=\begin{pmatrix}1&2\\0&2\end{pmatrix}$.</details>
+<details class="solution"><summary>Solution</summary>Subtract 3 times row 1 from row 2.</details></li>
+<li class="problem">Can a $2\times3$ system $A\mathbf x=\mathbf b$ have exactly one solution?
+<details class="answer"><summary>Answer</summary>No.</details>
+<details class="solution"><summary>Solution</summary>$r\le2\lt3$, so the nullity is at least 1: none or infinitely many.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Row rank equals column rank.</b> Row operations keep the row space and keep every linear relation between the columns. In $R$ both have dimension $r$, so $A$ and $A^T$ have the same rank, although their columns live in spaces of different size.</p>
+<p class="source">Strang, Introduction to Linear Algebra, Ch. 2 and 3.</p>
+</section>

@@ -12,6 +12,14 @@ export const groups: Group[] = [
     ],
   },
   {
+    name: 'B · Linear algebra',
+    pages: [
+      { id: '05', title: 'Linear systems', sub: 'LU, rank', standard: 1 },
+      { id: '06', title: 'Eigenvalues', sub: 'diagonalisation', standard: 1 },
+      { id: '07', title: 'Singular values', sub: 'SVD, low rank', standard: 1 },
+    ],
+  },
+  {
     name: 'Test yourself',
     pages: [{ id: '14', title: 'Concept quiz', sub: 'progress' }],
   },
@@ -24,6 +32,9 @@ export const cfg = {
     '02': lazy(() => import('./labs/L02Surface')),
     '03': lazy(() => import('./labs/L03Cells')),
     '04': lazy(() => import('./labs/L04Flux')),
+    '05': lazy(() => import('./labs/L05Planes')),
+    '06': lazy(() => import('./labs/L06Eigen')),
+    '07': lazy(() => import('./labs/L07Svd')),
     '14': lazy(() => import('./labs/L14Quiz')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

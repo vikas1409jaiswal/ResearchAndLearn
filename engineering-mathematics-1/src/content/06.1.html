@@ -1,0 +1,71 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Eigenvalues of a 2×2</h3>
+<p>$A=\begin{pmatrix}4&1\\2&3\end{pmatrix}$.</p>
+$$ \lambda^2-7\lambda+10=0\Rightarrow\lambda=5,2;\quad\mathbf v_5=(1,1),\ \mathbf v_2=(1,-2) $$
+<p>Check: the trace is $7=5+2$ and the determinant $10=5\cdot2$.</p>
+</div>
+
+<div class="example">
+<h3>2 · A high power by Cayley–Hamilton (exam level)</h3>
+<p>For the same $A$ find $A^{-1}$ and $A^3$.</p>
+<p>$A^2-7A+10I=0$. Multiplying by $A^{-1}$:</p>
+$$ A^{-1}=\frac{7I-A}{10}=\frac1{10}\begin{pmatrix}3&-1\\-2&4\end{pmatrix} $$
+$$ A^3=A(7A-10I)=7(7A-10I)-10A=39A-70I=\begin{pmatrix}86&39\\78&47\end{pmatrix} $$
+</div>
+
+<div class="example">
+<h3>3 · Principal stresses</h3>
+<p>A plane stress state is $\sigma=\begin{pmatrix}50&30\\30&-30\end{pmatrix}$ MPa. Find the principal stresses.</p>
+$$ \lambda=\frac{50-30}{2}\pm\sqrt{40^2+30^2}=10\pm50\ \Rightarrow\ 60\ \text{MPa},\ -40\ \text{MPa} $$
+<p>Symmetry guarantees that the two principal directions are at right angles.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li><b>Stability:</b> $A^k\to0$ exactly when every $|\lambda|\lt1$, and $e^{At}\to0$ when every real part is negative. This holds also for matrices that cannot be diagonalised.</li>
+<li><b>Positive definite:</b> a symmetric matrix has $\mathbf x^TA\mathbf x\gt0$ for all $\mathbf x\ne0$ exactly when all eigenvalues are positive.</li>
+<li><b>Computation:</b> nobody solves the characteristic polynomial for large $n$; its roots are very sensitive. Software uses the QR algorithm.</li>
+<li><b>Use:</b> natural frequencies of a structure, principal axes of inertia, and the ranking of web pages are eigenvalue problems.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Calling $\mathbf 0$ an eigenvector.</b> It satisfies the equation for every $\lambda$ and says nothing.</li>
+<li><b>“A repeated eigenvalue means not diagonalisable.”</b> The identity has one eigenvalue $n$ times and is diagonal already.</li>
+<li><b>Taking eigenvalues after elimination.</b> Row operations change them.</li>
+<li><b>“$\lambda=0$ is not allowed.”</b> It is: it says the matrix is singular.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find the eigenvalues of $\begin{pmatrix}2&1\\1&2\end{pmatrix}$.
+<details class="answer"><summary>Answer</summary>3 and 1.</details>
+<details class="solution"><summary>Solution</summary>$(2-\lambda)^2=1$.</details></li>
+<li class="problem">A $3\times3$ matrix has eigenvalues 1, 2, 3. Find $\det(A^2)$.
+<details class="answer"><summary>Answer</summary>36.</details>
+<details class="solution"><summary>Solution</summary>$(1\cdot2\cdot3)^2$.</details></li>
+<li class="problem">Find the eigenvalues of $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.
+<details class="answer"><summary>Answer</summary>$\pm i$.</details>
+<details class="solution"><summary>Solution</summary>$\lambda^2+1=0$.</details></li>
+<li class="problem">Find $A^{10}$ for $\begin{pmatrix}2&0\\0&-1\end{pmatrix}$.
+<details class="answer"><summary>Answer</summary>$\operatorname{diag}(1024,1)$.</details>
+<details class="solution"><summary>Solution</summary>Raise each diagonal entry.</details></li>
+<li class="problem">Show that $\begin{pmatrix}3&1\\0&3\end{pmatrix}$ cannot be diagonalised.
+<details class="answer"><summary>Answer</summary>Only one independent eigenvector.</details>
+<details class="solution"><summary>Solution</summary>$A-3I=\begin{pmatrix}0&1\\0&0\end{pmatrix}$ has rank 1, so its null space is one line.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p><b>Jordan form.</b> Every square matrix is similar, over the complex numbers, to a block diagonal matrix whose blocks have one eigenvalue on the diagonal and ones just above it. A diagonalisable matrix is the case where every block has size 1.</p>
+<p class="source">Strang, Introduction to Linear Algebra, Ch. 6.</p>
+</section>

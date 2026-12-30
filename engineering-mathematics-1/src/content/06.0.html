@@ -1,0 +1,97 @@
+<span class="tag">Textbook · Strang, Introduction to Linear Algebra · Ch. 6 Eigenvalues and eigenvectors</span><h1 class="title">Eigenvalues and diagonalisation</h1><p class="lede">Along a few special directions a matrix only stretches, and in those directions every power of it is easy.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find eigenvalues and eigenvectors and diagonalise a matrix;</li>
+<li>prove that a real symmetric matrix has an orthonormal basis of eigenvectors;</li>
+<li>prove and use the Cayley–Hamilton theorem.</li>
+</ul>
+<p>Read first: {{lesson:05}} (null spaces and rank).</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>A matrix moves every vector. Most are turned as well as stretched. An eigenvector is one that stays on its own line: the matrix acts on it like a single number. If there are enough of them to serve as axes, then in those axes the matrix is just three stretches, and applying it a hundred times is applying three hundredth powers.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$A$</td><td>square matrix of size $n$</td><td>—</td></tr>
+<tr><td>$\lambda,\ \mathbf v$</td><td>eigenvalue and eigenvector: $A\mathbf v=\lambda\mathbf v$, $\mathbf v\ne0$</td><td>$\lambda$: unit of $A$</td></tr>
+<tr><td>$p(\lambda)$</td><td>characteristic polynomial, $\det(\lambda I-A)$</td><td>—</td></tr>
+<tr><td>$S,\ \Lambda$</td><td>matrix whose columns are eigenvectors; diagonal matrix of eigenvalues</td><td>—</td></tr>
+<tr><td>$\bar{\mathbf v}^T$</td><td>conjugate transpose</td><td>—</td></tr>
+<tr><td>$Q$</td><td>orthogonal matrix, $Q^TQ=I$</td><td>none</td></tr>
+<tr><td>$a,b,c,d,e$</td><td>in the lab, $A=\begin{pmatrix}a&b&0\\c&d&0\\0&0&e\end{pmatrix}$</td><td>none</td></tr>
+</table>
+<p>Eigenvectors are fixed only up to a non-zero factor.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>A square matrix.</b> A rectangular one maps between different spaces; use the singular values of the next lesson.</li>
+<li><b>Complex numbers allowed.</b> A rotation in the plane has no real eigenvector.</li>
+<li><b>$n$ independent eigenvectors to diagonalise.</b> $\begin{pmatrix}1&1\\0&1\end{pmatrix}$ has only one, and is not diagonalisable.</li>
+<li><b>Real and symmetric for the spectral theorem.</b> Without symmetry eigenvalues may be complex, as for $\begin{pmatrix}0&-1\\1&0\end{pmatrix}$.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Diagonalisation, the spectral theorem and Cayley–Hamilton</h2>
+<details class="deriv"><summary>Derivation · The characteristic equation and diagonalisation</summary>
+<ol class="steps">
+<li><div>$A\mathbf v=\lambda\mathbf v\iff(\lambda I-A)\mathbf v=0$</div><div class="why">rearrange</div></li>
+<li><div>$\mathbf v\ne0\ \text{exists}\iff\det(\lambda I-A)=0$</div><div class="why">a square matrix has a non-zero null space exactly when it is singular</div></li>
+<li><div>$\text{distinct }\lambda_i\ \Rightarrow\ \mathbf v_i\ \text{independent}$</div><div class="why">if $\sum c_i\mathbf v_i=0$, applying $\prod_{j\ne k}(A-\lambda_jI)$ leaves $c_k\prod_{j\ne k}(\lambda_k-\lambda_j)\mathbf v_k=0$, so $c_k=0$</div></li>
+<li><div>$AS=S\Lambda$</div><div class="why">column by column, this is $A\mathbf v_i=\lambda_i\mathbf v_i$</div></li>
+<li><div>$A=S\Lambda S^{-1}$</div><div class="why">$S$ is invertible when its $n$ columns are independent</div></li>
+<li><div>$A^k=S\Lambda^kS^{-1}$</div><div class="why">inner factors $S^{-1}S$ cancel</div></li>
+</ol>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (spectral).</b> A real symmetric matrix has real eigenvalues and can be written $A=Q\Lambda Q^T$ with $Q$ orthogonal.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The spectral theorem</summary>
+<ol class="steps">
+<li><div>$\bar{\mathbf v}^TA\mathbf v=\lambda\,\bar{\mathbf v}^T\mathbf v$</div><div class="why">multiply $A\mathbf v=\lambda\mathbf v$ by $\bar{\mathbf v}^T$</div></li>
+<li><div>$\overline{\bar{\mathbf v}^TA\mathbf v}=\bar{\mathbf v}^TA\mathbf v$</div><div class="why">$A$ is real and symmetric, so this number is its own conjugate</div></li>
+<li><div>$\lambda=\bar\lambda$</div><div class="why">$\bar{\mathbf v}^T\mathbf v\gt0$; so $\lambda$ is real and a real eigenvector exists</div></li>
+<li><div>$Q_1=[\mathbf q_1,\ldots]\ \text{orthogonal with}\ A\mathbf q_1=\lambda_1\mathbf q_1$</div><div class="why">extend the unit eigenvector to an orthonormal basis (Gram–Schmidt)</div></li>
+<li><div>$Q_1^TAQ_1=\begin{pmatrix}\lambda_1&0\\0&B\end{pmatrix}$</div><div class="why">the first column is $\lambda_1\mathbf e_1$, and symmetry makes the first row match</div></li>
+<li><div>$B=Q_2\Lambda_2Q_2^T$</div><div class="why">$B$ is real symmetric of size $n-1$: induction on $n$ (size 1 is clear)</div></li>
+<li><div>$A=Q\Lambda Q^T,\quad Q=Q_1\begin{pmatrix}1&0\\0&Q_2\end{pmatrix}$</div><div class="why">a product of orthogonal matrices is orthogonal</div></li>
+</ol>
+<p>Note that no assumption of distinct eigenvalues was needed.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Cayley–Hamilton).</b> Every square matrix satisfies its own characteristic equation: $p(A)=0$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Cayley–Hamilton, for any square matrix</summary>
+<ol class="steps">
+<li><div>$(\lambda I-A)\,\operatorname{adj}(\lambda I-A)=p(\lambda)\,I$</div><div class="why">the adjugate identity $M\operatorname{adj}M=(\det M)I$</div></li>
+<li><div>$\operatorname{adj}(\lambda I-A)=\sum_{k=0}^{n-1}B_k\lambda^k$</div><div class="why">its entries are cofactors, polynomials of degree at most $n-1$</div></li>
+<li><div>$p(\lambda)=\sum_{k=0}^nc_k\lambda^k,\quad c_n=1$</div><div class="why">name the coefficients</div></li>
+<li><div>$B_{k-1}-AB_k=c_kI\quad(B_{-1}=B_n=0)$</div><div class="why">compare the coefficient of $\lambda^k$ on both sides</div></li>
+<li><div>$\sum_kA^k(B_{k-1}-AB_k)=\sum_kc_kA^k=p(A)$</div><div class="why">multiply the $k$-th equation by $A^k$ and add</div></li>
+<li><div>$p(A)=0$</div><div class="why">on the left the terms cancel in pairs</div></li>
+</ol>
+</details>
+
+<div class="key" data-label="Diagonalisation">$$A=S\Lambda S^{-1},\quad A^k=S\Lambda^kS^{-1},\quad p(A)=0,\quad\operatorname{tr}A=\sum\lambda_i,\quad\det A=\prod\lambda_i$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>With $b=c$ the matrix is symmetric: the eigenvector lines are at right angles and are the axes of the ellipsoid.</li>
+<li>Make $b\ne c$: the eigenvectors lean towards each other, and are no longer the axes of the ellipsoid.</li>
+<li>Set $b=-c$ with $a=d$: the eigenvalues in the $xy$ plane turn complex, and no line in that plane stays put.</li>
+</ol>

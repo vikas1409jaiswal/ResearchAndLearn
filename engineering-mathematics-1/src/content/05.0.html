@@ -1,0 +1,95 @@
+<span class="tag">Textbook · Strang, Introduction to Linear Algebra · Ch. 2 and 3 Solving linear equations; vector spaces</span><h1 class="title">Linear systems, LU and rank</h1><p class="lede">Elimination solves a system, records itself as a factorisation, and counts how many equations really differ.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>solve a system by elimination and write the matrix as $LU$;</li>
+<li>say from the ranks whether there is no, one or infinitely many solutions;</li>
+<li>prove the rank–nullity theorem.</li>
+</ul>
+<p>This lesson needs only school algebra and vectors.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Each linear equation in three unknowns is a plane. Solving the system means finding the points that lie on all of them: one point, a whole line, a whole plane, or nothing. Elimination replaces the planes by simpler ones through the same points, until the answer can be read off from the last equation upwards.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$A$</td><td>matrix with $m$ rows and $n$ columns</td><td>—</td></tr>
+<tr><td>$\mathbf x,\ \mathbf b$</td><td>unknowns and right-hand side</td><td>as the problem</td></tr>
+<tr><td>pivot</td><td>the first non-zero entry of a row after elimination</td><td>—</td></tr>
+<tr><td>$\operatorname{rank}A=r$</td><td>number of pivots; equally the number of linearly independent columns</td><td>none</td></tr>
+<tr><td>$N(A)$</td><td>null space, all $\mathbf x$ with $A\mathbf x=0$; its dimension is the nullity</td><td>—</td></tr>
+<tr><td>$C(A)$</td><td>column space, all combinations of the columns</td><td>—</td></tr>
+<tr><td>$t,\ s$</td><td>in the lab, they tip and move the third plane</td><td>none</td></tr>
+</table>
+<p>Entries of one equation share a unit, but different equations may have different units. Scaling an equation changes no solution.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Linearity.</b> Products or powers of unknowns leave no single finite method like this one.</li>
+<li><b>Exact arithmetic.</b> In floating point a tiny pivot spreads rounding error; exchange rows to use the largest.</li>
+<li><b>No row exchange for $A=LU$.</b> A zero pivot needs an exchange, and then $PA=LU$ with a permutation $P$.</li>
+<li><b>Finitely many unknowns.</b> In infinite dimensions the counting of rank–nullity no longer holds.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>Elimination, LU and the rank–nullity theorem</h2>
+<p>Three operations keep the set of solutions: exchange two equations, multiply one by a non-zero number, and add a multiple of one to another. Each can be undone by another of the same kind.</p>
+
+<details class="deriv"><summary>Derivation · Elimination is the factorisation A = LU</summary>
+<ol class="steps">
+<li><div>$E_{ij}A:\ \text{row}_i\leftarrow\text{row}_i-\ell_{ij}\,\text{row}_j,\quad\ell_{ij}=a_{ij}/a_{jj}$</div><div class="why">one elimination step is multiplication by an elementary matrix (using the current entries)</div></li>
+<li><div>$E_{32}E_{31}E_{21}A=U$</div><div class="why">clear below the first pivot, then below the second (shown for 3×3)</div></li>
+<li><div>$A=E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}U$</div><div class="why">each step is undone by adding the multiple back</div></li>
+<li><div>$L=E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}=\begin{pmatrix}1&0&0\\\ell_{21}&1&0\\\ell_{31}&\ell_{32}&1\end{pmatrix}$</div><div class="why">multiplied in this order the multipliers fall into place without mixing</div></li>
+<li><div>$A=LU,\qquad L\mathbf c=\mathbf b,\ \ U\mathbf x=\mathbf c$</div><div class="why">a new right-hand side now costs two triangular solves, about $n^2$ operations instead of $n^3/3$</div></li>
+</ol>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (rank–nullity).</b> For an $m\times n$ matrix, $\operatorname{rank}A+\dim N(A)=n$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Rank–nullity</summary>
+<ol class="steps">
+<li><div>$A\to R$</div><div class="why">eliminate to reduced row echelon form; $N(R)=N(A)$ because the steps are reversible</div></li>
+<li><div>$r\ \text{pivot columns},\ n-r\ \text{free columns}$</div><div class="why">every column is one or the other</div></li>
+<li><div>$\text{set one free variable to 1, the others to 0, and solve}$</div><div class="why">the pivot equations give each pivot variable: one special solution $\mathbf s_k$ per free variable</div></li>
+<li><div>$\sum c_k\mathbf s_k=0\Rightarrow c_k=0$</div><div class="why">the free position of $\mathbf s_k$ holds $c_k$ alone, so they are independent</div></li>
+<li><div>$R\mathbf x=0\Rightarrow\mathbf x=\sum x_{free,k}\,\mathbf s_k$</div><div class="why">the free values fix the pivot values, so they span $N(A)$</div></li>
+<li><div>$\dim N(A)=n-r$</div><div class="why">a basis with $n-r$ vectors</div></li>
+</ol>
+<p>Check: $A=0$ has $r=0$ and nullity $n$; an invertible matrix has $r=n$ and nullity 0.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (solvability).</b> $A\mathbf x=\mathbf b$ has a solution exactly when $\operatorname{rank}[A\,|\,\mathbf b]=\operatorname{rank}A$. The solutions are then one particular solution plus the whole of $N(A)$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Solvability and the shape of the solutions</summary>
+<ol class="steps">
+<li><div>$A\mathbf x=\mathbf b\iff\mathbf b\in C(A)$</div><div class="why">$A\mathbf x$ is a combination of the columns</div></li>
+<li><div>$\mathbf b\in C(A)\iff\operatorname{rank}[A|\mathbf b]=\operatorname{rank}A$</div><div class="why">adding a column raises the rank exactly when it is independent of the others</div></li>
+<li><div>$A\mathbf x=\mathbf b=A\mathbf x_p\Rightarrow A(\mathbf x-\mathbf x_p)=0$</div><div class="why">linearity</div></li>
+<li><div>$\mathbf x=\mathbf x_p+\mathbf x_n,\quad\mathbf x_n\in N(A)$</div><div class="why">and every such vector solves the system</div></li>
+</ol>
+</details>
+
+<div class="key" data-label="Rank and solutions">$$\operatorname{rank}A+\dim N(A)=n,\qquad A=LU$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>With $t=1$ the three planes meet in one point. Bring $t$ to 0 with $s=0$: the point stretches into a line, because the third equation now says nothing new.</li>
+<li>Keep $t=0$ and move $s$: the third plane slides off the line. The planes meet in pairs, in three parallel lines, and there is no solution.</li>
+<li>Predict the ranks of $A$ and of $[A|b]$ in each of the three cases before reading them.</li>
+</ol>
