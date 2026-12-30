@@ -109,8 +109,8 @@ export default function L03Cells() {
             step={1}
           />
           <Note>
-            The yellow cells span the same coordinate steps, but their sizes differ. The cell shown in green
-            is the same one at the far end of the turn: size does not depend on θ.
+            All cells span the same coordinate steps, but their sizes differ. The marked cell is yellow; the
+            green one is the same cell at the far end of the turn: size does not depend on θ.
           </Note>
         </>
       }

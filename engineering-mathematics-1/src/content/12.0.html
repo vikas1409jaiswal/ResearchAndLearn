@@ -52,6 +52,7 @@
 <li><div>$u=\sum b_n\sin\dfrac{n\pi x}L\,e^{-\alpha(n\pi/L)^2t}$</div><div class="why">superpose</div></li>
 <li><div>$b_n=\dfrac2L\int_0^Lf\sin\dfrac{n\pi x}L\,dx$</div><div class="why">at $t=0$ this is a Fourier sine series of $f$</div></li>
 </ol>
+<p>Check: every term vanishes at both ends and tends to zero as $t\to\infty$, the steady state for cold ends.</p>
 </details>
 
 <details class="deriv"><summary>Derivation · The vibrating square membrane</summary>
@@ -72,6 +73,7 @@
 <li><div>$X=\sin kx,\ k=\dfrac{n\pi}L;\quad Y=\sinh ky$</div><div class="why">$u=0$ at the sides and at $y=0$</div></li>
 <li><div>$u=\sum B_n\sin kx\,\dfrac{\sinh ky}{\sinh kL}$</div><div class="why">so that at $y=L$ the sum is the sine series of $g$</div></li>
 </ol>
+<p>Check: at $y=0$ every term is zero, and at $y=L$ the ratio of the sinh factors is 1.</p>
 </details>
 
 <div class="theorem">
@@ -87,6 +89,7 @@
 <li><div>$G-F=\dfrac1c\int_0^xg+K$</div><div class="why">integrate the second</div></li>
 <li><div>$u=\tfrac12[f(\xi)+f(\eta)]+\dfrac1{2c}\int_\xi^\eta g$</div><div class="why">solve for $F$ and $G$ and add</div></li>
 </ol>
+<p>Check: at $t=0$ the two halves of $f$ add to $f$ and the integral is empty.</p>
 </details>
 
 <div class="key" data-label="Three equations">$$u_{tt}=c^2\nabla^2u,\quad u_t=\alpha\nabla^2u,\quad\nabla^2u=0;\qquad u=F(x-ct)+G(x+ct)$$</div>

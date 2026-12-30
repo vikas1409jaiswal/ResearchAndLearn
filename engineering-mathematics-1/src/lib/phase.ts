@@ -28,6 +28,7 @@ export function at(system: System, start: [number, number], t: number): [number,
 export function classify([a, b, c, d]: System): string {
   const trace = a + d,
     det = a * d - b * c
+  if ([a, b, c, d].every((x) => x === 0)) return 'every point is an equilibrium'
   if (det < -1e-9) return 'saddle'
   if (det <= 1e-9) return 'line of equilibria'
   const disc = trace * trace - 4 * det

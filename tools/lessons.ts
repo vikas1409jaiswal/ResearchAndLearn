@@ -225,7 +225,7 @@ export const loadCourses = (): Map<string, Course> => new Map(courses.map((c) =>
 export function coverage(name: string, { pages, labs }: Course) {
   const numbered = lessonNumbers([{ name, pages }])
   const lessons = pages.filter((p) => numbered.has(p.id) && p.standard !== 'exempt')
-  const is3D = (file: string) => /<Lab[\s/>]/.test(read(`${name}/src/${file}.tsx`))
+  const is3D = (file: string) => /<(Lab|LabSplit)[\s/>]/.test(read(`${name}/src/${file}.tsx`))
   return {
     course: name,
     lessons: lessons.length,

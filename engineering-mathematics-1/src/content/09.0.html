@@ -35,7 +35,7 @@
 <ol>
 <li><b>Constant coefficients.</b> If $A$ depends on $t$, $e^{\int A}$ is wrong unless the matrices commute.</li>
 <li><b>Linear equations.</b> Nonlinear systems can have several equilibria and closed orbits of their own.</li>
-<li><b>Two states for the plane.</b> With three or more, motion can be chaotic.</li>
+<li><b>Two states for the plane.</b> With three or more the exponential still solves the system, but one plane picture no longer shows it; nonlinear systems of that size can be chaotic.</li>
 <li><b>$\Delta\ne0$ for an isolated equilibrium.</b> Otherwise a whole line of states stands still.</li>
 </ol>
 </section>
@@ -49,12 +49,14 @@
 <details class="deriv"><summary>Derivation · The matrix exponential solves the system</summary>
 <ol class="steps">
 <li><div>$\|A^kt^k/k!\|\le(\|A\||t|)^k/k!$</div><div class="why">the norm of a product is at most the product of the norms</div></li>
-<li><div>$\sum A^kt^k/k!\ \text{converges absolutely and uniformly on bounded}\ t$</div><div class="why">comparison with $e^{\|A\||t|}$</div></li>
+<li><div>$\sum A^kt^k/k!$ converges absolutely and uniformly on bounded $t$</div><div class="why">comparison with $e^{\|A\||t|}$</div></li>
 <li><div>$\dfrac d{dt}e^{At}=\sum_{k\ge1}\dfrac{A^kt^{k-1}}{(k-1)!}=Ae^{At}$</div><div class="why">differentiate term by term, allowed by uniform convergence</div></li>
 <li><div>$\mathbf x=e^{At}\mathbf x_0:\ \mathbf x'=A\mathbf x,\ \mathbf x(0)=\mathbf x_0$</div><div class="why">since $e^0=I$</div></li>
+<li><div>$(e^{At}e^{-At})'=Ae^{At}e^{-At}-e^{At}Ae^{-At}=0\ \Rightarrow\ e^{At}e^{-At}=I$</div><div class="why">$A$ commutes with its exponential, and the product is $I$ at $t=0$</div></li>
 <li><div>$\text{for another solution}\ \mathbf y,\ (e^{-At}\mathbf y)'=e^{-At}(-A\mathbf y+A\mathbf y)=0$</div><div class="why">$A$ commutes with $e^{-At}$</div></li>
 <li><div>$\mathbf y=e^{At}\mathbf x_0$</div><div class="why">the constant is its value at 0</div></li>
 </ol>
+<p>Check: for a $1\times1$ matrix this is $x=e^{at}x_0$.</p>
 </details>
 
 <details class="deriv"><summary>Derivation · The closed form for two states</summary>
@@ -66,10 +68,11 @@
 <li><div>$q\lt0,\ \omega=\sqrt{-q}:\ \ e^{Nt}=\cos\omega t\,I+\dfrac{\sin\omega t}{\omega}N$</div><div class="why">the signs now alternate</div></li>
 <li><div>$q=0:\ \ e^{Nt}=I+tN$</div><div class="why">$N^2=0$</div></li>
 </ol>
+<p>Check: at $t=0$ each of the three forms gives $I$.</p>
 </details>
 
 <div class="theorem">
-<p><b>Theorem (classification).</b> With eigenvalues $\lambda^2-T\lambda+\Delta=0$: $\Delta\lt0$ is a saddle; $\Delta\gt0$ and $T^2\gt4\Delta$ a node; $T^2\lt4\Delta$ with $T\ne0$ a spiral; $T=0$, $\Delta\gt0$ a centre. It is stable (attracting) when $T\lt0$ and $\Delta\gt0$.</p>
+<p><b>Theorem (classification).</b> With eigenvalues $\lambda^2-T\lambda+\Delta=0$: $\Delta\lt0$ is a saddle; $\Delta\gt0$ and $T^2\gt4\Delta$ a node; $T^2\lt4\Delta$ with $T\ne0$ a spiral; $T^2=4\Delta$ with $\Delta\gt0$ a star (if $A$ is a multiple of $I$) or else an improper node; $T=0$, $\Delta\gt0$ a centre. It is stable (attracting) when $T\lt0$ and $\Delta\gt0$.</p>
 </div>
 
 <details class="deriv"><summary>Derivation · Why trace and determinant decide</summary>
@@ -77,8 +80,10 @@
 <li><div>$\lambda_1\lambda_2=\Delta,\quad\lambda_1+\lambda_2=T$</div><div class="why">coefficients of the characteristic polynomial</div></li>
 <li><div>$\Delta\lt0\Rightarrow$</div><div class="why">real eigenvalues of opposite signs: in along one direction, out along the other</div></li>
 <li><div>$\Delta\gt0,\ T^2\gt4\Delta\Rightarrow$</div><div class="why">real, of the same sign as $T$: all curves go in, or all go out</div></li>
+<li><div>$T^2=4\Delta,\ \Delta\gt0\Rightarrow e^{At}=e^{Tt/2}(I+tN)$</div><div class="why">one repeated real eigenvalue and $N^2=0$: a star when $N=0$, an improper node otherwise</div></li>
 <li><div>$T^2\lt4\Delta\Rightarrow\lambda=T/2\pm i\sqrt{\Delta-T^2/4}$</div><div class="why">rotation with size $e^{Tt/2}$: a spiral, or closed curves when $T=0$</div></li>
 </ol>
+<p>Check: $\operatorname{diag}(-1,-3)$ has $T=-4$, $\Delta=3$, $T^2\gt4\Delta$: a stable node.</p>
 </details>
 
 <div class="key" data-label="Linear systems">$$\mathbf x(t)=e^{At}\mathbf x_0,\qquad\lambda^2-T\lambda+\Delta=0,\qquad\text{stable}\iff T\lt0,\ \Delta\gt0$$</div>
@@ -88,5 +93,5 @@
 <ol>
 <li>Start with the stable spiral. Raise $a$ and $d$ until $T$ is zero: the spiral closes into ellipses. Past that it unwinds outwards.</li>
 <li>Give $b$ and $c$ the same sign and make them large: $\Delta$ turns negative and the origin becomes a saddle.</li>
-<li>Make $b=c=0$ with $a=d$: every curve runs straight to the origin, a star.</li>
+<li>Make $b=c=0$ with $a=d\lt0$: every curve runs straight to the origin, a stable star (with $a=d\gt0$, straight away from it).</li>
 </ol>

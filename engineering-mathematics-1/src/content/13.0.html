@@ -50,6 +50,7 @@
 <li><div>$a_{2j}=\dfrac{(-1)^jn!\,a_0}{4^j\,j!\,(j+n)!}$</div><div class="why">apply the recurrence $j$ times</div></li>
 <li><div>$J_n(x)=\sum_{j\ge0}\dfrac{(-1)^j}{j!\,(j+n)!}\left(\dfrac x2\right)^{2j+n}$</div><div class="why">choose $a_0=1/(2^nn!)$; the ratio test shows convergence for all $x$</div></li>
 </ol>
+<p>Check: $J_0(0)=1$ and $J_n(0)=0$ for $n\ge1$.</p>
 </details>
 
 <details class="deriv"><summary>Derivation · Legendre’s equation by series</summary>
@@ -59,6 +60,7 @@
 <li><div>$a_{l+2}=0$</div><div class="why">for whole $l$ one of the two series stops: a polynomial of degree $l$</div></li>
 <li><div>$P_0=1,\ P_1=x,\ P_2=\tfrac12(3x^2-1),\ P_3=\tfrac12(5x^3-3x)$</div><div class="why">scaled so that $P_l(1)=1$</div></li>
 </ol>
+<p>Check: $P_2$ in the equation: $(1-x^2)3-2x\cdot3x+6\cdot\tfrac12(3x^2-1)=0$.</p>
 </details>
 
 <details class="deriv"><summary>Derivation · Orthogonality of Legendre polynomials</summary>
@@ -80,6 +82,7 @@
 <li><div>$\big[x(vu'-uv')\big]_0^1=(\beta^2-\alpha^2)\int_0^1x\,uv\,dx$</div><div class="why">the left side is an exact derivative</div></li>
 <li><div>$\int_0^1x\,J_n(\alpha x)J_n(\beta x)\,dx=0$</div><div class="why">$u(1)=v(1)=0$, and the term at 0 has the factor $x$</div></li>
 </ol>
+<p>Check: the same computation with trigonometric functions gives the orthogonality of $\sin n\pi x$, with weight 1.</p>
 </details>
 
 <div class="key" data-label="Special functions">$$J_n(x)=\sum_j\frac{(-1)^j(x/2)^{2j+n}}{j!(j+n)!},\qquad\int_{-1}^1P_kP_l\,dx=\frac{2\,\delta_{kl}}{2l+1}$$</div>

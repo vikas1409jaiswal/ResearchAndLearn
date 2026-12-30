@@ -14,9 +14,10 @@ const HEIGHT = 0.7
 export default function L12Membrane() {
   const [v, set] = useVals({ m: 2, n: 1, mix: 0, c: 80, L: 0.4 })
   // The motion is far too fast to watch: it is shown slowed to one period in two seconds for mode (1,1)
-  const clock = useClock(8)
   const f = frequency(v.m, v.n, v.c, v.L)
   const shown = (0.5 * f) / frequency(1, 1, v.c, v.L)
+  // The clock wraps after a whole number of periods, so the swing does not jump
+  const clock = useClock(Math.max(1, Math.round(8 * shown)) / shown)
   const swing = Math.cos(2 * Math.PI * shown * clock.t)
   const height = (x: number, y: number) =>
     HEIGHT *

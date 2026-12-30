@@ -53,6 +53,7 @@
 <li><div>$L=E_{21}^{-1}E_{31}^{-1}E_{32}^{-1}=\begin{pmatrix}1&0&0\\\ell_{21}&1&0\\\ell_{31}&\ell_{32}&1\end{pmatrix}$</div><div class="why">multiplied in this order the multipliers fall into place without mixing</div></li>
 <li><div>$A=LU,\qquad L\mathbf c=\mathbf b,\ \ U\mathbf x=\mathbf c$</div><div class="why">a new right-hand side now costs two triangular solves, about $n^2$ operations instead of $n^3/3$</div></li>
 </ol>
+<p>Check: for $\begin{pmatrix}2&1\\4&3\end{pmatrix}$, $\ell_{21}=2$ and multiplying $L$ by $U$ gives back the matrix.</p>
 </details>
 
 <div class="theorem">
@@ -63,7 +64,7 @@
 <ol class="steps">
 <li><div>$A\to R$</div><div class="why">eliminate to reduced row echelon form; $N(R)=N(A)$ because the steps are reversible</div></li>
 <li><div>$r\ \text{pivot columns},\ n-r\ \text{free columns}$</div><div class="why">every column is one or the other</div></li>
-<li><div>$\text{set one free variable to 1, the others to 0, and solve}$</div><div class="why">the pivot equations give each pivot variable: one special solution $\mathbf s_k$ per free variable</div></li>
+<li><div>$x_{free,k}=1$, the other free variables zero; then solve for $x_{pivot}$</div><div class="why">the pivot equations give each pivot variable: one special solution $\mathbf s_k$ per free variable</div></li>
 <li><div>$\sum c_k\mathbf s_k=0\Rightarrow c_k=0$</div><div class="why">the free position of $\mathbf s_k$ holds $c_k$ alone, so they are independent</div></li>
 <li><div>$R\mathbf x=0\Rightarrow\mathbf x=\sum x_{free,k}\,\mathbf s_k$</div><div class="why">the free values fix the pivot values, so they span $N(A)$</div></li>
 <li><div>$\dim N(A)=n-r$</div><div class="why">a basis with $n-r$ vectors</div></li>
@@ -82,6 +83,7 @@
 <li><div>$A\mathbf x=\mathbf b=A\mathbf x_p\Rightarrow A(\mathbf x-\mathbf x_p)=0$</div><div class="why">linearity</div></li>
 <li><div>$\mathbf x=\mathbf x_p+\mathbf x_n,\quad\mathbf x_n\in N(A)$</div><div class="why">and every such vector solves the system</div></li>
 </ol>
+<p>Check: $x+y=1$, $x+y=2$ has $\operatorname{rank}A=1$ and $\operatorname{rank}[A|\mathbf b]=2$: no solution, as is plain.</p>
 </details>
 
 <div class="key" data-label="Rank and solutions">$$\operatorname{rank}A+\dim N(A)=n,\qquad A=LU$$</div>

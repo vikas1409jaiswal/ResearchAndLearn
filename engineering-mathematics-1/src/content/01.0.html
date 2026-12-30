@@ -48,13 +48,14 @@
 
 <details class="deriv"><summary>Derivation · Rolle, then the mean-value theorem</summary>
 <ol class="steps">
-<li><div>$f\ \text{has a largest and a smallest value on}\ [a,b]$</div><div class="why">extreme value theorem for a continuous function on a closed interval (stated without proof)</div></li>
+<li><div>$f$ has a largest and a smallest value on $[a,b]$</div><div class="why">extreme value theorem for a continuous function on a closed interval (stated without proof)</div></li>
 <li><div>$\text{both at the ends and } f(a)=f(b)\ \Rightarrow\ f \text{ is constant},\ f'=0$</div><div class="why">the largest equals the smallest</div></li>
 <li><div>$\text{else an extreme is at some } c\in(a,b),\ \ f'(c)=0$</div><div class="why">at an inner maximum the difference quotient is $\ge0$ from the left and $\le0$ from the right, so the derivative is zero; a minimum likewise</div></li>
 <li><div>$g(x)=f(x)-f(a)-\dfrac{f(b)-f(a)}{b-a}(x-a)$</div><div class="why">subtract the chord</div></li>
 <li><div>$g(a)=g(b)=0\ \Rightarrow\ g'(c)=0$</div><div class="why">Rolle's theorem for $g$</div></li>
 <li><div>$f'(c)=\dfrac{f(b)-f(a)}{b-a}$</div><div class="why">differentiate $g$ and set $g'(c)=0$</div></li>
 </ol>
+<p>Check: for $f=x^2$ on $[0,2]$ the chord slope is 2, and $f'(c)=2c=2$ at $c=1$, inside the interval.</p>
 </details>
 
 <div class="theorem">
@@ -97,8 +98,9 @@
 <ol class="steps">
 <li><div>$f(k+1)\le\int_k^{k+1}f\,dx\le f(k)$</div><div class="why">$f$ is decreasing on $[k,k+1]$</div></li>
 <li><div>$\sum_{k=2}^{n+1}f(k)\le\int_1^{n+1}f\,dx\le\sum_{k=1}^{n}f(k)$</div><div class="why">add from $k=1$ to $n$</div></li>
-<li><div>$\sum f(k)\ \text{and}\ \int_1^\infty f\,dx\ \text{are bounded together}$</div><div class="why">each bounds the other, and both increase with $n$</div></li>
+<li><div>$\sum f(k)$ is bounded exactly when so is $\int_1^\infty f\,dx$</div><div class="why">each bounds the other, and both increase with $n$</div></li>
 </ol>
+<p>Check: with $f=1/x^2$ the integral from 1 is 1 and $\sum1/k^2=\pi^2/6\approx1.645$ lies between 1 and $1+f(1)=2$.</p>
 </details>
 
 <div class="key" data-label="Series used most">$$e^x=\sum\frac{x^k}{k!},\quad\sin x=x-\frac{x^3}{3!}+\frac{x^5}{5!}-\dots,\quad\ln(1+x)=x-\frac{x^2}2+\frac{x^3}3-\dots\ (-1\lt x\le1)$$</div>

@@ -49,6 +49,7 @@
 <li><div>$(\mu y)'=\mu r$</div><div class="why">multiply the equation by $\mu$ and use the product rule</div></li>
 <li><div>$y=\dfrac1\mu\left(\int\mu r\,dt+C\right)$</div><div class="why">integrate and divide</div></li>
 </ol>
+<p>Check: with $p=0$ this gives $y=\int r\,dt+C$.</p>
 </details>
 
 <div class="theorem">
@@ -65,15 +66,18 @@
 <li><div>$\sum|\phi_{n+1}-\phi_n|\le\dfrac ML\left(e^{Lh}-1\right)$</div><div class="why">compare with the exponential series, so $\phi_n$ converges uniformly</div></li>
 <li><div>$\phi=\lim\phi_n\ \text{solves the integral equation}$</div><div class="why">uniform convergence allows the limit inside the integral</div></li>
 </ol>
+<p>Check: for $y'=y$, $y(0)=1$ the iterates are $1$, $1+t$, $1+t+t^2/2$, the partial sums of $e^t$.</p>
 </details>
 
 <details class="deriv"><summary>Derivation · Uniqueness</summary>
 <ol class="steps">
+<li><div>$|y(t)-y_0|\le M|t-t_0|\le b\ \ (|t-t_0|\le h)$</div><div class="why">while a solution is in the box its slope is at most $M$, so it cannot leave before $h$</div></li>
 <li><div>$D(t)=|y(t)-z(t)|\le L\left|\int_{t_0}^tD\,ds\right|$</div><div class="why">two solutions, subtracted, with the Lipschitz bound</div></li>
 <li><div>$D\le K\ \text{on the interval}$</div><div class="why">a continuous function on a closed interval is bounded</div></li>
 <li><div>$D\le K\dfrac{(L|t-t_0|)^n}{n!}\ \text{for every }n$</div><div class="why">put the bound back into the inequality, again and again</div></li>
 <li><div>$D=0$</div><div class="why">the right side tends to zero</div></li>
 </ol>
+<p>Check: $y'=2\sqrt{|y|}$ escapes the argument because no finite $L$ exists at $y=0$, and it has two solutions.</p>
 </details>
 
 <details class="deriv"><summary>Derivation · The Wronskian (Abel)</summary>
@@ -83,8 +87,9 @@
 <li><div>$W'=-pW$</div><div class="why">replace the second derivatives using the equation</div></li>
 <li><div>$W(t)=W(t_0)\,e^{-\int_{t_0}^tp}$</div><div class="why">solve: $W$ is either never zero or always zero</div></li>
 <li><div>$W\ne0\Rightarrow\ c_1y_1(t_0)+c_2y_2(t_0)=y_0,\ \ c_1y_1'(t_0)+c_2y_2'(t_0)=v_0\ \text{solvable}$</div><div class="why">its determinant is $W(t_0)$</div></li>
-<li><div>$y=c_1y_1+c_2y_2\ \text{for every solution}\ y$</div><div class="why">both sides solve the same initial-value problem: uniqueness</div></li>
+<li><div>$y=c_1y_1+c_2y_2\ \text{for every solution}\ y$</div><div class="why">both sides solve the same initial-value problem. With $\mathbf y=(y,y')$ it is a first-order system, Lipschitz for continuous $p,q$, and the Picard and uniqueness proofs hold unchanged with the vector norm</div></li>
 </ol>
+<p>Check: for $y''+y=0$, $p=0$ and $W(\cos t,\sin t)=1$, a constant.</p>
 </details>
 
 <p>For constant coefficients try $y=e^{\lambda t}$: then $\lambda^2+p\lambda+q=0$. Distinct roots give $e^{\lambda_1t},e^{\lambda_2t}$; a double root gives $e^{\lambda t},te^{\lambda t}$; roots $\alpha\pm i\beta$ give $e^{\alpha t}\cos\beta t$, $e^{\alpha t}\sin\beta t$. For a forced equation add any one particular solution.</p>

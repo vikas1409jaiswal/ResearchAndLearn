@@ -23,7 +23,7 @@ export default function L01Taylor() {
           { x: xs, y: xs.map((s) => taylor(v.fn, s, v.n)), color: C.orange, label: `T${v.n}(x)` },
         ],
         opts: { xlabel: 'x', ylabel: 'value', xr: range, yr },
-        mark: [x, approx],
+        mark: approx >= yr[0] && approx <= yr[1] ? [x, approx] : undefined,
       },
     ])
   }

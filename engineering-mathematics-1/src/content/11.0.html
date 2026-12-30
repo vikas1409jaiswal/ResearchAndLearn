@@ -26,7 +26,7 @@
 <tr><td>$S_N$</td><td>partial sum up to harmonic $N$</td><td>as $f$</td></tr>
 <tr><td>$D_N$</td><td>Dirichlet kernel $\sum_{-N}^{N}e^{inu}$</td><td>none</td></tr>
 <tr><td>$\hat f(\omega)$</td><td>transform $\int_{-\infty}^\infty f(t)e^{-i\omega t}\,dt$</td><td>unit of $f$ × s</td></tr>
-<tr><td>$N$</td><td>in the lab, the number of terms kept</td><td>none</td></tr>
+<tr><td>$K$</td><td>in the lab, the number of non-zero terms kept (the sum is then $S(t)$)</td><td>none</td></tr>
 </table>
 <p>For a period $T$ replace $x$ by $2\pi t/T$.</p>
 </section>
@@ -50,6 +50,7 @@
 <li><div>$\int fe^{-imx}\,dx=\sum c_n\int e^{i(n-m)x}\,dx=2\pi c_m$</div><div class="why">multiply and integrate term by term</div></li>
 <li><div>$a_n=c_n+c_{-n},\quad b_n=i(c_n-c_{-n})$</div><div class="why">Euler's formula: the real form</div></li>
 </ol>
+<p>Check: for $f=\cos x$, $c_1=c_{-1}=\tfrac12$, so $a_1=1$ and $b_1=0$.</p>
 </details>
 
 <details class="deriv"><summary>Derivation · Bessel's inequality</summary>
@@ -60,6 +61,7 @@
 <li><div>$\dfrac1{2\pi}\int|f-S_N|^2=\dfrac1{2\pi}\int|f|^2-\sum_{|n|\le N}|c_n|^2$</div><div class="why">expand the square and insert both</div></li>
 <li><div>$\sum|c_n|^2\le\dfrac1{2\pi}\int|f|^2,\qquad c_n\to0$</div><div class="why">for every $N$; the terms of a convergent series tend to zero</div></li>
 </ol>
+<p>Check: for $f=\sin x$, $|c_1|^2+|c_{-1}|^2=\tfrac12$, the mean of $\sin^2x$: equality.</p>
 </details>
 
 <div class="theorem">
@@ -73,15 +75,30 @@
 <li><div>$\dfrac1{2\pi}\int_0^{\pi}D_N=\tfrac12=\dfrac1{2\pi}\int_{-\pi}^0D_N$</div><div class="why">only the term $n=0$ survives the full integral, and $D_N$ is even</div></li>
 <li><div>$S_N-\tfrac12(f^++f^-)=\dfrac1{2\pi}\int_{-\pi}^{\pi}g(u)\sin(N+\tfrac12)u\,du$</div><div class="why">with $g(u)=(f(x+u)-f(x^\pm))/\sin(u/2)$, the sign that of $u$</div></li>
 <li><div>$g\ \text{is bounded and piecewise continuous}$</div><div class="why">near 0 the quotient tends to twice the one-sided derivative</div></li>
-<li><div>$\int g\sin(N+\tfrac12)u\,du\to0$</div><div class="why">these are Fourier coefficients of bounded functions, which tend to zero by Bessel's inequality</div></li>
+<li><div>$\sin(N+\tfrac12)u=\sin Nu\cos\tfrac u2+\cos Nu\sin\tfrac u2$</div><div class="why">split off the half frequency</div></li>
+<li><div>$\int g\sin(N+\tfrac12)u\,du\to0$</div><div class="why">the integrals are $\pi b_N$ of $g\cos\tfrac u2$ and $\pi a_N$ of $g\sin\tfrac u2$, two bounded functions, so both tend to zero by Bessel's inequality</div></li>
 </ol>
+<p>Check: the square wave at $x=0$ has every sine zero, and the average of $-1$ and 1 is 0.</p>
 </details>
 
 <div class="theorem">
 <p><b>Theorem (Parseval).</b> If $\int|f|^2$ is finite, $\dfrac1{2\pi}\int_{-\pi}^{\pi}|f|^2\,dx=\sum_{-\infty}^{\infty}|c_n|^2=\dfrac{a_0^2}4+\tfrac12\sum_{n\ge1}(a_n^2+b_n^2)$.</p>
 </div>
 
-<p>Bessel's inequality becomes an equality because trigonometric polynomials can approximate any square-integrable function as closely as wanted in mean square (completeness, stated without proof), and $S_N$ is the closest of them of degree $N$, by the expansion above.</p>
+<details class="deriv"><summary>Derivation · Parseval's identity</summary>
+<p>First for a continuous, piecewise smooth $g$, then for any piecewise smooth $f$. Here $\|h\|^2=\frac1{2\pi}\int|h|^2$.</p>
+<ol class="steps">
+<li><div>$c_n(g')=in\,c_n(g)$</div><div class="why">integration by parts; the end terms cancel because $g$ is continuous and periodic</div></li>
+<li><div>$\sum_{n\ne0}|c_n(g)|\le\Big(\sum\frac1{n^2}\Big)^{1/2}\Big(\sum|c_n(g')|^2\Big)^{1/2}\lt\infty$</div><div class="why">Cauchy–Schwarz, then Bessel's inequality for $g'$</div></li>
+<li><div>$S_Ng\to g\ \text{uniformly}$</div><div class="why">the series converges absolutely, and its limit is $g$ by the convergence theorem</div></li>
+<li><div>$\|g-S_Ng\|\to0$</div><div class="why">uniform convergence bounds the integral</div></li>
+<li><div>$\|f-g\|\lt\varepsilon\ \text{for a suitable such}\ g$</div><div class="why">replace each jump of $f$ by a steep straight ramp; narrowing the ramps makes the difference as small as wanted</div></li>
+<li><div>$\|f-S_Nf\|\le\|f-g\|+\|g-S_Ng\|+\|S_N(g-f)\|$</div><div class="why">add and subtract; the triangle inequality</div></li>
+<li><div>$\|f-S_Nf\|\le2\varepsilon+\|g-S_Ng\|$</div><div class="why">Bessel's inequality: taking a partial sum does not increase the norm</div></li>
+<li><div>$\|f-S_Nf\|^2=\|f\|^2-\sum_{|n|\le N}|c_n|^2\to0$</div><div class="why">the identity from the proof of Bessel, so the inequality becomes an equality</div></li>
+</ol>
+<p>Check: for $f=\sin x$ both sides are $\tfrac12$. For square-integrable functions that are not piecewise smooth the identity still holds (stated without proof).</p>
+</details>
 
 <div class="key" data-label="Fourier series">$$f\sim\frac{a_0}2+\sum_{n\ge1}(a_n\cos nx+b_n\sin nx),\qquad\frac1{2\pi}\int|f|^2=\sum|c_n|^2$$</div>
 

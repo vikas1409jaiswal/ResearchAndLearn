@@ -57,6 +57,7 @@
 <li><div>$\oint_C Q\,dy=\iint_D Q_x\,dA$</div><div class="why">the same with $x$ and $y$ exchanged; the exchange reverses the sense, hence the plus</div></li>
 <li><div>$\oint_C(P\,dx+Q\,dy)=\iint_D(Q_x-P_y)\,dA$</div><div class="why">add</div></li>
 </ol>
+<p>Check: $P=-y/2$, $Q=x/2$ make the right side the area, and on a circle of radius $a$ the line integral is $\pi a^2$.</p>
 </details>
 
 <div class="theorem">
@@ -73,6 +74,7 @@
 <li><div>$\oiint_S P\,n_x\,dS=\iiint_V P_x\,dV,\quad\oiint_S Q\,n_y\,dS=\iiint_V Q_y\,dV$</div><div class="why">the same along $x$ and along $y$</div></li>
 <li><div>$\oiint_S\mathbf F\cdot\mathbf n\,dS=\iiint_V\nabla\cdot\mathbf F\,dV$</div><div class="why">add the three</div></li>
 </ol>
+<p>Check: $\mathbf F=(x,y,z)$ through a sphere of radius $a$ gives $a\cdot4\pi a^2$ on the left and $3\cdot\tfrac43\pi a^3$ on the right.</p>
 </details>
 
 <div class="theorem">
@@ -89,6 +91,7 @@
 <li><div>$\text{difference}=-(R_y-Q_z)g_x-(P_z-R_x)g_y+(Q_x-P_y)$</div><div class="why">$g_{xy}=g_{yx}$ and the $R_z$ terms cancel</div></li>
 <li><div>$=\iint_S(\nabla\times\mathbf F)\cdot\mathbf n\,dS$</div><div class="why">$\mathbf n\,dS=(-g_x,-g_y,1)\,dA$ for this surface</div></li>
 </ol>
+<p>Check: for a flat surface $g=0$ the last line is $\iint(Q_x-P_y)\,dA$, Green's theorem again.</p>
 </details>
 
 <div class="key" data-label="Integral theorems">$$\oiint\mathbf F\cdot\mathbf n\,dS=\iiint\nabla\cdot\mathbf F\,dV,\qquad\oint\mathbf F\cdot d\mathbf r=\iint(\nabla\times\mathbf F)\cdot\mathbf n\,dS$$</div>

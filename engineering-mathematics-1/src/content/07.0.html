@@ -36,7 +36,7 @@
 <ol>
 <li><b>Real entries.</b> For complex matrices use the conjugate transpose.</li>
 <li><b>Lengths measured with the usual norm.</b> With another measure of length the best approximation changes.</li>
-<li><b>$\sigma_k\gt\sigma_{k+1}$ for a unique $A_k$.</b> With equal values there are several best approximations.</li>
+<li><b>Only in the Frobenius norm, with $\sigma_k\gt\sigma_{k+1}$, is $A_k$ the only closest matrix.</b> In the 2-norm others can do as well: for $\operatorname{diag}(2,1)$ and $k=1$, both $\operatorname{diag}(2,0)$ and $\operatorname{diag}(1.5,0)$ are wrong by 1.</li>
 <li><b>Comparable units in all columns.</b> Rescaling one column changes the singular values, so data are usually scaled first.</li>
 </ol>
 </section>
@@ -54,9 +54,10 @@
 <li><div>$|A\mathbf v_i|^2=\mathbf v_i^TA^TA\mathbf v_i=\sigma_i^2$</div><div class="why">so $A\mathbf v_i=0$ when $\sigma_i=0$</div></li>
 <li><div>$\mathbf u_i=A\mathbf v_i/\sigma_i\quad(\sigma_i\gt0)$</div><div class="why">define the left vectors</div></li>
 <li><div>$\mathbf u_i^T\mathbf u_j=\mathbf v_i^TA^TA\mathbf v_j/(\sigma_i\sigma_j)=\sigma_j\mathbf v_i^T\mathbf v_j/\sigma_i=\delta_{ij}$</div><div class="why">they are orthonormal</div></li>
-<li><div>$\text{complete}\ \mathbf u_i\ \text{to an orthonormal basis of}\ \mathbb R^m$</div><div class="why">Gram–Schmidt</div></li>
+<li><div>$\mathbf u_i$ completed to an orthonormal basis of $\mathbb R^m$</div><div class="why">Gram–Schmidt</div></li>
 <li><div>$AV=U\Sigma\ \Rightarrow\ A=U\Sigma V^T$</div><div class="why">column by column, then $V^{-1}=V^T$</div></li>
 </ol>
+<p>Check: the sizes of $U\Sigma V^T$ are $(m\times m)(m\times n)(n\times n)=m\times n$, and for $A=0$ every $\sigma_i$ is zero.</p>
 </details>
 
 <div class="key" data-label="Singular value decomposition">$$A=U\Sigma V^T=\sum_{i=1}^r\sigma_i\mathbf u_i\mathbf v_i^T,\qquad\|A\|=\sigma_1$$</div>

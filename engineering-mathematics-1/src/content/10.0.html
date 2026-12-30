@@ -50,6 +50,7 @@
 <li><div>$\mathcal L\{e^{-at}\}=\int_0^\infty e^{-(s+a)t}\,dt=\dfrac1{s+a},\quad\operatorname{Re}(s+a)\gt0$</div><div class="why">integrate the exponential</div></li>
 <li><div>$\mathcal L\{\sin\omega t\}=\dfrac1{2i}\left(\dfrac1{s-i\omega}-\dfrac1{s+i\omega}\right)=\dfrac\omega{s^2+\omega^2}$</div><div class="why">Euler’s formula and linearity of the integral</div></li>
 </ol>
+<p>Check: $a=0$ gives $\mathcal L\{1\}=1/s$.</p>
 </details>
 
 <details class="deriv"><summary>Derivation · Derivative and shift rules</summary>
@@ -58,9 +59,10 @@
 <li><div>$\mathcal L\{f'\}=sF(s)-f(0)$</div><div class="why">the value at infinity is zero for $\sigma\gt k$</div></li>
 <li><div>$\mathcal L\{f''\}=s^2F-sf(0)-f'(0)$</div><div class="why">apply the rule twice</div></li>
 <li><div>$\mathcal L\{e^{-at}f\}=\int_0^\infty fe^{-(s+a)t}\,dt=F(s+a)$</div><div class="why">shift in $s$</div></li>
-<li><div>$\mathcal L\{f(t-a)H(t-a)\}=\int_0^\infty f(u)e^{-s(u+a)}\,du=e^{-as}F(s)$</div><div class="why">substitute $u=t-a$: delay</div></li>
+<li><div>$\mathcal L\{f(t-a)H(t-a)\}=\int_0^\infty f(u)e^{-s(u+a)}\,du=e^{-as}F(s)$</div><div class="why">substitute $u=t-a$: delay, for $a\ge0$</div></li>
 <li><div>$\mathcal L\{tf\}=-F'(s)$</div><div class="why">differentiate under the integral with respect to $s$</div></li>
 </ol>
+<p>Check: $f=e^{-at}$ gives $s/(s+a)-1=-a/(s+a)=\mathcal L\{-ae^{-at}\}$.</p>
 </details>
 
 <div class="theorem">
@@ -75,6 +77,7 @@
 <li><div>$=\int_0^\infty e^{-st}\left(\int_0^tf(\tau)g(t-\tau)\,d\tau\right)dt$</div><div class="why">swap the order over the region $0\le\tau\le t$, allowed by absolute convergence</div></li>
 <li><div>$=\mathcal L\{f*g\}$</div><div class="why">definition</div></li>
 </ol>
+<p>Check: $1*1=t$, and $(1/s)(1/s)=1/s^2=\mathcal L\{t\}$.</p>
 </details>
 
 <div class="key" data-label="Laplace rules">$$\mathcal L\{f'\}=sF-f(0),\quad\mathcal L\{e^{-at}f\}=F(s+a),\quad\mathcal L\{f*g\}=FG$$</div>
