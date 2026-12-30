@@ -1,0 +1,87 @@
+<span class="tag">Textbook · Meriam & Kraige, Engineering Mechanics: Dynamics · Ch. 5 Motion relative to rotating axes</span><h1 class="title">Rotating frames and the Coriolis acceleration</h1><p class="lede">An observer who turns sees every derivative differently; the difference accounts for centrifugal and Coriolis terms and for the slow turning of Foucault’s pendulum.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>prove the transport theorem;</li>
+<li>derive the five-term acceleration;</li>
+<li>explain the deflection seen on a turntable and on the Earth.</li>
+</ul>
+<p>Read first: {{lesson:11}} and {{lesson:13}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Roll a ball across a moving merry-go-round. A person on the ground sees it go straight. A rider sees it curve, because the rider turns away under it. Neither is wrong, but Newton’s law holds in its simple form only for the one who does not turn.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\boldsymbol\Omega$</td><td>angular velocity of the moving axes</td><td>rad/s</td></tr>
+<tr><td>$\mathbf r,\ \mathbf v_{rel},\ \mathbf a_{rel}$</td><td>position, velocity, acceleration as seen in the moving axes</td><td>m, m/s, m/s²</td></tr>
+<tr><td>$\mathbf a_O$</td><td>acceleration of the origin of the moving axes</td><td>m/s²</td></tr>
+<tr><td>$\lambda$</td><td>latitude</td><td>rad</td></tr>
+<tr><td>$\Omega_E$</td><td>spin of the Earth, $7.292\times10^{-5}$</td><td>rad/s</td></tr>
+</table>
+<p>Positive $\Omega$ is counter-clockwise seen from the end of its axis.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Ground frame inertial.</b> For astronomy even the Earth’s orbit must be counted.</li>
+<li><b>Rigid moving axes.</b> Stretching coordinates would add further terms.</li>
+<li><b>Small swings, for the pendulum.</b> Large swings precess for other reasons too.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The transport theorem and its consequences</h2>
+<div class="theorem">
+<p><b>Theorem (transport).</b> For any vector $\mathbf A(t)$, $\Big(\dfrac{d\mathbf A}{dt}\Big)_{fixed}=\Big(\dfrac{d\mathbf A}{dt}\Big)_{rot}+\boldsymbol\Omega\times\mathbf A$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · The transport theorem</summary>
+<ol class="steps">
+<li><div>$\mathbf A=\sum_iA_i\mathbf e_i$</div><div class="why">components along the moving unit vectors</div></li>
+<li><div>$\dot{\mathbf A}=\sum_i\dot A_i\mathbf e_i+\sum_iA_i\dot{\mathbf e}_i$</div><div class="why">product rule; the first sum is what the moving observer sees</div></li>
+<li><div>$\mathbf e_i\cdot\mathbf e_j=\delta_{ij}\ \Rightarrow\ \dot{\mathbf e}_i\cdot\mathbf e_j+\mathbf e_i\cdot\dot{\mathbf e}_j=0$</div><div class="why">the triad stays orthonormal</div></li>
+<li><div>$\dot{\mathbf e}_i=\boldsymbol\Omega\times\mathbf e_i$</div><div class="why">an antisymmetric set of rates is a cross product with one vector, which defines $\boldsymbol\Omega$</div></li>
+<li><div>$\dot{\mathbf A}=(\dot{\mathbf A})_{rot}+\boldsymbol\Omega\times\mathbf A$</div><div class="why">substitute</div></li>
+</ol>
+<p>Check: a vector fixed in the turning body changes by $\boldsymbol\Omega\times\mathbf A$ only.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Five terms</summary>
+<ol class="steps">
+<li><div>$\mathbf v=\mathbf v_O+\mathbf v_{rel}+\boldsymbol\Omega\times\mathbf r$</div><div class="why">apply the theorem to $\mathbf r$</div></li>
+<li><div>$\dfrac{d}{dt}\mathbf v_{rel}=\mathbf a_{rel}+\boldsymbol\Omega\times\mathbf v_{rel}$</div><div class="why">the theorem again</div></li>
+<li><div>$\dfrac{d}{dt}(\boldsymbol\Omega\times\mathbf r)=\dot{\boldsymbol\Omega}\times\mathbf r+\boldsymbol\Omega\times(\mathbf v_{rel}+\boldsymbol\Omega\times\mathbf r)$</div><div class="why">product rule and the theorem</div></li>
+<li><div>$\mathbf a=\mathbf a_O+\dot{\boldsymbol\Omega}\times\mathbf r+\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r)+2\boldsymbol\Omega\times\mathbf v_{rel}+\mathbf a_{rel}$</div><div class="why">add</div></li>
+</ol>
+<p>Check: a bead on a turning rod, $r(t)$ along $\mathbf e_r$, gives $\ddot r-\Omega^2r$ along the rod and $2\Omega\dot r+\dot\Omega r$ across it, the polar formulas.</p>
+</details>
+
+<div class="key" data-label="Acceleration in rotating axes">$$\mathbf a=\mathbf a_O+\dot{\boldsymbol\Omega}\times\mathbf r+\boldsymbol\Omega\times(\boldsymbol\Omega\times\mathbf r)+2\boldsymbol\Omega\times\mathbf v_{rel}+\mathbf a_{rel}$$</div>
+
+<details class="deriv"><summary>Derivation · Foucault’s pendulum</summary>
+<p>Small swings seen on the floor, which turns about the vertical at $\Omega_z=\Omega_E\sin\lambda$. The centrifugal part is already included in the measured $\mathbf g$.</p>
+<ol class="steps">
+<li><div>$\ddot x-2\Omega_z\dot y+\omega_0^2x=0,\quad\ddot y+2\Omega_z\dot x+\omega_0^2y=0$</div><div class="why">Coriolis term added to the pendulum equations, $\omega_0^2=g/L$</div></li>
+<li><div>$\ddot z+2i\Omega_z\dot z+\omega_0^2z=0$</div><div class="why">put $z=x+iy$</div></li>
+<li><div>$z=e^{-i\Omega_zt}\,\big(c_1e^{i\omega t}+c_2e^{-i\omega t}\big),\ \ \omega^2=\omega_0^2+\Omega_z^2$</div><div class="why">try $z=e^{st}$</div></li>
+<li><div>$T_{turn}=\dfrac{2\pi}{\Omega_E\sin\lambda}$</div><div class="why">the factor $e^{-i\Omega_zt}$ rotates the swing plane clockwise in the north</div></li>
+</ol>
+<p>Check: at the pole the plane stays fixed in space while the Earth turns under it once a day; on the equator it does not turn.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>On the turntable, predict which way the red path bends for positive $\Omega$, then check.</li>
+<li>Set $\Omega=0$. What happens to the red path?</li>
+<li>For the pendulum, set $\lambda=0^\circ$, then $90^\circ$. Compare the turning.</li>
+</ol>

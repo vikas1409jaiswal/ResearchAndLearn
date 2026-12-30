@@ -1,0 +1,57 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Atwood’s machine</h3>
+<p>Masses 3 kg and 2 kg on a light string over a smooth pulley. $L=\tfrac12(5)\dot x^2+g(3-2)x$, so $5\ddot x=g$ and $\ddot x=1.96$ m/s². The tension never appears.</p>
+</div>
+
+<div class="example">
+<h3>2 · Conical pendulum</h3>
+<p>$l=1$ m at $60^\circ$: $\dot\phi=\sqrt{g/(l\cos60^\circ)}=4.43$ rad/s.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Small angles: the double pendulum has two natural modes with $\omega^2=(g/l)(2\mp\sqrt2)$.</li>
+<li>Large angles: the double pendulum is chaotic; energy stays constant while the path cannot be predicted far ahead.</li>
+<li>In use: the dynamic models of robot arms are built by exactly this method.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Writing $T$ with coordinates that are not independent.</b> Then the coefficients cannot be set to zero one by one.</li>
+<li><b>Forgetting the $\cos(\theta_1-\theta_2)$ term.</b> The velocity of the lower bob is a vector sum.</li>
+<li><b>Treating $\partial/\partial q$ and $d/dt$ as the same.</b> Partial derivatives hold $\dot q$ fixed.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A bead slides on a hoop of radius 0.5 m that spins at 6 rad/s about its vertical diameter. Find the angle of relative equilibrium from the bottom.
+<details class="answer"><summary>Answer</summary>$57.0^\circ$</details>
+<details class="solution"><summary>Solution</summary>$\cos\theta=g/(a\omega^2)=9.81/18$.</details></li>
+<li class="problem">Which momentum is conserved for a free particle described by $x,y,z$?
+<details class="answer"><summary>Answer</summary>All three</details>
+<details class="solution"><summary>Solution</summary>$L$ contains no coordinate.</details></li>
+<li class="problem">Find the small-swing frequencies of the double pendulum with $l=1.5$ m.
+<details class="answer"><summary>Answer</summary>1.96 and 4.73 rad/s</details>
+<details class="solution"><summary>Solution</summary>$\sqrt{6.54(2\mp\sqrt2)}$.</details></li>
+<li class="problem">In the lab, spherical pendulum with $\theta_0=60^\circ$, $\dot\phi_0=1.5$ rad/s, $l=1.5$ m. Find $p_\phi/m$.
+<details class="answer"><summary>Answer</summary>2.53 m²/s</details>
+<details class="solution"><summary>Solution</summary>$l^2\sin^2\theta\,\dot\phi=2.25(0.75)(1.5)$.</details></li>
+<li class="problem">Why does the string tension not appear in Atwood’s machine?
+<details class="answer"><summary>Answer</summary>It does no virtual work in total</details>
+<details class="solution"><summary>Solution</summary>It acts on both masses, whose virtual displacements are equal and opposite along the string.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Lagrange’s equations are exactly the conditions for $\int L\,dt$ to be stationary (Hamilton’s principle). The same principle, with a different $L$, gives the equations of fields, optics and quantum mechanics.</p>
+<p class="source">Goldstein, Classical Mechanics, Ch. 1 and 2.</p>
+</section>

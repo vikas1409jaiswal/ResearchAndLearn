@@ -1,18 +1,58 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · The opening values</h3>
+<p>$m=2$ kg, $k=800$ N/m, $c=12$ N·s/m: $\omega_n=20$ rad/s, $\zeta=12/80=0.15$, $\delta=0.95$, $M(1)=3.33$.</p>
+</div>
 
-<h2>1. Free vibration</h2>
-$$ m\ddot x+c\dot x+kx=0,\quad \omega_n=\sqrt{k/m},\quad \zeta=\frac{c}{2\sqrt{km}},\quad \omega_d=\omega_n\sqrt{1-\zeta^2}. $$
-<p>For $\zeta<1$ the motion decays as $e^{-\zeta\omega_nt}\cos\omega_dt$. The logarithmic decrement is $\delta=2\pi\zeta/\sqrt{1-\zeta^2}$.</p>
-<h2>2. Forced vibration</h2>
-<p>For a harmonic force with frequency ratio $r=\omega/\omega_n$, the amplitude relative to the static deflection $F_0/k$ is</p>
-$$ M=\frac{1}{\sqrt{(1-r^2)^2+(2\zeta r)^2}}. $$
-<p>At $r=1$, $M=1/2\zeta$. Peak at $r=\sqrt{1-2\zeta^2}$ for $\zeta<0.707$.</p>
-<h3>Try this</h3>
-<ol><li>Defaults: $\omega_n=\sqrt{800/2}=20$ rad/s, $\zeta=12/(2\sqrt{1600})=0.15$, $M(1)=3.33$.</li>
-<li>Raise $c$ to critical, $c=2\sqrt{km}=80$: the decay no longer oscillates.</li>
-<li>Move $r$ above $\sqrt2$: $M<1$ — this is the vibration-isolation region; a softer mount is better there.</li></ol>
-<details><summary>Check yourself · what does $\zeta$ do to the resonant peak?</summary>$M(1)=1/2\zeta$: halving the damping doubles the resonant amplitude.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · Mounting a motor</h3>
+<p>A 100 kg motor runs at 1500 rev/min. Choose springs for $r=3$.</p>
+<p>$\omega=157.1$ rad/s, $\omega_n=52.4$ rad/s, $k=m\omega_n^2=274$ kN/m in total. Undamped, $TR=1/(9-1)=0.125$: an eighth of the force reaches the floor.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Natural frequency and damping ratio</summary><p>Try $x=e^{st}$: $ms^2+cs+k=0$, $s=-\zeta\omega_n\pm j\omega_n\sqrt{1-\zeta^2}$ with $\omega_n^2=k/m$ and $2\zeta\omega_n=c/m$.</p></details>
-<details class="deriv"><summary>Derivation · Steady-state amplitude</summary><p>With $m\ddot x+c\dot x+kx=F_0\cos\omega t$ and $x=X\cos(\omega t-\phi)$: $X[(k-m\omega^2)^2+(c\omega)^2]^{1/2}=F_0$. Divide by $k$ and use $r$ and $\zeta$ to get $M$ above.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>$r\to\infty$: $M\to0$; the mass hardly moves, which is how seismometers measure ground motion.</li>
+<li>$\zeta\to0$ at $r=1$: the amplitude grows steadily with time and no steady state exists.</li>
+<li>In use: tuned mass dampers in tall buildings, vehicle suspensions and anti-vibration mounts.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Stiffening a mount to reduce transmitted vibration.</b> Isolation needs a <em>low</em> natural frequency.</li>
+<li><b>Placing the peak at $r=1$ for any damping.</b> It is at $\sqrt{1-2\zeta^2}$.</li>
+<li><b>Using $\omega$ in hertz in $\omega_n=\sqrt{k/m}$.</b> That formula gives rad/s.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find $\omega_n$ for 5 kg on 2000 N/m.
+<details class="answer"><summary>Answer</summary>20 rad/s</details>
+<details class="solution"><summary>Solution</summary>$\sqrt{400}$.</details></li>
+<li class="problem">The amplitude halves in one cycle. Find $\zeta$.
+<details class="answer"><summary>Answer</summary>0.11</details>
+<details class="solution"><summary>Solution</summary>$\delta=\ln2$, $\zeta=\delta/\sqrt{4\pi^2+\delta^2}$.</details></li>
+<li class="problem">A machine sags 4 mm on its springs. Find its natural frequency in hertz.
+<details class="answer"><summary>Answer</summary>7.9 Hz</details>
+<details class="solution"><summary>Solution</summary>$\omega_n=\sqrt{g/\delta_{st}}$.</details></li>
+<li class="problem">Find the largest $M$ for $\zeta=0.1$.
+<details class="answer"><summary>Answer</summary>5.03</details>
+<details class="solution"><summary>Solution</summary>$1/(2\zeta\sqrt{1-\zeta^2})$.</details></li>
+<li class="problem">In the lab’s opening state find $M$ at $r=0.8$.
+<details class="answer"><summary>Answer</summary>2.31</details>
+<details class="solution"><summary>Solution</summary>$1/\sqrt{0.36^2+0.24^2}$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>For any force the response is a convolution with the impulse response, $x(t)=\int_0^tF(\tau)h(t-\tau)\,d\tau$ with $h=e^{-\zeta\omega_nt}\sin\omega_dt/(m\omega_d)$. With many masses the same ideas apply mode by mode.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Dynamics, Ch. 8.</p>
+</section>

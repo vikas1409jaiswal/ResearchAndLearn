@@ -1,0 +1,57 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Inertia of the box in the lab</h3>
+<p>12 kg, sides 3, 2, 0.8 m: $I_1=12(4+0.64)/12=4.64$, $I_2=9+0.64=9.64$, $I_3=9+4=13$ kg·m². The middle one is $I_2$.</p>
+</div>
+
+<div class="example">
+<h3>2 · Precession of a rotor</h3>
+<p>A rotor with $I=0.02$ kg·m² spins at 300 rad/s. A moment of 1.2 N·m at right angles to the axis makes it precess at $\Omega_p=M/(I\omega)=0.2$ rad/s, since $\dot{\mathbf H}=\mathbf M$ turns $\mathbf H$ without changing its size.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>$I_1=I_2$: the symmetric top, whose angular velocity circles the symmetry axis at a steady rate.</li>
+<li>The precession formula needs the spin to be much faster than the precession.</li>
+<li>In use: spin-stabilised satellites, ship stabilisers and control-moment gyroscopes on space stations.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Writing $\mathbf M=I\boldsymbol\alpha$ with a single number $I$.</b> That is the plane case only.</li>
+<li><b>Assuming $\mathbf H\parallel\boldsymbol\omega$.</b> Only for spin about a principal axis.</li>
+<li><b>Adding finite rotations like vectors.</b> Their order matters; angular velocities do add.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A plate has principal moments 1, 2, 3 kg·m². About which axes is free spin stable?
+<details class="answer"><summary>Answer</summary>Those of 1 and 3</details>
+<details class="solution"><summary>Solution</summary>The extreme moments.</details></li>
+<li class="problem">Find the energy and $|\mathbf H|$ of the lab box spinning at 4 rad/s about its middle axis.
+<details class="answer"><summary>Answer</summary>77.1 J, 38.6 kg·m²/s</details>
+<details class="solution"><summary>Solution</summary>$\tfrac12(9.64)(16)$ and $9.64\times4$.</details></li>
+<li class="problem">Find the growth rate $\lambda$ there.
+<details class="answer"><summary>Answer</summary>2.1 per second</details>
+<details class="solution"><summary>Solution</summary>$\lambda^2=16(3.36)(5.0)/(4.64\times13)=4.46$.</details></li>
+<li class="problem">A 2 kg wheel, $I=0.12$ kg·m², spins at 50 rad/s on an axle supported 0.1 m from its centre. Find the precession rate.
+<details class="answer"><summary>Answer</summary>0.33 rad/s</details>
+<details class="solution"><summary>Solution</summary>$mgd/(I\omega)$.</details></li>
+<li class="problem">Why does the precession slow down when the wheel spins faster?
+<details class="answer"><summary>Answer</summary>$\mathbf H$ is larger</details>
+<details class="solution"><summary>Solution</summary>The same moment changes a longer vector’s direction more slowly.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Seen in the body, the tip of $\boldsymbol\omega$ lies on both the energy ellipsoid and the momentum ellipsoid; the curves where they cross are the whole motion. The curves through the middle axis form a saddle, which is the flipping you see (the Dzhanibekov effect).</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Dynamics, Ch. 7.</p>
+</section>

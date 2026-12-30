@@ -100,18 +100,21 @@ export default function L02Friction() {
         </>
       }
     >
-      <group rotation={[0, -a, 0]}>
-        <Box size={[6, 2, 0.1]} position={[0, 0, -0.06]} color="#56648a" />
-        <Box size={[v.b, 0.8, v.h]} position={[0, 0, v.h / 2]} color="#5b8cff" opacity={0.45} />
+      {/* Lifted so that the lower end of the slope stays above the floor */}
+      <group position={[0, 0, 3 * Math.sin(a) + 0.15]}>
+        <group rotation={[0, -a, 0]}>
+          <Box size={[6, 2, 0.1]} position={[0, 0, -0.06]} color="#56648a" />
+          <Box size={[v.b, 0.8, v.h]} position={[0, 0, v.h / 2]} color="#5b8cff" opacity={0.45} />
+        </group>
+        <Path points={cone} width={2} />
+        {[0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2].map((t) => (
+          <Path key={t} points={[contact, at(2 * v.mu * Math.cos(t), 2, 2 * v.mu * Math.sin(t))]} width={1} />
+        ))}
+        <Pt p={contact} r={0.06} />
+        <Vector at={centre} v={[0, 0, -W]} color="#ff5560" per={PER} label="W" />
+        <Vector at={contact} v={reaction} color="#ffd166" per={PER} label="R" />
+        <Vector at={centre} v={[v.P * up[0], 0, v.P * up[2]]} color="#3ddc84" per={PER} label="P" />
       </group>
-      <Path points={cone} width={2} />
-      {[0, Math.PI / 2, Math.PI, (3 * Math.PI) / 2].map((t) => (
-        <Path key={t} points={[contact, at(2 * v.mu * Math.cos(t), 2, 2 * v.mu * Math.sin(t))]} width={1} />
-      ))}
-      <Pt p={contact} r={0.06} />
-      <Vector at={centre} v={[0, 0, -W]} color="#ff5560" per={PER} label="W" />
-      <Vector at={contact} v={reaction} color="#ffd166" per={PER} label="R" />
-      <Vector at={centre} v={[v.P * up[0], 0, v.P * up[2]]} color="#3ddc84" per={PER} label="P" />
     </Lab>
   )
 }

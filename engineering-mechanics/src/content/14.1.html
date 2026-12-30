@@ -1,16 +1,57 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A cylinder</h3>
+<p>$\theta=30^\circ$: $a=\tfrac23(9.81)(0.5)=3.27$ m/s², needing $\mu\ge\tan30^\circ/3=0.19$.</p>
+</div>
 
-<h2>1. Rolling without slipping</h2>
-<p>With $I_G=mk^2$, $a=r\alpha$, $\sum F=ma$ and $\sum M_G=I_G\alpha$ along an incline of angle $\theta$:</p>
-$$ a=\frac{g\sin\theta}{1+k^2/r^2},\qquad f=ma\,\frac{k^2}{r^2}. $$
-<table><tr><th>body</th><th>$k^2/r^2$</th><th>$a/(g\sin\theta)$</th></tr>
-<tr><td>hoop</td><td>1</td><td>1/2</td></tr><tr><td>solid disc</td><td>1/2</td><td>2/3</td></tr><tr><td>solid sphere</td><td>2/5</td><td>5/7</td></tr><tr><td>sliding block (no friction)</td><td>0</td><td>1</td></tr></table>
-<p>Required friction coefficient: $\mu\ge\dfrac{k^2/r^2}{1+k^2/r^2}\tan\theta$; otherwise the body slips.</p>
-<h3>Try this</h3>
-<ol><li>Race the four bodies: sphere first, then disc, then hoop; mass and radius do not matter.</li>
-<li>At $20^\circ$ a hoop needs $\mu\ge0.5\tan20^\circ=0.18$; a sphere needs $0.286\tan20^\circ=0.10$.</li>
-<li>Reduce $\mu$ below the requirement (or steepen the slope): rolling becomes slipping and the ordering changes.</li></ol>
-<details><summary>Check yourself · energy view</summary>$mgh=\tfrac12mv^2(1+k^2/r^2)$: a larger $k/r$ puts more of the energy into spin, leaving less for translation.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · A ball over a distance</h3>
+<p>A solid ball rolls 2 m from rest down $20^\circ$. $a=\tfrac57(9.81)\sin20^\circ=2.40$ m/s², $v=\sqrt{2(2.40)(2)}=3.10$ m/s.</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Equations of motion</summary><p>Down the slope: $mg\sin\theta-f=ma$. About G: $fr=mk^2\alpha=mk^2a/r$, so $f=ma\,k^2/r^2$. Substitute: $mg\sin\theta=ma(1+k^2/r^2)$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>$k\to0$: the body behaves like a frictionless block.</li>
+<li>$\theta\to90^\circ$: no finite $\mu$ keeps it rolling.</li>
+<li>In use: traction control keeps driving wheels below the slipping limit; flywheels and reaction wheels store energy in $I_G$.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Setting $f=\mu N$ while rolling.</b> Find $f$ from the equations; it is usually smaller.</li>
+<li><b>Thinking the heavier body wins.</b> Mass cancels, and so does size.</li>
+<li><b>Keeping $a=R\alpha$ while slipping.</b> The constraint is gone.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">What $\mu$ does a hoop need on a $20^\circ$ slope?
+<details class="answer"><summary>Answer</summary>0.18</details>
+<details class="solution"><summary>Solution</summary>$\tan20^\circ/2$.</details></li>
+<li class="problem">How much longer does a hoop take than a solid ball over the same slope?
+<details class="answer"><summary>Answer</summary>About 20 %</details>
+<details class="solution"><summary>Solution</summary>Times go as $\sqrt{1+k^2/R^2}$: $\sqrt{2/1.4}=1.195$.</details></li>
+<li class="problem">A ball is thrown along the floor at $v_0$ without spin. When does it start to roll?
+<details class="answer"><summary>Answer</summary>$t=2v_0/(7\mu g)$, at speed $5v_0/7$</details>
+<details class="solution"><summary>Solution</summary>$v=v_0-\mu gt$ and $R\omega=\tfrac52\mu gt$; set them equal.</details></li>
+<li class="problem">In the lab at $20^\circ$, find the accelerations of the three round bodies.
+<details class="answer"><summary>Answer</summary>2.40, 2.24, 1.68 m/s²</details>
+<details class="solution"><summary>Solution</summary>$g\sin20^\circ=3.355$ divided by 1.4, 1.5 and 2.</details></li>
+<li class="problem">At $55^\circ$ with $\mu=0.4$, find the hoop’s acceleration.
+<details class="answer"><summary>Answer</summary>5.79 m/s²</details>
+<details class="solution"><summary>Solution</summary>It needs $\mu=0.71$, so it slips: $g(\sin55^\circ-0.4\cos55^\circ)$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>Real rolling loses energy because the ground deforms and springs back less than fully. The normal force then acts a small distance $b$ ahead of the centre, giving a resisting force $mgb/R$: rolling resistance, tiny for steel on steel and large for tyres on sand.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Dynamics, Ch. 6.</p>
+</section>

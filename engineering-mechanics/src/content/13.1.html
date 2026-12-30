@@ -1,16 +1,58 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A rolling wheel</h3>
+<p>A wheel of radius 0.3 m rolls at 12 m/s. The contact point is at rest, so it is the instantaneous centre: $\omega=12/0.3=40$ rad/s. The top moves at $40(0.6)=24$ m/s.</p>
+</div>
 
-<h2>1. Position, velocity, acceleration</h2>
-<p>Crank radius $r$, rod length $l$, crank angle $\theta$ from the cylinder axis:</p>
-$$ x=r\cos\theta+\sqrt{l^2-r^2\sin^2\theta}. $$
-<p>For $l\gg r$, $x\approx l+r\cos\theta-\dfrac{r^2}{2l}\sin^2\theta$, that is $r\cos\theta+\dfrac{r^2}{4l}\cos2\theta+\text{const}$. Differentiating with $\dot\theta=\omega$ constant,</p>
-$$ \dot x\approx-r\omega\Big(\sin\theta+\frac{r}{2l}\sin2\theta\Big),\qquad \ddot x\approx-r\omega^2\Big(\cos\theta+\frac rl\cos2\theta\Big). $$
-<p>Stroke $=2r$. Maximum acceleration at top dead centre $\approx r\omega^2(1+r/l)$.</p>
-<h3>Try this</h3>
-<ol><li>$r=0.1$ m, 600 rpm ($\omega=62.8$ rad/s): $r\omega=6.3$ m/s, $r\omega^2=394$ m/s².</li>
-<li>Shorten the rod: the acceleration at top dead centre rises, the curves become skewed.</li>
-<li>Double the speed: acceleration (and the inertia force) is four times as large.</li></ol>
-<details><summary>Check yourself · inertia force of a $0.5$ kg piston at TDC for the defaults</summary>$a\approx394(1+0.333)=525$ m/s², so $F\approx263$ N.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · An engine</h3>
+<p>$r=0.1$ m, $l=0.3$ m, 600 rev/min, at $\theta=0$.</p>
+<p>$\omega=62.83$ rad/s. $v=0$; $\omega_b=-\omega r/l=-20.9$ rad/s; $a=-0.1(62.83)^2(1+1/3)=-526$ m/s².</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · The second harmonic</summary><p>$\sqrt{l^2-r^2\sin^2\theta}\approx l\Big(1-\dfrac{r^2\sin^2\theta}{2l^2}\Big)=l-\dfrac{r^2}{2l}\sin^2\theta=l-\dfrac{r^2}{4l}(1-\cos2\theta)$. This gives the $\cos2\theta$ term with coefficient $r^2/4l$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>$l\to\infty$: the slider moves in simple harmonic motion.</li>
+<li>$\omega_b=0$: the instantaneous centre is at infinity and all points share one velocity.</li>
+<li>In use: engines, compressors, presses and the four-bar linkages of excavators.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using the instantaneous centre for accelerations.</b> Its velocity is zero, its acceleration is not.</li>
+<li><b>Taking the rod’s angular velocity equal to the crank’s.</b> Each body has its own.</li>
+<li><b>Dropping $-\omega_b^2\mathbf r_{P/A}$.</b> It is there even at constant angular velocity.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">A wheel rolls at 12 m/s. Find the speed of the point level with its centre, at the front.
+<details class="answer"><summary>Answer</summary>17.0 m/s</details>
+<details class="solution"><summary>Solution</summary>It is $\sqrt2$ radii from the contact point.</details></li>
+<li class="problem">A 5 m ladder has its foot 3 m from the wall, sliding out at 1 m/s. Find the speed of the top.
+<details class="answer"><summary>Answer</summary>0.75 m/s</details>
+<details class="solution"><summary>Solution</summary>$x^2+y^2=25$, so $y\dot y=-x\dot x$ with $y=4$.</details></li>
+<li class="problem">Find the stroke of a slider–crank with $r=0.1$ m.
+<details class="answer"><summary>Answer</summary>200 mm</details>
+<details class="solution"><summary>Solution</summary>The slider runs from $l-r$ to $l+r$.</details></li>
+<li class="problem">In the second example find the slider speed at $\theta=90^\circ$.
+<details class="answer"><summary>Answer</summary>6.28 m/s</details>
+<details class="solution"><summary>Solution</summary>The bracket is 1 there: $r\omega$.</details></li>
+<li class="problem">What is $\omega_b$ at $\theta=90^\circ$, and why?
+<details class="answer"><summary>Answer</summary>Zero</details>
+<details class="solution"><summary>Solution</summary>Pin and slider have the same velocity, so the rod only translates at that instant.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>For three bodies in plane motion the three instantaneous centres of their relative motions lie on one straight line (the Aronhold–Kennedy theorem, stated). It finds centres in linkages where no velocity is known directly.</p>
+<p class="source">Meriam & Kraige, Engineering Mechanics: Dynamics, Ch. 5.</p>
+</section>

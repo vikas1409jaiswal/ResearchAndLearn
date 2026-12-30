@@ -28,12 +28,15 @@ export const groups: Group[] = [
   {
     name: 'C · Rigid-body dynamics',
     pages: [
-      { id: '13', title: 'Slider–crank', sub: 'rigid-body kinematics' },
-      { id: '14', title: 'Rolling vs sliding', sub: 'plane kinetics' },
-      { id: '15', title: 'Vibration', sub: 'free, forced, resonance' },
+      { id: '13', title: 'Slider–crank', sub: 'velocities and IC', standard: 1 },
+      { id: '19', title: 'Rotating frames', sub: 'Coriolis, Foucault', standard: 1 },
+      { id: '14', title: 'Rolling vs sliding', sub: 'plane kinetics', standard: 1 },
+      { id: '20', title: 'Rotation in space', sub: "Euler's equations", standard: 1 },
+      { id: '15', title: 'Vibration', sub: 'free, forced, resonance', standard: 1 },
+      { id: '21', title: "Lagrange's equations", sub: 'generalised coordinates', standard: 1 },
     ],
   },
-  { name: 'Test yourself', pages: [{ id: '05', title: 'Concept quiz', sub: '26 questions · progress' }] },
+  { name: 'Test yourself', pages: [{ id: '05', title: 'Concept quiz', sub: '61 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'engineering-mechanics',
@@ -56,6 +59,9 @@ export const cfg = {
     '16': lazy(() => import('./labs/L16Plate')),
     '17': lazy(() => import('./labs/L17Energy')),
     '18': lazy(() => import('./labs/L18Orbit')),
+    '19': lazy(() => import('./labs/L19Rotating')),
+    '20': lazy(() => import('./labs/L20Spin')),
+    '21': lazy(() => import('./labs/L21Lagrange')),
     '06': lazy(() => import('./labs/L06Truss')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<
