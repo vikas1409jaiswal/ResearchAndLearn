@@ -24,7 +24,8 @@
     "electromagnetics",
     "communication-systems",
     "microprocessors",
-    "engineering-mathematics-1"
+    "engineering-mathematics-1",
+    "engineering-mathematics-2"
   ],
   "scripts": {
     "dev": "vite --open",

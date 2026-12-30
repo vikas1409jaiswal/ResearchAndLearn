@@ -1,0 +1,135 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Two simple poles</h3>
+    <p>Evaluate $\oint_{|z|=3}\dfrac{2z}{(z-1)(z+2)}\,dz$.</p>
+    $$ \operatorname{Res}_1=\frac{2\cdot1}{3}=\frac23,\qquad\operatorname{Res}_{-2}=\frac{2(-2)}{-3}=\frac43
+    $$
+    <p>Both are inside, so the integral is $2\pi i(2/3+4/3)=4\pi i$.</p>
+  </div>
+
+  <div class="example">
+    <h3>2 · A real integral (exam level)</h3>
+    <p>Evaluate $\int_{-\infty}^{\infty}\dfrac{dx}{(x^2+1)^2}$.</p>
+    <p>
+      Close with a large semicircle above. There $|f|\approx1/R^4$ and the length is $\pi R$, so its
+      contribution tends to 0. Only the double pole at $i$ is inside.
+    </p>
+    $$ \operatorname{Res}_i=\lim_{z\to i}\frac{d}{dz}(z+i)^{-2}=-2(2i)^{-3}=-\frac i4 $$ $$ \int=2\pi
+    i\left(-\frac i4\right)=\frac\pi2 $$
+  </div>
+
+  <div class="example">
+    <h3>3 · A trigonometric integral</h3>
+    <p>Evaluate $\int_0^{2\pi}\dfrac{d\theta}{5+4\cos\theta}$.</p>
+    <p>Put $z=e^{i\theta}$, $\cos\theta=(z+1/z)/2$, $d\theta=dz/(iz)$.</p>
+    $$ \oint\frac{dz}{i(2z^2+5z+2)}=\oint\frac{dz}{i(2z+1)(z+2)} $$
+    <p>
+      Only $z=-\tfrac12$ is inside. The residue of the integrand there is
+      $\dfrac{1}{i\cdot2\cdot\frac32}=\dfrac1{3i}$, so the integral is $2\pi/3$.
+    </p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      <b>Branch cuts:</b> the theorem needs a single-valued function; round $\sqrt z$ or $\ln z$ the contour
+      must avoid the cut.
+    </li>
+    <li>
+      <b>Essential singularity:</b> $e^{1/z}$ has infinitely many negative powers. The residue theorem still
+      holds; the pole formula does not.
+    </li>
+    <li><b>Poles on the path:</b> the integral does not exist. A principal value needs indented contours.</li>
+    <li>
+      <b>Use:</b> inverting Laplace transforms, and counting unstable poles in the Nyquist criterion of
+      control.
+    </li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Adding residues outside the contour.</b> Only the poles inside count.</li>
+    <li><b>Using the simple-pole formula on a double pole.</b> It gives infinity; differentiate first.</li>
+    <li><b>Forgetting that the arc must vanish.</b> Bound it by $ML$ before dropping it.</li>
+    <li><b>Going clockwise without changing the sign.</b> The theorem is stated anticlockwise.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Evaluate $\oint_{|z|=2}\dfrac{e^z}{z-1}dz$.
+      <details class="answer">
+        <summary>Answer</summary>
+        $2\pi ie$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        The integral formula with $f=e^z$, $a=1$.
+      </details>
+    </li>
+    <li class="problem">
+      Find the residue of $\dfrac{1}{z^2-4}$ at $z=2$.
+      <details class="answer">
+        <summary>Answer</summary>
+        1/4.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\lim(z-2)/(z^2-4)=1/(2+2)$.
+      </details>
+    </li>
+    <li class="problem">
+      Evaluate $\oint_{|z|=1}\dfrac{\sin z}{z^2}dz$.
+      <details class="answer">
+        <summary>Answer</summary>
+        $2\pi i$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\sin z/z^2=1/z-z/6+\dots$, residue 1.
+      </details>
+    </li>
+    <li class="problem">
+      Evaluate $\oint_{|z|=1}\dfrac{dz}{z-3}$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        The pole is outside.
+      </details>
+    </li>
+    <li class="problem">
+      Evaluate $\int_{-\infty}^{\infty}\dfrac{dx}{x^2+4}$.
+      <details class="answer">
+        <summary>Answer</summary>
+        $\pi/2$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Residue at $2i$ is $1/(4i)$; times $2\pi i$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>Liouville's theorem.</b> Put $n=1$ in the derivative formula on a circle of radius $\rho$: $|f'(a)|\le
+    M/\rho$. A function analytic everywhere and bounded therefore has zero derivative and is constant. From
+    this follows the fundamental theorem of algebra: if a polynomial had no root, its reciprocal would be
+    bounded and analytic everywhere.
+  </p>
+  <p class="source">
+    Kreyszig, Advanced Engineering Mathematics, Ch. 14, complex integration, and Ch. 16, residue integration.
+  </p>
+</section>

@@ -315,7 +315,7 @@ test('coverage counts no overview, quiz or exempt page as a lesson', () => {
   })
 })
 
-test('npm run lessons prints a table of all 22 courses, and the problems of one course', () => {
+test('npm run lessons prints a table of all 23 courses, and the problems of one course', () => {
   const script: string = JSON.parse(read('package.json')).scripts.lessons
   assert.match(script, /tools\/lessons\.ts/)
   const run = (...args: string[]) =>
@@ -331,7 +331,7 @@ test('npm run lessons prints a table of all 22 courses, and the problems of one 
       ],
       { cwd: at(''), encoding: 'utf8' },
     )
-  assert.equal(courses.length, 22)
+  assert.equal(courses.length, 23)
   const table = run()
   for (const word of ['course', 'lessons', 'at standard', '3D labs', ...courses])
     assert.ok(table.includes(word), word)

@@ -64,7 +64,7 @@ None.
 
 ## Out of scope
 - Topics not in the tables. Suggestions go in the pull request as a possible later spec.
-- Randomised numeric problems, until spec 09 is merged.
+- Randomised numeric problems, the course test and the revision pages of spec 09. A later spec can add them.
 
 ## Definition of done
 - [ ] All 13 pages are present in the order above, and the lesson checker passes for each that is not exempt
