@@ -44,14 +44,15 @@ export const groups: Group[] = [
   {
     name: 'D · Relations, mixtures and reactions',
     pages: [
-      { id: '13', title: 'Joule–Thomson throttling', sub: 'inversion curve' },
-      { id: '16', title: 'Ideal-gas mixtures', sub: 'Dalton, mixing entropy' },
-      { id: '14', title: 'Psychrometrics', sub: 'dew point, wet bulb, coil' },
-      { id: '08', title: 'Combustion & flame temperature', sub: 'AFR, adiabatic Tad' },
-      { id: '17', title: 'Chemical equilibrium', sub: 'Kp, Le Chatelier, van’t Hoff' },
+      { id: '22', title: 'Maxwell relations', sub: 'exact differentials, Clapeyron', standard: 1 },
+      { id: '13', title: 'Joule–Thomson throttling', sub: 'inversion curve', standard: 1 },
+      { id: '16', title: 'Ideal-gas mixtures', sub: 'Dalton, mixing entropy', standard: 1 },
+      { id: '14', title: 'Psychrometrics', sub: 'dew point, wet bulb, coil', standard: 1 },
+      { id: '08', title: 'Combustion & flame temperature', sub: 'AFR, adiabatic Tad', standard: 1 },
+      { id: '17', title: 'Chemical equilibrium', sub: 'Gibbs minimum, Kp, van’t Hoff', standard: 1 },
     ],
   },
-  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '25 questions · progress' }] },
+  { name: 'Test yourself', pages: [{ id: '04', title: 'Concept quiz', sub: '63 questions · progress' }] },
 ]
 export const cfg = {
   slug: 'thermodynamics',
@@ -77,6 +78,7 @@ export const cfg = {
     '19': lazy(() => import('./labs/L19Devices')),
     '20': lazy(() => import('./labs/L20Carnot')),
     '21': lazy(() => import('./labs/L21Exergy')),
+    '22': lazy(() => import('./labs/L22Maxwell')),
     '04': lazy(() => import('./labs/L04Quiz')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

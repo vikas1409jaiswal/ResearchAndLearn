@@ -1,1 +1,82 @@
-<span class="tag">Textbook extra · Çengel Ch. 15 · Turns (An Introduction to Combustion)</span><h1 class="title">Combustion: air–fuel ratio & flame temperature</h1><p class="lede">Burning a fuel is an energy balance on the products — and the amount of excess air decides how hot they get.</p>
+<span class="tag">Textbook · Moran & Shapiro, Fundamentals of Engineering Thermodynamics · Ch. 13 Reacting mixtures and combustion</span><h1 class="title">Combustion and adiabatic flame temperature</h1><p class="lede">Burn a fuel with no heat escaping and the energy released can only warm the products.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>balance a combustion reaction with excess air;</li>
+<li>find the air–fuel ratio;</li>
+<li>compute the adiabatic flame temperature.</li>
+</ul>
+<p>This lesson uses mixtures from {{lesson:16}} and the energy equation of {{lesson:19}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>The atoms are conserved, which fixes the products. The energy is conserved, which fixes their temperature. Extra air takes part in neither, but it has to be heated too, so it cools the flame.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$\phi$</td><td>equivalence ratio: fuel/air ratio over the stoichiometric one</td><td>–</td></tr>
+<tr><td>AFR</td><td>mass of air over mass of fuel</td><td>–</td></tr>
+<tr><td>LHV</td><td>lower heating value: heat released with the water left as vapour</td><td>kJ/kmol</td></tr>
+<tr><td>$\bar c_p(T)$</td><td>molar specific heat of a product gas</td><td>kJ/(kmol K)</td></tr>
+<tr><td>$T_{ad}$</td><td>adiabatic flame temperature</td><td>K</td></tr>
+</table>
+<p>Per kmol of fuel. Air is taken as 3.76 mol of N₂ for each mol of O₂.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Complete combustion, lean or stoichiometric.</b> Rich mixtures leave CO and H₂.</li>
+<li><b>No dissociation.</b> Above about 2000 K some CO₂ and H₂O split again, lowering the real temperature by 100 K or more.</li>
+<li><b>Adiabatic, no shaft work, small kinetic energy.</b> A real flame radiates.</li>
+<li><b>Fuel enters at 298 K, gaseous.</b> A liquid fuel needs its latent heat first.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The atom balance and the energy balance</h2>
+<details class="deriv"><summary>Derivation · Derivation · The balanced reaction</summary>
+<ol class="steps">
+<li><div>$C_aH_b+\frac{a+b/4}{\phi}(O_2+3.76\,N_2)$</div><div class="why">reactants, with more air than needed when $\phi\lt1$</div></li>
+<li><div>$\to a\,CO_2+\tfrac b2H_2O+\Big(a+\tfrac b4\Big)\Big(\tfrac1\phi-1\Big)O_2+\tfrac{3.76(a+b/4)}{\phi}N_2$</div><div class="why">balance C, H, O and N</div></li>
+<li><div>$\mathrm{AFR}=\frac{4.76\,(a+b/4)\times28.97}{\phi\,M_{fuel}}$</div><div class="why">moles of air times its molar mass</div></li>
+</ol>
+<p>Methane at $\phi=1$: AFR 17.2.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · Derivation · The energy balance</summary>
+<ol class="steps">
+<li><div>$H_{prod}(T_{ad})=H_{reac}(T_0)$</div><div class="why">no heat, no work</div></li>
+<li><div>$\sum_{prod}n_i\int_{298}^{T_{ad}}\bar c_{p,i}\,dT=\mathrm{LHV}+\sum_{air}n_i\int_{298}^{T_0}\bar c_{p,i}\,dT$</div><div class="why">take the path: cool reactants to 298 K, react, heat the products</div></li>
+<li><div>$\text{solve for }T_{ad}$</div><div class="why">the left side rises steadily with $T_{ad}$, so there is one root</div></li>
+</ol>
+<p>Enthalpy is a property, so the path chosen does not matter.</p>
+</details>
+
+<div class="theorem">
+<p><b>Excess air lowers the flame temperature.</b> With complete combustion and the reactants at 298 K, $T_{ad}$ is highest at $\phi=1$ among lean mixtures.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Derivation · Proof</summary>
+<ol class="steps">
+<li><div>$F(T)=F_{st}(T)+n_{excess}\,\Delta\bar h_{air}(T)$</div><div class="why">products = stoichiometric products plus unused air</div></li>
+<li><div>$F(T_{ad})=\mathrm{LHV}$</div><div class="why">the balance with $T_0=298$ K</div></li>
+<li><div>$\Delta\bar h_{air}(T)\gt0\ \text{for}\ T\gt298$</div><div class="why">each specific heat is positive</div></li>
+<li><div>$T_{ad}(\phi\lt1)\lt T_{ad}(1)$</div><div class="why">$F$ is larger at every $T$, so it reaches LHV sooner</div></li>
+</ol>
+<p>Preheated air breaks the hypothesis $T_0=298$ K: then excess air also brings energy, though not enough to reverse the trend for these fuels.</p>
+</details>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Compare methane and hydrogen at $\phi=1$.</li>
+<li>Run lean at $\phi=0.5$: oxygen appears in the products and the temperature falls by some 860 K.</li>
+<li>Preheat the air to 600 K.</li>
+</ol>
