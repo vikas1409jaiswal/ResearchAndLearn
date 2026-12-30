@@ -1,6 +1,169 @@
-<span class="tag">Textbook · White, Fluid Mechanics · Ch. 4 Differential relations</span>
-<h1 class="title">Exact solutions of Navier–Stokes: Couette–Poiseuille flow</h1>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 4 and Ch. 6</span>
+<h1 class="title">Exact solutions of Navier–Stokes</h1>
 <p class="lede">
-  For parallel flow between plates the nonlinear terms vanish and the Navier–Stokes equations reduce to one
-  ODE with an exact answer.
+  In a few geometries the awkward convective term vanishes by itself, and the equations can be solved exactly.
 </p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>solve plane Couette–Poiseuille flow;</li>
+    <li>derive the Hagen–Poiseuille law;</li>
+    <li>solve Stokes' first problem by similarity.</li>
+  </ul>
+  <p>It uses the equations of {{lesson:26}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    If every particle moves along straight parallel lines and the profile does not change downstream, no
+    particle accelerates. The equation that is left is linear: pressure push against viscous drag.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$G=-dp/dx$</td>
+      <td>fall of pressure per metre, positive in the flow direction</td>
+      <td>Pa/m</td>
+    </tr>
+    <tr>
+      <td>$h,\ R$</td>
+      <td>plate gap; pipe radius</td>
+      <td>m</td>
+    </tr>
+    <tr>
+      <td>$U$</td>
+      <td>speed of the moving plate</td>
+      <td>m/s</td>
+    </tr>
+    <tr>
+      <td>$q,\ Q$</td>
+      <td>flow per unit width; flow rate</td>
+      <td>m²/s, m³/s</td>
+    </tr>
+    <tr>
+      <td>$\nu=\mu/\rho$</td>
+      <td>kinematic viscosity</td>
+      <td>m²/s</td>
+    </tr>
+    <tr>
+      <td>$\eta=y/2\sqrt{\nu t}$</td>
+      <td>similarity variable</td>
+      <td>–</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Parallel, laminar flow.</b> Pipe flow is turbulent above $Re\approx2300$ in practice.</li>
+    <li><b>Fully developed</b>, away from the entrance.</li>
+    <li><b>Constant $\rho$ and $\mu$.</b></li>
+    <li><b>No slip</b> at the walls.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Three solutions</h2>
+  <div class="key" data-label="Couette–Poiseuille">
+    $u=\dfrac{Uy}{h}+\dfrac{G}{2\mu}y(h-y),\quad q=\dfrac{Uh}{2}+\dfrac{Gh^3}{12\mu}$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Plane flow between plates</summary>
+    <ol class="steps">
+      <li>
+        <div>$u=u(y),\ v=w=0$</div>
+        <div class="why">parallel flow; continuity holds</div>
+      </li>
+      <li>
+        <div>$0=G+\mu\,d^2u/dy^2$</div>
+        <div class="why">x momentum, all acceleration terms vanish</div>
+      </li>
+      <li>
+        <div>$u=-\dfrac{G}{2\mu}y^2+c_1y+c_2$</div>
+        <div class="why">integrate twice</div>
+      </li>
+      <li>
+        <div>$c_2=0,\quad c_1=\dfrac Uh+\dfrac{Gh}{2\mu}$</div>
+        <div class="why">u(0) = 0 and u(h) = U</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Hagen–Poiseuille">$Q=\dfrac{\pi GR^4}{8\mu}$</div>
+  <details class="deriv">
+    <summary>Derivation · Flow in a round pipe</summary>
+    <ol class="steps">
+      <li>
+        <div>$0=G+\dfrac{\mu}{r}\dfrac{d}{dr}\Big(r\dfrac{du}{dr}\Big)$</div>
+        <div class="why">x momentum in cylindrical coordinates</div>
+      </li>
+      <li>
+        <div>$r\dfrac{du}{dr}=-\dfrac{Gr^2}{2\mu}+c_1,\quad c_1=0$</div>
+        <div class="why">the slope must be finite on the axis</div>
+      </li>
+      <li>
+        <div>$u=\dfrac{G}{4\mu}(R^2-r^2)$</div>
+        <div class="why">integrate with u(R) = 0</div>
+      </li>
+      <li>
+        <div>$Q=\int_0^Ru\,2\pi r\,dr=\dfrac{\pi GR^4}{8\mu}$</div>
+        <div class="why">integrate over the section</div>
+      </li>
+    </ol>
+    <p>The mean speed is half the largest, and f = 64/Re follows ({{lesson:07}}).</p>
+  </details>
+  <div class="key" data-label="Stokes' first problem">
+    $u=U\,\mathrm{erfc}\Big(\dfrac{y}{2\sqrt{\nu t}}\Big)$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · A plate suddenly set in motion</summary>
+    <ol class="steps">
+      <li>
+        <div>$\dfrac{\partial u}{\partial t}=\nu\dfrac{\partial^2u}{\partial y^2}$</div>
+        <div class="why">no pressure gradient; u depends on y and t only</div>
+      </li>
+      <li>
+        <div>$u=U f(\eta),\ \eta=\dfrac{y}{2\sqrt{\nu t}}$</div>
+        <div class="why">there is no length or time scale, so only this combination can appear</div>
+      </li>
+      <li>
+        <div>$f''+2\eta f'=0$</div>
+        <div class="why">substitute the derivatives</div>
+      </li>
+      <li>
+        <div>$f'=Ce^{-\eta^2}$</div>
+        <div class="why">separate and integrate</div>
+      </li>
+      <li>
+        <div>$f=1-\dfrac{2}{\sqrt\pi}\int_0^\eta e^{-s^2}ds=\mathrm{erfc}\,\eta$</div>
+        <div class="why">f(0) = 1 and f(∞) = 0</div>
+      </li>
+    </ol>
+  </details>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> $u_{max}$ when the radius doubles. <b>Change</b> $R$. <b>Explain</b> with $R^2$, and $Q$
+    with $R^4$.
+  </li>
+  <li>
+    <b>Predict</b> how deep the moving layer is after 16 times as long. <b>Read</b> the plot.
+    <b>Explain</b> with $\sqrt{\nu t}$.
+  </li>
+  <li>
+    <b>Predict</b> when the plane flow runs backwards. <b>Set</b> $G$ negative. <b>Explain</b> with $Gh^2/2\mu
+    U$.
+  </li>
+</ol>

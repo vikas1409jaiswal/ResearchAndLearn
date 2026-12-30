@@ -1,24 +1,95 @@
-<h2>Key ideas</h2>
-<ul>
-  <li>$\dfrac p{\rho g}+\dfrac{v^2}{2g}+z=H$ (pressure head + velocity head + elevation = total head).</li>
-  <li>Continuity $A_1v_1=A_2v_2$ couples speed to area; Bernoulli then gives the pressure.</li>
-  <li>Applications: Torricelli efflux, venturi meter, pitot tube ($p_0-p=\tfrac12\rho v^2$).</li>
-  <li>Real flows add a head loss $h_L$ on the right-hand side.</li>
-</ul>
-<h2>Derivations</h2>
-<details class="deriv">
-  <summary>Derivation · Bernoulli from Newton</summary>
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Jet from a tank</h3>
+    <p>A hole 3 m below the surface: $V=\sqrt{2\times9.81\times3}=7.67$ m/s.</p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Venturi meter (exam level)</h3>
+    <p>$D_1=150$ mm, $D_2=75$ mm, $p_1-p_2=20$ kPa, water, $C_d=0.98$. Find $Q$.</p>
+    <p>
+      $(A_2/A_1)^2=1/16$. $V_2=\sqrt{2\times20000/1000/(1-0.0625)}=6.53$ m/s.
+      $Q=0.98\times0.004418\times6.53=0.0283$ m³/s.
+    </p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>A Pitot tube uses $p_0-p=\tfrac12\rho V^2$.</li>
+    <li>
+      Where the pressure would fall to the vapour pressure the liquid boils (cavitation) and the equation
+      stops applying.
+    </li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Applying it across a pump</b> without the pump head.</li>
+    <li><b>Equating points on unrelated streamlines</b> of a rotational flow.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Water moves at 4 m/s. What is its velocity head?
+      <details class="answer">
+        <summary>Answer</summary>
+        0.815 m
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $16/19.62$.
+      </details>
+    </li>
+    <li class="problem">
+      A Pitot tube in water reads 2 kPa above static. Find the speed.
+      <details class="answer">
+        <summary>Answer</summary>
+        2 m/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\sqrt{2\times2000/1000}$.
+      </details>
+    </li>
+    <li class="problem">
+      A siphon outlet is 2 m below the tank surface. Find the exit speed.
+      <details class="answer">
+        <summary>Answer</summary>
+        6.26 m/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $\sqrt{2g\times2}$.
+      </details>
+    </li>
+    <li class="problem">
+      Water at 2 m/s and 300 kPa in a pipe reaches a section of half the diameter, level with it. Find the
+      pressure there.
+      <details class="answer">
+        <summary>Answer</summary>
+        270 kPa
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $V_2=8$ m/s, $p_2=300-\tfrac12(64-4)=270$ kPa.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
   <p>
-    For a particle on a streamline (length $ds$, area $dA$), steady flow: $-\dfrac{\partial p}{\partial
-    s}ds\,dA-\rho g\,dA\,dz=\rho\,dA\,ds\,v\dfrac{dv}{ds}$. Cancel $dA$: $dp+\rho v\,dv+\rho g\,dz=0$.
-    Integrating with constant $\rho$: $p+\tfrac12\rho v^2+\rho gz=$ const.
+    For irrotational unsteady flow, $\partial\phi/\partial t+p/\rho+V^2/2+gz$ is the same everywhere. It is
+    the basis of water-wave theory.
   </p>
-</details>
-<details class="deriv">
-  <summary>Derivation · Venturi flow rate</summary>
-  <p>
-    $p_1-p_2=\tfrac12\rho(v_2^2-v_1^2)$ and $v_1=v_2A_2/A_1$ give
-    $v_2=\sqrt{\dfrac{2(p_1-p_2)/\rho}{1-(A_2/A_1)^2}}$, so $Q=C_dA_2v_2$ with discharge coefficient
-    $C_d\approx0.97$ for real meters.
-  </p>
-</details>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 3.</p>
+</section>

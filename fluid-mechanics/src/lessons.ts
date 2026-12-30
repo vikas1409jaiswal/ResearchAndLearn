@@ -21,12 +21,24 @@ export const groups: Group[] = [
   {
     name: 'B · Equations of motion',
     pages: [
-      { id: '04', title: 'Kinematics & potential flow', sub: 'cylinder with lift' },
-      { id: '05', title: 'Bernoulli & energy', sub: 'Torricelli · Venturi' },
-      { id: '06', title: 'Momentum equation', sub: 'jets, vanes, Pelton wheel' },
-      { id: '15', title: 'Exact Navier–Stokes solutions', sub: 'White Ch.4 · Couette–Poiseuille' },
-      { id: '16', title: 'Stream function & superposition', sub: 'White Ch.4/8 · Rankine oval' },
-      { id: '14', title: 'Dimensional analysis & similarity', sub: 'White Ch.5 · model testing' },
+      { id: '04', title: 'Kinematics & potential flow', sub: 'cylinder with lift', standard: 1 },
+      { id: '25', title: 'Reynolds transport theorem', sub: 'system and control volume', standard: 1 },
+      { id: '05', title: 'Bernoulli & energy', sub: 'Torricelli · Venturi', standard: 1 },
+      { id: '06', title: 'Momentum equation', sub: 'jets, vanes, Pelton wheel', standard: 1 },
+      { id: '26', title: 'Navier–Stokes equations', sub: 'stresses on an element', standard: 1 },
+      {
+        id: '15',
+        title: 'Exact Navier–Stokes solutions',
+        sub: 'White Ch.4 · Couette–Poiseuille',
+        standard: 1,
+      },
+      { id: '16', title: 'Stream function & superposition', sub: 'White Ch.4/8 · Rankine oval', standard: 1 },
+      {
+        id: '14',
+        title: 'Dimensional analysis & similarity',
+        sub: 'White Ch.5 · model testing',
+        standard: 1,
+      },
     ],
   },
   {
@@ -79,6 +91,8 @@ export const cfg = {
     '22': lazy(() => import('./labs/L22Capillary')),
     '23': lazy(() => import('./labs/L23CurvedSurface')),
     '24': lazy(() => import('./labs/L24RigidBody')),
+    '25': lazy(() => import('./labs/L25Transport')),
+    '26': lazy(() => import('./labs/L26NavierStokes')),
     '08': lazy(() => import('./labs/L08Quiz')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

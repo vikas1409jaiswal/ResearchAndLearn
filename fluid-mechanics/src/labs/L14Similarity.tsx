@@ -1,14 +1,14 @@
 import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, plotBox } from '@shared/draw'
+import { modelSpeeds } from '../lib/motion.ts'
 import { fmt, useVals } from '@shared/vals'
 
 export default function L14Similarity() {
   const [v, set] = useVals({ Lp: 100, Vp: 10, lam: 0.04, nu: 1 })
   const lam = v.lam,
     nuR = v.nu // ν_m / ν_p
-  const Vfr = v.Vp * Math.sqrt(lam),
-    Vre = (v.Vp * nuR) / lam
+  const { froude: Vfr, reynolds: Vre } = modelSpeeds(v.Vp, lam, nuR)
   const Rep = (v.Vp * v.Lp) / 1.0e-6,
     Rem = (Vfr * lam * v.Lp) / (1.0e-6 * nuR)
   const lams: number[] = [],

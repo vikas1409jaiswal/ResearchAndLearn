@@ -2,13 +2,13 @@ import { Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, arrow, plotBox, text } from '@shared/draw'
 import { fmt, useVals } from '@shared/vals'
+import { couettePoiseuille } from '../lib/motion.ts'
+import { PipeFlowLab } from './PipeFlowLab.tsx'
 
-export default function L15ExactNS() {
+function PlaneLab() {
   const [v, set] = useVals({ h: 5, U: 0.5, G: 0, mu: 0.1 }) // h mm, U m/s, G = -dp/dx [Pa/m]
   const h = v.h / 1000
-  const u = (y: number) => (v.U * y) / h + (v.G / (2 * v.mu)) * y * (h - y)
-  const tau = (y: number) => v.mu * (v.U / h + (v.G / (2 * v.mu)) * (h - 2 * y))
-  const Q = (v.U * h) / 2 + (v.G * h ** 3) / (12 * v.mu)
+  const { u, tau, q: Q } = couettePoiseuille(h, v.U, v.G, v.mu)
   const P = (v.G * h * h) / (2 * v.mu * Math.max(v.U, 1e-9))
   const ys = Array.from({ length: 61 }, (_, i) => (i / 60) * h),
     us = ys.map(u)
@@ -114,5 +114,14 @@ export default function L15ExactNS() {
         </>
       }
     />
+  )
+}
+
+export default function L15ExactNS() {
+  return (
+    <>
+      <PipeFlowLab />
+      <PlaneLab />
+    </>
   )
 }

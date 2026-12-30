@@ -1,6 +1,147 @@
-<span class="tag">Textbook · White, Fluid Mechanics · Ch. 4 & 8 Stream function, potential flow</span>
-<h1 class="title">Stream function and superposition: Rankine oval</h1>
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 8 Potential flow</span>
+<h1 class="title">Stream function and superposition</h1>
 <p class="lede">
-  Add simple flows (uniform, source, sink) because potential flow is linear; a streamline can be replaced by a
-  solid wall.
+  In two dimensions one function describes the whole incompressible flow, and ideal flows can simply be added
+  to build new shapes.
 </p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>use the stream function and show its link with the potential;</li>
+    <li>derive the doublet;</li>
+    <li>build the half-body and the Rankine oval.</li>
+  </ul>
+  <p>It uses potential flow from {{lesson:04}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    No fluid crosses a streamline, so the flow between two streamlines is fixed. Label each line with that
+    flow and you have the stream function. Where the flow is also irrotational, the equations are linear: add
+    a stream, a source and a sink, and the dividing streamline becomes the surface of a body.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\psi$</td>
+      <td>stream function, $u=\partial\psi/\partial y,\ v=-\partial\psi/\partial x$</td>
+      <td>m²/s</td>
+    </tr>
+    <tr>
+      <td>$\phi$</td>
+      <td>velocity potential, $\vec V=\nabla\phi$</td>
+      <td>m²/s</td>
+    </tr>
+    <tr>
+      <td>$m$</td>
+      <td>source strength, flow per unit depth</td>
+      <td>m²/s</td>
+    </tr>
+    <tr>
+      <td>$K$</td>
+      <td>doublet strength</td>
+      <td>m³/s</td>
+    </tr>
+    <tr>
+      <td>$a,\ U$</td>
+      <td>half distance between source and sink; stream speed</td>
+      <td>m, m/s</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Two-dimensional, incompressible</b> flow for $\psi$ to exist.</li>
+    <li><b>Irrotational</b> for $\phi$ and Laplace's equation.</li>
+    <li><b>Inviscid:</b> the body surface lets fluid slip. Real flow separates behind blunt bodies.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Cauchy–Riemann, the doublet and the oval</h2>
+  <div class="theorem">
+    <p>For incompressible irrotational plane flow, $F=\phi+i\psi$ is an analytic function of $z=x+iy$.</p>
+  </div>
+  <details class="deriv">
+    <summary>Derivation · The Cauchy–Riemann link</summary>
+    <ol class="steps">
+      <li>
+        <div>$\partial u/\partial x+\partial v/\partial y=\psi_{yx}-\psi_{xy}=0$</div>
+        <div class="why">continuity holds by construction</div>
+      </li>
+      <li>
+        <div>$d\psi=-v\,dx+u\,dy=0\ \Rightarrow\ dy/dx=v/u$</div>
+        <div class="why">lines of constant ψ follow the velocity</div>
+      </li>
+      <li>
+        <div>$\phi_x=\psi_y=u,\quad\phi_y=-\psi_x=v$</div>
+        <div class="why">these are the Cauchy–Riemann equations</div>
+      </li>
+      <li>
+        <div>$\nabla\phi\cdot\nabla\psi=u(-v)+v\,u=0$</div>
+        <div class="why">so potential lines and streamlines cross at right angles</div>
+      </li>
+    </ol>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · The doublet</summary>
+    <ol class="steps">
+      <li>
+        <div>$\psi=\dfrac{m}{2\pi}(\theta_1-\theta_2)$</div>
+        <div class="why">source at −a, sink at +a</div>
+      </li>
+      <li>
+        <div>$\theta_1-\theta_2\approx-\dfrac{2a\sin\theta}{r}$</div>
+        <div class="why">for r much larger than a</div>
+      </li>
+      <li>
+        <div>$\psi=-\dfrac{K\sin\theta}{r},\quad K=ma/\pi$</div>
+        <div class="why">let a → 0 with ma fixed</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Rankine oval">$L=a\sqrt{1+\dfrac{m}{\pi Ua}}$</div>
+  <details class="deriv">
+    <summary>Derivation · The stagnation point of the oval</summary>
+    <ol class="steps">
+      <li>
+        <div>$u(x,0)=U+\dfrac{m}{2\pi}\Big(\dfrac{1}{x+a}-\dfrac{1}{x-a}\Big)$</div>
+        <div class="why">add the three velocities on the axis</div>
+      </li>
+      <li>
+        <div>$U-\dfrac{ma}{\pi(x^2-a^2)}=0$</div>
+        <div class="why">combine the fractions and set u = 0</div>
+      </li>
+      <li>
+        <div>$x=\pm a\sqrt{1+\dfrac{m}{\pi Ua}}$</div>
+        <div class="why">solve</div>
+      </li>
+    </ol>
+  </details>
+  <p>
+    A half-body (stream and source only) has its stagnation point at $x=-a-m/2\pi U$ and a final half width
+    $m/2U$.
+  </p>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li><b>Predict</b> the oval when $m$ grows. <b>Change</b> it. <b>Explain</b> with $L/a$.</li>
+  <li>
+    <b>Predict</b> where the orange fluid goes in the half-body. <b>Switch</b> shape. <b>Explain</b> by the
+    missing sink.
+  </li>
+  <li><b>Predict</b> the shape as $a$ shrinks. <b>Change</b> it. <b>Explain</b> with the doublet.</li>
+</ol>

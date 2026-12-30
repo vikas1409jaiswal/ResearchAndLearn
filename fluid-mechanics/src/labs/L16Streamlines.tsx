@@ -1,6 +1,7 @@
 import { Choice, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { C, text } from '@shared/draw'
+import { stagnationX } from '../lib/motion.ts'
 import { fmt, useVals } from '@shared/vals'
 
 export default function L16Streamlines() {
@@ -25,9 +26,7 @@ export default function L16Streamlines() {
     }
     return pts
   }
-  const xs = -v.a - (v.mode === 'oval' ? 0 : 0) // stagnation: solve u(x,0)=0 upstream of source
-  let xst = xs - v.m / (2 * Math.PI * v.U) // half-body value
-  if (v.mode === 'oval') xst = -v.a * Math.sqrt(1 + v.m / (Math.PI * v.U * v.a))
+  const xst = stagnationX(v.U, v.m, v.a, v.mode === 'oval')
   const draw = (g: CanvasRenderingContext2D, w: number, h: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, w, h)
@@ -68,7 +67,7 @@ export default function L16Streamlines() {
       13,
     )
   }
-  const L = v.mode === 'oval' ? Math.abs(xst) : Math.abs(xst)
+  const L = Math.abs(xst)
   return (
     <Lab2D
       title="Stream function & superposition: Rankine oval and half-body"

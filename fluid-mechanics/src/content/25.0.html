@@ -1,0 +1,180 @@
+<span class="tag">Textbook · White, Fluid Mechanics · Ch. 3 Integral relations</span>
+<h1 class="title">Reynolds transport theorem</h1>
+<p class="lede">
+  Laws of physics are written for a fixed lump of matter. Engineers watch a fixed region of space. One theorem
+  turns the first into the second.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <ul>
+    <li>prove the transport theorem for a fixed control volume;</li>
+    <li>obtain continuity in integral and differential form;</li>
+    <li>apply it to steady flow with several openings.</li>
+  </ul>
+  <p>It uses the material derivative of {{lesson:04}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Count the amount of something in a lump of fluid as it flows. At one instant the lump fills a box. A
+    moment later, most of it is still in the box, a little has left through one side, and the box has a gap on
+    the other side filled by newcomers. So the change for the lump is the change inside the box plus what went
+    out minus what came in.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>system</td>
+      <td>a fixed set of fluid particles</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>CV, CS</td>
+      <td>control volume, a region of space, and its surface</td>
+      <td>–</td>
+    </tr>
+    <tr>
+      <td>$B$</td>
+      <td>any extensive property: mass, momentum, energy</td>
+      <td>varies</td>
+    </tr>
+    <tr>
+      <td>$b=dB/dm$</td>
+      <td>the property per unit mass</td>
+      <td>varies</td>
+    </tr>
+    <tr>
+      <td>$d\vec A$</td>
+      <td>area element with outward normal</td>
+      <td>m²</td>
+    </tr>
+    <tr>
+      <td>$\rho\vec V\cdot d\vec A$</td>
+      <td>mass flow out through the element, negative where fluid enters</td>
+      <td>kg/s</td>
+    </tr>
+  </table>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li>
+      <b>The control volume is fixed.</b> For a moving one, replace $\vec V$ by the velocity relative to its
+      surface.
+    </li>
+    <li><b>Continuous, differentiable fields</b> for the differential form.</li>
+    <li>
+      <b>Uniform values over each opening</b> in the one-dimensional formulas; otherwise integrate, with
+      correction factors.
+    </li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>The theorem and continuity</h2>
+  <div class="theorem">
+    <p>
+      For a system that fills the fixed control volume at time $t$: the rate of change of $B$ for the system
+      equals the rate of change inside the CV plus the net outflow through its surface.
+    </p>
+  </div>
+  <div class="key" data-label="Reynolds transport theorem">
+    $\dfrac{dB_{sys}}{dt}=\dfrac{\partial}{\partial t}\int_{CV}\rho b\,dV+\oint_{CS}\rho b\,\vec V\cdot d\vec
+    A$
+  </div>
+  <details class="deriv">
+    <summary>Derivation · Full proof</summary>
+    <ol class="steps">
+      <li>
+        <div>$B_{sys}(t)=B_{CV}(t)$</div>
+        <div class="why">the two coincide at time t</div>
+      </li>
+      <li>
+        <div>$B_{sys}(t+\delta t)=B_{CV}(t+\delta t)+\delta B_{out}-\delta B_{in}$</div>
+        <div class="why">after δt: add what has left, take away the region now filled by newcomers</div>
+      </li>
+      <li>
+        <div>$\delta V=(\vec V\,\delta t)\cdot d\vec A$</div>
+        <div class="why">the fluid crossing dA in δt fills a slanted prism of this volume</div>
+      </li>
+      <li>
+        <div>$\delta B_{out}=\delta t\int_{\vec V\cdot d\vec A\gt0}\rho b\,\vec V\cdot d\vec A$</div>
+        <div class="why">amount in the prisms leaving</div>
+      </li>
+      <li>
+        <div>$\delta B_{in}=-\delta t\int_{\vec V\cdot d\vec A\lt0}\rho b\,\vec V\cdot d\vec A$</div>
+        <div class="why">on the inflow side the dot product is negative</div>
+      </li>
+      <li>
+        <div>
+          $\dfrac{B_{sys}(t+\delta t)-B_{sys}(t)}{\delta t}=\dfrac{B_{CV}(t+\delta t)-B_{CV}(t)}{\delta
+          t}+\oint_{CS}\rho b\,\vec V\cdot d\vec A$
+        </div>
+        <div class="why">subtract the first line and divide; the two parts of the surface join</div>
+      </li>
+      <li>
+        <div>
+          $\dfrac{dB_{sys}}{dt}=\dfrac{\partial}{\partial t}\int_{CV}\rho b\,dV+\oint_{CS}\rho b\,\vec V\cdot
+          d\vec A$
+        </div>
+        <div class="why">let δt tend to zero</div>
+      </li>
+    </ol>
+    <p>Check: in the lab the three numbers of the readout add up for any setting.</p>
+  </details>
+  <details class="deriv">
+    <summary>Derivation · Continuity, integral and differential</summary>
+    <ol class="steps">
+      <li>
+        <div>$B=m,\ b=1,\ dm_{sys}/dt=0$</div>
+        <div class="why">a system keeps its mass</div>
+      </li>
+      <li>
+        <div>$\dfrac{\partial}{\partial t}\int_{CV}\rho\,dV+\oint_{CS}\rho\vec V\cdot d\vec A=0$</div>
+        <div class="why">integral form</div>
+      </li>
+      <li>
+        <div>$\oint_{CS}\rho\vec V\cdot d\vec A=\int_{CV}\nabla\cdot(\rho\vec V)\,dV$</div>
+        <div class="why">Gauss's theorem</div>
+      </li>
+      <li>
+        <div>$\int_{CV}\Big[\dfrac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vec V)\Big]dV=0$</div>
+        <div class="why">the CV is fixed, so the derivative goes inside</div>
+      </li>
+      <li>
+        <div>$\dfrac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vec V)=0$</div>
+        <div class="why">it holds for every volume, so the integrand is zero</div>
+      </li>
+    </ol>
+  </details>
+  <div class="key" data-label="Continuity">
+    $\dfrac{\partial\rho}{\partial t}+\nabla\cdot(\rho\vec V)=0\quad(\nabla\cdot\vec V=0\text{ if }\rho\text{
+    is constant})$
+  </div>
+</section>
+
+<h3>Try this</h3>
+<ol>
+  <li>
+    <b>Predict</b> $dB_{sys}/dt$ with no gradient and no local change. <b>Set</b> both to zero.
+    <b>Explain</b>.
+  </li>
+  <li>
+    <b>Predict</b> the two curves when only $\partial b/\partial t$ is non-zero. <b>Set</b> it.
+    <b>Explain</b> which term is at work.
+  </li>
+  <li>
+    <b>Predict</b> what a gradient does with $U=0$. <b>Set</b> it. <b>Explain</b> why nothing flows out.
+  </li>
+</ol>

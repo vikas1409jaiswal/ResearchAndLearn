@@ -2,19 +2,16 @@ import { useState } from 'react'
 import { Btn, Note, Slider } from '@shared/components/Controls'
 import { Lab2D } from '@shared/components/Lab'
 import { arrow, C, line, text } from '@shared/draw'
+import { cylinderFlow } from '../lib/motion.ts'
+import { ElementLab } from './ElementLab.tsx'
 
 /** Potential flow past a cylinder: uniform stream + doublet + free vortex (circulation Γ). */
-export default function L04Flow() {
+function CylinderLab() {
   const [U, setU] = useState(2)
   const [R, setR] = useState(0.8)
   const [G, setG] = useState(0)
   const [show, setShow] = useState<'stream' | 'cp'>('stream')
-  const vel = (x: number, y: number): [number, number] => {
-    const r2 = x * x + y * y
-    const u = U * (1 - (R * R * (x * x - y * y)) / (r2 * r2)) + (G / (2 * Math.PI)) * (y / r2)
-    const v = (-U * (2 * R * R * x * y)) / (r2 * r2) - (G / (2 * Math.PI)) * (x / r2)
-    return [u, v]
-  }
+  const vel = cylinderFlow(U, R, G)
   const lift = 1.2 * U * G // rho = 1.2 kg/m^3 (air)
   const arg = G / (4 * Math.PI * U * R)
   const stag =
@@ -88,7 +85,7 @@ export default function L04Flow() {
       sub="uniform stream + doublet + vortex"
       animate
       draw={draw}
-      readout={`\\psi=Ur\\sin\\theta\\Big(1-\\dfrac{R^2}{r^2}\\Big)-\\dfrac{\\Gamma}{2\\pi}\\ln r\\qquad \\text{Lift per metre: } L'=\\rho U\\Gamma=${lift.toFixed(1)}\\ \\text{N/m (air)}\\qquad ${stag}`}
+      readout={`\\psi=Ur\\sin\\theta\\Big(1-\\dfrac{R^2}{r^2}\\Big)+\\dfrac{\\Gamma}{2\\pi}\\ln r\\qquad \\text{Lift per metre: } L'=\\rho U\\Gamma=${lift.toFixed(1)}\\ \\text{N/m (air)}\\qquad ${stag}`}
       controls={
         <>
           <Slider
@@ -138,5 +135,14 @@ export default function L04Flow() {
         </>
       }
     />
+  )
+}
+
+export default function L04Flow() {
+  return (
+    <>
+      <ElementLab />
+      <CylinderLab />
+    </>
   )
 }

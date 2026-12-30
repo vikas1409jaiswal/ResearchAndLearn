@@ -1,0 +1,104 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · A tank filling and draining</h3>
+    <p>Water enters at 5 kg/s and leaves at 3 kg/s. The mass in the CV rises at $5-3=2$ kg/s.</p>
+  </div>
+
+  <div class="example">
+    <h3>2 · A pipe tee (exam level)</h3>
+    <p>
+      Water enters a 100 mm pipe at 2 m/s and leaves by a 60 mm branch at 3 m/s and an 80 mm branch. Find the
+      speed in the second.
+    </p>
+    <p>
+      Steady and incompressible: $\sum A V$ in $=$ out. $0.1^2\times2=0.06^2\times3+0.08^2V$ gives
+      $V=(0.02-0.0108)/0.0064=1.44$ m/s.
+    </p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>For steady flow the storage term vanishes and only the surface integral remains.</li>
+    <li>
+      The same theorem with $b=\vec V$ gives the momentum equation ({{lesson:06}}) and with $b=e$ the energy
+      equation.
+    </li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>Using the speed without the normal.</b> Only the component through the surface carries anything
+      across.
+    </li>
+    <li>
+      <b>Calling $\partial/\partial t$ of the CV integral zero whenever fluid moves.</b> It is zero only if
+      the contents do not change.
+    </li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      A balloon loses air at 0.02 kg/s. At what rate does the mass inside change?
+      <details class="answer">
+        <summary>Answer</summary>
+        −0.02 kg/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Storage equals minus the net outflow.
+      </details>
+    </li>
+    <li class="problem">
+      A duct narrows from 0.4 m² to 0.1 m². Water enters at 1 m/s. Find the exit speed.
+      <details class="answer">
+        <summary>Answer</summary>
+        4 m/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $A_1V_1=A_2V_2$.
+      </details>
+    </li>
+    <li class="problem">
+      Is $u=x^2$, $v=-2xy$ a possible incompressible flow?
+      <details class="answer">
+        <summary>Answer</summary>
+        yes
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $2x-2x=0$.
+      </details>
+    </li>
+    <li class="problem">
+      A cylindrical tank of area 2 m² is fed at 0.03 m³/s and drained at 0.01 m³/s. How fast does the level
+      rise?
+      <details class="answer">
+        <summary>Answer</summary>
+        1 cm/s
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $(0.03-0.01)/2$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    The Leibniz rule is the same theorem for a volume that moves and deforms: the flux term then uses the
+    velocity of the boundary.
+  </p>
+  <p class="source">Source for further reading: White, Fluid Mechanics, Ch. 3.</p>
+</section>
