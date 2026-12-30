@@ -1,1 +1,90 @@
-<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 3 Torsion</span><h1 class="title">Torsion of circular shafts</h1><p class="lede">Twisting moments are transmitted through shear stress that grows linearly with radius.</p>
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 3 Torsion</span><h1 class="title">Torsion of shafts</h1><p class="lede">In a round shaft a torque is carried by shear that grows steadily from zero on the axis to a maximum at the surface.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>find shear stress and twist in a round shaft;</li>
+<li>size a shaft that transmits power;</li>
+<li>analyse a thin closed tube of any shape.</li>
+</ul>
+<p>Read first: {{lesson:14}} and {{lesson:15}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Twist a round bar and each cross-section turns as a rigid disc. A line along the surface becomes a gentle helix. The farther a fibre is from the axis, the farther it is carried round, so the more it is sheared.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$T$</td><td>torque</td><td>N·mm</td></tr>
+<tr><td>$\rho,\ c$</td><td>distance from the axis, and outer radius</td><td>mm</td></tr>
+<tr><td>$J$</td><td>polar second moment of area</td><td>mm⁴</td></tr>
+<tr><td>$\varphi,\ L$</td><td>angle of twist over length $L$</td><td>rad, mm</td></tr>
+<tr><td>$q$</td><td>shear flow, shear stress times wall thickness</td><td>N/mm</td></tr>
+<tr><td>$A_m$</td><td>area enclosed by the centreline of a thin wall</td><td>mm²</td></tr>
+</table>
+<p>Power $P$ (W) is torque (N·m) times angular speed (rad/s), $\omega=2\pi n/60$ for $n$ rev/min.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Circular section, solid or hollow.</b> Other shapes warp out of their planes; a square bar has its largest stress at the middle of a side, not at the corner.</li>
+<li><b>Linear elastic.</b> After yield the stress no longer grows in proportion to the radius.</li>
+<li><b>Away from the ends and from sudden changes of diameter.</b> There the stress is concentrated.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The torsion formula and thin closed tubes</h2>
+<details class="deriv"><summary>Derivation · Shear strain in a round shaft</summary>
+<p>By symmetry, cross-sections of a round shaft stay plane and their radii stay straight.</p>
+<ol class="steps">
+<li><div>$\rho\,d\varphi=\gamma\,dx$</div><div class="why">the arc moved at radius $\rho$ by a slice of length $dx$</div></li>
+<li><div>$\gamma=\rho\,\frac{d\varphi}{dx}$</div><div class="why">the strain grows linearly with radius</div></li>
+<li><div>$\tau=G\gamma=G\rho\,\frac{d\varphi}{dx}$</div><div class="why">Hooke's law in shear</div></li>
+</ol>
+<p>Check: no strain on the axis, the most at the surface.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (torsion formula).</b> For a linear elastic round shaft, $\tau=\dfrac{T\rho}{J}$ and $\dfrac{d\varphi}{dx}=\dfrac{T}{GJ}$, with $J=\int\rho^2\,dA$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Torque, stress and twist</summary>
+<ol class="steps">
+<li><div>$T=\int\rho\,\tau\,dA$</div><div class="why">the shear on each area acts with lever arm $\rho$</div></li>
+<li><div>$T=G\frac{d\varphi}{dx}\int\rho^2\,dA=GJ\frac{d\varphi}{dx}$</div><div class="why">insert the stress</div></li>
+<li><div>$\tau=\frac{T\rho}{J},\qquad \varphi=\frac{TL}{GJ}$</div><div class="why">eliminate $d\varphi/dx$; uniform shaft</div></li>
+<li><div>$J=\int_{d/2}^{D/2}\rho^2\,2\pi\rho\,d\rho=\frac{\pi(D^4-d^4)}{32}$</div><div class="why">rings of area $2\pi\rho\,d\rho$</div></li>
+</ol>
+<p>Check: units, N·mm × mm / mm⁴ = MPa. A square section does not obey this: its sections warp, and the formula with its $J$ overstates the stiffness.</p>
+</details>
+
+<div class="theorem">
+<p><b>Theorem (Bredt–Batho).</b> In a thin closed tube under torque $T$ the shear flow $q=\tau t$ is the same all round, $q=\dfrac{T}{2A_m}$, and $\dfrac{d\varphi}{dx}=\dfrac{T}{4A_m^2G}\oint\dfrac{ds}{t}$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Shear flow and twist of a thin closed tube</summary>
+<ol class="steps">
+<li><div>$q_1\,dx-q_2\,dx=0$</div><div class="why">axial equilibrium of a strip of wall between two points: $q$ is constant</div></li>
+<li><div>$T=\oint h\,q\,ds=q\oint h\,ds=2A_mq$</div><div class="why">$h$ is the lever arm of $ds$ about any point; $h\,ds$ is twice a thin triangle</div></li>
+<li><div>$\tfrac12T\frac{d\varphi}{dx}=\oint\frac{\tau^2}{2G}\,t\,ds=\frac{q^2}{2G}\oint\frac{ds}{t}$</div><div class="why">work done per length equals the strain energy stored</div></li>
+<li><div>$\frac{d\varphi}{dx}=\frac{T}{4A_m^2G}\oint\frac{ds}{t}$</div><div class="why">insert $q$</div></li>
+</ol>
+<p>Check: for a thin round tube of radius $r$ this gives $T/(2\pi r^3tG)$, the same as $T/GJ$. The tube must be closed: slit it along its length and it is thousands of times more flexible (example 2).</p>
+</details>
+
+<div class="key" data-label="Round shaft">$$\tau_{max}=\frac{Tc}{J},\qquad \varphi=\frac{TL}{GJ}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Set $d/D=0.8$: with 36 % of the material the peak stress is only 1.69 times that of the solid shaft.</li>
+<li>Double $D$ from 60 to 120 mm: the stress falls 8 times and the twist 16 times.</li>
+<li>Follow the red line: it stays straight on the surface and turns into a helix whose slope is the shear strain at the surface.</li>
+</ol>

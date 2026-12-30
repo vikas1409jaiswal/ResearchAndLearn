@@ -1,0 +1,77 @@
+<span class="tag">Textbook · Beer & Johnston, Mechanics of Materials · Ch. 4 Pure bending (curved members)</span><h1 class="title">Curved beams</h1><p class="lede">In a sharply curved member the inner fibres are shorter than the outer ones, so equal stretching means unequal strain, and the neutral axis moves inwards.</p>
+
+<section data-part="goals">
+<h2>Goals</h2>
+<p>After this lesson you can:</p>
+<ul>
+<li>derive the Winkler–Bach stress;</li>
+<li>find the neutral-axis shift;</li>
+<li>analyse the section of a crane hook.</li>
+</ul>
+<p>Read first: {{lesson:09}}.</p>
+</section>
+
+<section data-part="idea">
+<h2>The idea</h2>
+<p>Sections still stay plane, so the change of length varies evenly across the depth. But the strain is that change divided by the original length, which is smaller on the inside. So the strain, and the stress, rise like $1/r$ towards the inner face.</p>
+</section>
+
+<section data-part="definitions">
+<h2>Symbols and conventions</h2>
+<table>
+<tr><th>Symbol</th><th>Meaning</th><th>Unit</th></tr>
+<tr><td>$r,\ r_i,\ r_o$</td><td>radius from the centre of curvature; inner and outer faces</td><td>mm</td></tr>
+<tr><td>$r_c,\ R$</td><td>radius of the centroid and of the neutral surface in bending</td><td>mm</td></tr>
+<tr><td>$e=r_c-R$</td><td>shift of the neutral axis</td><td>mm</td></tr>
+<tr><td>$A$</td><td>area of the section</td><td>mm²</td></tr>
+<tr><td>$M$</td><td>bending moment, positive when it tends to straighten the member</td><td>N·mm</td></tr>
+<tr><td>$P$</td><td>load on the hook, through the centre of curvature</td><td>N</td></tr>
+</table>
+<p>Stresses are tension positive.</p>
+</section>
+
+<section data-part="assumptions">
+<h2>Assumptions</h2>
+<ol>
+<li><b>Plane sections stay plane.</b> As for straight beams.</li>
+<li><b>No stress between the layers is included in Hooke's law.</b> In thin-flanged curved sections the radial stress and the bending of the flanges matter.</li>
+<li><b>Symmetric section, loaded in its plane of curvature.</b> Otherwise the member also twists.</li>
+</ol>
+</section>
+
+<section data-part="derivation">
+<h2>The Winkler–Bach formula</h2>
+<div class="theorem">
+<p><b>Theorem (Winkler–Bach).</b> Under a moment $M$ the stress is $\sigma=\dfrac{M(R-r)}{Aer}$, with $R=A\Big/\displaystyle\int\dfrac{dA}{r}$ and $e=r_c-R$.</p>
+</div>
+
+<details class="deriv"><summary>Derivation · Stress and neutral axis of a curved beam</summary>
+<ol class="steps">
+<li><div>$\varepsilon=\frac{(R-r)\,\Delta(d\theta)}{r\,d\theta}$</div><div class="why">change of length over original length $r\,d\theta$; $R$ is the fibre that keeps its length</div></li>
+<li><div>$\sigma=C\,\frac{R-r}{r}$</div><div class="why">Hooke; $C$ is a constant</div></li>
+<li><div>$\int\sigma\,dA=C\Big(R\int\frac{dA}{r}-A\Big)=0\ \Rightarrow\ R=\frac{A}{\int dA/r}$</div><div class="why">pure bending: no axial force</div></li>
+<li><div>$M=\int\sigma\,(R-r)\,dA=C\Big(R^2\int\frac{dA}{r}-2RA+\int r\,dA\Big)$</div><div class="why">moment about the neutral axis</div></li>
+<li><div>$M=C\,(RA-2RA+r_cA)=CAe$</div><div class="why">use the value of $R$ and $\int r\,dA=r_cA$</div></li>
+<li><div>$\sigma=\frac{M(R-r)}{Aer}$</div><div class="why">eliminate $C$</div></li>
+</ol>
+<p>Check: $e\gt0$ for every curved section, so the neutral axis lies inside the centroid. For a large radius $e\approx I/(Ar_c)$ and the formula becomes $\sigma=M(r_c-r)/I$.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · The hook section</summary>
+<ol class="steps">
+<li><div>$N=P,\qquad M=Pr_c$</div><div class="why">the load passes through the centre of curvature; refer the force to the centroid</div></li>
+<li><div>$\sigma=\frac PA+\frac{Pr_c(R-r)}{Aer}$</div><div class="why">superpose</div></li>
+<li><div>$\sigma=\frac{PR\,(r_c-r)}{Aer}$</div><div class="why">simplify with $e=r_c-R$</div></li>
+</ol>
+<p>Check: the combined stress is zero at the centroid $r=r_c$, not at $r=R$; it is tension inside and compression outside.</p>
+</details>
+
+<div class="key" data-label="Curved beam">$$R=\frac{A}{\int dA/r},\qquad \sigma=\frac{M(R-r)}{Aer}$$</div>
+
+</section>
+<h3>Try this</h3>
+<ol>
+<li>Raise $r_i$ to 200 mm: the two curves of the plot nearly coincide.</li>
+<li>Reduce $r_i$ to 20 mm: the inner stress is far above the straight-beam value.</li>
+<li>Widen the inner face $b_i$ and narrow $b_o$: material moves to where it is needed, as in real hooks.</li>
+</ol>

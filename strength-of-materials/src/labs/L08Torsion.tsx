@@ -1,130 +1,157 @@
-import { Note, Slider } from '@shared/components/Controls'
-import { Lab2D } from '@shared/components/Lab'
-import { C, plotBox, text } from '@shared/draw'
+import { useMemo } from 'react'
+import * as THREE from 'three'
+import { Note, Sl } from '@shared/components/Controls'
+import { LabSplit } from '@shared/components/Lab'
+import { C, plotBox } from '@shared/draw'
+import { Box, Label, Path } from '@shared/three/parts/basic'
+import type { Vec3 } from '@shared/three/math/vec'
+import { useDispose } from '@shared/three/useDispose'
 import { fmt, lin, useVals } from '@shared/vals'
+import { shaft } from '../lib/members.ts'
+
+const G = 80e3 // MPa
+const S = 2.4 // scene units per metre of length
 
 export default function L08Torsion() {
-  const [v, set] = useVals({ T: 2, D: 60, k: 0, L: 1.5, rpm: 1500 })
-  const D = v.D,
-    d = v.k * D,
-    J = (Math.PI * (D ** 4 - d ** 4)) / 32 // mm^4
-  const G = 80e3 // MPa
-  const T = v.T * 1e6 // N·mm
-  const tmax = (T * (D / 2)) / J,
-    phi = (T * v.L * 1000) / (G * J)
-  const kW = (v.T * 1000 * ((2 * Math.PI * v.rpm) / 60)) / 1000
-  const area = (Math.PI * (D * D - d * d)) / 4,
-    tmaxSolid = (16 * T) / (Math.PI * D ** 3)
-  const rs = lin(d / 2, D / 2, 40)
+  const [v, set] = useVals({ T: 2, D: 60, k: 0, L: 1.5, times: 10 })
+  const d = v.k * v.D
+  const s = shaft({ T: v.T * 1e6, D: v.D, d, L: v.L * 1000, G })
+  const solid = shaft({ T: v.T * 1e6, D: v.D, d: 0, L: v.L * 1000, G })
+  const R = v.D / 120,
+    half = (v.L * S) / 2
+  const degrees = (s.twist * 180) / Math.PI
+  /** The point of the surface at angle a and fraction f of the length, after the magnified twist */
+  const at = (a: number, f: number, r = R * 1.01): Vec3 => {
+    const turned = a + s.twist * v.times * f
+    return [-half + 2 * half * f, r * Math.cos(turned), r * Math.sin(turned)]
+  }
+  const geometry = useMemo(() => {
+    const g = new THREE.CylinderGeometry(R, R, 2 * half, 48, 1)
+    g.rotateZ(-Math.PI / 2)
+    return g
+  }, [R, half])
+  useDispose(geometry)
+
   const draw = (g: CanvasRenderingContext2D, W: number, H: number) => {
     g.fillStyle = C.bg
     g.fillRect(0, 0, W, H)
-    const cx = 130,
-      cy = H / 2 - 10,
-      R = 90
-    g.fillStyle = '#2b3a5c'
-    g.beginPath()
-    g.arc(cx, cy, R, 0, 7)
-    g.fill()
-    g.fillStyle = C.bg
-    g.beginPath()
-    g.arc(cx, cy, R * v.k, 0, 7)
-    g.fill()
-    g.strokeStyle = C.orange
-    g.lineWidth = 2
-    for (let i = 0; i < 8; i++) {
-      const a = (i * Math.PI) / 4,
-        r0 = R * v.k + 8,
-        r1 = R - 6
-      g.beginPath()
-      g.moveTo(cx + r0 * Math.cos(a), cy + r0 * Math.sin(a))
-      g.lineTo(cx + r1 * Math.cos(a), cy + r1 * Math.sin(a))
-      g.stroke()
-    }
-    text(g, 'τ ∝ r (linear)', cx - 40, cy + R + 28, C.text, 12)
+    const rs = lin(d / 2, v.D / 2, 40)
     plotBox(
       g,
-      { x: 290, y: 24, w: W - 330, h: H - 100 },
-      [{ x: rs, y: rs.map((r) => (T * r) / J), color: C.orange, label: 'τ(r) = T r / J' }],
+      { x: 58, y: 24, w: W - 80, h: H - 80 },
+      [{ x: rs, y: rs.map(s.tauAt), color: C.orange, label: 'τ = T r / J' }],
       {
-        xlabel: 'radius r [mm]',
-        ylabel: 'shear stress [MPa]',
-        xr: [0, D / 2],
-        yr: [0, Math.max(tmax * 1.2, 20)],
+        xlabel: 'radius r (mm)',
+        ylabel: 'shear stress (MPa)',
+        xr: [0, v.D / 2],
+        yr: [0, Math.max(s.tauMax * 1.2, 20)],
       },
     )
   }
   return (
-    <Lab2D
-      title="Torsion of circular shafts"
-      sub="shear stress, angle of twist and power transmission"
+    <LabSplit
+      title="Torsion of a round shaft"
+      sub="straight lines on the surface become helices; circles stay circles"
+      cam={{ dist: 7, az: -70, el: 18, target: [0, 0, 0] }}
+      grid={false}
       draw={draw}
-      readout={`\\tau_{max}=\\dfrac{Tc}{J}=${fmt(tmax, 1)}\\ \\text{MPa}\\quad J=${fmt(J / 1e6, 3)}\\times10^{6}\\ \\text{mm}^4\\quad \\varphi=\\dfrac{TL}{GJ}=${fmt((phi * 180) / Math.PI, 2)}^\\circ\\quad P=T\\omega=${fmt(kW, 0)}\\ \\text{kW}\\quad \\text{hollow vs solid: }\\tau\\times${fmt(tmax / tmaxSolid, 2)}\\ \\text{for }${fmt((area / ((Math.PI * D * D) / 4)) * 100, 0)}\\%\\ \\text{of the material}`}
+      overlay={<div className="legend">twist drawn ×{v.times}</div>}
+      readout={`\\tau_{max}=${fmt(s.tauMax, 1)}\\ \\text{MPa}\\quad J=${fmt(s.J / 1e6, 3)}\\times10^{6}\\ \\text{mm}^4\\quad \\varphi=${fmt(degrees, 2)}^\\circ\\quad \\tau_{hollow}/\\tau_{solid}=${fmt(s.tauMax / solid.tauMax, 2)}\\quad \\text{area}\\ ${fmt((1 - v.k * v.k) * 100, 0)}\\%`}
       controls={
         <>
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="T"
             label="T"
             name="torque"
-            def="Twisting moment transmitted by the shaft."
-            value={v.T}
-            min={0.2}
+            def="Twisting moment at the free end."
+            min={0}
             max={6}
             step={0.1}
             unit=" kN·m"
-            onChange={(x) => set('T', x)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="D"
             label="D"
             name="outer diameter"
             def="Outside diameter of the shaft."
-            value={v.D}
             min={30}
             max={120}
             step={1}
             unit=" mm"
-            onChange={(x) => set('D', x)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="k"
             label="d/D"
-            name="hollowness ratio"
-            def="Inner over outer diameter; 0 = solid shaft."
-            value={v.k}
+            name="bore ratio"
+            def="Inside over outside diameter; 0 is a solid shaft."
             min={0}
             max={0.9}
             step={0.05}
-            unit=""
-            onChange={(x) => set('k', x)}
           />
-          <Slider
+          <Sl
+            v={v}
+            set={set}
+            k="L"
             label="L"
-            name="shaft length"
-            def="Length over which the twist accumulates."
-            value={v.L}
+            name="length"
+            def="Length over which the twist adds up."
             min={0.3}
-            max={3}
+            max={2}
             step={0.1}
             unit=" m"
-            onChange={(x) => set('L', x)}
           />
-          <Slider
-            label="n"
-            name="speed"
-            def="Rotational speed used to compute transmitted power P = Tω."
-            value={v.rpm}
-            min={100}
-            max={5000}
-            step={100}
-            unit=" rpm"
-            onChange={(x) => set('rpm', x)}
+          <Sl
+            v={v}
+            set={set}
+            k="times"
+            label="m"
+            name="magnification"
+            def="The twist is drawn this many times larger than it is."
+            min={1}
+            max={30}
+            step={1}
           />
           <Note>
-            Plane sections stay plane and radii stay straight, so shear strain grows linearly with r: γ =
-            rφ/L, τ = Gγ. The material near the axis hardly works, which is why hollow shafts transmit the
-            same torque for much less weight. Steel (G = 80 GPa) assumed. Design: choose D from τ_allow =
-            16T/(πD³) for a solid shaft, then check the twist.
+            Steel, G = 80 GPa. Each cross-section turns as a rigid disc, so the shear strain grows in
+            proportion to the radius. The bore is drawn on the end face.
           </Note>
         </>
       }
-    />
+    >
+      <mesh geometry={geometry}>
+        <meshLambertMaterial color="#8fa3c7" />
+      </mesh>
+      {lin(0, 2 * Math.PI, 12)
+        .slice(0, 12)
+        .map((a) => (
+          <Path
+            key={a}
+            points={lin(0, 1, 40).map((f) => at(a, f))}
+            color={a === 0 ? '#ff5560' : '#10203f'}
+            width={a === 0 ? 3 : 1.5}
+          />
+        ))}
+      {lin(0, 1, 6).map((f) => (
+        <Path key={f} points={lin(0, 2 * Math.PI, 48).map((a) => at(a, f))} color="#10203f" />
+      ))}
+      <Path
+        points={lin(0, 2 * Math.PI, 48).map((a): Vec3 => [
+          half + 0.01,
+          (R * v.k + 0.001) * Math.cos(a),
+          (R * v.k + 0.001) * Math.sin(a),
+        ])}
+        color="#ffb347"
+        width={3}
+      />
+      <Box size={[0.3, 2.4, 2.4]} color="#5b8cff" position={[-half - 0.15, 0, 0]} />
+      <Label position={[-half, 0, 1.5]}>fixed end</Label>
+      <Label position={[half, 0, R + 0.4]}>torque T</Label>
+    </LabSplit>
   )
 }

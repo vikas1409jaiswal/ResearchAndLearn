@@ -1,15 +1,57 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Glue between three boards</h3>
+<p>Three 100 × 40 mm boards glued into a 100 × 120 mm beam, $V=5$ kN.</p><p>$I=14.4\times10^6$ mm⁴, $Q=100\times40\times40=1.6\times10^5$ mm³, $q=55.6$ N/mm, $\tau=0.56$ MPa on the glue.</p>
+</div>
 
-<h2>1. Shear formula</h2>
-$$ \tau=\frac{VQ}{Ib},\qquad Q=\int_{y}^{c}y'\,dA'=\bar y'A'. $$
-<p>$Q$ is the first moment, about the neutral axis, of the area beyond the cut; $b$ is the width at the cut. $\tau=0$ at the free surfaces and is largest near the neutral axis.</p>
-<table><tr><th>section</th><th>$\tau_{max}$</th></tr><tr><td>rectangle</td><td>$\dfrac{3V}{2A}$</td></tr><tr><td>circle</td><td>$\dfrac{4V}{3A}$</td></tr><tr><td>I-beam</td><td>$\approx V/A_{web}$ (web carries ≈ 90–95 % of $V$)</td></tr></table>
-<h3>Try this</h3>
-<ol><li>Rectangle: confirm $\tau_{max}/\tau_{avg}=1.5$.</li>
-<li>I-beam: note the sudden jump of $\tau$ at the flange–web junction because $b$ changes.</li>
-<li>Thicken the web: the maximum shear falls sharply, flanges barely matter.</li></ol>
-<details><summary>Check yourself · why is shear usually ignored for long slender beams?</summary>$\sigma\propto M\propto VL$ while $\tau\propto V$; for $L\gg h$ the bending stress is much larger.</details>
-<h2>Derivations</h2>
-<p class="deriv-note">Click a title to expand the derivation. They are collapsed by default.</p>
+<div class="example">
+<h3>2 · The lab channel</h3>
+<p>Overall 90 × 160, flanges 12, web 8 mm: centrelines $b=86$, $h=148$. $V=20$ kN.</p><p>$e=3(86^2)12/(148\times8+6\times86\times12)=36.1$ mm, so a load through the web gives a torque of 722 N·m. $I=13.46\times10^6$ mm⁴; $q$ is at most 113 N/mm in a flange and 146 N/mm in the web ($\tau=18.2$ MPa).</p>
+</div>
+</section>
 
-<details class="deriv"><summary>Derivation · Shear formula from bending stress</summary><p>Take a slice $dx$ and the part of the cross-section above level $y$. The unbalanced axial force from bending stresses on its two faces is $dF=\dfrac{dM\,Q}{I}$. Equate to the shear force on the cut $\tau b\,dx$: $\tau=\dfrac{(dM/dx)Q}{Ib}=\dfrac{VQ}{Ib}$.</p></details>
-<details class="deriv"><summary>Derivation · Rectangle</summary><p>$Q=b\left(\dfrac{h^2}4-y^2\right)\dfrac12$, so $\tau=\dfrac{V}{2I}\left(\dfrac{h^2}4-y^2\right)$, a parabola with $\tau_{max}=\dfrac{Vh^2}{8I}=\dfrac{3V}{2bh}$.</p></details>
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>In slender beams the bending stress is far larger than the shear stress; in short beams and in glued or welded joints the shear can decide.</li>
+<li>An angle section has its shear centre where its two legs meet (their shear forces both pass through that point).</li>
+<li>A load off the shear centre adds torsion, and open sections are very weak in torsion, {{lesson:08}}.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Taking $Q$ of the whole section.</b> Only the area beyond the cut.</li>
+<li><b>Using $V/A$ as the maximum.</b> For a rectangle the maximum is 1.5 times that.</li>
+<li><b>Placing the shear centre of a channel inside it.</b> It lies outside, behind the web.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find the largest shear stress in a 40 mm round bar with $V=10$ kN.
+<details class="answer"><summary>Answer</summary>10.6 MPa.</details>
+<details class="solution"><summary>Solution</summary>$4V/3A$.</details></li>
+<li class="problem">Nails holding 800 N each fix one board of example 1 instead of glue. What spacing?
+<details class="answer"><summary>Answer</summary>14 mm.</details>
+<details class="solution"><summary>Solution</summary>$800/55.6=14.4$ mm.</details></li>
+<li class="problem">A cantilever of rectangular section, $L=2$ m, $h=160$ mm, end load. Find $\sigma_{max}/\tau_{max}$.
+<details class="answer"><summary>Answer</summary>50.</details>
+<details class="solution"><summary>Solution</summary>$(6PL/bh^2)/(1.5P/bh)=4L/h$.</details></li>
+<li class="problem">A channel with $b=h=100$ mm and $t_f=t_w$. Find $e$.
+<details class="answer"><summary>Answer</summary>42.9 mm.</details>
+<details class="solution"><summary>Solution</summary>$3b^2/(h+6b)=30000/700$.</details></li>
+<li class="problem">In a rectangle, what fraction of $\tau_{max}$ acts at $y=h/4$?
+<details class="answer"><summary>Answer</summary>3/4.</details>
+<details class="solution"><summary>Solution</summary>$1-4(h/4)^2/h^2$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>In closed thin sections the shear flow is not zero anywhere known in advance: it is found from the condition of no twist (stated).</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 6.</p>
+</section>

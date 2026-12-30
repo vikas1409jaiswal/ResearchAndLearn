@@ -19,10 +19,11 @@ export const groups: Group[] = [
   {
     name: 'B · Torsion and bending',
     pages: [
-      { id: '08', title: 'Torsion of shafts', sub: 'τ = Tc/J, twist, power' },
-      { id: '09', title: 'Bending stress & sections', sub: 'σ = My/I, plastic moment' },
-      { id: '10', title: 'Shear in beams', sub: 'τ = VQ/Ib' },
-      { id: '02', title: 'Beam bending', sub: 'SFD, BMD, deflection' },
+      { id: '08', title: 'Torsion of shafts', sub: 'τ = Tr/J, thin tubes', standard: 1 },
+      { id: '09', title: 'Bending stress & sections', sub: 'flexure, unsymmetric bending', standard: 1 },
+      { id: '10', title: 'Shear in beams', sub: 'τ = VQ/It, shear centre', standard: 1 },
+      { id: '02', title: 'Beam bending', sub: 'diagrams, deflection, Macaulay', standard: 1 },
+      { id: '16', title: 'Curved beams', sub: 'Winkler–Bach, crane hook', standard: 1 },
     ],
   },
   {
@@ -55,6 +56,7 @@ export const cfg = {
     '13': lazy(() => import('./labs/L13StressConc')),
     '14': lazy(() => import('./labs/L14StressPoint')),
     '15': lazy(() => import('./labs/L15Hooke')),
+    '16': lazy(() => import('./labs/L16Curved')),
     '05': lazy(() => import('./labs/L05Pressure')),
   } as Record<string, React.ComponentType>,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default' }) as Record<

@@ -1,0 +1,54 @@
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · A crane hook section</h3>
+<p>$P=20$ kN, $r_i=40$, $h=60$, $b_i=40$, $b_o=20$ mm.</p><p>$A=1800$ mm², $r_c=66.67$, $R=62.35$, $e=4.32$ mm. $\sigma_i=107$ MPa, $\sigma_o=-53.5$ MPa. The straight-beam formula gives 79.5 MPa inside, 26 % too low.</p>
+</div>
+
+<div class="example">
+<h3>2 · Pure bending of a curved rectangle</h3>
+<p>40 wide, $h=50$, $r_i=50$ mm, $M=1$ kN·m.</p><p>$R=50/\ln2=72.13$, $e=2.87$ mm, $\sigma_i=M(R-r_i)/(Aer_i)=77.3$ MPa, against $6M/bh^2=60$ MPa.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>The difference is below about 4 % when $r_c$ exceeds five times the depth.</li>
+<li>Used for hooks, chain links, clamps and the frames of presses.</li>
+<li>$e$ is a small difference of two numbers close together: keep several figures.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Using $\sigma=My/I$ in a sharply curved part.</b> It underrates the inner stress.</li>
+<li><b>Forgetting the axial force $P/A$.</b> Superpose it.</li>
+<li><b>Rounding $R$ before subtracting.</b> $e$ then has no correct figures.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Find $R$, $r_c$ and $e$ for a rectangle with $r_i=50$, $h=50$ mm.
+<details class="answer"><summary>Answer</summary>72.13, 75, 2.87 mm.</details>
+<details class="solution"><summary>Solution</summary>$R=h/\ln(r_o/r_i)$.</details></li>
+<li class="problem">For that section with $b=40$ mm and $M=1$ kN·m, find the outer stress.
+<details class="answer"><summary>Answer</summary>−48.6 MPa.</details>
+<details class="solution"><summary>Solution</summary>$M(R-100)/(Ae\,100)=-27.87\times10^6/(2000\times2.865\times100)$.</details></li>
+<li class="problem">Where is the combined stress of a hook section zero?
+<details class="answer"><summary>Answer</summary>At the centroid.</details>
+<details class="solution"><summary>Solution</summary>$\sigma=PR(r_c-r)/(Aer)$.</details></li>
+<li class="problem">Which face of a hook section fails first, and in what kind of stress?
+<details class="answer"><summary>Answer</summary>The inner face, in tension.</details>
+<details class="solution"><summary>Solution</summary>$\sigma_i$ is the largest in size.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>For circles, trapezoids and T-sections, $\int dA/r$ has closed forms; for any other shape it is summed over strips.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 4.</p>
+</section>

@@ -1,1 +1,57 @@
-<h2>Key ideas</h2><ul><li>$\dfrac{dV}{dx}=-w,\ \dfrac{dM}{dx}=V$; $\sigma=\dfrac{My}{I}$; $\dfrac{d^2y}{dx^2}=\dfrac{M}{EI}$.</li><li>Simply supported, central load: $y_{max}=\dfrac{PL^3}{48EI}$; UDL: $\dfrac{5wL^4}{384EI}$. Cantilever tip load: $\dfrac{PL^3}{3EI}$.</li></ul><h2>Derivations</h2><details class="deriv"><summary>Derivation · Flexure formula</summary><p>Plane sections stay plane, so strain $\epsilon=y/\rho$ and $\sigma=Ey/\rho$. The moment of the stress about the neutral axis: $M=\int\sigma y\,dA=\dfrac{E}{\rho}I$, giving $\sigma=\dfrac{My}{I}$ and curvature $\dfrac1\rho=\dfrac{M}{EI}$.</p></details>
+<section data-part="examples">
+<h2>Worked examples</h2>
+<div class="example">
+<h3>1 · Adding two loads</h3>
+<p>Simply supported, $L=6$ m, $EI=20000$ kN·m², $P=20$ kN at mid span, $w=10$ kN/m.</p><p>$\delta=4.50+8.44=12.9$ mm at the middle.</p>
+</div>
+
+<div class="example">
+<h3>2 · An off-centre load</h3>
+<p>Same beam, $P=20$ kN at $a=2$ m, no $w$.</p><p>$R_A=13.33$ kN, $C_1=-44.44$; at $x=2$: $EIy=17.78-88.89=-71.11$, so $y=-3.56$ mm.</p>
+</div>
+</section>
+
+<section data-part="limits">
+<h2>Limits and uses</h2>
+<ul>
+<li>Serviceability often limits deflection (for instance span/360 for floors) before strength is reached.</li>
+<li>Energy methods give single deflections with less work, {{lesson:12}}.</li>
+<li>Fixed and continuous beams are solved the same way, with more redundants.</li>
+</ul>
+</section>
+
+<section data-part="mistakes">
+<h2>Common mistakes</h2>
+<ul>
+<li><b>Expanding the Macaulay bracket before integrating.</b> Integrate it as one variable.</li>
+<li><b>Superposing stresses of loads that change the support conditions.</b> Check that contact does not change.</li>
+<li><b>Mixing N and kN, mm and m.</b> Keep one set of units.</li>
+</ul>
+</section>
+
+<section data-part="practice">
+<h2>Practice problems</h2>
+<ol>
+<li class="problem">Cantilever, $L=2$ m, tip load 5 kN, $EI=2000$ kN·m². Find tip deflection and slope.
+<details class="answer"><summary>Answer</summary>6.67 mm, 0.005 rad.</details>
+<details class="solution"><summary>Solution</summary>$PL^3/3EI$ and $PL^2/2EI$.</details></li>
+<li class="problem">By what factor does a UDL deflection grow when the span doubles?
+<details class="answer"><summary>Answer</summary>16.</details>
+<details class="solution"><summary>Solution</summary>$L^4$.</details></li>
+<li class="problem">A propped cantilever has a central load $P$. Find the prop force.
+<details class="answer"><summary>Answer</summary>$5P/16$.</details>
+<details class="solution"><summary>Solution</summary>Cantilever tip deflection $5PL^3/48EI$ equals $RL^3/3EI$.</details></li>
+<li class="problem">Equal end moments of 10 kN·m bend a 4 m simply supported beam, $EI=10000$ kN·m². Find the middle deflection.
+<details class="answer"><summary>Answer</summary>2 mm.</details>
+<details class="solution"><summary>Solution</summary>$ML^2/8EI$.</details></li>
+<li class="problem">Cantilever, $L=3$ m, $w=6$ kN/m, $EI=5000$ kN·m². Find the tip deflection.
+<details class="answer"><summary>Answer</summary>12.15 mm.</details>
+<details class="solution"><summary>Solution</summary>$wL^4/8EI$.</details></li>
+</ol>
+</section>
+
+<section data-part="further">
+<h2>Going further</h2>
+<p>The moment-area theorems are the same two integrations read as areas under $M/EI$.</p>
+<p class="source">Source for further reading: Beer & Johnston, Mechanics of Materials, Ch. 9.</p>
+</section>
