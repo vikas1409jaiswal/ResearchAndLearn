@@ -19,7 +19,7 @@ export default function L11Curvilinear() {
       title="A space curve and the frame that rides on it"
       sub="tangent, normal and binormal; the acceleration lies in the plane of the first two"
       cam={{ az: -55, el: 25, dist: 12, target: [0, 0, 1.4] }}
-      readout={`v=${fmt(f.speed)}\\quad a_t=${fmt(f.at)}\\quad a_n=${fmt(f.an)}\\quad \\rho=${f.curvature > 1e-9 ? fmt(1 / f.curvature) : '\\infty'}\\ \\text{m}`}
+      readout={`v=${fmt(f.speed)}\\quad a_t=${fmt(Math.abs(f.at) < 1e-9 ? 0 : f.at)}\\quad a_n=${fmt(f.an)}\\quad \\rho=${f.curvature > 1e-9 ? fmt(1 / f.curvature) : '\\infty'}\\ \\text{m}`}
       controls={
         <>
           <Sl

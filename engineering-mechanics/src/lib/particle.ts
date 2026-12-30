@@ -71,11 +71,23 @@ export function curve(a: number, b: number, c: number, w: number, t: number) {
 
 /** Height of the frictionless surface the bead slides on: two valleys at x = ±1.5. */
 export const well = (x: number, y: number, depth: number): number =>
-  depth * ((x / 1.5) ** 2 - 1) ** 2 + 0.2 * y * y
+  depth * ((x / 1.5) ** 2 - 1) ** 2 + 0.8 * y * y
 
 const slope = (x: number, y: number, depth: number): [number, number] => [
   ((4 * depth * x) / 2.25) * ((x / 1.5) ** 2 - 1),
-  0.4 * y,
+  1.6 * y,
+]
+
+/** State of a bead set moving at speed u along the surface, towards +x. */
+export function beadStart(x: number, y: number, u: number, depth: number): number[] {
+  const [hx] = slope(x, y, depth)
+  return [x, y, u / Math.hypot(1, hx), 0]
+}
+
+/** Half-widths of the region a bead of this energy per unit mass can reach: there g·well is at most the energy. */
+export const beadReach = (energy: number, depth: number, g: number): [number, number] => [
+  1.5 * Math.sqrt(1 + Math.sqrt(energy / (g * depth))),
+  Math.sqrt(energy / (0.8 * g)),
 ]
 
 /** One step of a bead on z = well(x, y): state [x, y, vx, vy], per unit mass. */
@@ -84,7 +96,7 @@ export function beadStep(s: number[], depth: number, g: number, h: number): numb
     (_, [x, y, vx, vy]) => {
       const [hx, hy] = slope(x, y, depth)
       const hxx = ((4 * depth) / 2.25) * (3 * (x / 1.5) ** 2 - 1),
-        hyy = 0.4
+        hyy = 1.6
       // (I + ∇h ∇hᵀ) a = −∇h (g + vᵀ H v)
       const k = (g + hxx * vx * vx + hyy * vy * vy) / (1 + hx * hx + hy * hy)
       return [vx, vy, -hx * k, -hy * k]

@@ -3,7 +3,7 @@ import { Lab } from '@shared/components/Lab'
 import { Box, Path, Pt } from '@shared/three/parts/basic'
 import { type Vec3 } from '@shared/three/math/vec'
 import { fmt, lin, useVals } from '@shared/vals'
-import { incline, tipsFirst } from '../lib/statics'
+import { incline, tipsFirst, topples } from '../lib/statics'
 import { Vector } from './Vector'
 
 const W = 100
@@ -31,7 +31,7 @@ export default function L02Friction() {
       title="A block on a slope and its friction cone"
       sub="it holds while the reaction stays inside the cone"
       cam={{ az: -75, el: 24, dist: 9.5, target: [0, 0, 0.9] }}
-      readout={`N=${fmt(s.N, 1)}\\quad \\text{friction needed}=${fmt(s.needed, 1)}\\quad \\mu N=${fmt(s.limit, 1)}\\ \\text{N}\\quad \\text{${s.holds ? 'holds' : 'slides'}}`}
+      readout={`N=${fmt(s.N, 1)}\\quad \\text{friction needed}=${fmt(s.needed, 1)}\\quad \\mu N=${fmt(s.limit, 1)}\\ \\text{N}\\quad \\text{${topples(s.friction, s.N, v.b, v.h) ? 'tips over' : s.holds ? 'holds' : 'slides'}}`}
       controls={
         <>
           <Sl

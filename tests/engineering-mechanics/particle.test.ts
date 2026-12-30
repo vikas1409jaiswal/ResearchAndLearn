@@ -1,6 +1,9 @@
+import assert from 'node:assert/strict'
 import { test } from 'node:test'
 import {
   beadEnergy,
+  beadReach,
+  beadStart,
   beadStep,
   curve,
   envelope,
@@ -45,4 +48,22 @@ test('a circular orbit has speed √(μ/a), and r × v is constant on an ellipse
     two = orbit(3, 0.6, 10, 2.9)
   near(cross(one.p, one.v)[2], cross(two.p, two.v)[2])
   near(cross(one.p, one.v)[2], Math.sqrt(10 * 3 * (1 - 0.36)))
+})
+
+test('the bead starts with the speed asked for, and stays within the reach its energy allows', () => {
+  for (const depth of [0.1, 1])
+    for (const x of [-2.4, 2.4])
+      for (const u of [-3, 3])
+        for (const y of [-1.2, 0.4]) {
+          let s = beadStart(x, y, u, depth)
+          near(beadEnergy(s, depth, 9.81).kinetic, 4.5)
+          const [X, Y] = beadReach(beadEnergy(s, depth, 9.81).total, depth, 9.81)
+          for (let i = 0; i < 2400; i++) {
+            s = beadStep(s, depth, 9.81, 0.005)
+            assert.ok(
+              Math.abs(s[0]) <= X + 0.01 && Math.abs(s[1]) <= Y + 0.01,
+              `${x} ${y} ${u}: ${s[0]} ${s[1]}`,
+            )
+          }
+        }
 })

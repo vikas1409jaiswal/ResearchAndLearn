@@ -50,6 +50,26 @@
 
 <p><b>Method of joints:</b> each pin is a particle, giving $\sum\mathbf F=\mathbf 0$: two equations in a plane truss, three in a space truss. <b>Method of sections:</b> a cut-off part is a rigid body, giving three equations in a plane; cut through no more than three members that are not all concurrent or parallel.</p>
 
+<details class="deriv"><summary>Derivation · The method of joints</summary>
+<ol class="steps">
+<li><div>$\sum\mathbf F=\mathbf 0,\ \ \sum\mathbf M=\mathbf 0$</div><div class="why">for the whole truss: this gives the support reactions</div></li>
+<li><div>$\sum_kF_k\,\mathbf u_k+\mathbf P=\mathbf 0$</div><div class="why">at one joint: $\mathbf u_k$ points from the joint along member $k$, $\mathbf P$ is the load or reaction there</div></li>
+<li><div>$\text{unknowns}\le2\ (\text{plane}),\ \le3\ (\text{space})$</div><div class="why">choose such a joint and solve it</div></li>
+<li><div>$\text{force on the other joint}=-F_k\,\mathbf u_k$</div><div class="why">the same $F_k$ acts at the far end; move to a neighbour and repeat</div></li>
+</ol>
+<p>Check: the last joints are not needed to find any force, so their equations test the arithmetic.</p>
+</details>
+
+<details class="deriv"><summary>Derivation · The method of sections</summary>
+<ol class="steps">
+<li><div>$\sum\mathbf F_{part}=\mathbf 0$</div><div class="why">cut through the wanted members and keep one side: every part of a structure at rest is itself in equilibrium</div></li>
+<li><div>$\mathbf F_k=F_k\,\mathbf u_k\ \text{on each cut member}$</div><div class="why">two-force members pull along their own lines, outwards from the kept part</div></li>
+<li><div>$\sum F_x=0,\ \sum F_y=0,\ \sum M=0$</div><div class="why">the part is a rigid body: three equations in a plane</div></li>
+<li><div>$\sum M_P=0$</div><div class="why">take $P$ where two of the cut lines meet: only the third force remains</div></li>
+</ol>
+<p>If two cut members are parallel, resolve at right angles to them instead.</p>
+</details>
+
 <details class="deriv"><summary>Derivation · Zero-force members</summary>
 <p>At a plane joint with no load or support:</p>
 <ol class="steps">

@@ -4,6 +4,7 @@ import { Lab } from '@shared/components/Lab'
 import { ClockControls } from '@shared/three/ClockControls'
 import { Path, Pt, Seg } from '@shared/three/parts/basic'
 import { type Vec3 } from '@shared/three/math/vec'
+import { Label } from '@shared/three/parts/text'
 import { useClock } from '@shared/three/useClock'
 import { fmt, useVals } from '@shared/vals'
 import { doubleEnergy, doubleStep, sphericalStep } from '../lib/rigid'
@@ -136,6 +137,7 @@ export default function L21Lagrange() {
       }
     >
       <Pt p={TOP} r={0.08} />
+      <Label position={[TOP[0], TOP[1], TOP[2] + 0.3]}>pivot</Label>
       {double ? (
         <group>
           {[twin, s].map((state, i) => (

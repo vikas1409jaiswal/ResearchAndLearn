@@ -64,6 +64,18 @@
 
 <div class="key" data-label="Rolling down an incline">$$a=\dfrac{g\sin\theta}{1+k^2/R^2}$$</div>
 
+<details class="deriv"><summary>Derivation · The race of rolling shapes</summary>
+<p>Sphere, solid cylinder and hoop, each of mass $m$ and radius $R$.</p>
+<ol class="steps">
+<li><div>$I_{hoop}=mR^2$</div><div class="why">all the mass is at distance $R$</div></li>
+<li><div>$I_{cyl}=\int_0^Rr^2\,\dfrac{2mr}{R^2}\,dr=\tfrac12mR^2$</div><div class="why">thin rings</div></li>
+<li><div>$I_{sph}=\int_{-R}^{R}\tfrac12\rho\pi(R^2-z^2)^2dz=\tfrac25mR^2$</div><div class="why">stack of thin discs of radius squared $R^2-z^2$, with $m=\tfrac43\pi\rho R^3$</div></li>
+<li><div>$\dfrac{a}{g\sin\theta}=\tfrac57,\ \tfrac23,\ \tfrac12$</div><div class="why">sphere, cylinder, hoop: put $k^2/R^2=\tfrac25,\tfrac12,1$ in the result above</div></li>
+<li><div>$t=\sqrt{2s/a}$</div><div class="why">equal distance $s$ from rest: the order of arrival is sphere, cylinder, hoop</div></li>
+</ol>
+<p>Neither $m$ nor $R$ is left, so every solid sphere beats every solid cylinder, and every cylinder every hoop.</p>
+</details>
+
 <details class="deriv"><summary>Derivation · When it slips</summary>
 <ol class="steps">
 <li><div>$f=\mu_kN=\mu_kmg\cos\theta$</div><div class="why">friction is at its sliding value</div></li>

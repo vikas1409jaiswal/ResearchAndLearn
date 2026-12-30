@@ -13,6 +13,7 @@ import {
   solve,
   solveTruss,
   tipsFirst,
+  topples,
   tripod,
   wrench,
 } from '../../engineering-mechanics/src/lib/statics.ts'
@@ -138,4 +139,11 @@ test('the scissor lift needs W cot Î¸ without a spring, and V has slope 2L cos Î
     h = 1e-6
   const slope = (scissor(1000, 5000, 0.6, th + h).V - scissor(1000, 5000, 0.6, th - h).V) / (2 * h)
   near(slope, 2 * 0.6 * Math.sin(th) * scissor(1000, 5000, 0.6, th).P, 1e-4)
+})
+
+test('a tall block on a slope it does not slide on still topples', () => {
+  const a = (20 * Math.PI) / 180
+  const s = incline(a, 0.5, 100, 0)
+  assert.ok(s.holds && topples(s.friction, s.N, 0.4, 2))
+  assert.ok(!topples(s.friction, s.N, 1, 0.8))
 })

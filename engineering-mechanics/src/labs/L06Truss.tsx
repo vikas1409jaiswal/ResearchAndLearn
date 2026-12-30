@@ -20,7 +20,10 @@ export default function L06Truss() {
       title="A space truss"
       sub="six members, four joints, three equations at each"
       cam={{ az: -55, el: 28, dist: 10, target: [0, 0, 1] }}
-      readout={s.forces.map((f, i) => `F_{${NAMES[i]}}=${fmt(f, 1)}`).join('\\quad ') + '\\ \\text{kN}'}
+      readout={
+        s.forces.map((f, i) => `F_{${NAMES[i]}}=${fmt(Math.abs(f) < 1e-9 ? 0 : f, 1)}`).join('\\quad ') +
+        '\\ \\text{kN}'
+      }
       controls={
         <>
           <Sl

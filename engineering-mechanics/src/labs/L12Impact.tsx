@@ -3,6 +3,7 @@ import { Lab } from '@shared/components/Lab'
 import { ClockControls } from '@shared/three/ClockControls'
 import { Path, Pt } from '@shared/three/parts/basic'
 import { add, scale, type Vec3 } from '@shared/three/math/vec'
+import { Label } from '@shared/three/parts/text'
 import { useClock } from '@shared/three/useClock'
 import { fmt, useVals } from '@shared/vals'
 import { impact } from '../lib/particle'
@@ -124,6 +125,7 @@ export default function L12Impact() {
     >
       {([0, 1] as const).map((i) => (
         <group key={i}>
+          <Label position={add(at(i, clock.t), [0, 0, RADIUS + 0.35])}>{i + 1}</Label>
           <mesh position={at(i, clock.t)}>
             <sphereGeometry args={[RADIUS, 32, 24]} />
             <meshLambertMaterial color={i ? '#ff9f43' : '#5b8cff'} />

@@ -3,6 +3,7 @@ import { Lab } from '@shared/components/Lab'
 import { ClockControls } from '@shared/three/ClockControls'
 import { Path, Pt, Seg } from '@shared/three/parts/basic'
 import { type Vec3 } from '@shared/three/math/vec'
+import { Label } from '@shared/three/parts/text'
 import { useClock } from '@shared/three/useClock'
 import { fmt, lin, useVals } from '@shared/vals'
 import { foucault, seenFrom } from '../lib/rigid'
@@ -136,12 +137,14 @@ export default function L19Rotating() {
           <Path points={[ground(0), ground(DISC / v.u)]} dashed />
           {t > 0 && <Path points={painted} color="#ff5560" width={3} />}
           <Pt p={ground(t)} r={0.18} color="#ffd166" />
+          <Label position={[DISC + 0.5, 0, 0.15]}>ground path</Label>
         </group>
       ) : (
         <group>
           <Seg a={[0, 0, LENGTH + 0.3]} b={bob(t)} r={0.02} color="#e6e8ec" />
           <Pt p={[0, 0, LENGTH + 0.3]} r={0.1} />
           <Pt p={bob(t)} r={0.25} color="#ffd166" />
+          <Label position={[0, 0, LENGTH + 0.75]}>pivot</Label>
           {trail.length > 1 && <Path points={trail.map(([x, y]): Vec3 => [x, y, 0.02])} color="#ff5560" />}
         </group>
       )}

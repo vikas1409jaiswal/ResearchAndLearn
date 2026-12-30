@@ -164,6 +164,10 @@ export function incline(angle: number, mu: number, W: number, P: number) {
   }
 }
 
+/** Whether a block b wide and h tall, its loads acting at its centre, topples under this friction. */
+export const topples = (friction: number, N: number, b: number, h: number): boolean =>
+  Math.abs(friction) * h > N * b + 1e-9
+
 /** Whether a block b wide and h tall tips before it slides, as the slope is raised. */
 export const tipsFirst = (b: number, h: number, mu: number): boolean => b / h < mu
 
