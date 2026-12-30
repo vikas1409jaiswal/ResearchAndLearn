@@ -4,8 +4,10 @@ import home from 'virtual:home'
 import { ThemeSelect } from '@shared/components/ThemeSelect'
 import { Search } from '@shared/search/Search'
 import type { CourseCard } from '@shared/site'
+import { CHANGED } from '@shared/progress'
 import { useReturn } from '@shared/useReturn'
 import { quizMastery, readVisit } from '@shared/visits'
+import { Backup } from './Backup'
 import { PathView } from './PathView'
 
 const CLASS: Record<string, string> = {
@@ -73,7 +75,7 @@ function Card({ course, number, branch }: { course: CourseCard; number?: number;
       )}
       {(opened > 0 || mastery !== null) && (
         <span className="progress">
-          {opened} of {course.lessons} lessons opened{mastery !== null && ` · quiz ${mastery}%`}
+          {opened} of {course.lessons} lessons opened{mastery !== null && ` · mastery ${mastery}%`}
         </span>
       )}
       {last && (
@@ -112,7 +114,13 @@ export function Home() {
   const { branch, path } = useView()
   // the cards are read from the browser's storage again after Back
   const [, setReturns] = useState(0)
-  useReturn(useCallback(() => setReturns((n) => n + 1), []))
+  const reread = useCallback(() => setReturns((n) => n + 1), [])
+  useReturn(reread)
+  // ... and after an import on this page
+  useEffect(() => {
+    window.addEventListener(CHANGED, reread)
+    return () => window.removeEventListener(CHANGED, reread)
+  }, [reread])
   const recent = home.courses
     .map((course) => ({ course, last: visited(course).last }))
     .filter((r) => r.last)
@@ -169,6 +177,7 @@ export function Home() {
           )
         })
       )}
+      <Backup />
     </main>
   )
 }

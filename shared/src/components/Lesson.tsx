@@ -1,11 +1,13 @@
 /// <reference path="../virtual.d.ts" />
-import { Suspense, useEffect } from 'react'
+import { Suspense, useEffect, useRef } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
 import links from 'virtual:links'
 import { fillTitle } from '../catalogue'
 import { lessonNumbers, numberedTitle, pagePath, type CourseConfig } from '../course'
 import { fillLessons } from '../courseText'
 import { headingsIn, splitAtParts } from '../lessonParts'
+import { PracticeBlock } from '../practice/PracticeBlock'
+import { recordLab } from '../progress'
 import type { Ref } from '../site'
 import { recordVisit } from '../visits'
 import { Prose } from './Prose'
@@ -53,6 +55,8 @@ function Related({ label, refs, course }: { label: string; refs?: Ref[]; course:
 export function Lesson({ cfg }: { cfg: CourseConfig }) {
   const { id = 'home', '*': part = '' } = useParams()
   const { key } = useLocation()
+  // The lesson whose lab has been recorded: a slider sends many events
+  const recorded = useRef('')
   const pages = cfg.groups.flatMap((g) => g.pages)
   const i = pages.findIndex((p) => p.id === id)
   // `key` also changes when the same part is chosen again
@@ -94,6 +98,13 @@ export function Lesson({ cfg }: { cfg: CourseConfig }) {
   )
   const prev = pages[i - 1],
     next = pages[i + 1]
+  // Operating a control of the lab counts as using it; the full screen button does not
+  const used = (e: { target: EventTarget }) => {
+    const control = (e.target as Element).closest('button, input, select')
+    if (!isLesson || recorded.current === id || !control || control.matches('.fs')) return
+    recorded.current = id
+    recordLab(cfg.slug, id)
+  }
   return (
     <main key={id}>
       <Prose html={head} />
@@ -116,8 +127,17 @@ export function Lesson({ cfg }: { cfg: CourseConfig }) {
         </nav>
       )}
       {parts && <Prose html={parts} />}
-      {standard && lab ? <div data-part="lab">{lab}</div> : lab}
+      {lab && (
+        <div data-part={standard ? 'lab' : undefined} onClickCapture={used} onChangeCapture={used}>
+          {lab}
+        </div>
+      )}
       <Prose html={after} />
+      <PracticeBlock
+        key={id}
+        course={cfg.slug}
+        questions={(cfg.practice ?? []).filter((q) => q.lesson === id && q.kind === 'numeric')}
+      />
       <div className="pager">
         {prev ? (
           <Link to={pagePath(prev.id)}>

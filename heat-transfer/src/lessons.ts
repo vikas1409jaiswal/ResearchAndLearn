@@ -1,4 +1,5 @@
 import { lazy, type Group } from '@shared/CourseApp'
+import { PRACTICE } from './practice'
 export const groups: Group[] = [
   { name: 'Start', pages: [{ id: 'home', title: 'Overview & roadmap' }] },
   {
@@ -32,7 +33,16 @@ export const groups: Group[] = [
     name: 'D · Exchangers and mass transfer',
     pages: [{ id: '04', title: 'Heat exchangers', sub: 'counter vs parallel, ε–NTU' }],
   },
-  { name: 'Test yourself', pages: [{ id: '05', title: 'Concept quiz', sub: '26 questions · progress' }] },
+  {
+    name: 'Test yourself',
+    pages: [
+      { id: 'test', title: 'Course test', sub: 'timed, GATE marking', standard: 'exempt' },
+      { id: 'revision', title: 'Revision', sub: 'questions that are due', standard: 'exempt' },
+      { id: 'progress', title: 'Progress', sub: 'per lesson', standard: 'exempt' },
+      { id: 'formulas', title: 'Formula sheet', sub: 'key results, to print', standard: 'exempt' },
+      { id: '05', title: 'Concept quiz', sub: '26 questions · progress' },
+    ],
+  },
 ]
 export const cfg = {
   slug: 'heat-transfer',
@@ -52,7 +62,12 @@ export const cfg = {
     '12': lazy(() => import('./labs/L12ViewFactor')),
     '13': lazy(() => import('./labs/L13SemiInfinite')),
     '14': lazy(() => import('./labs/L14Boiling')),
+    test: lazy(() => import('./labs/PTest')),
+    revision: lazy(() => import('./labs/PRevision')),
+    progress: lazy(() => import('./labs/PProgress')),
+    formulas: lazy(() => import('./labs/PFormulas')),
   } as Record<string, React.ComponentType>,
+  practice: PRACTICE,
   content: import.meta.glob('./content/*.html', { query: '?raw', import: 'default', eager: true }) as Record<
     string,
     string

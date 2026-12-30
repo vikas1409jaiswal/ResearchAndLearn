@@ -60,6 +60,7 @@ pages), and check it with `npm run lessons -- <course>`. In formulas write `\lt`
 | Mistake | one `<li>` of the list in `mistakes` |
 | Problem | `<li class="problem">`: statement, `<details class="answer">`, `<details class="solution">` |
 | Book chapter | `<p class="source">… Ch. 3</p>` in `further` |
+| Key result | `<div class="key" data-label="Name">$…$</div>`: listed on the course's formula sheet; no `div` inside |
 
 ```html
 <section data-part="derivation">

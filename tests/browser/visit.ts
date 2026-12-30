@@ -88,6 +88,30 @@ async function follow(page: Page, id: string): Promise<Arrival> {
 /** An address without a page. Going there first tells errors of leaving a page from errors of opening the next. */
 const AWAY = 'away'
 
+/** A course with practice questions: answer a problem of its first lesson, then sit a test to its review. */
+async function practise(tab: Tab, url: string, course: string) {
+  const { page } = tab
+  tab.current = `${course}/test`
+  try {
+    await page.goto('about:blank')
+    await page.goto(`${url}${course}/index.html#/01`)
+    const problem = page.locator('.practice .question').first()
+    await problem.locator('input[type=text]').fill('1 W/m^2')
+    await problem.locator('button[type=submit]').click()
+    await problem.locator('.explanation').waitFor()
+    await page.evaluate((c) => localStorage.removeItem(`rlab.${c}.test.v1`), course)
+    await page.goto(`${url}${course}/index.html#/test`)
+    await page.getByRole('button', { name: 'Start test' }).click()
+    page.once('dialog', (dialog) => void dialog.accept())
+    await page.getByRole('button', { name: 'Submit test' }).click()
+    await page.getByText('Score:').waitFor()
+  } catch (error) {
+    await tab.report(`${error}`.split('\n')[0], 'answering a problem and sitting a test')
+  }
+  const problems = await page.evaluate(() => (window as unknown as { problems?: string[] }).problems ?? [])
+  for (const message of new Set(problems)) await tab.report(message, 'practising')
+}
+
 /** Visits pages of one course in one tab, one after the other, and leaves each of them. */
 export async function visit(browser: Browser, url: string, course: string, ids: string[]): Promise<Result> {
   const tab = await openTab(browser)
@@ -124,6 +148,7 @@ export async function visit(browser: Browser, url: string, course: string, ids: 
       await load()
     }
   }
+  if (ids.includes('test')) await practise(tab, url, course)
   await page.close()
   return { failures: tab.failures, counts, visited }
 }

@@ -1,4 +1,5 @@
 // Where the student was, kept in this browser only: the lessons opened in each course and the last one.
+import { lessonMastery, readPractice } from './progress.ts'
 
 export interface Visit {
   opened: string[]
@@ -53,7 +54,18 @@ export function recordVisit(
 /** Robotics keeps the scores of its challenges under a key of its own. */
 const QUIZ_KEYS: Record<string, string[]> = { 'robotics-lab': ['rlab.progress.v1'] }
 
-/** Mean over the quiz topics of the last five scores of each, or null when no quiz was taken. */
+/** For each lesson practised, the share of right answers among its last ten. */
+function practised(course: string, storage: Reader | undefined): number[] {
+  const practice = readPractice(course, storage)
+  // Quiz answers are already counted in the quiz's own scores
+  const own = { ...practice, log: practice.log.filter((a) => !a.quiz) }
+  return [...new Set(own.log.map((a) => a.lesson))].map((lesson) => lessonMastery(own, lesson)!)
+}
+
+/**
+ * Mean over the quiz topics (last five scores of each) and the lessons practised, or null when nothing was
+ * answered.
+ */
 export function quizMastery(course: string, storage: Reader | undefined = browserStorage()): number | null {
   const topics = [`rlab.${course}.progress.v1`, ...(QUIZ_KEYS[course] ?? [])].flatMap((name) => {
     const store = stored(storage, name)
@@ -63,5 +75,6 @@ export function quizMastery(course: string, storage: Reader | undefined = browse
     const last = (Array.isArray(scores) ? scores : []).filter(Number.isFinite).slice(-5) as number[]
     return last.length ? [last.reduce((a, b) => a + b, 0) / last.length] : []
   })
+  means.push(...practised(course, storage))
   return means.length ? Math.round(means.reduce((a, b) => a + b, 0) / means.length) : null
 }

@@ -210,3 +210,31 @@ dialog.search li small{display:block;color:var(--muted);font-size:12.5px}
 .related b{color:var(--muted);font-weight:600}
 .theme{display:block;font-size:12.5px;color:var(--muted);margin:0 0 4px}
 .theme select{font:inherit;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:2px 4px}
+
+/* Practice, tests and progress */
+.question{border:1px solid var(--line);border-radius:12px;background:var(--panel);padding:14px 16px;margin:14px 0;overflow-wrap:anywhere}
+.answerbox{display:block;font-size:.9rem;color:var(--muted)}
+.answerbox input{display:block;width:min(100%,18rem);margin-top:4px;padding:8px 10px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.choices{border:0;padding:0;margin:0}
+.choices legend{padding:0;width:100%}
+.choices legend small{color:var(--muted)}
+.choices>label{display:flex;gap:10px;align-items:center;padding:4px 0;cursor:pointer}
+.ordering li{margin:8px 0}
+.ordering li>span{display:inline-flex;gap:6px}
+.ordering button{min-width:36px;min-height:32px;cursor:pointer;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px}
+.ordering button:disabled{opacity:.4;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.actions input[type=number]{width:5rem;font:inherit;padding:4px 6px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.question p[role=status]:empty{margin:0}
+.explanation{border-top:1px solid var(--line);margin-top:10px}
+.good{color:light-dark(#1d6b42,#6fd39b)}
+.bad{color:light-dark(#a8322b,#ff9a93)}
+.clock{font-size:1.1rem}
+.scroll{overflow-x:auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.formulas section{break-inside:avoid}
+@media print{
+  :root,:root[data-theme=dark]{color-scheme:light}
+  #side,#menu,#find,.pager,.pillbtn,.related,nav.onpage{display:none!important}
+  main{margin:0!important;max-width:none!important;padding:0!important}
+}

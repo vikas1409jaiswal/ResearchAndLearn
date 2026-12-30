@@ -8,14 +8,15 @@ const at = (file) => path.join(root, file)
 const readCatalogue = () => JSON.parse(fs.readFileSync(at('catalogue.json'), 'utf8'))
 const writeCatalogue = (catalogue) =>
   fs.writeFileSync(at('catalogue.json'), JSON.stringify(catalogue, null, 2) + '\n')
+const OTHER_PAGES = ['home', 'progress', 'test', 'revision', 'formulas']
 const liveSlugs = ({ courses }) => Object.keys(courses).filter((slug) => courses[slug].status === 'live')
 
-/** Number of lessons in the text of a `lessons.ts`: its pages without the overview, quiz and progress pages. */
+/** Number of lessons in the text of a `lessons.ts`: its pages without the overview, quiz and tool pages. */
 function countLessons(source) {
   const pages = [...source.matchAll(/\{\s*id: '([^']+)',\s*title: (['"])(.*?)\2/g)]
   if (!pages.length) throw new Error('no pages found in lessons.ts')
   return pages.filter(
-    ([, id, , title]) => id !== 'home' && id !== 'progress' && title.toLowerCase() !== 'concept quiz',
+    ([, id, , title]) => !OTHER_PAGES.includes(id) && title.toLowerCase() !== 'concept quiz',
   ).length
 }
 
