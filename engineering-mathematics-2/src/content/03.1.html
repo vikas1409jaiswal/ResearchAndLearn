@@ -1,0 +1,129 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Image of a line</h3>
+    <p>Find the image of the line $x=1$ under $w=1/z$.</p>
+    <p>$x=u/(u^2+v^2)=1$ gives $u^2+v^2-u=0$, that is $(u-\tfrac12)^2+v^2=\tfrac14$.</p>
+    <p>A circle of radius $\tfrac12$ through 0.</p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Half plane onto disc (exam level)</h3>
+    <p>Find the bilinear map taking $-1,0,1$ to $-i,-1,i$.</p>
+    <p>
+      Try $w=(az+b)/(cz+d)$. From $0\mapsto-1$: $b=-d$. From $\pm1$: $(a-d)/(c+d)=i$ and $(-a-d)/(-c+d)=-i$.
+    </p>
+    <p>The first gives $a-d=ic+id$, the second $-a-d=ic-id$. Adding, $c=id$; then $a=id$.</p>
+    $$ w=\frac{iz-1}{iz+1}=\frac{z+i}{z-i} $$
+    <p>
+      For real $z$, $|z+i|=|z-i|$, so the real axis goes to the unit circle. Since $-i\mapsto0$, the lower
+      half plane goes inside.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>3 · Scale of a map</h3>
+    <p>By how much does $w=z^2$ stretch and turn at $z=1+i$?</p>
+    $$ w'=2z=2+2i,\qquad|w'|=2\sqrt2,\qquad\arg w'=45^\circ $$
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li><b>Critical points:</b> where $f'=0$ with a zero of order $k-1$, angles are multiplied by $k$.</li>
+    <li>
+      <b>Laplace's equation</b> is preserved: if $\phi$ is harmonic in the $w$ plane, $\phi(f(z))$ is harmonic
+      in the $z$ plane, by the chain rule and the Cauchy–Riemann equations.
+    </li>
+    <li>
+      <b>Joukowski map:</b> $w=z+1/z$ takes a circle that passes through $z=1$, has $-1$ inside and is centred
+      a little off the origin to an aerofoil shape with a sharp trailing edge.
+    </li>
+    <li><b>Use:</b> the Smith chart of transmission lines is the bilinear map $\Gamma=(z-1)/(z+1)$.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>“A bilinear map keeps circle centres.”</b> The image of the centre is usually not the centre of the
+      image.
+    </li>
+    <li><b>“Circles go to circles.”</b> To circles <em>or lines</em>.</li>
+    <li><b>Using conformality where $f'=0$.</b> Angles are not preserved there.</li>
+    <li><b>Assuming the inside goes to the inside.</b> Test one point.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Find the fixed points of $w=(z-1)/(z+1)$.
+      <details class="answer">
+        <summary>Answer</summary>
+        $z=\pm i$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $z(z+1)=z-1$ gives $z^2=-1$.
+      </details>
+    </li>
+    <li class="problem">
+      Where is $w=z^3$ not conformal?
+      <details class="answer">
+        <summary>Answer</summary>
+        At $z=0$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $w'=3z^2$ vanishes only there.
+      </details>
+    </li>
+    <li class="problem">
+      Find the image of $|z|=2$ under $w=1/z$.
+      <details class="answer">
+        <summary>Answer</summary>
+        $|w|=1/2$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $|w|=1/|z|$.
+      </details>
+    </li>
+    <li class="problem">
+      Find the image of $i$ under the Cayley map $(z-i)/(z+i)$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        The numerator vanishes.
+      </details>
+    </li>
+    <li class="problem">
+      By how much are areas scaled at $z_0$?
+      <details class="answer">
+        <summary>Answer</summary>
+        $|f'(z_0)|^2$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        All lengths are scaled by $|f'|$, so areas by its square.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>Riemann's mapping theorem (stated).</b> Every simply connected domain other than the whole plane can be
+    mapped conformally onto the unit disc. It guarantees that the method applies, though it does not say how
+    to find the map.
+  </p>
+  <p class="source">Kreyszig, Advanced Engineering Mathematics, Ch. 17, conformal mapping.</p>
+</section>

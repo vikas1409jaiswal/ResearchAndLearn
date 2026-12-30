@@ -1,0 +1,184 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 20 Numeric linear algebra</span>
+<h1 class="title">Numerical linear algebra</h1>
+<p class="lede">
+  How much a solution can be spoilt by small errors in the data, and when repeated sweeps lead to it.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>define the condition number and prove the error bound it gives;</li>
+    <li>write Jacobi and Gauss–Seidel as iterations with an iteration matrix;</li>
+    <li>prove when they converge.</li>
+  </ul>
+  <p>Read first: {{lesson:engineering-mathematics-1/05}} and {{lesson:engineering-mathematics-1/06}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    A computer stores numbers with finite accuracy, so it solves a slightly wrong problem. For some matrices
+    that changes the answer hardly at all; for others completely: two nearly parallel lines cross at a point
+    that moves far when either is nudged. For very large sparse systems it is cheaper to guess and improve
+    than to eliminate.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\|x\|,\ \|A\|$</td>
+      <td>vector norm and the matrix norm it induces, $\max\|Ax\|/\|x\|$</td>
+      <td>as $x$</td>
+    </tr>
+    <tr>
+      <td>$\kappa(A)$</td>
+      <td>condition number, $\|A\|\,\|A^{-1}\|$</td>
+      <td>— (at least 1)</td>
+    </tr>
+    <tr>
+      <td>$\rho(G)$</td>
+      <td>spectral radius: the largest modulus of an eigenvalue</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$A=D+L+U$</td>
+      <td>diagonal, strictly lower and strictly upper parts</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$G$</td>
+      <td>iteration matrix in $x_{k+1}=Gx_k+c$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>diagonally dominant</td>
+      <td>$|a_{ii}|\gt\sum_{j\ne i}|a_{ij}|$ in every row</td>
+      <td>—</td>
+    </tr>
+  </table>
+  <p>The condition number is a pure number, but it depends on how the equations and unknowns are scaled.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>$A$ invertible.</b> Otherwise there is no unique solution.</li>
+    <li><b>$b\ne0$.</b> Relative errors need a non-zero size.</li>
+    <li><b>Non-zero diagonal.</b> Both iterations divide by it.</li>
+    <li>
+      <b>Exact arithmetic in the convergence proofs.</b> Rounding adds a floor to the attainable accuracy.
+    </li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Conditioning and convergence of iterations</h2>
+  <div class="theorem">
+    <p>
+      <b>Theorem (conditioning).</b> If $Ax=b$ and $A(x+\delta x)=b+\delta b$, then $\dfrac{\|\delta
+      x\|}{\|x\|}\le\kappa(A)\dfrac{\|\delta b\|}{\|b\|}$, and equality is possible.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The error bound</summary>
+    <ol class="steps">
+      <li>
+        <div>$\delta x=A^{-1}\delta b$</div>
+        <div class="why">subtract the two systems</div>
+      </li>
+      <li>
+        <div>$\|\delta x\|\le\|A^{-1}\|\,\|\delta b\|$</div>
+        <div class="why">definition of the matrix norm</div>
+      </li>
+      <li>
+        <div>$\|b\|\le\|A\|\,\|x\|$</div>
+        <div class="why">the same for $b=Ax$</div>
+      </li>
+      <li>
+        <div>$\dfrac{\|\delta x\|}{\|x\|}\le\|A\|\,\|A^{-1}\|\dfrac{\|\delta b\|}{\|b\|}$</div>
+        <div class="why">multiply the two inequalities and divide</div>
+      </li>
+      <li>
+        <div>$\text{2-norm:}\ \kappa=\sigma_{max}/\sigma_{min}$</div>
+        <div class="why">
+          equality when $b$ lies along the largest and $\delta b$ along the smallest singular direction of the
+          output
+        </div>
+      </li>
+    </ol>
+    <p>Check: an orthogonal matrix has $\kappa=1$: errors are not magnified.</p>
+  </details>
+
+  <div class="key" data-label="Condition number bound">
+    $$\frac{\|\delta x\|}{\|x\|}\le\kappa(A)\,\frac{\|\delta b\|}{\|b\|}$$
+  </div>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (convergence).</b> $x_{k+1}=Gx_k+c$ converges from every start exactly when $\rho(G)\lt1$. If
+      some induced norm has $\|G\|\lt1$, it converges. Jacobi has $G=-D^{-1}(L+U)$, Gauss–Seidel
+      $G=-(D+L)^{-1}U$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · When an iteration converges</summary>
+    <ol class="steps">
+      <li>
+        <div>$e_{k+1}=Ge_k\ \Rightarrow\ e_k=G^ke_0$</div>
+        <div class="why">subtract $x=Gx+c$</div>
+      </li>
+      <li>
+        <div>$\|G\|\lt1:\ \|e_k\|\le\|G\|^k\|e_0\|\to0$</div>
+        <div class="why">induced norm</div>
+      </li>
+      <li>
+        <div>$Gv=\lambda v,\ |\lambda|\ge1:\ G^kv=\lambda^kv\not\to0$</div>
+        <div class="why">so $\rho\lt1$ is necessary</div>
+      </li>
+      <li>
+        <div>$\rho(G)\lt1\Rightarrow G^k\to0$</div>
+        <div class="why">
+          from the Jordan form, each block is $\lambda^k$ times a polynomial in $k$ (stated)
+        </div>
+      </li>
+    </ol>
+    <p>Check: $G=0$, a diagonal $A$, gives the answer in one sweep.</p>
+  </details>
+
+  <details class="deriv">
+    <summary>Derivation · Diagonal dominance is enough for Jacobi</summary>
+    <ol class="steps">
+      <li>
+        <div>$\|G\|_\infty=\max_i\sum_{j\ne i}|a_{ij}/a_{ii}|$</div>
+        <div class="why">the maximum-row-sum norm of $-D^{-1}(L+U)$</div>
+      </li>
+      <li>
+        <div>$\lt1$</div>
+        <div class="why">dominance in every row</div>
+      </li>
+    </ol>
+    <p>
+      Check: it is sufficient, not necessary. Gauss–Seidel converges then too, and for every symmetric
+      positive definite $A$ (stated).
+    </p>
+  </details>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>
+    With Jacobi set $c=0.55$: the iterates swing further from side to side at every sweep, although the matrix
+    is positive definite. Switch to Gauss–Seidel and they converge.
+  </li>
+  <li>Set $c=0$: one sweep lands on the solution.</li>
+  <li>With Gauss–Seidel raise $c$ to 0.9: the path creeps, because the matrix is nearly singular.</li>
+</ol>

@@ -1,0 +1,132 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · Test a function</h3>
+    <p>Is $f=x^2+y^2$ analytic anywhere?</p>
+    <p>$u=x^2+y^2$, $v=0$. The equations need $u_x=2x=0$ and $u_y=2y=0$.</p>
+    <p>
+      They hold only at the origin. There $f$ has a derivative (zero), but no open set of such points exists,
+      so $f$ is analytic nowhere.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>2 · Find a harmonic conjugate</h3>
+    <p>Show that $u=x^3-3xy^2$ is harmonic and find $v$.</p>
+    <p>$u_{xx}+u_{yy}=6x-6x=0$.</p>
+    $$ v_y=u_x=3x^2-3y^2\ \Rightarrow\ v=3x^2y-y^3+g(x) $$ $$ v_x=-u_y=6xy\ \Rightarrow\ g'(x)=0 $$
+    <p>So $v=3x^2y-y^3+C$ and $f=z^3+iC$.</p>
+  </div>
+
+  <div class="example">
+    <h3>3 · Flow round a corner (exam level)</h3>
+    <p>For the complex potential $w=z^2$ (in suitable units), find the velocity at $(1,2)$.</p>
+    <p>With $w=\phi+i\psi$ the velocity is $(\phi_x,\phi_y)$ and $w'=\phi_x-i\phi_y$.</p>
+    $$ w'(z)=2z=2+4i\ \Rightarrow\ (\phi_x,\phi_y)=(2,-4) $$
+    <p>The streamlines $\psi=2xy=\text{const}$ are hyperbolas: flow into a right-angled corner.</p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li><b>Differentiation rules</b> hold as for real functions: sum, product, quotient and chain.</li>
+    <li>
+      <b>Exponential and trigonometric functions:</b> $e^z=e^x(\cos y+i\sin y)$ is analytic everywhere and has
+      period $2\pi i$; $\sin z$ is not bounded.
+    </li>
+    <li>
+      <b>Logarithm:</b> $\ln z=\ln|z|+i\arg z$ is analytic only after a cut removes the ambiguity of $\arg z$.
+    </li>
+    <li>
+      <b>Use:</b> a harmonic pair gives at once the potential and the field lines of a two-dimensional flow,
+      electric field or heat flow.
+    </li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>“Smooth $u$ and $v$ make $f$ analytic.”</b> They must also be tied by the Cauchy–Riemann equations:
+      $\bar z$ is the counterexample.
+    </li>
+    <li><b>Checking the equations at one point.</b> Analyticity needs an open set.</li>
+    <li><b>Losing the sign in $u_y=-v_x$.</b> Test with $z^2$ if in doubt.</li>
+    <li><b>Treating $|z|^2$ as $z^2$.</b> $|z|^2=z\bar z$ is real and is not analytic.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      Find $u$ and $v$ for $f=z^2+z$.
+      <details class="answer">
+        <summary>Answer</summary>
+        $u=x^2-y^2+x$, $v=2xy+y$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Expand $(x+iy)^2+x+iy$.
+      </details>
+    </li>
+    <li class="problem">
+      Is $e^x(\cos y-i\sin y)$ analytic?
+      <details class="answer">
+        <summary>Answer</summary>
+        No.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $u_x=e^x\cos y$ but $v_y=-e^x\cos y$. It is $e^{\bar z}$.
+      </details>
+    </li>
+    <li class="problem">
+      Find $f'(z)$ for $f=1/z$ at $z=i$.
+      <details class="answer">
+        <summary>Answer</summary>
+        1.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $f'=-1/z^2=-1/i^2=1$.
+      </details>
+    </li>
+    <li class="problem">
+      For which $a$ is $u=x^2+ay^2$ harmonic?
+      <details class="answer">
+        <summary>Answer</summary>
+        $a=-1$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $u_{xx}+u_{yy}=2+2a=0$.
+      </details>
+    </li>
+    <li class="problem">
+      Find the conjugate of $u=2xy$.
+      <details class="answer">
+        <summary>Answer</summary>
+        $v=y^2-x^2+C$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $v_y=2y$, so $v=y^2+g$; $v_x=g'=-2x$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>One derivative gives all.</b> A real function can have one derivative and no second. An analytic
+    function has derivatives of every order and equals its Taylor series in any disc inside its domain. The
+    reason is the integral formula of {{lesson:02}}.
+  </p>
+  <p class="source">
+    Kreyszig, Advanced Engineering Mathematics, Ch. 13, analytic functions and the Cauchy–Riemann equations.
+  </p>
+</section>

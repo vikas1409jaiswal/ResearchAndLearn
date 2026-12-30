@@ -1,0 +1,211 @@
+<span class="tag"
+  >Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 19 Interpolation, numeric integration</span
+>
+<h1 class="title">Interpolation and quadrature</h1>
+<p class="lede">Pass a polynomial through data, know how wrong it can be, and integrate by integrating it.</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>construct the interpolating polynomial and prove its error formula;</li>
+    <li>derive Simpson’s rule and its error order;</li>
+    <li>derive the two-point Gauss rule.</li>
+  </ul>
+  <p>Read first: {{lesson:engineering-mathematics-1/01}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Through $n+1$ points goes exactly one polynomial of degree at most $n$. Its error carries the product of
+    the distances to all nodes, which is large near the ends of an equally spaced set. For integration one is
+    free to choose where to sample: choosing well doubles the degree integrated exactly.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$x_0,\dots,x_n$</td>
+      <td>distinct nodes</td>
+      <td>that of $x$</td>
+    </tr>
+    <tr>
+      <td>$p_n$</td>
+      <td>interpolating polynomial of degree at most $n$</td>
+      <td>that of $f$</td>
+    </tr>
+    <tr>
+      <td>$L_i(x)$</td>
+      <td>Lagrange basis, $\prod_{j\ne i}(x-x_j)/(x_i-x_j)$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$\omega(x)$</td>
+      <td>node polynomial, $\prod_{i=0}^n(x-x_i)$</td>
+      <td>unit of $x^{n+1}$</td>
+    </tr>
+    <tr>
+      <td>$h$</td>
+      <td>spacing of equal nodes</td>
+      <td>that of $x$</td>
+    </tr>
+    <tr>
+      <td>$w_i$</td>
+      <td>weights of a quadrature rule</td>
+      <td>that of $x$</td>
+    </tr>
+  </table>
+  <p>An integral has the unit of $f$ times that of $x$; the weights carry the unit of $x$.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Distinct nodes.</b> Two equal nodes make $L_i$ undefined.</li>
+    <li><b>$n+1$ continuous derivatives, for the error.</b> The formula contains $f^{(n+1)}$.</li>
+    <li><b>Four derivatives, for Simpson’s error.</b> For rougher functions the order is lower.</li>
+    <li><b>Exact data.</b> Noisy data call for least squares, not interpolation.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Interpolation error, Simpson and Gauss</h2>
+  <div class="theorem">
+    <p>
+      <b>Theorem (interpolation).</b> There is exactly one $p_n$ of degree at most $n$ with $p_n(x_i)=f(x_i)$,
+      and for each $x$ there is a $c$ in the interval spanned with
+      $f(x)-p_n(x)=\dfrac{f^{(n+1)}(c)}{(n+1)!}\,\omega(x)$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Existence and uniqueness</summary>
+    <ol class="steps">
+      <li>
+        <div>$L_i(x_j)=1\ \text{if}\ i=j,\ 0\ \text{otherwise}$</div>
+        <div class="why">from the product</div>
+      </li>
+      <li>
+        <div>$p_n=\sum_if(x_i)L_i$</div>
+        <div class="why">it has the wanted values</div>
+      </li>
+      <li>
+        <div>$q=p_n-\tilde p_n\ \text{has}\ n+1\ \text{roots}$</div>
+        <div class="why">two solutions agree at every node</div>
+      </li>
+      <li>
+        <div>$q=0$</div>
+        <div class="why">a non-zero polynomial of degree at most $n$ has at most $n$ roots</div>
+      </li>
+    </ol>
+    <p>Check: two points give the straight line through them.</p>
+  </details>
+
+  <details class="deriv">
+    <summary>Derivation · The interpolation error</summary>
+    <p>Take $x$ different from the nodes and hold it fixed.</p>
+    <ol class="steps">
+      <li>
+        <div>$g(t)=f(t)-p_n(t)-\dfrac{f(x)-p_n(x)}{\omega(x)}\,\omega(t)$</div>
+        <div class="why">built to vanish at $x$ too</div>
+      </li>
+      <li>
+        <div>$g\ \text{has}\ n+2\ \text{zeros}$</div>
+        <div class="why">the nodes and $x$</div>
+      </li>
+      <li>
+        <div>$g^{(n+1)}(c)=0$</div>
+        <div class="why">Rolle's theorem, applied $n+1$ times</div>
+      </li>
+      <li>
+        <div>$0=f^{(n+1)}(c)-\dfrac{f(x)-p_n(x)}{\omega(x)}(n+1)!$</div>
+        <div class="why">$p_n^{(n+1)}=0$ and $\omega^{(n+1)}=(n+1)!$</div>
+      </li>
+    </ol>
+    <p>Check: if $f$ is itself a polynomial of degree at most $n$, the error is zero.</p>
+  </details>
+
+  <div class="key" data-label="Interpolation error">
+    $$f(x)-p_n(x)=\frac{f^{(n+1)}(c)}{(n+1)!}\prod_{i=0}^n(x-x_i)$$
+  </div>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (Simpson).</b> $\displaystyle\int_{-h}^{h}f\,dx=\frac h3\big[f(-h)+4f(0)+f(h)\big]+E$, exact
+      for cubics, with $E=-\dfrac{h^5}{90}f^{(4)}(c)$ (form of the remainder stated). Over $[a,b]$ in $n$
+      strips the error is $O(h^4)$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Simpson's rule</summary>
+    <ol class="steps">
+      <li>
+        <div>$\int_{-h}^{h}f=w_1f(-h)+w_0f(0)+w_1f(h)$</div>
+        <div class="why">the unknown weights, equal at the ends by symmetry</div>
+      </li>
+      <li>
+        <div>$f=1:\ 2h=2w_1+w_0$</div>
+        <div class="why">require exactness</div>
+      </li>
+      <li>
+        <div>$f=x^2:\ \tfrac23h^3=2w_1h^2$</div>
+        <div class="why">and for the square</div>
+      </li>
+      <li>
+        <div>$w_1=h/3,\qquad w_0=4h/3$</div>
+        <div class="why">solve</div>
+      </li>
+      <li>
+        <div>$x\ \text{and}\ x^3\ \text{give}\ 0=0$</div>
+        <div class="why">both sides vanish by symmetry: exact for cubics, one degree more than asked</div>
+      </li>
+      <li>
+        <div>$\text{total error}\approx\dfrac{b-a}{2h}\cdot h^5=O(h^4)$</div>
+        <div class="why">add the errors of the pairs of strips</div>
+      </li>
+    </ol>
+    <p>Check: $\int_{-1}^1x^4=0.4$, while the rule gives $2/3$: the first degree it misses.</p>
+  </details>
+
+  <details class="deriv">
+    <summary>Derivation · The two-point Gauss rule</summary>
+    <ol class="steps">
+      <li>
+        <div>$\int_{-1}^1f=w_1f(x_1)+w_2f(x_2)$</div>
+        <div class="why">four unknowns, so ask for degrees 0 to 3</div>
+      </li>
+      <li>
+        <div>$x_2=-x_1,\quad w_1=w_2$</div>
+        <div class="why">symmetry, which settles the odd degrees</div>
+      </li>
+      <li>
+        <div>$2w_1=2,\qquad2w_1x_1^2=\tfrac23$</div>
+        <div class="why">degrees 0 and 2</div>
+      </li>
+      <li>
+        <div>$w_1=1,\qquad x_1=-1/\sqrt3$</div>
+        <div class="why">solve</div>
+      </li>
+      <li>
+        <div>$\int_a^bf\approx\tfrac{b-a}2\big[f(m-\tfrac{b-a}{2\sqrt3})+f(m+\tfrac{b-a}{2\sqrt3})\big]$</div>
+        <div class="why">map $[-1,1]$ onto $[a,b]$ with midpoint $m$</div>
+      </li>
+    </ol>
+    <p>Check: two points, exact to degree 3; the nodes are the roots of the Legendre polynomial $P_2$.</p>
+  </details>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>With equal spacing raise the nodes from 5 to 21: the middle improves and the ends swing wildly.</li>
+  <li>Switch to Chebyshev nodes: adding two nodes at a time, the largest error now falls every time.</li>
+  <li>Compare 9 nodes of each kind: the same degree, errors that differ by a factor of six.</li>
+</ol>

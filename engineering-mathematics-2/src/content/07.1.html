@@ -1,0 +1,127 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · A rate</h3>
+    <p>Times between failures $2,5,8$ hours follow the law $\lambda e^{-\lambda t}$. Estimate $\lambda$.</p>
+    $$ \ln L=3\ln\lambda-15\lambda,\qquad \frac3\lambda-15=0\ \Rightarrow\ \hat\lambda=0.2\ \text{per hour} $$
+  </div>
+
+  <div class="example">
+    <h3>2 · A t test (exam level)</h3>
+    <p>Nine bolts have mean strength 402 MPa and $s=6$ MPa. Is $\mu=400$ MPa plausible at the 5 % level?</p>
+    $$ t=\frac{402-400}{6/\sqrt9}=1.0,\qquad t_{0.025,8}=2.306 $$
+    <p>$|t|\lt2.306$: the data do not contradict 400 MPa. That is not proof that it is true.</p>
+  </div>
+
+  <div class="example">
+    <h3>3 · A χ² test of fit</h3>
+    <p>A die gives the counts $8,12,9,11,6,14$ in 60 throws.</p>
+    $$ \chi^2=\sum\frac{(O-E)^2}{E}=\frac{4+4+1+1+16+16}{10}=4.2 $$
+    <p>With 5 degrees of freedom the 5 % point is 11.07, so there is no evidence against a fair die.</p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      <b>Two kinds of error:</b> rejecting a true claim (probability $\alpha$) and keeping a false one
+      (probability $\beta$). For a fixed sample, lowering one raises the other.
+    </li>
+    <li>
+      <b>Large samples:</b> maximum-likelihood estimators are approximately normal with the Cramér–Rao
+      variance (stated).
+    </li>
+    <li><b>Significant is not important:</b> a large sample detects differences too small to matter.</li>
+    <li><b>Use:</b> acceptance sampling, comparing two processes, and calibration reports.</li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li>
+      <b>“There is a 95 % chance that $\mu$ is in this interval.”</b> $\mu$ is fixed; 95 % of intervals built
+      this way contain it.
+    </li>
+    <li>
+      <b>“$p$ is the probability that the claim is true.”</b> It is computed assuming the claim is true.
+    </li>
+    <li><b>Using $z$ with a small sample and unknown $\sigma$.</b> Use $t$: its tails are wider.</li>
+    <li><b>Choosing the test after seeing the data.</b> The stated level is then wrong.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      $\bar x=20$, $\sigma=4$, $n=64$. Give the 95 % interval.
+      <details class="answer">
+        <summary>Answer</summary>
+        19.02 to 20.98.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $20\pm1.96\cdot0.5$.
+      </details>
+    </li>
+    <li class="problem">
+      Find $S^2$ of 2, 4, 6.
+      <details class="answer">
+        <summary>Answer</summary>
+        4.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $(4+0+4)/2$.
+      </details>
+    </li>
+    <li class="problem">
+      Seven heads in 10 tosses: the likelihood estimate of $p$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.7.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Maximise $p^7(1-p)^3$.
+      </details>
+    </li>
+    <li class="problem">
+      Degrees of freedom of $t$ with 12 values.
+      <details class="answer">
+        <summary>Answer</summary>
+        11.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $n-1$.
+      </details>
+    </li>
+    <li class="problem">
+      Fisher information of one Bernoulli value at $p=0.5$.
+      <details class="answer">
+        <summary>Answer</summary>
+        4.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1/(p(1-p))$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>Neyman–Pearson lemma (stated).</b> To decide between two completely specified laws, the test that
+    rejects when the ratio of their likelihoods is large has the greatest power of all tests with the same
+    level. It is why likelihood is at the centre of testing as well as of estimation.
+  </p>
+  <p class="source">
+    Ross, Introduction to Probability and Statistics for Engineers and Scientists, Ch. 7, parameter
+    estimation, and Ch. 8, hypothesis testing.
+  </p>
+</section>

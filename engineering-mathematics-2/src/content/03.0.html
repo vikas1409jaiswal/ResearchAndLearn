@@ -1,0 +1,219 @@
+<span class="tag">Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 17 Conformal mapping</span>
+<h1 class="title">Conformal mapping</h1>
+<p class="lede">An analytic function with a non-zero derivative bends the plane but keeps every angle.</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>prove that an analytic map with $f'\ne0$ preserves angles;</li>
+    <li>prove that bilinear maps take circles and lines to circles and lines;</li>
+    <li>build the map that sends three points to three others.</li>
+  </ul>
+  <p>Read first: {{lesson:01}}.</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Close to a point, $f(z)\approx f(z_0)+f'(z_0)(z-z_0)$: a multiplication by one complex number.
+    Multiplication turns and stretches, and does nothing else. So two curves that cross keep their angle. A
+    problem solved in a simple region can therefore be carried to a complicated one.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$w=f(z)$</td>
+      <td>the image point of $z$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>conformal</td>
+      <td>keeping the size and sense of the angle between curves</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>bilinear (Möbius) map</td>
+      <td>$w=\dfrac{az+b}{cz+d}$ with $ad-bc\ne0$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>extended plane</td>
+      <td>the plane with one extra point $\infty$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>cross ratio</td>
+      <td>$(z_1,z_2,z_3,z_4)=\dfrac{(z_1-z_3)(z_2-z_4)}{(z_1-z_4)(z_2-z_3)}$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>Riemann sphere</td>
+      <td>the unit sphere, matched to the extended plane by projection from its north pole</td>
+      <td>—</td>
+    </tr>
+  </table>
+  <p>The maps act on dimensionless coordinates; divide lengths by a reference length first.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Analytic with $f'(z_0)\ne0$.</b> $z^2$ doubles the angles at 0, where the derivative vanishes.</li>
+    <li><b>$ad-bc\ne0$.</b> Otherwise the whole plane goes to one point.</li>
+    <li><b>Smooth curves with non-zero tangents.</b> An angle needs two tangent directions.</li>
+    <li><b>Local, not global.</b> $e^z$ is conformal everywhere and still not one-to-one.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Angles and bilinear maps</h2>
+  <div class="theorem">
+    <p>
+      <b>Theorem (conformality).</b> If $f$ is analytic at $z_0$ and $f'(z_0)\ne0$, then $f$ preserves the
+      angle between any two smooth curves through $z_0$, in size and sense, and stretches all short lengths
+      there by $|f'(z_0)|$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Angles are preserved</summary>
+    <ol class="steps">
+      <li>
+        <div>$w(t)=f(z(t)),\qquad z(0)=z_0$</div>
+        <div class="why">the image of a curve</div>
+      </li>
+      <li>
+        <div>$\dot w(0)=f'(z_0)\,\dot z(0)$</div>
+        <div class="why">chain rule</div>
+      </li>
+      <li>
+        <div>$\arg\dot w=\arg f'(z_0)+\arg\dot z$</div>
+        <div class="why">arguments add under multiplication; needs $f'(z_0)\ne0$</div>
+      </li>
+      <li>
+        <div>$\arg\dot w_2-\arg\dot w_1=\arg\dot z_2-\arg\dot z_1$</div>
+        <div class="why">the same turn for both curves cancels</div>
+      </li>
+      <li>
+        <div>$|\dot w|=|f'(z_0)|\,|\dot z|$</div>
+        <div class="why">moduli multiply</div>
+      </li>
+    </ol>
+    <p>Check: $w=iz$ turns every tangent by $90^\circ$ and keeps all lengths.</p>
+  </details>
+
+  <div class="key" data-label="Scale and rotation of a conformal map">
+    $$\text{lengths}\times|f'(z_0)|,\qquad\text{turn by}\ \arg f'(z_0)$$
+  </div>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (circles).</b> A bilinear map is a one-to-one map of the extended plane onto itself, and
+      takes every circle or line to a circle or line.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Bilinear maps are invertible and made of four simple maps</summary>
+    <ol class="steps">
+      <li>
+        <div>$z=\dfrac{dw-b}{-cw+a}$</div>
+        <div class="why">solve $w(cz+d)=az+b$ for $z$; this is again bilinear</div>
+      </li>
+      <li>
+        <div>$c=0:\quad w=\tfrac ad z+\tfrac bd$</div>
+        <div class="why">a turn and stretch, then a shift</div>
+      </li>
+      <li>
+        <div>$c\ne0:\quad w=\dfrac ac-\dfrac{ad-bc}{c}\cdot\dfrac1{cz+d}$</div>
+        <div class="why">divide the numerator by the denominator</div>
+      </li>
+      <li>
+        <div>$z\mapsto cz+d\mapsto\dfrac1{cz+d}\mapsto w$</div>
+        <div class="why">shift, stretch, inversion, stretch, shift</div>
+      </li>
+    </ol>
+    <p>Check: $d$ and $a$ swap places in the inverse, as for a $2\times2$ matrix.</p>
+  </details>
+
+  <details class="deriv">
+    <summary>Derivation · Inversion keeps the family of circles and lines</summary>
+    <ol class="steps">
+      <li>
+        <div>$A(x^2+y^2)+Bx+Cy+D=0,\quad B^2+C^2\gt4AD$</div>
+        <div class="why">every circle ($A\ne0$) and line ($A=0$)</div>
+      </li>
+      <li>
+        <div>$w=1/z=u+iv\ \Rightarrow\ x=\dfrac{u}{u^2+v^2},\ \ y=\dfrac{-v}{u^2+v^2}$</div>
+        <div class="why">invert</div>
+      </li>
+      <li>
+        <div>$A+Bu-Cv+D(u^2+v^2)=0$</div>
+        <div class="why">substitute and multiply by $u^2+v^2$</div>
+      </li>
+      <li>
+        <div>$A\ \leftrightarrow\ D$</div>
+        <div class="why">
+          again a circle or line, with $A$ and $D$ exchanged; shifts and stretches clearly keep the family, so
+          every bilinear map does
+        </div>
+      </li>
+    </ol>
+    <p>Check: $D=0$ means the curve passes through 0; its image has no $u^2+v^2$ term and is a line.</p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (three points).</b> There is exactly one bilinear map taking three distinct points
+      $z_1,z_2,z_3$ to three distinct points $w_1,w_2,w_3$. It is given by $(w,w_1,w_2,w_3)=(z,z_1,z_2,z_3)$,
+      with a factor containing $\infty$ cancelled.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Three points fix the map</summary>
+    <ol class="steps">
+      <li>
+        <div>$T(z)=\dfrac{(z-z_2)(z_1-z_3)}{(z-z_3)(z_1-z_2)}$</div>
+        <div class="why">bilinear, with $z_1,z_2,z_3\mapsto1,0,\infty$</div>
+      </li>
+      <li>
+        <div>$S(w)\ \text{the same for}\ w_1,w_2,w_3;\quad M=S^{-1}\circ T$</div>
+        <div class="why">a composition of bilinear maps is bilinear, and it does what is wanted</div>
+      </li>
+      <li>
+        <div>$N\ \text{another such map}\ \Rightarrow\ F=S\circ N\circ T^{-1}\ \text{fixes}\ 1,0,\infty$</div>
+        <div class="why">by construction</div>
+      </li>
+      <li>
+        <div>
+          $F(\infty)=\infty\Rightarrow F=\alpha z+\beta;\ F(0)=0\Rightarrow\beta=0;\
+          F(1)=1\Rightarrow\alpha=1$
+        </div>
+        <div class="why">so $F$ is the identity and $N=M$</div>
+      </li>
+    </ol>
+    <p>Check: sending $0,1,\infty$ to themselves gives $w=z$.</p>
+  </details>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>
+    With inversion, set the centre $(1,0)$ and radius 1: the circle passes through 0 and its image is a
+    straight line. On the sphere it is a circle through the north pole.
+  </li>
+  <li>Choose the Cayley map and move the circle about: it stays a circle on the sphere every time.</li>
+  <li>
+    With inversion, make the circle small near 0: the image is huge, and on the sphere it sits close to the
+    north pole.
+  </li>
+</ol>

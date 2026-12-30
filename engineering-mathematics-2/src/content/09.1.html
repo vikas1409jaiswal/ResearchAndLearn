@@ -1,0 +1,126 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · A square root</h3>
+    <p>Apply Newton to $x^2-5=0$ from $x_0=2$.</p>
+    $$ x_{k+1}=\tfrac12(x_k+5/x_k):\quad 2,\ 2.25,\ 2.236111,\ 2.236068 $$
+    <p>Six correct decimals after three steps.</p>
+  </div>
+
+  <div class="example">
+    <h3>2 · How many bisections</h3>
+    <p>A root lies in $[1,2]$. How many steps give an error below $10^{-4}$?</p>
+    $$ 2^{-k}\le10^{-4}\ \Rightarrow\ k\ge13.3,\quad k=14 $$
+  </div>
+
+  <div class="example">
+    <h3>3 · The secant method (exam level)</h3>
+    <p>Solve $x=\cos x$ by the secant method from 0 and 1.</p>
+    <p>$f=x-\cos x$: $f(0)=-1$, $f(1)=0.45970$.</p>
+    $$ x_2=1-0.45970\frac{1}{1.45970}=0.68507,\qquad f(x_2)=-0.08930 $$ $$
+    x_3=0.68507+0.08930\frac{0.68507-1}{-0.08930-0.45970}=0.73630 $$
+    <p>The root is 0.739085.</p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      <b>Fixed-point iteration</b> $x_{k+1}=g(x_k)$ converges near $x^*$ when $|g'(x^*)|\lt1$; Newton is the
+      case $g'(x^*)=0$.
+    </li>
+    <li>
+      <b>Safeguarded methods</b> keep a bracket and use a fast step only if it stays inside (Brent’s method).
+    </li>
+    <li><b>Systems:</b> Newton becomes $J\,\Delta x=-F$, with the Jacobian matrix $J$.</li>
+    <li>
+      <b>Rounding:</b> the root can be found no better than the error in computing $f$ divided by $|f'|$.
+    </li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Stopping because $|f|$ is small.</b> For a flat $f$ the root may still be far.</li>
+    <li><b>Expecting Newton to converge from anywhere.</b> It can cycle or run away.</li>
+    <li><b>Using bisection without a sign change.</b> Nothing guarantees a root in the interval.</li>
+    <li>
+      <b>Subtracting nearly equal values in the secant step.</b> Near convergence the quotient loses accuracy.
+    </li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      One Newton step for $x^3=2$ from $x=1$.
+      <details class="answer">
+        <summary>Answer</summary>
+        4/3.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1-(1-2)/3$.
+      </details>
+    </li>
+    <li class="problem">
+      Errors are $10^{-2}$ and the order is 2 with $C=1$. Next two errors?
+      <details class="answer">
+        <summary>Answer</summary>
+        $10^{-4}$, $10^{-8}$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Square each time.
+      </details>
+    </li>
+    <li class="problem">
+      Two bisection steps for $x^2-2$ on $[1,2]$: the midpoints.
+      <details class="answer">
+        <summary>Answer</summary>
+        1.5 and 1.25.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $f(1.5)\gt0$, so keep $[1,1.5]$.
+      </details>
+    </li>
+    <li class="problem">
+      Rate of Newton at a triple root.
+      <details class="answer">
+        <summary>Answer</summary>
+        Linear with factor 2/3.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1-1/3$.
+      </details>
+    </li>
+    <li class="problem">
+      Newton for $1/a$ without division.
+      <details class="answer">
+        <summary>Answer</summary>
+        $x_{k+1}=x_k(2-ax_k)$.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        Apply Newton to $f=1/x-a$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>Fractal borders.</b> In the complex plane every point on the border of one basin of $z^3-1$ lies on the
+    border of all three. No smooth curve can do that, which is why the picture is infinitely folded: nearby
+    starts can end at any of the roots.
+  </p>
+  <p class="source">
+    Kreyszig, Advanced Engineering Mathematics, Ch. 19, solution of equations by iteration.
+  </p>
+</section>

@@ -36,7 +36,7 @@ All need specs 01 to 07.
 | # | Course | Pages | New pages | 3D labs | Status |
 |---|---|---|---|---|---|
 | 11 | [Engineering Mathematics I: Calculus, Linear Algebra & Differential Equations](11-engineering-mathematics-1.md) (new course) | 13 | 13 | 12 | merged |
-| 12 | [Engineering Mathematics II: Complex Analysis, Probability & Numerical Methods](12-engineering-mathematics-2.md) (new course) | 13 | 13 | 10 | draft |
+| 12 | [Engineering Mathematics II: Complex Analysis, Probability & Numerical Methods](12-engineering-mathematics-2.md) (new course) | 13 | 13 | 10 | merged |
 
 ### Mechanical
 

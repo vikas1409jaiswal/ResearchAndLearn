@@ -1,0 +1,204 @@
+<span class="tag"
+  >Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 21 Numerics for ODEs and PDEs</span
+>
+<h1 class="title">Finite differences for PDEs</h1>
+<p class="lede">
+  Replace derivatives by differences, and test by Fourier modes whether the errors will grow.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>derive explicit schemes for the heat and advection equations;</li>
+    <li>prove their stability limits by von Neumann analysis;</li>
+    <li>state the Courant condition and why it is necessary.</li>
+  </ul>
+  <p>Read first: {{lesson:12}} and {{lesson:engineering-mathematics-1/12}} (the heat equation).</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    On a grid the error of a linear scheme can be split into waves $e^{ij\theta}$. Each wave is simply
+    multiplied by a number $g(\theta)$ at every time step. If any wave has $|g|\gt1$, rounding errors in that
+    wave grow without limit, however small they begin.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$u_j^n$</td>
+      <td>computed value at $x_j=j\Delta x$, $t_n=n\Delta t$</td>
+      <td>that of $u$</td>
+    </tr>
+    <tr>
+      <td>$\alpha,\ a$</td>
+      <td>diffusivity; advection speed</td>
+      <td>m²/s; m/s</td>
+    </tr>
+    <tr>
+      <td>$r=\alpha\Delta t/\Delta x^2$</td>
+      <td>mesh ratio of the heat scheme</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$\nu=a\Delta t/\Delta x$</td>
+      <td>Courant number</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$\theta$</td>
+      <td>phase change of a wave from one grid point to the next</td>
+      <td>rad</td>
+    </tr>
+    <tr>
+      <td>$g(\theta)$</td>
+      <td>amplification factor</td>
+      <td>—</td>
+    </tr>
+  </table>
+  <p>Both $r$ and $\nu$ are pure numbers; they alone decide stability.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Linear equation with constant coefficients.</b> Then each Fourier wave evolves on its own.</li>
+    <li><b>Periodic grid, or waves far from the ends.</b> Boundaries can add instabilities of their own.</li>
+    <li><b>Smooth solution, for the truncation error.</b> At jumps the order is lower.</li>
+    <li><b>$a\gt0$ for the upwind scheme below.</b> For $a\lt0$ difference on the other side.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Truncation error, von Neumann analysis and the Courant condition</h2>
+  <details class="deriv">
+    <summary>Derivation · The explicit heat scheme and its error</summary>
+    <ol class="steps">
+      <li>
+        <div>$u_t=\dfrac{u_j^{n+1}-u_j^n}{\Delta t}+O(\Delta t)$</div>
+        <div class="why">Taylor's theorem in time</div>
+      </li>
+      <li>
+        <div>$u_{xx}=\dfrac{u_{j+1}^n-2u_j^n+u_{j-1}^n}{\Delta x^2}+O(\Delta x^2)$</div>
+        <div class="why">add the expansions at $x\pm\Delta x$; odd terms cancel</div>
+      </li>
+      <li>
+        <div>$u_j^{n+1}=u_j^n+r\,(u_{j+1}^n-2u_j^n+u_{j-1}^n)$</div>
+        <div class="why">insert into $u_t=\alpha u_{xx}$ and drop the errors</div>
+      </li>
+    </ol>
+    <p>Check: a straight line in $x$ is left unchanged, as a steady temperature should be.</p>
+  </details>
+
+  <div class="theorem">
+    <p><b>Theorem (heat stability).</b> The explicit scheme is stable exactly when $r\le\tfrac12$.</p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Von Neumann analysis of the heat scheme</summary>
+    <ol class="steps">
+      <li>
+        <div>$u_j^n=g^ne^{ij\theta}$</div>
+        <div class="why">try one wave</div>
+      </li>
+      <li>
+        <div>$g=1+r(e^{i\theta}-2+e^{-i\theta})$</div>
+        <div class="why">insert and cancel $g^ne^{ij\theta}$</div>
+      </li>
+      <li>
+        <div>$g=1-4r\sin^2(\theta/2)$</div>
+        <div class="why">since $e^{i\theta}+e^{-i\theta}-2=-4\sin^2(\theta/2)$</div>
+      </li>
+      <li>
+        <div>$g\le1\ \text{always};\quad g\ge-1\iff4r\sin^2(\theta/2)\le2$</div>
+        <div class="why">the lower bound is the only restriction</div>
+      </li>
+      <li>
+        <div>$r\le\tfrac12$</div>
+        <div class="why">the worst wave is $\theta=\pi$, alternating from point to point</div>
+      </li>
+    </ol>
+    <p>Check: at $r=\tfrac12$ the alternating wave has $g=-1$: it flips sign and neither grows nor decays.</p>
+  </details>
+
+  <div class="key" data-label="Heat scheme limit">$$\frac{\alpha\,\Delta t}{\Delta x^2}\le\frac12$$</div>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (upwind stability).</b> The scheme $u_j^{n+1}=u_j^n-\nu(u_j^n-u_{j-1}^n)$ for $u_t+au_x=0$ is
+      stable exactly when $0\le\nu\le1$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Von Neumann analysis of the upwind scheme</summary>
+    <ol class="steps">
+      <li>
+        <div>$g=1-\nu+\nu e^{-i\theta}$</div>
+        <div class="why">insert the wave</div>
+      </li>
+      <li>
+        <div>$|g|^2=(1-\nu+\nu\cos\theta)^2+\nu^2\sin^2\theta$</div>
+        <div class="why">real and imaginary parts</div>
+      </li>
+      <li>
+        <div>$=1-2\nu(1-\nu)(1-\cos\theta)$</div>
+        <div class="why">expand and use $\cos^2+\sin^2=1$</div>
+      </li>
+      <li>
+        <div>$|g|\le1\iff\nu(1-\nu)\ge0$</div>
+        <div class="why">$1-\cos\theta\ge0$</div>
+      </li>
+    </ol>
+    <p>Check: at $\nu=1$, $u_j^{n+1}=u_{j-1}^n$: the exact solution, carried one cell per step.</p>
+  </details>
+
+  <details class="deriv">
+    <summary>Derivation · The Courant condition is necessary</summary>
+    <ol class="steps">
+      <li>
+        <div>$u(x,t)=u_0(x-at)$</div>
+        <div class="why">the exact solution comes from one point</div>
+      </li>
+      <li>
+        <div>$u_j^n\ \text{depends on}\ u_{j-n}^0,\dots,u_j^0$</div>
+        <div class="why">each step reaches one cell to the left</div>
+      </li>
+      <li>
+        <div>$x_j-at_n\in[x_{j-n},x_j]\iff0\le\nu\le1$</div>
+        <div class="why">
+          if the true source lies outside, changing the data there changes the solution but not the
+          computation, so the scheme cannot converge
+        </div>
+      </li>
+    </ol>
+    <p>
+      Check: this is the Courant–Friedrichs–Lewy condition. It is necessary for every explicit scheme, not
+      sufficient: centred space with forward time is unstable for every $\nu\ne0$.
+    </p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (Lax, stated).</b> For a well-posed linear initial-value problem and a consistent scheme,
+      stability is equivalent to convergence.
+    </p>
+  </div>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>
+    Heat, $r=0.45$: the hump spreads and fades. Set $r=0.55$: a saw-tooth pattern appears and takes over.
+  </li>
+  <li>Advection, $r=1$: the hump travels unchanged. At 0.5 it travels and smears.</li>
+  <li>Advection, $r=1.1$: oscillations grow behind the hump.</li>
+</ol>

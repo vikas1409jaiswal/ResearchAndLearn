@@ -1,0 +1,245 @@
+<span class="tag"
+  >Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 14 Complex integration and Ch. 16 Residue
+  integration</span
+>
+<h1 class="title">Contour integration</h1>
+<p class="lede">
+  Round a closed curve, an analytic function integrates to zero, so only its singular points are left to
+  count.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>prove Cauchy's theorem and Cauchy's integral formula;</li>
+    <li>prove the residue theorem and find residues at poles;</li>
+    <li>evaluate real integrals by closing a contour.</li>
+  </ul>
+  <p>
+    Read first: {{lesson:01}} and {{lesson:engineering-mathematics-1/04}} (line integrals and Green’s
+    theorem).
+  </p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    A contour integral adds $f(z)\,dz$ along a curve. If $f$ is analytic inside a closed curve, the
+    contributions cancel completely. So the curve may be deformed at will, as long as it crosses no singular
+    point. Shrunk to tiny circles round those points, the whole integral becomes a sum of one number for each:
+    its residue.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$\oint_C f\,dz$</td>
+      <td>integral once round the closed curve $C$, anticlockwise</td>
+      <td>unit of $f$ times that of $z$</td>
+    </tr>
+    <tr>
+      <td>simple closed curve</td>
+      <td>a closed curve that does not cross itself</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>singularity</td>
+      <td>a point where $f$ is not analytic</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>pole of order $m$</td>
+      <td>$(z-a)^mf(z)$ is analytic near $a$ and not zero there</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$\operatorname{Res}_{a}f$</td>
+      <td>coefficient of $(z-a)^{-1}$ in the expansion of $f$ about $a$</td>
+      <td>as the integral</td>
+    </tr>
+    <tr>
+      <td>$M,\ L$</td>
+      <td>a bound for $|f|$ on $C$ and the length of $C$</td>
+      <td>—</td>
+    </tr>
+  </table>
+  <p>
+    Throughout, $\big|\int_C f\,dz\big|\le ML$: the integral is at most the largest value times the length.
+  </p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Piecewise smooth curve.</b> So that the integral is defined.</li>
+    <li><b>Analytic on and inside the curve.</b> A single pole inside breaks Cauchy's theorem.</li>
+    <li>
+      <b>Continuous derivative, in the proof below.</b> Goursat's proof needs no continuity of $f'$ (stated).
+    </li>
+    <li><b>Finitely many isolated singularities.</b> Each needs its own small circle.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Cauchy's theorem, the integral formula and residues</h2>
+  <div class="theorem">
+    <p>
+      <b>Theorem (Cauchy).</b> If $f$ is analytic on and inside a simple closed curve $C$, then
+      $\oint_Cf\,dz=0$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Cauchy's theorem by Green's theorem</summary>
+    <ol class="steps">
+      <li>
+        <div>$f\,dz=(u+iv)(dx+i\,dy)=(u\,dx-v\,dy)+i(v\,dx+u\,dy)$</div>
+        <div class="why">multiply out</div>
+      </li>
+      <li>
+        <div>$\oint(u\,dx-v\,dy)=\iint_D(-v_x-u_y)\,dA$</div>
+        <div class="why">Green's theorem, with continuous partials</div>
+      </li>
+      <li>
+        <div>$\oint(v\,dx+u\,dy)=\iint_D(u_x-v_y)\,dA$</div>
+        <div class="why">the same for the second integral</div>
+      </li>
+      <li>
+        <div>$-v_x-u_y=0,\qquad u_x-v_y=0$</div>
+        <div class="why">the Cauchy–Riemann equations</div>
+      </li>
+    </ol>
+    <p>Check: round the unit circle, $\oint z\,dz=\int_0^{2\pi}e^{it}\,ie^{it}dt=0$.</p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (integral formula).</b> Under the same conditions, for $a$ inside $C$: $f(a)=\dfrac1{2\pi
+      i}\oint_C\dfrac{f(z)}{z-a}\,dz$, and $f^{(n)}(a)=\dfrac{n!}{2\pi
+      i}\oint_C\dfrac{f(z)}{(z-a)^{n+1}}\,dz$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Cauchy's integral formula</summary>
+    <ol class="steps">
+      <li>
+        <div>$\oint_C\dfrac{f}{z-a}dz=\oint_{|z-a|=\varepsilon}\dfrac{f}{z-a}dz$</div>
+        <div class="why">
+          cut between the two curves: the integrand is analytic in the ring, so Cauchy's theorem applies
+        </div>
+      </li>
+      <li>
+        <div>
+          $\oint_{|z-a|=\varepsilon}\dfrac{dz}{z-a}=\int_0^{2\pi}\dfrac{i\varepsilon e^{it}}{\varepsilon
+          e^{it}}dt=2\pi i$
+        </div>
+        <div class="why">put $z=a+\varepsilon e^{it}$</div>
+      </li>
+      <li>
+        <div>
+          $\Big|\oint\dfrac{f(z)-f(a)}{z-a}dz\Big|\le\dfrac{\max|f(z)-f(a)|}{\varepsilon}\,2\pi\varepsilon$
+        </div>
+        <div class="why">the $ML$ bound</div>
+      </li>
+      <li>
+        <div>$\to0\ \text{as}\ \varepsilon\to0$</div>
+        <div class="why">
+          $f$ is continuous at $a$, and the left side does not depend on $\varepsilon$, so it is zero
+        </div>
+      </li>
+      <li>
+        <div>$\oint_C\dfrac{f}{z-a}dz=2\pi i\,f(a)$</div>
+        <div class="why">add the two results</div>
+      </li>
+      <li>
+        <div>$f^{(n)}(a)=\dfrac{n!}{2\pi i}\oint\dfrac{f(z)\,dz}{(z-a)^{n+1}}$</div>
+        <div class="why">
+          differentiate in $a$ under the integral, allowed because $z$ stays away from $a$ on $C$
+        </div>
+      </li>
+    </ol>
+    <p>
+      Check: $f=1$ gives $\oint dz/(z-a)=2\pi i$. The last line shows that an analytic function has
+      derivatives of every order.
+    </p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (residues).</b> If $f$ is analytic on and inside $C$ except at points $a_1,\dots,a_k$ inside,
+      then $\oint_Cf\,dz=2\pi i\sum_j\operatorname{Res}_{a_j}f$. At a pole of order $m$,
+      $\operatorname{Res}_af=\dfrac1{(m-1)!}\lim_{z\to a}\dfrac{d^{m-1}}{dz^{m-1}}\big[(z-a)^mf(z)\big]$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The residue theorem</summary>
+    <p>
+      Near an isolated singularity $f$ has a Laurent series $\sum_{-\infty}^{\infty}c_n(z-a)^n$, convergent
+      uniformly on small circles (stated).
+    </p>
+    <ol class="steps">
+      <li>
+        <div>$\oint_Cf\,dz=\sum_j\oint_{|z-a_j|=\varepsilon}f\,dz$</div>
+        <div class="why">Cauchy's theorem in the region between $C$ and the small circles</div>
+      </li>
+      <li>
+        <div>$\oint(z-a)^n\,dz=\int_0^{2\pi}i\varepsilon^{n+1}e^{i(n+1)t}dt$</div>
+        <div class="why">put $z=a+\varepsilon e^{it}$</div>
+      </li>
+      <li>
+        <div>$=2\pi i\ \text{for}\ n=-1,\qquad0\ \text{otherwise}$</div>
+        <div class="why">a full turn of $e^{ikt}$ averages to zero unless $k=0$</div>
+      </li>
+      <li>
+        <div>$\oint_{|z-a_j|=\varepsilon}f\,dz=2\pi i\,c_{-1}$</div>
+        <div class="why">integrate the series term by term</div>
+      </li>
+    </ol>
+    <p>Check: $e^z/z^2=z^{-2}+z^{-1}+\tfrac12+\dots$, so the residue at 0 is 1.</p>
+  </details>
+
+  <details class="deriv">
+    <summary>Derivation · The residue at a pole of order m</summary>
+    <ol class="steps">
+      <li>
+        <div>$g(z)=(z-a)^mf(z)=b_0+b_1(z-a)+b_2(z-a)^2+\dots$</div>
+        <div class="why">$g$ is analytic, so it has a Taylor series</div>
+      </li>
+      <li>
+        <div>$f(z)=\dfrac{b_0}{(z-a)^m}+\dots+\dfrac{b_{m-1}}{z-a}+\dots$</div>
+        <div class="why">divide by $(z-a)^m$</div>
+      </li>
+      <li>
+        <div>$\operatorname{Res}_af=b_{m-1}=\dfrac{g^{(m-1)}(a)}{(m-1)!}$</div>
+        <div class="why">read off the coefficient and use Taylor's formula</div>
+      </li>
+    </ol>
+    <p>Check: for a simple pole, $m=1$, this is $\lim(z-a)f(z)$.</p>
+  </details>
+
+  <div class="key" data-label="Residue theorem">
+    $$\oint_Cf(z)\,dz=2\pi i\sum_{\text{inside}}\operatorname{Res}f$$
+  </div>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>
+    With $1/(z^2+1)$, centre $(0,1)$ and radius 0.8, the integral is $\pi$. Grow the radius past 2.1: both
+    poles are inside and it becomes 0.
+  </li>
+  <li>Choose $z^2$: however the circle is placed, the integral is zero.</li>
+  <li>
+    Move the circle without crossing a pole: the yellow curve changes its shape a great deal, and the integral
+    not at all.
+  </li>
+</ol>

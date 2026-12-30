@@ -1,0 +1,205 @@
+<span class="tag"
+  >Textbook · Ross, Introduction to Probability and Statistics for Engineers and Scientists · Ch. 6
+  Distributions of sampling statistics</span
+>
+<h1 class="title">Limit theorems</h1>
+<p class="lede">
+  Averages of many independent measurements settle down, and their scatter takes one shape, whatever the
+  single measurement looked like.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>prove the Markov and Chebyshev inequalities;</li>
+    <li>prove the weak law of large numbers;</li>
+    <li>prove the central limit theorem with characteristic functions.</li>
+  </ul>
+  <p>Read first: {{lesson:05}} and {{lesson:engineering-mathematics-1/11}} (the Fourier transform).</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    Add many small independent effects. The mean of the sum grows like $n$, but its spread only like $\sqrt
+    n$, so the average becomes sharp. Looked at on the scale $\sqrt n$, the remaining scatter forgets
+    everything about the effects except their mean and variance. That is why the normal curve appears so
+    often.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$X_1,X_2,\dots$</td>
+      <td>independent variables with the same law</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$\mu,\ \sigma^2$</td>
+      <td>their mean and variance</td>
+      <td>as $X$ and its square</td>
+    </tr>
+    <tr>
+      <td>$\bar X_n$</td>
+      <td>sample mean, $(X_1+\dots+X_n)/n$</td>
+      <td>that of $X$</td>
+    </tr>
+    <tr>
+      <td>$\varphi_X(t)$</td>
+      <td>characteristic function, $E[e^{itX}]$</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$\Phi(z)$</td>
+      <td>distribution function of the standard normal</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$Z_n$</td>
+      <td>standardised sum, $(\bar X_n-\mu)\sqrt n/\sigma$</td>
+      <td>—</td>
+    </tr>
+  </table>
+  <p>Standardising removes the units, so $Z_n$ can be compared with one universal curve.</p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Independence.</b> Perfectly correlated measurements do not average out.</li>
+    <li><b>The same law.</b> This can be weakened (Lindeberg condition, stated).</li>
+    <li><b>Finite variance.</b> The mean of $n$ Cauchy variables has the same law as one.</li>
+    <li><b>Large $n$.</b> The speed depends on the skewness of $X$.</li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>Chebyshev, the law of large numbers and the central limit theorem</h2>
+  <div class="theorem">
+    <p>
+      <b>Theorem (Markov and Chebyshev).</b> For $Y\ge0$ and $a\gt0$: $P(Y\ge a)\le E[Y]/a$. Hence
+      $P(|X-\mu|\ge k)\le\sigma^2/k^2$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · Markov's and Chebyshev's inequalities</summary>
+    <ol class="steps">
+      <li>
+        <div>$Y\ge a\cdot I(Y\ge a)$</div>
+        <div class="why">
+          $I$ is 1 when the event happens and 0 otherwise; true in both cases since $Y\ge0$
+        </div>
+      </li>
+      <li>
+        <div>$E[Y]\ge a\,P(Y\ge a)$</div>
+        <div class="why">take expectations</div>
+      </li>
+      <li>
+        <div>$Y=(X-\mu)^2,\ a=k^2$</div>
+        <div class="why">choose the variable</div>
+      </li>
+      <li>
+        <div>$P(|X-\mu|\ge k)\le\sigma^2/k^2$</div>
+        <div class="why">the two events are the same</div>
+      </li>
+    </ol>
+    <p>Check: within $k=2\sigma$ lies at least 75 % of any distribution.</p>
+  </details>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (weak law of large numbers).</b> Let $X_1,X_2,\dots$ be independent with the same law, mean
+      $\mu$ and finite variance $\sigma^2$. For every $\varepsilon\gt0$: $P(|\bar
+      X_n-\mu|\ge\varepsilon)\to0$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The weak law of large numbers</summary>
+    <ol class="steps">
+      <li>
+        <div>$E[\bar X_n]=\mu$</div>
+        <div class="why">linearity</div>
+      </li>
+      <li>
+        <div>$\mathrm{Var}(\bar X_n)=\dfrac{n\sigma^2}{n^2}=\dfrac{\sigma^2}{n}$</div>
+        <div class="why">variances of independent variables add</div>
+      </li>
+      <li>
+        <div>$P(|\bar X_n-\mu|\ge\varepsilon)\le\dfrac{\sigma^2}{n\varepsilon^2}\to0$</div>
+        <div class="why">Chebyshev's inequality</div>
+      </li>
+    </ol>
+    <p>
+      Check: for a coin, $\sigma^2=\tfrac14$; with $n=10\,000$ and $\varepsilon=0.02$ the bound is 0.0625.
+    </p>
+  </details>
+
+  <div class="key" data-label="Spread of the mean">$$\mathrm{Var}(\bar X_n)=\sigma^2/n$$</div>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (central limit).</b> Let $X_1,X_2,\dots$ be independent with the same law, mean $\mu$ and
+      finite variance $\sigma^2\gt0$. Then $P(Z_n\le z)\to\Phi(z)$ for every $z$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The central limit theorem</summary>
+    <p>
+      Two facts about characteristic functions are used without proof: the continuity theorem (if
+      $\varphi_n(t)$ tends to the characteristic function of a continuous law, the distribution functions
+      converge) and that of the standard normal is $e^{-t^2/2}$.
+    </p>
+    <ol class="steps">
+      <li>
+        <div>$Y_j=(X_j-\mu)/\sigma,\qquad Z_n=\dfrac{1}{\sqrt n}\sum_{j=1}^nY_j$</div>
+        <div class="why">$Y_j$ has mean 0 and variance 1</div>
+      </li>
+      <li>
+        <div>$\varphi_{Z_n}(t)=\big[\varphi_Y(t/\sqrt n)\big]^n$</div>
+        <div class="why">independence: the mean of a product of exponentials is the product of the means</div>
+      </li>
+      <li>
+        <div>$\varphi_Y(s)=1+isE[Y]-\tfrac{s^2}2E[Y^2]+o(s^2)$</div>
+        <div class="why">Taylor expansion, allowed because the variance is finite</div>
+      </li>
+      <li>
+        <div>$=1-\tfrac{s^2}{2}+o(s^2)$</div>
+        <div class="why">insert the mean and variance</div>
+      </li>
+      <li>
+        <div>$\varphi_{Z_n}(t)=\Big(1-\dfrac{t^2}{2n}+o(1/n)\Big)^n$</div>
+        <div class="why">put $s=t/\sqrt n$</div>
+      </li>
+      <li>
+        <div>$\to e^{-t^2/2}$</div>
+        <div class="why">
+          the limit $(1+a_n/n)^n\to e^a$ when $a_n\to a$; then apply the continuity theorem
+        </div>
+      </li>
+    </ol>
+    <p>Check: if $X$ is already normal, $Z_n$ is standard normal for every $n$.</p>
+  </details>
+
+  <div class="key" data-label="Central limit theorem">
+    $$\bar X_n\approx N\!\left(\mu,\ \sigma^2/n\right)\quad\text{for large }n$$
+  </div>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>Let the balls fall with 10 rows: the bars settle on the white normal curve.</li>
+  <li>
+    Set $p=0.9$: the pile is skewed and the curve fits worse. Raise the number of rows and the fit improves.
+  </li>
+  <li>Use only 50 balls and compare with 3000: the law of large numbers, seen as the bars steadying.</li>
+</ol>

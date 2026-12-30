@@ -1,0 +1,126 @@
+<section data-part="examples">
+  <h2>Worked examples</h2>
+  <div class="example">
+    <h3>1 · One step of Heun</h3>
+    <p>$y'=y$, $y(0)=1$, $h=0.1$.</p>
+    $$ k_1=1,\ k_2=1.1,\qquad y_1=1+0.05(2.1)=1.105 $$
+    <p>The true value is 1.10517.</p>
+  </div>
+
+  <div class="example">
+    <h3>2 · A step limit</h3>
+    <p>A circuit has time constants 1 ms and 1 s. What step can explicit Euler use?</p>
+    <p>
+      $\lambda=-1000$ and $-1$: $h\le2/1000=2$ ms, set by the fast mode that has long died away. To reach 5 s
+      takes 2500 steps: the problem is stiff.
+    </p>
+  </div>
+
+  <div class="example">
+    <h3>3 · Same problem, implicit (exam level)</h3>
+    <p>One backward Euler step of $y'=-1000y$ with $h=0.1$ from $y=1$.</p>
+    $$ y_1=\frac1{1+100}=0.0099 $$
+    <p>Stable and decaying, although it is not an accurate picture of $e^{-100}$.</p>
+  </div>
+</section>
+
+<section data-part="limits">
+  <h2>Limits and uses</h2>
+  <ul>
+    <li>
+      <b>L-stability:</b> backward Euler damps very stiff modes, $R\to0$; the trapezoidal rule has $R\to-1$
+      and leaves them ringing.
+    </li>
+    <li><b>Cost:</b> an implicit step solves equations, often by Newton’s method.</li>
+    <li>
+      <b>Energy:</b> for oscillations without damping, explicit Euler gains energy and backward Euler loses
+      it.
+    </li>
+    <li>
+      <b>Use:</b> circuit, chemical kinetics and flexible-body simulators all switch to implicit methods.
+    </li>
+  </ul>
+</section>
+
+<section data-part="mistakes">
+  <h2>Common mistakes</h2>
+  <ul>
+    <li><b>Curing instability with a higher order.</b> The region grows only a little.</li>
+    <li><b>Taking stability for accuracy.</b> A stable answer can be badly wrong.</li>
+    <li><b>Comparing $h$ with the slowest time constant.</b> The fastest sets the explicit limit.</li>
+    <li><b>Using $h\lambda$ with $\lambda$ real only.</b> Oscillating modes have complex $\lambda$.</li>
+  </ul>
+</section>
+
+<section data-part="practice">
+  <h2>Practice problems</h2>
+  <ol>
+    <li class="problem">
+      One Euler step of $y'=-2y$, $y=1$, $h=0.25$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.5.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $1-0.5$.
+      </details>
+    </li>
+    <li class="problem">
+      Largest stable Euler step for $y'=-50y$.
+      <details class="answer">
+        <summary>Answer</summary>
+        0.04.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $2/50$.
+      </details>
+    </li>
+    <li class="problem">
+      Order of the midpoint method.
+      <details class="answer">
+        <summary>Answer</summary>
+        2.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $b_2c=\tfrac12$.
+      </details>
+    </li>
+    <li class="problem">
+      Halving $h$ with a fourth-order method divides the global error by?
+      <details class="answer">
+        <summary>Answer</summary>
+        16.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $2^4$.
+      </details>
+    </li>
+    <li class="problem">
+      $|R|$ of the trapezoidal rule at $z=i$.
+      <details class="answer">
+        <summary>Answer</summary>
+        1.
+      </details>
+      <details class="solution">
+        <summary>Solution</summary>
+        $|2+i|=|2-i|$.
+      </details>
+    </li>
+  </ol>
+</section>
+
+<section data-part="further">
+  <h2>Going further</h2>
+  <p>
+    <b>Step control.</b> Compute one step by two methods of different order; their difference estimates the
+    error of the less accurate one. If it exceeds the tolerance, halve the step, and if it is far below,
+    lengthen it. Embedded pairs do this with shared stages.
+  </p>
+  <p class="source">
+    Kreyszig, Advanced Engineering Mathematics, Ch. 21, numerics for first-order ODEs, stiff problems.
+  </p>
+</section>

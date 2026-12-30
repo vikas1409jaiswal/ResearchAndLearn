@@ -1,0 +1,238 @@
+<span class="tag"
+  >Textbook · Kreyszig, Advanced Engineering Mathematics · Ch. 13 Complex numbers and functions</span
+>
+<h1 class="title">Analytic functions</h1>
+<p class="lede">
+  Having one complex derivative is a far stronger demand than having real ones, and it forces both parts of
+  the function to satisfy Laplace’s equation.
+</p>
+
+<section data-part="goals">
+  <h2>Goals</h2>
+  <p>After this lesson you can:</p>
+  <ul>
+    <li>say what it means for a complex function to be analytic;</li>
+    <li>derive the Cauchy–Riemann equations and use them as a test;</li>
+    <li>find the harmonic conjugate of a harmonic function.</li>
+  </ul>
+  <p>Read first: {{lesson:engineering-mathematics-1/02}} (partial derivatives).</p>
+</section>
+
+<section data-part="idea">
+  <h2>The idea</h2>
+  <p>
+    A function of a complex number $z=x+iy$ is two real functions of two variables, $f=u+iv$. Its derivative
+    is a limit of $\Delta f/\Delta z$, and $\Delta z$ may approach zero from any direction of the plane.
+    Demanding the same limit from all of them ties $u$ to $v$. That single tie explains why analytic functions
+    describe ideal flow, electrostatics and steady heat conduction.
+  </p>
+</section>
+
+<section data-part="definitions">
+  <h2>Symbols and conventions</h2>
+  <table>
+    <tr>
+      <th>Symbol</th>
+      <th>Meaning</th>
+      <th>Unit</th>
+    </tr>
+    <tr>
+      <td>$z=x+iy$</td>
+      <td>complex number; $\bar z=x-iy$ its conjugate</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$|z|,\ \arg z$</td>
+      <td>distance from 0 and angle from the positive real axis, so $z=|z|e^{i\arg z}$</td>
+      <td>—, rad</td>
+    </tr>
+    <tr>
+      <td>$f=u+iv$</td>
+      <td>function with real part $u(x,y)$ and imaginary part $v(x,y)$</td>
+      <td>that of $f$</td>
+    </tr>
+    <tr>
+      <td>$f'(z)$</td>
+      <td>$\lim_{\Delta z\to0}\big(f(z+\Delta z)-f(z)\big)/\Delta z$</td>
+      <td>that of $f$ per unit of $z$</td>
+    </tr>
+    <tr>
+      <td>analytic</td>
+      <td>differentiable at every point of an open set</td>
+      <td>—</td>
+    </tr>
+    <tr>
+      <td>$\nabla^2u$</td>
+      <td>Laplacian, $u_{xx}+u_{yy}$; $u$ is harmonic when it is zero</td>
+      <td>that of $u$ per length²</td>
+    </tr>
+  </table>
+  <p>
+    In applications $f$ is often a potential: $u$ the velocity potential and $v$ the stream function of a
+    flow, both in m²/s, with $z$ in metres.
+  </p>
+</section>
+
+<section data-part="assumptions">
+  <h2>Assumptions</h2>
+  <ol>
+    <li><b>Open domain.</b> The derivative needs room to approach a point from every direction.</li>
+    <li>
+      <b>Continuous first partial derivatives, for sufficiency.</b> The Cauchy–Riemann equations alone, at one
+      point, do not give a derivative.
+    </li>
+    <li>
+      <b>Continuous second derivatives, for harmonicity.</b> An analytic function has them always; this is
+      proved with the integral formula in {{lesson:02}}.
+    </li>
+    <li>
+      <b>Simply connected domain, for a conjugate.</b> With a hole, the conjugate can fail to be
+      single-valued.
+    </li>
+  </ol>
+</section>
+
+<section data-part="derivation">
+  <h2>The Cauchy–Riemann equations and harmonic conjugates</h2>
+  <div class="theorem">
+    <p>
+      <b>Theorem (Cauchy–Riemann).</b> If $f=u+iv$ is differentiable at $z$, then $u_x=v_y$ and $u_y=-v_x$
+      there. Conversely, if the four partial derivatives are continuous near $z$ and satisfy these equations,
+      $f$ is differentiable at $z$.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The equations are necessary</summary>
+    <p>Let $\Delta z$ tend to zero along each axis in turn.</p>
+    <ol class="steps">
+      <li>
+        <div>$f'(z)=\lim_{h\to0}\dfrac{f(z+h)-f(z)}{h}$</div>
+        <div class="why">the same limit for every complex $h$</div>
+      </li>
+      <li>
+        <div>$h\ \text{real}:\ \ f'=u_x+iv_x$</div>
+        <div class="why">only $x$ changes</div>
+      </li>
+      <li>
+        <div>$h=ik:\ \ f'=\dfrac{u_y+iv_y}{i}=v_y-iu_y$</div>
+        <div class="why">only $y$ changes, and $1/i=-i$</div>
+      </li>
+      <li>
+        <div>$u_x=v_y,\qquad v_x=-u_y$</div>
+        <div class="why">equate real and imaginary parts</div>
+      </li>
+    </ol>
+    <p>Check: $z^2$ has $u=x^2-y^2$, $v=2xy$: $u_x=2x=v_y$ and $u_y=-2y=-v_x$.</p>
+  </details>
+
+  <details class="deriv">
+    <summary>Derivation · With continuous partials they are sufficient</summary>
+    <ol class="steps">
+      <li>
+        <div>$\Delta u=u_x\Delta x+u_y\Delta y+o(|\Delta z|)$</div>
+        <div class="why">$u$ has continuous partials, so it is differentiable; the same for $v$</div>
+      </li>
+      <li>
+        <div>$\Delta f=(u_x+iv_x)\Delta x+(u_y+iv_y)\Delta y+o(|\Delta z|)$</div>
+        <div class="why">add $\Delta u+i\Delta v$</div>
+      </li>
+      <li>
+        <div>$u_y+iv_y=-v_x+iu_x=i(u_x+iv_x)$</div>
+        <div class="why">insert the two equations</div>
+      </li>
+      <li>
+        <div>$\Delta f=(u_x+iv_x)(\Delta x+i\Delta y)+o(|\Delta z|)$</div>
+        <div class="why">take out the common factor</div>
+      </li>
+      <li>
+        <div>$\Delta f/\Delta z\to u_x+iv_x$</div>
+        <div class="why">the remainder divided by $\Delta z$ tends to zero</div>
+      </li>
+    </ol>
+    <p>
+      Check: $\bar z$ has $u_x=1$ and $v_y=-1$, so it is differentiable nowhere, although $x$ and $-y$ are as
+      smooth as can be.
+    </p>
+  </details>
+
+  <div class="key" data-label="Cauchy–Riemann equations">$$u_x=v_y,\qquad u_y=-v_x,\qquad f'=u_x+iv_x$$</div>
+
+  <div class="theorem">
+    <p>
+      <b>Theorem (harmonic parts).</b> The real and imaginary parts of an analytic function are harmonic, and
+      their level curves cross at right angles where $f'\ne0$. On a simply connected domain every harmonic $u$
+      has a harmonic conjugate $v$, unique up to a constant, with $u+iv$ analytic.
+    </p>
+  </div>
+
+  <details class="deriv">
+    <summary>Derivation · The parts are harmonic and their level curves are orthogonal</summary>
+    <ol class="steps">
+      <li>
+        <div>$u_{xx}=v_{yx},\qquad u_{yy}=-v_{xy}$</div>
+        <div class="why">differentiate the first equation by $x$ and the second by $y$</div>
+      </li>
+      <li>
+        <div>$u_{xx}+u_{yy}=0$</div>
+        <div class="why">mixed partials of a twice continuously differentiable function are equal</div>
+      </li>
+      <li>
+        <div>$v_{xx}+v_{yy}=-u_{yx}+u_{xy}=0$</div>
+        <div class="why">the same for $v$</div>
+      </li>
+      <li>
+        <div>$\nabla u\cdot\nabla v=u_xv_x+u_yv_y=-u_xu_y+u_yu_x=0$</div>
+        <div class="why">insert $v_x=-u_y$ and $v_y=u_x$</div>
+      </li>
+    </ol>
+    <p>
+      Check: for $z^2$ the curves $x^2-y^2=c$ and $2xy=d$ are two families of hyperbolas that cross at right
+      angles.
+    </p>
+  </details>
+
+  <details class="deriv">
+    <summary>Derivation · Existence of the harmonic conjugate</summary>
+    <ol class="steps">
+      <li>
+        <div>$\text{wanted:}\ v_x=-u_y,\ \ v_y=u_x$</div>
+        <div class="why">the Cauchy–Riemann equations, read as equations for $v$</div>
+      </li>
+      <li>
+        <div>$\partial_y(-u_y)-\partial_x(u_x)=-(u_{yy}+u_{xx})=0$</div>
+        <div class="why">the field $(-u_y,u_x)$ has no curl because $u$ is harmonic</div>
+      </li>
+      <li>
+        <div>$v(P)=\int_{P_0}^{P}(-u_y\,dx+u_x\,dy)$</div>
+        <div class="why">
+          by Green's theorem the integral does not depend on the path in a simply connected domain
+        </div>
+      </li>
+      <li>
+        <div>$v_x=-u_y,\quad v_y=u_x$</div>
+        <div class="why">move the end point along an axis</div>
+      </li>
+      <li>
+        <div>$\nabla(v-\tilde v)=0\ \Rightarrow\ v-\tilde v=\text{const}$</div>
+        <div class="why">any other conjugate has the same gradient</div>
+      </li>
+    </ol>
+    <p>
+      Check: $u=\ln\sqrt{x^2+y^2}$ on the plane without 0 gives $v=\arg z$, which jumps by $2\pi$ round the
+      hole: simple connectedness matters.
+    </p>
+  </details>
+</section>
+<h3>Try this</h3>
+<ol>
+  <li>Choose $(z^2-1)/(z^2+1)$. Two peaks stand at $\pm i$, the poles, and two dips touch zero at $\pm1$.</li>
+  <li>
+    Move the point anywhere: both Cauchy–Riemann differences stay zero. Choose the conjugate: the first
+    becomes 2.
+  </li>
+  <li>
+    Choose $z^2$ and follow one colour: the lines of equal phase cross the lines of equal height at right
+    angles.
+  </li>
+</ol>
